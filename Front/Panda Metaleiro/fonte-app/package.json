@@ -1,0 +1,45 @@
+{
+  "name": "figma-make-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "oxfmt",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:transcricao": "vite build --mode transcricao"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "7.0.21",
+    "@tanstack/react-query": "5.108.7",
+    "framer-motion": "15.0.3",
+    "lucide-react": "1.93.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "7.93.0",
+    "styled-components": "^6.7.0",
+    "tone": "15.1.22",
+    "wavesurfer.js": "8.1.2",
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "fake-indexeddb": "6.2.9",
+    "jsdom": "31.3.0",
+    "oxfmt": "^0.76.0",
+    "typescript": "^5.7.0",
+    "vite": "^8.1.7",
+    "vitest": "5.1.2"
+  }
+}

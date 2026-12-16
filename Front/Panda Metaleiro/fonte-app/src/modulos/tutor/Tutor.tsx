@@ -1,0 +1,178 @@
+import { lazy, Suspense, useEffect, useState } from "react";
+import {
+  Icon as G,
+  Abas,
+  BarraStatus,
+  useFocoDoModulo,
+} from "../../compartilhado/ui";
+import panda from "../../assets/panda-feliz.png";
+import { abasTutor } from "../../paginas/inicio/catalogo-dados";
+import TutorGlobalHeader from "./Cabecalho";
+import "./tutor.css";
+import TunerTab from "./abas/TunerTab";
+import { useRepositorio } from "../../persistencia/contexto";
+import { esquemaSessao } from "./presets/esquemas";
+import { useEstadoAudio, useSessaoAudio } from "../../audio/sessao/useSessaoAudio";
+import type { PresetEstudo, SugestaoEstudo } from "../../audio/estudo/preset";
+import { TransporteAudio } from "../../audio/visualizacao/Controles";
+
+const PainelEstudo = lazy(() => import("../../audio/estudo/PainelEstudo"));
+const HarmonyTab = lazy(() => import("./abas/HarmonyTab"));
+const RhythmTab = lazy(() => import("./abas/RhythmTab"));
+const StructureTab = lazy(() => import("./abas/StructureTab"));
+const TranscriptionTab = lazy(() => import("./abas/TranscriptionTab"));
+const XmlTab = lazy(() => import("./abas/XmlTab"));
+const PandaTutorTab = lazy(() => import("./abas/PandaTutorTab"));
+const LabTab = lazy(() => import("./abas/LabTab"));
+const StemsTab = lazy(() => import("./abas/StemsTab"));
+const RagModal = lazy(() => import("./RagModal"));
+const MixerModal = lazy(() => import("./MixerModal"));
+const RenameModal = lazy(() => import("./RenameModal"));
+export default function MusicTutor({ onClose }: { onClose: () => void }) {
+  const focoInicial = useFocoDoModulo();
+  const [tab, setTab] = useState("Afinador");
+  const [ajusteEstudo, definirAjuste] = useState<{ takeId: number; valor: PresetEstudo } | null>(null);
+  const [sugestaoEstudo, sugerirEstudo] = useState<SugestaoEstudo | null>(null);
+  const emEstudo = tab === "Ritmo" || tab === "Estrutura";
+  const [visitouEstudo, visitarEstudo] = useState(false);
+  const audio = useSessaoAudio();
+  const take = useEstadoAudio(audio).take;
+  const [dispositivo, setDispositivo] = useState("");
+  const [ragOpen, setRagOpen] = useState(false);
+  const [stemsOpen, setStemsOpen] = useState(false);
+  const [renameOpen, setRenameOpen] = useState(false);
+  const repositorio = useRepositorio();
+  const [sessao, setSessao] = useState({ nome: "take_07.wav", revisao: 0 });
+  const [carregandoSessao, setCarregandoSessao] = useState(true);
+  useEffect(() => {
+    let ativo = true;
+    repositorio.ler("tutor/sessao", esquemaSessao).then(r => {
+      if (ativo && r?.dados) setSessao({ ...r.dados, revisao: r.revisao });
+    }).catch(() => {
+      if (ativo) setStatus("A sessão local está indisponível neste navegador.");
+    }).finally(() => { if (ativo) setCarregandoSessao(false); });
+    return () => { ativo = false; };
+  }, [repositorio]);
+  const [status, setStatus] = useState(
+    "Inicie a captura ou o afinador para usar o microfone.",
+  );
+
+  return (
+    <main className="tutor-shell" ref={focoInicial} tabIndex={-1}>
+      <section className="tutor-window">
+        <header className="tutor-titlebar">
+          <span className="tutor-logo">
+            <G name="guitar" />
+          </span>
+          <div>
+            <strong>Panda · Tutor de Violão</strong>
+            <small>MusicTutor · estúdio na clareira</small>
+          </div>
+          <span className="title-leaves">⌁ 〰</span>
+          <div className="tutor-system">
+            <i /> Motores acordados
+          </div>
+          <button disabled aria-label="Minimizar">
+            —
+          </button>
+          <button disabled aria-label="Maximizar">
+            □
+          </button>
+          <button className="close-window" onClick={onClose} aria-label="Fechar Tutor">
+            <G name="close" />
+          </button>
+        </header>
+        <TutorGlobalHeader
+          audio={audio}
+          dispositivo={dispositivo}
+          setDispositivo={setDispositivo}
+          openRag={() => setRagOpen(true)}
+        />
+        <div className="tutor-main">
+          <Abas
+            id="tutor"
+            vertical
+            nome="Áreas do Tutor"
+            classe="tutor-nav"
+            ativa={tab}
+            mudar={aba => { if (aba === "Ritmo" || aba === "Estrutura") visitarEstudo(true); setTab(aba); }}
+            itens={abasTutor}
+            arte={
+              <div className="nav-panda">
+                <img src={panda} alt="" />
+                <span>ESTÚDIO DO PANDA</span>
+              </div>
+            }
+          />
+
+          <section
+            className="tutor-workspace"
+            role="tabpanel"
+            id="tutor-painel"
+            aria-labelledby={`tutor-aba-${abasTutor.findIndex((item) => item.nome === tab)}`}
+          >
+            <div className="workspace-greeting">
+              <div>
+                <span className="t-kicker">
+                  TRILHA{" "}
+                  {String(abasTutor.findIndex((item) => item.nome === tab) + 1).padStart(2, "0")}
+                </span>
+                <h1>{tab}</h1>
+              </div>
+              <div className="wood-chip">
+                <span>Modo Completo · {sessao.nome}</span>{" "}
+                <button type="button" disabled={carregandoSessao} onClick={() => setRenameOpen(true)}>Renomear sessão</button>
+              </div>
+            </div>
+            {take && !emEstudo && <div className="tutor-audio-transporte"><TransporteAudio sessao={audio} /></div>}
+            <Suspense fallback={emEstudo ? <p role="status">Carregando transporte de estudo…</p> : null}>
+              {take && (emEstudo || visitouEstudo) && <PainelEstudo key={take.id} audio={audio} take={take} exibir={emEstudo}
+                sugestao={sugestaoEstudo} confirmar={valor => definirAjuste({ takeId: take.id, valor })} />}
+            </Suspense>
+            <Suspense fallback={<p role="status">Carregando aba…</p>}>
+              {tab === "Afinador" && <TunerTab sessao={audio} dispositivo={dispositivo} />}
+              {tab === "Acordes & Harmonia" && <HarmonyTab />}
+              {tab === "Ritmo" && <RhythmTab nomeSessao={sessao.nome} revisaoSessao={sessao.revisao} temTake={!!take}
+                ajusteEstudo={take && ajusteEstudo?.takeId === take.id ? ajusteEstudo.valor : undefined}
+                sugerirEstudo={sugerirEstudo} />}
+              {tab === "Estrutura" && <StructureTab temTake={!!take} />}
+              {tab === "Transcrição" && <TranscriptionTab />}
+              {tab === "MusicXML" && <XmlTab />}
+              {tab === "Tutor Panda" && <PandaTutorTab panda={panda} />}
+              {tab === "Laboratório IA & Fusão" && <LabTab />}
+              {tab === "Stems (Demucs)" && <StemsTab openMixer={() => setStemsOpen(true)} />}
+            </Suspense>
+          </section>
+        </div>
+        <BarraStatus className="tutor-status">
+          <span className="status-leaf">
+            <G name="leaf" size={14} />
+          </span>
+          <strong>Status</strong>
+          <span>{status}</span>
+          <div>
+            {take ? `${take.taxa / 1000} kHz · ${take.canais === 1 ? "mono" : "estéreo"}` : "Sem take local"}
+          </div>
+
+        </BarraStatus>
+      </section>
+      <Suspense fallback={<p role="status">Carregando diálogo…</p>}>
+        {ragOpen && <RagModal onClose={() => setRagOpen(false)} />}
+        {stemsOpen && <MixerModal onClose={() => setStemsOpen(false)} />}
+        {renameOpen && <RenameModal titulo="Renomear sessão do Tutor" nome={sessao.nome} onClose={() => setRenameOpen(false)}
+          onSave={async nome => {
+            const r = await repositorio.gravar("tutor/sessao", esquemaSessao, { nome }, sessao.revisao, { acao: "renomear", nome });
+            setSessao({ nome, revisao: r.revisao });
+            setRenameOpen(false);
+            setStatus("Nome da sessão salvo neste navegador.");
+          }}
+          onReload={async () => {
+            const r = await repositorio.ler("tutor/sessao", esquemaSessao);
+            const nome = r?.dados?.nome ?? "take_07.wav";
+            setSessao({ nome, revisao: r?.revisao ?? 0 });
+            return nome;
+          }} />}
+      </Suspense>
+    </main>
+  );
+}

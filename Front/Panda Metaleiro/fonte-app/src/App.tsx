@@ -1,0 +1,69 @@
+import {
+  Component,
+  lazy,
+  Suspense,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { Tema } from "./compartilhado/tema";
+import Home from "./paginas/inicio/Home";
+type Modulo = "home" | "pet" | "tutor";
+const Pet = lazy(() => import("./modulos/pet/Pet"));
+const Tutor = lazy(() => import("./modulos/tutor/Tutor"));
+
+class LimiteDeModulo extends Component<
+  { voltar: () => void; children: ReactNode },
+  { falhou: boolean }
+> {
+  state = { falhou: false };
+  static getDerivedStateFromError() {
+    return { falhou: true };
+  }
+  render() {
+    if (this.state.falhou)
+      return (
+        <main>
+          <p role="alert">Falha ao carregar o módulo.</p>
+          <button type="button" onClick={this.props.voltar}>
+            Voltar à Home
+          </button>
+        </main>
+      );
+    return this.props.children;
+  }
+}
+
+export default function App() {
+  const [modulo, setModulo] = useState<Modulo>("home");
+  const anterior = useRef<Modulo>("home");
+  const voltar = () => setModulo("home");
+  useLayoutEffect(() => {
+    if (modulo === "home" && anterior.current !== "home")
+      document.getElementById(`abrir-${anterior.current}`)?.focus();
+    anterior.current = modulo;
+  }, [modulo]);
+  return (
+    <Tema nome={modulo === "pet" ? "urbano" : "bambu"}>
+      {modulo === "home" ? (
+        <Home openModule={setModulo} />
+      ) : (
+        <LimiteDeModulo key={modulo} voltar={voltar}>
+          <Suspense
+            fallback={
+              <main>
+                <p role="status">Carregando módulo…</p>
+                <button type="button" onClick={voltar}>
+                  Voltar à Home
+                </button>
+              </main>
+            }
+          >
+            {modulo === "pet" ? <Pet onClose={voltar} /> : <Tutor onClose={voltar} />}
+          </Suspense>
+        </LimiteDeModulo>
+      )}
+    </Tema>
+  );
+}

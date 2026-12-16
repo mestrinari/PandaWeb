@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Validação offline do transporte</title>
+<main><h1>Validação offline do transporte</h1><pre id="resultado" aria-live="polite">Em execução…</pre></main>
+<script type="module">
+import { criarNo } from "../src/audio/estudo/transporte.ts";
+import { agendaClique } from "../src/audio/estudo/metronomo.ts";
+import { esticar } from "../src/audio/estudo/time-stretch.ts";
+import { criarEstimador } from "../src/audio/afinador/pitch.ts";
+const host = document.querySelector("#resultado");
+const dados = { modo:"taxa", velocidade:100, bpm:120, repetir:true, cliques:50, contagem:"2", compasso:"6/8" };
+
+async function loop(taxa) {
+  const tamanho = 3997, inicio = 101, fim = inicio + tamanho;
+  const ctx = new OfflineAudioContext(1, 100 * tamanho, taxa);
+  const original = ctx.createBuffer(1, fim + 30, taxa);
+  const pcm = original.getChannelData(0);
+  pcm[inicio] = 0.8; pcm[inicio + 70] = 0.5; pcm[fim - 1] = 0.65;
+  pcm[inicio-1] = -0.8; pcm[fim] = -0.8;
+  const no = criarNo(ctx, original, null, { ...dados, regiao:{inicio, fim} });
+  no.connect(ctx.destination); no.start(0, inicio / taxa);
+  const saida = (await ctx.startRendering()).getChannelData(0);
+  const possiveis = [];
+  for (let pos=0; pos<saida.length; pos++) if (saida[pos] > .69) possiveis.push(pos);
+  const desvio = possiveis.length === 100 ? Math.max(...possiveis.map((pos,i)=>Math.abs(pos-i*tamanho))) : Infinity;
+  const finais = [];
+  for (let i=1; i<=100; i++) {
+    const esperado = i*tamanho-1;
+    const pos = [esperado-1,esperado,esperado+1].find(p=>Math.abs(saida[p]-.65)<.015);
+    if (pos !== undefined) finais.push(Math.abs(pos-esperado));
+  }
+  const fora = saida.some(x=>x<-.05), desvioFinal = finais.length===100 ? Math.max(...finais) : Infinity;
+  return { taxa, voltas:possiveis.length, desvio, desvioFinal, amostraForaDaRegiao:fora, passou:desvio<=1&&desvioFinal<=1&&!fora };
+}
+
+async function cliques(taxa) {
+  const n=8, ctx = new OfflineAudioContext(1, taxa * 5, taxa);
+  const fonte = ctx.createBuffer(1, 1, taxa); fonte.getChannelData(0)[0] = 1;
+  const primeiro = 0.125, contagem=2;
+  const marcar = agendaClique(primeiro, dados, 5, contagem);
+  for(let i=0;i<n;i++) {
+    const clique=marcar(i), node=ctx.createBufferSource(), ganho=ctx.createGain();
+    node.buffer=fonte; ganho.gain.value=clique.acento?.8:.4;
+    node.connect(ganho).connect(ctx.destination); node.start(clique.quando);
+  }
+  const pcm=(await ctx.startRendering()).getChannelData(0), pulsos=[];
+  for(let pos=0;pos<pcm.length;pos++) if(pcm[pos]>.1) pulsos.push({pos, acento:pcm[pos]>.6});
+  const desvios=pulsos.map((pulso,i)=>Math.abs(pulso.pos-Math.round(marcar(i).quando*taxa)));
+  return {taxa, pulsos, desvioMax:Math.max(...desvios),
+    passou:pulsos.length===n&&desvios.every(x=>x<=1)&&pulsos.every((p,i)=>p.acento===marcar(i).acento)};
+}
+
+async function taxaVariavel(taxa, velocidade) {
+  const hz=164.81378, ctx = new OfflineAudioContext(1, taxa, taxa);
+  const buffer=ctx.createBuffer(1,taxa*2,taxa), pcm=buffer.getChannelData(0);
+  for(let i=0;i<pcm.length;i++) pcm[i]=.6*Math.sin(i*hz*2*Math.PI/taxa);
+  const no=criarNo(ctx,buffer,null,{...dados,repetir:false,velocidade:velocidade*100,regiao:{inicio:0,fim:buffer.length}});
+  no.connect(ctx.destination); no.start();
+  const saida=(await ctx.startRendering()).getChannelData(0);
+  const leitura=criarEstimador(taxa,4096)(saida.subarray(10000,14096));
+  const desvio=Math.abs(1200*Math.log2(leitura.hz/(hz*velocidade)));
+  return {taxa,velocidade,frequencia:leitura.hz,desvio,passou:desvio<5};
+}
+
+function pitch(taxa, velocidade) {
+  const hz=164.81378, entrada=Float32Array.from({length:taxa*3},(_,i)=>.6*Math.sin(i*hz*2*Math.PI/taxa));
+  const inicio=performance.now();
+  const [a,b]=esticar([entrada,Float32Array.from(entrada,x=>x*-.5)],taxa,velocidade);
+  const duracaoMs=performance.now()-inicio;
+  const medir=criarEstimador(taxa,4096);
+  const janelas=[10000,Math.floor(a.length*.5),a.length-10000];
+  const cents=janelas.map(p=>Math.abs(1200*Math.log2(medir(a.subarray(p,p+4096)).hz/hz)));
+  const canais=janelas.every(p=>Math.abs(a[p]*-.5-b[p])<1e-6);
+  return {taxa,velocidade,frames:a.length,duracaoMs,cents,canais,
+    passou:canais&&cents.every(x=>x<=10)&&a.length===Math.round(entrada.length/velocidade)};
+}
+
+try {
+  const loops=await Promise.all([44100,48000].map(loop));
+  const pulsos=await Promise.all([44100,48000].map(cliques));
+  const taxas=await Promise.all([44100,48000].flatMap(t=>[.75,1,1.25].map(v=>taxaVariavel(t,v))));
+  const tons=[44100,48000].flatMap(taxa=>[.75,1,1.25].map(v=>pitch(taxa,v)));
+  host.textContent=JSON.stringify({ navegador:navigator.userAgent, loops, pulsos, taxas, tons },null,2);
+  host.dataset.pronto="true";
+} catch (e) { host.textContent=JSON.stringify({ erro:String(e), pilha:e.stack }); host.dataset.pronto="true"; }
+</script>
+</html>

@@ -1,0 +1,1 @@
+import{t as e}from"./react-D90nwO7h.js";var t=e(e=>({modo:`Tarefa`,rascunhos:{Chamado:`principal`,Tarefa:`principal`,Texto:`principal`},preset:`refrao`,revisaoAutomatica:!0,mudarModo:t=>e({modo:t}),selecionarRascunho:(t,n)=>e(e=>({rascunhos:{...e.rascunhos,[t]:n}})),selecionarPreset:t=>e({preset:t}),mudarRevisao:t=>e({revisaoAutomatica:t})}));export{t};
