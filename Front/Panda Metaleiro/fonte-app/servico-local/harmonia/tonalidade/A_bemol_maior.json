@@ -1,0 +1,305 @@
+{
+  "versao": 1,
+  "enarmonias": {
+    "Db": "C#",
+    "Eb": "D#",
+    "Fb": "E",
+    "E#": "F",
+    "Gb": "F#",
+    "Ab": "G#",
+    "Bb": "A#",
+    "Cb": "B",
+    "B#": "C",
+    "Cbb": "Bb",
+    "E": "Fb"
+  },
+  "acordes": {
+    "Ab7M": {
+      "acorde": "Ab7M",
+      "tonalidade": "Ab",
+      "notas": [
+        {
+          "nome": "Ab",
+          "funcaoHarmonica": "fundamental",
+          "funcao": "T"
+        },
+        {
+          "nome": "Bb",
+          "funcaoHarmonica": "segunda_maior",
+          "funcao": "2M"
+        },
+        {
+          "nome": "C",
+          "funcaoHarmonica": "terca_maior",
+          "funcao": "3M"
+        },
+        {
+          "nome": "Db",
+          "funcaoHarmonica": "quarta_justa",
+          "funcao": "4J"
+        },
+        {
+          "nome": "Eb",
+          "funcaoHarmonica": "quinta_justa",
+          "funcao": "5J"
+        },
+        {
+          "nome": "F",
+          "funcaoHarmonica": "sexta_maior",
+          "funcao": "6M"
+        },
+        {
+          "nome": "G",
+          "funcaoHarmonica": "setima_maior",
+          "funcao": "7M"
+        }
+      ]
+    },
+    "Bbm": {
+      "acorde": "Bbm",
+      "tonalidade": "Ab",
+      "notas": [
+        {
+          "nome": "Bb",
+          "funcaoHarmonica": "fundamental",
+          "funcao": "T"
+        },
+        {
+          "nome": "C",
+          "funcaoHarmonica": "segunda_maior",
+          "funcao": "2M"
+        },
+        {
+          "nome": "Db",
+          "funcaoHarmonica": "terca_menor",
+          "funcao": "3m"
+        },
+        {
+          "nome": "Eb",
+          "funcaoHarmonica": "quarta_justa",
+          "funcao": "4J"
+        },
+        {
+          "nome": "F",
+          "funcaoHarmonica": "quinta_justa",
+          "funcao": "5J"
+        },
+        {
+          "nome": "G",
+          "funcaoHarmonica": "sexta_maior",
+          "funcao": "6M"
+        },
+        {
+          "nome": "Ab",
+          "funcaoHarmonica": "setima_menor",
+          "funcao": "7m"
+        }
+      ]
+    },
+    "Cm": {
+      "acorde": "Cm",
+      "tonalidade": "Ab",
+      "notas": [
+        {
+          "nome": "C",
+          "funcaoHarmonica": "fundamental",
+          "funcao": "T"
+        },
+        {
+          "nome": "Db",
+          "funcaoHarmonica": "segunda_menor",
+          "funcao": "2m"
+        },
+        {
+          "nome": "Eb",
+          "funcaoHarmonica": "terca_menor",
+          "funcao": "3m"
+        },
+        {
+          "nome": "F",
+          "funcaoHarmonica": "quarta_justa",
+          "funcao": "4J"
+        },
+        {
+          "nome": "G",
+          "funcaoHarmonica": "quinta_justa",
+          "funcao": "5J"
+        },
+        {
+          "nome": "Ab",
+          "funcaoHarmonica": "sexta_menor",
+          "funcao": "6m"
+        },
+        {
+          "nome": "Bb",
+          "funcaoHarmonica": "setima_menor",
+          "funcao": "7m"
+        }
+      ]
+    },
+    "Db7M": {
+      "acorde": "Db7M",
+      "tonalidade": "Ab",
+      "notas": [
+        {
+          "nome": "Db",
+          "funcaoHarmonica": "fundamental",
+          "funcao": "T"
+        },
+        {
+          "nome": "Eb",
+          "funcaoHarmonica": "segunda_maior",
+          "funcao": "2M"
+        },
+        {
+          "nome": "F",
+          "funcaoHarmonica": "terca_maior",
+          "funcao": "3M"
+        },
+        {
+          "nome": "G",
+          "funcaoHarmonica": "quarta_aumentada",
+          "funcao": "4A"
+        },
+        {
+          "nome": "Ab",
+          "funcaoHarmonica": "quinta_justa",
+          "funcao": "5J"
+        },
+        {
+          "nome": "Bb",
+          "funcaoHarmonica": "sexta_maior",
+          "funcao": "6M"
+        },
+        {
+          "nome": "C",
+          "funcaoHarmonica": "setima_maior",
+          "funcao": "7M"
+        }
+      ]
+    },
+    "Eb7": {
+      "acorde": "Eb7",
+      "tonalidade": "Ab",
+      "notas": [
+        {
+          "nome": "Eb",
+          "funcaoHarmonica": "fundamental",
+          "funcao": "T"
+        },
+        {
+          "nome": "F",
+          "funcaoHarmonica": "segunda_maior",
+          "funcao": "2M"
+        },
+        {
+          "nome": "G",
+          "funcaoHarmonica": "terca_maior",
+          "funcao": "3M"
+        },
+        {
+          "nome": "Ab",
+          "funcaoHarmonica": "quarta_justa",
+          "funcao": "4J"
+        },
+        {
+          "nome": "Bb",
+          "funcaoHarmonica": "quinta_justa",
+          "funcao": "5J"
+        },
+        {
+          "nome": "C",
+          "funcaoHarmonica": "sexta_maior",
+          "funcao": "6M"
+        },
+        {
+          "nome": "Db",
+          "funcaoHarmonica": "setima_menor",
+          "funcao": "7m"
+        }
+      ]
+    },
+    "Fm": {
+      "acorde": "Fm",
+      "tonalidade": "Ab",
+      "notas": [
+        {
+          "nome": "F",
+          "funcaoHarmonica": "fundamental",
+          "funcao": "T"
+        },
+        {
+          "nome": "G",
+          "funcaoHarmonica": "segunda_maior",
+          "funcao": "2M"
+        },
+        {
+          "nome": "Ab",
+          "funcaoHarmonica": "terca_menor",
+          "funcao": "3m"
+        },
+        {
+          "nome": "Bb",
+          "funcaoHarmonica": "quarta_justa",
+          "funcao": "4J"
+        },
+        {
+          "nome": "C",
+          "funcaoHarmonica": "quinta_justa",
+          "funcao": "5J"
+        },
+        {
+          "nome": "Db",
+          "funcaoHarmonica": "sexta_menor",
+          "funcao": "6m"
+        },
+        {
+          "nome": "Eb",
+          "funcaoHarmonica": "setima_menor",
+          "funcao": "7m"
+        }
+      ]
+    },
+    "Gm7(b5)": {
+      "acorde": "Gm7(b5)",
+      "tonalidade": "Ab",
+      "notas": [
+        {
+          "nome": "G",
+          "funcaoHarmonica": "fundamental",
+          "funcao": "T"
+        },
+        {
+          "nome": "Ab",
+          "funcaoHarmonica": "segunda_menor",
+          "funcao": "2m"
+        },
+        {
+          "nome": "Bb",
+          "funcaoHarmonica": "terca_menor",
+          "funcao": "3m"
+        },
+        {
+          "nome": "C",
+          "funcaoHarmonica": "quarta_justa",
+          "funcao": "4J"
+        },
+        {
+          "nome": "Db",
+          "funcaoHarmonica": "quinta_diminuta",
+          "funcao": "5d"
+        },
+        {
+          "nome": "Eb",
+          "funcaoHarmonica": "sexta_menor",
+          "funcao": "6m"
+        },
+        {
+          "nome": "F",
+          "funcaoHarmonica": "setima_menor",
+          "funcao": "7m"
+        }
+      ]
+    }
+  }
+}

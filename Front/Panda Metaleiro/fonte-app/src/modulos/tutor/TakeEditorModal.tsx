@@ -22,6 +22,12 @@ function dbParaGanho(db: number) {
   return Math.pow(10, db / 20);
 }
 
+function fmtSeg(s: number) {
+  const m = Math.floor(s / 60);
+  const seg = (s % 60).toFixed(1).padStart(4, "0");
+  return `${String(m).padStart(2, "0")}:${seg}`;
+}
+
 export default function TakeEditorModal({
   audio,
   take,
@@ -55,7 +61,12 @@ export default function TakeEditorModal({
   const [mensagem, setMensagem] = useState("");
   const [zoom, setZoom] = useState(1);
   const [modoClique, setModoClique] = useState<"auto" | "inicio" | "fim">("auto");
+  const [tempoAtual, setTempoAtual] = useState(0);
+  const [mostrarHoverAcorde, setMostrarHoverAcorde] = useState(true);
+  const [hoverInfo, setHoverInfo] = useState<{ xPct: number; tempo: number; acorde: string; chordino: string } | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const playStartOffsetRef = useRef(0);
+  const playBaseCtxTimeRef = useRef(0);
 
   const ctxRef = useRef<AudioContext | null>(null);
   const fonteRef = useRef<AudioBufferSourceNode | null>(null);
@@ -84,6 +95,21 @@ export default function TakeEditorModal({
     if (midRef.current) midRef.current.gain.value = edicao.mediosDb;
     if (highRef.current) highRef.current.gain.value = edicao.agudosDb;
   }, [edicao]);
+
+  useEffect(() => {
+    if (!tocando) return;
+    let raf = 0;
+    const tick = () => {
+      const ctx = ctxRef.current;
+      if (ctx) {
+        const decorrido = Math.max(0, ctx.currentTime - playBaseCtxTimeRef.current);
+        setTempoAtual(Math.min(edicao.fim, playStartOffsetRef.current + decorrido));
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [tocando, edicao.fim]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -144,7 +170,44 @@ export default function TakeEditorModal({
     ctx.moveTo(xFim, 0);
     ctx.lineTo(xFim, altura);
     ctx.stroke();
-  }, [take, edicao.inicio, edicao.fim, zoom, analises]);
+
+    const xPlay = (Math.max(0, Math.min(dur, tempoAtual)) / dur) * largura;
+    ctx.strokeStyle = "#1d4ed8";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(xPlay, 0);
+    ctx.lineTo(xPlay, altura);
+    ctx.stroke();
+  }, [take, edicao.inicio, edicao.fim, tempoAtual, zoom, analises]);
+
+  function acordeNoInstante(instante: number) {
+    const chords = analises?.chords;
+    if (!chords) return { acorde: "—", chordino: "—", proximo: "—" };
+    const idxSeq = chords.sequencia.findIndex((s) => instante >= s.inicio && instante < s.fim);
+    const seg = idxSeq >= 0 ? chords.sequencia[idxSeq] : chords.sequencia[chords.sequencia.length - 1];
+    const prox = idxSeq >= 0 && idxSeq + 1 < chords.sequencia.length ? chords.sequencia[idxSeq + 1].acorde : "—";
+    const comp = chords.comparativo.find((c) => instante >= c.inicio && instante < c.fim);
+    return {
+      acorde: seg?.acorde ?? "—",
+      chordino: comp?.chordino ?? seg?.acorde ?? "—",
+      proximo: prox,
+    };
+  }
+
+  function moverMouseNaOnda(e: React.MouseEvent<HTMLCanvasElement>) {
+    if (!mostrarHoverAcorde || !analises?.chords) {
+      if (hoverInfo) setHoverInfo(null);
+      return;
+    }
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const proporcao = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const t = proporcao * take.duracao;
+    const info = acordeNoInstante(t);
+    setHoverInfo({ xPct: proporcao * 100, tempo: t, acorde: info.acorde, chordino: info.chordino });
+  }
 
   function clicarNaOnda(e: React.MouseEvent<HTMLCanvasElement>) {
     const canvas = canvasRef.current;
@@ -209,14 +272,18 @@ export default function TakeEditorModal({
     setTocando(false);
   }
 
-  async function ouvirEdicao() {
+  async function ouvirEdicao(aPartirDe?: number) {
     pararPreview();
     const buffer = obterBuffer();
-    const ini = Math.max(0, Math.min(edicao.inicio, buffer.duration - 0.05));
+    const ini = Math.max(0, Math.min(aPartirDe ?? edicao.inicio, buffer.duration - 0.05));
     const fim = Math.max(ini + 0.05, Math.min(edicao.fim, buffer.duration));
     const ctx = ctxRef.current && ctxRef.current.state !== "closed" ? ctxRef.current : new AudioContext();
     ctxRef.current = ctx;
     if (ctx.state === "suspended") await ctx.resume();
+
+    playStartOffsetRef.current = ini;
+    playBaseCtxTimeRef.current = ctx.currentTime;
+    setTempoAtual(ini);
 
     const src = ctx.createBufferSource();
     src.buffer = buffer;
@@ -394,6 +461,7 @@ export default function TakeEditorModal({
   }
 
   const duracaoCorte = Math.max(0, edicao.fim - edicao.inicio);
+  const acordeAtual = acordeNoInstante(tempoAtual);
 
   return (
     <Dialogo
@@ -460,17 +528,53 @@ export default function TakeEditorModal({
                 <option value="fim">Definir fim</option>
               </select>
             </F>
+            {analises?.chords && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={mostrarHoverAcorde}
+                  onChange={(e) => {
+                    setMostrarHoverAcorde(e.target.checked);
+                    if (!e.target.checked) setHoverInfo(null);
+                  }}
+                />{" "}
+                Acorde no mouse
+              </label>
+            )}
           </div>
           <div className="take-wave-viewport">
+            {hoverInfo && (
+              <div className="take-wave-tooltip" style={{ left: `${Math.min(86, Math.max(4, hoverInfo.xPct))}%` }}>
+                <strong>{hoverInfo.acorde}</strong> · {fmtSeg(hoverInfo.tempo)}
+                {hoverInfo.chordino !== hoverInfo.acorde && ` (Chordino: ${hoverInfo.chordino})`}
+              </div>
+            )}
             <canvas
               ref={canvasRef}
               className="take-wave-canvas"
               style={{ width: `${zoom * 100}%` }}
               onClick={clicarNaOnda}
+              onMouseMove={moverMouseNaOnda}
+              onMouseLeave={() => setHoverInfo(null)}
               aria-label="Forma de onda do take para corte"
             />
           </div>
         </div>
+
+        {analises?.chords && (
+          <div className="take-chord-hero" aria-live="polite">
+            <div>
+              <small>ACORDE NO PLAYER ({fmtSeg(tempoAtual)})</small>
+              <strong>{acordeAtual.acorde}</strong>
+              <span>Chordino: {acordeAtual.chordino}</span>
+            </div>
+            <div>
+              <small>PRÓXIMO ACORDE</small>
+              <strong>{acordeAtual.proximo}</strong>
+              <span>Tonalidade: {analises.chords.tonalidade}</span>
+            </div>
+          </div>
+        )}
 
         <div className="accordion-body parameter-grid">
           <F label={`Início (${edicao.inicio.toFixed(2)} s)`}>
@@ -582,7 +686,48 @@ export default function TakeEditorModal({
           </label>
         </div>
 
-        <details className="t-accordion" open>
+        {analises?.chords && analises.chords.comparativo.length > 0 && (
+          <details className="t-accordion">
+            <summary>
+              Tabela de acordes (Chordino &amp; BTC) <span>{analises.chords.comparativo.length} trechos · clique para posicionar</span>
+            </summary>
+            <div className="accordion-body">
+              <table className="soft-table">
+                <thead>
+                  <tr>
+                    <th>Trecho</th>
+                    <th>Chordino</th>
+                    <th>BTC</th>
+                    <th>Acordo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {analises.chords.comparativo.map((row, idx) => {
+                    const ativo = tempoAtual >= row.inicio && tempoAtual < row.fim;
+                    return (
+                      <tr
+                        key={`${row.inicio}-${idx}`}
+                        className={ativo ? "chord-row-active" : ""}
+                        style={{ cursor: "pointer" }}
+                        onClick={() => {
+                          setTempoAtual(row.inicio);
+                          if (tocando) void ouvirEdicao(row.inicio);
+                        }}
+                      >
+                        <td>{fmtSeg(row.inicio)}–{fmtSeg(row.fim)}</td>
+                        <td>{row.chordino}</td>
+                        <td>{row.btc}</td>
+                        <td>{row.acordoPct}%</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        )}
+
+        <details className="t-accordion">
           <summary>
             Camadas de análise IA <span>Pronto para cortes por trecho</span>
           </summary>

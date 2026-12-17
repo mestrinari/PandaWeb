@@ -20,6 +20,8 @@ if str(SERVICO_DIR) not in sys.path:
     sys.path.insert(0, str(SERVICO_DIR))
 
 from executor import caminho_para_wsl, executar_script, expandir_wsl, testar_wsl
+from harmonia import carregar_base_acordes, comparar_acordes
+from harmonia.comparador import _normalizar_nota
 from posprocessamento import consolidar_afinador, consolidar_estrutura, consolidar_harmonia, consolidar_ritmo
 from servidor import Recusa, ServidorLocal, validar_url_youtube
 
@@ -57,6 +59,29 @@ class TestesUnitariosGateway(unittest.TestCase):
         self.assertEqual(res["acordesDistintos"], 2)
         self.assertEqual(res["acordoMedioPct"], 100)
         self.assertEqual(len(res["comparativo"]), 2)
+
+    def test_comparar_acordes_base_usuario(self):
+        enarmonias, acordes = carregar_base_acordes()
+        self.assertEqual(_normalizar_nota("Cbb", enarmonias), "A#")
+        self.assertEqual(_normalizar_nota("E", enarmonias), _normalizar_nota("Fb", enarmonias))
+        self.assertEqual(acordes["C7M"].notas[0].funcao, "T")
+        self.assertEqual(acordes["C7M"].notas[0].funcao_harmonica, "fundamental")
+
+        res = comparar_acordes("C7M", "Dm")
+        self.assertEqual(res["origem"], "base")
+        self.assertEqual(res["tonalidades"], ("C", "C"))
+        self.assertGreater(res["acordoPct"], 0)
+
+        bruto = {
+            "chords": {
+                "engines": {
+                    "chordino": {"segments": [{"start": 0.0, "end": 2.0, "chord": "C7M"}]},
+                    "btc": {"segments": [{"start": 0.0, "end": 2.0, "chord": "Dm"}]},
+                }
+            }
+        }
+        harm = consolidar_harmonia(bruto)
+        self.assertEqual(harm["acordoMedioPct"], res["acordoPct"])
 
     def test_consolidar_estrutura(self):
         bruto = {

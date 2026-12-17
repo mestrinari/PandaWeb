@@ -5,6 +5,8 @@ from collections import defaultdict
 import math
 from typing import Any
 
+from harmonia import comparar_acordes, obter_duracao_minima_acorde_s
+
 NOTAS_CROMATICAS = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
 
 
@@ -50,10 +52,26 @@ def _estimar_tonalidade(segmentos: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _filtrar_acordes_curtos(segmentos: list[dict[str, Any]], duracao_minima_s: float) -> list[dict[str, Any]]:
+    """Absorve segmentos menores que `duracao_minima_s` no acorde anterior para evitar quebras por notas de passagem/7ª."""
+    if duracao_minima_s <= 0 or len(segmentos) <= 1:
+        return segmentos
+    filtrados: list[dict[str, Any]] = []
+    for seg in segmentos:
+        ini = float(seg.get("start", 0.0))
+        fim = float(seg.get("end", 0.0))
+        if filtrados and (fim - ini) < duracao_minima_s:
+            filtrados[-1] = {**filtrados[-1], "end": fim}
+        else:
+            filtrados.append(dict(seg))
+    return filtrados
+
+
 def consolidar_harmonia(payload: dict[str, Any]) -> dict[str, Any]:
     chords = (payload.get("chords") or {}).get("engines") or {}
-    chordino_segs = list((chords.get("chordino") or {}).get("segments") or [])
-    btc_segs = list((chords.get("btc") or {}).get("segments") or [])
+    duracao_minima = obter_duracao_minima_acorde_s()
+    chordino_segs = _filtrar_acordes_curtos(list((chords.get("chordino") or {}).get("segments") or []), duracao_minima)
+    btc_segs = _filtrar_acordes_curtos(list((chords.get("btc") or {}).get("segments") or []), duracao_minima)
     principal = btc_segs if btc_segs else chordino_segs
 
     sequencia = [
@@ -81,9 +99,7 @@ def consolidar_harmonia(payload: dict[str, Any]) -> dict[str, Any]:
         c_ch = acorde_em(chordino_segs, meio) if chordino_segs else "—"
         c_btc = acorde_em(btc_segs, meio) if btc_segs else "—"
         if chordino_segs and btc_segs:
-            igual = c_ch == c_btc
-            mesma_raiz = _raiz_acorde(c_ch) == _raiz_acorde(c_btc)
-            acordo = 100 if igual else (75 if mesma_raiz else 25)
+            acordo = int(comparar_acordes(c_ch, c_btc)["acordoPct"])
         else:
             acordo = 100
         acordos += acordo
