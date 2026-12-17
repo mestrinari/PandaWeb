@@ -2,11 +2,13 @@ import {
   Component,
   lazy,
   Suspense,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
 } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Tema } from "./compartilhado/tema";
 import Home from "./paginas/inicio/Home";
 type Modulo = "home" | "pet" | "tutor";
@@ -36,6 +38,8 @@ class LimiteDeModulo extends Component<
 }
 
 export default function App() {
+  const [cliente] = useState(() => new QueryClient());
+  useEffect(() => () => cliente.clear(), [cliente]);
   const [modulo, setModulo] = useState<Modulo>("home");
   const anterior = useRef<Modulo>("home");
   const voltar = () => setModulo("home");
@@ -45,7 +49,8 @@ export default function App() {
     anterior.current = modulo;
   }, [modulo]);
   return (
-    <Tema nome={modulo === "pet" ? "urbano" : "bambu"}>
+    <QueryClientProvider client={cliente}>
+      <Tema nome={modulo === "pet" ? "urbano" : "bambu"}>
       {modulo === "home" ? (
         <Home openModule={setModulo} />
       ) : (
@@ -64,6 +69,7 @@ export default function App() {
           </Suspense>
         </LimiteDeModulo>
       )}
-    </Tema>
+      </Tema>
+    </QueryClientProvider>
   );
 }

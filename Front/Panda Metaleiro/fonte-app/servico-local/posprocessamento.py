@@ -1,0 +1,208 @@
+"""Pós-processamento musical para substituir a camada de agregação local."""
+from __future__ import annotations
+
+from collections import defaultdict
+import math
+from typing import Any
+
+NOTAS_CROMATICAS = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
+
+
+def _normalizar_acorde(acorde: str) -> str:
+    texto = (acorde or "N").strip()
+    if not texto or texto == "N":
+        return "N"
+    return texto.replace(":maj", "").replace(":min", "m")
+
+
+def _raiz_acorde(acorde: str) -> str:
+    norm = _normalizar_acorde(acorde)
+    if norm == "N":
+        return "N"
+    if len(norm) >= 2 and norm[1] in ("#", "b"):
+        return norm[:2]
+    return norm[:1]
+
+
+def _estimar_tonalidade(segmentos: list[dict[str, Any]]) -> dict[str, Any]:
+    pesos: dict[str, float] = defaultdict(float)
+    total = 0.0
+    for seg in segmentos:
+        acorde = _normalizar_acorde(seg.get("chord", "N"))
+        if acorde == "N":
+            continue
+        dur = max(0.0, float(seg.get("end", 0)) - float(seg.get("start", 0)))
+        if dur <= 0:
+            continue
+        raiz = _raiz_acorde(acorde)
+        menor = "m" in acorde[len(raiz):len(raiz) + 2] and "maj" not in acorde
+        chave = f"{raiz}m" if menor else raiz
+        pesos[chave] += dur
+        total += dur
+    if not pesos or total <= 0:
+        return {"tonalidade": "Indefinida", "acordeBase": "N", "confianca": 0.0}
+    melhor, peso = max(pesos.items(), key=lambda item: item[1])
+    nome = f"{melhor[:-1]} menor" if melhor.endswith("m") else f"{melhor} maior"
+    return {
+        "tonalidade": nome,
+        "acordeBase": melhor,
+        "confianca": round(min(1.0, peso / total), 2),
+    }
+
+
+def consolidar_harmonia(payload: dict[str, Any]) -> dict[str, Any]:
+    chords = (payload.get("chords") or {}).get("engines") or {}
+    chordino_segs = list((chords.get("chordino") or {}).get("segments") or [])
+    btc_segs = list((chords.get("btc") or {}).get("segments") or [])
+    principal = btc_segs if btc_segs else chordino_segs
+
+    sequencia = [
+        {
+            "inicio": round(float(seg.get("start", 0.0)), 3),
+            "fim": round(float(seg.get("end", 0.0)), 3),
+            "acorde": _normalizar_acorde(seg.get("chord", "N")),
+            "duracao": round(max(0.0, float(seg.get("end", 0.0)) - float(seg.get("start", 0.0))), 3),
+        }
+        for seg in principal
+    ]
+
+    def acorde_em(segs: list[dict[str, Any]], instante: float) -> str:
+        for seg in segs:
+            if float(seg.get("start", 0.0)) <= instante < float(seg.get("end", 0.0)):
+                return _normalizar_acorde(seg.get("chord", "N"))
+        return "N"
+
+    comparativo = []
+    acordos = 0
+    for seg in principal[:64]:
+        ini = round(float(seg.get("start", 0.0)), 2)
+        fim = round(float(seg.get("end", 0.0)), 2)
+        meio = (ini + fim) / 2.0
+        c_ch = acorde_em(chordino_segs, meio) if chordino_segs else "—"
+        c_btc = acorde_em(btc_segs, meio) if btc_segs else "—"
+        if chordino_segs and btc_segs:
+            igual = c_ch == c_btc
+            mesma_raiz = _raiz_acorde(c_ch) == _raiz_acorde(c_btc)
+            acordo = 100 if igual else (75 if mesma_raiz else 25)
+        else:
+            acordo = 100
+        acordos += acordo
+        comparativo.append({
+            "inicio": ini,
+            "fim": fim,
+            "chordino": c_ch,
+            "btc": c_btc,
+            "acordoPct": acordo,
+        })
+
+    acordes_distintos = len({s["acorde"] for s in sequencia if s["acorde"] != "N"})
+    tonalidade = _estimar_tonalidade(principal)
+    return {
+        "tonalidade": tonalidade["tonalidade"],
+        "acordeBase": tonalidade["acordeBase"],
+        "confiancaTonalidade": tonalidade["confianca"],
+        "acordesDistintos": acordes_distintos,
+        "acordoMedioPct": round(acordos / len(comparativo)) if comparativo else 0,
+        "sequencia": sequencia,
+        "comparativo": comparativo,
+        "motores": {
+            "chordino": bool(chordino_segs),
+            "btc": bool(btc_segs),
+        },
+    }
+
+
+def _similaridade_cosseno(a: list[float], b: list[float]) -> float:
+    na = math.sqrt(sum(x * x for x in a))
+    nb = math.sqrt(sum(y * y for y in b))
+    if na <= 1e-9 or nb <= 1e-9:
+        return 0.0
+    return sum(x * y for x, y in zip(a, b)) / (na * nb)
+
+
+def consolidar_estrutura(payload: dict[str, Any]) -> dict[str, Any]:
+    duracao = float(payload.get("durationSeconds") or 0.0)
+    fronteiras = [float(x) for x in (payload.get("boundaries") or []) if 0.0 < float(x) < duracao]
+    descritores = list(payload.get("descriptors") or [])
+    pontos = [0.0, *sorted(set(fronteiras)), duracao]
+
+    grupos: list[list[float]] = []
+    letras: list[str] = []
+    secoes = []
+    contagem_por_letra: dict[str, int] = defaultdict(int)
+
+    for idx in range(len(pontos) - 1):
+        inicio = round(pontos[idx], 3)
+        fim = round(pontos[idx + 1], 3)
+        if fim <= inicio:
+            continue
+        desc = descritores[idx] if idx < len(descritores) else None
+        letra = None
+        if desc:
+            for g_idx, ref in enumerate(grupos):
+                if _similaridade_cosseno(desc, ref) >= 0.85:
+                    letra = letras[g_idx]
+                    break
+        if letra is None:
+            letra = chr(ord("A") + (len(grupos) % 26))
+            letras.append(letra)
+            grupos.append(desc or [])
+        contagem_por_letra[letra] += 1
+        ocorrencia = contagem_por_letra[letra]
+        rotulo = f"Seção {letra}" if ocorrencia == 1 else f"Seção {letra} ({ocorrencia})"
+        secoes.append({
+            "id": f"sec-{idx + 1}",
+            "grupo": letra,
+            "rotulo": rotulo,
+            "inicio": inicio,
+            "fim": fim,
+            "duracao": round(fim - inicio, 3),
+        })
+
+    return {
+        "engine": payload.get("engine", "msaf-foote"),
+        "duracao": round(duracao, 3),
+        "gruposDistintos": len(grupos),
+        "secoes": secoes,
+    }
+
+
+def _freq_para_nota(hz: float, a4: float = 440.0) -> tuple[str, int]:
+    if hz <= 0:
+        return "—", 0
+    midi_float = 69.0 + 12.0 * math.log2(hz / a4)
+    midi = int(round(midi_float))
+    cents = int(round((midi_float - midi) * 100.0))
+    oitava = (midi // 12) - 1
+    nome = f"{NOTAS_CROMATICAS[midi % 12]}{oitava}"
+    return nome, cents
+
+
+def consolidar_afinador(payload: dict[str, Any]) -> dict[str, Any]:
+    motores = (payload.get("tuner") or {}).get("engines") or {}
+    resumo: dict[str, Any] = {}
+    for nome in ("swiftf0", "pesto"):
+        dados = motores.get(nome)
+        if not dados:
+            continue
+        hz = float(dados.get("median_hz") or 0.0)
+        nota, cents = _freq_para_nota(hz)
+        resumo[nome] = {
+            "medianaHz": round(hz, 2) if hz > 0 else 0.0,
+            "nota": nota,
+            "cents": cents,
+            "confiancaMedia": round(float(dados.get("mean_confidence") or 0.0), 3),
+            "framesValidos": int(dados.get("voiced_frames") or 0),
+            "latenciaMs": round(float(dados.get("latency_ms") or 0.0), 1),
+        }
+
+    diferenca_cents = None
+    if "swiftf0" in resumo and "pesto" in resumo:
+        h1, h2 = resumo["swiftf0"]["medianaHz"], resumo["pesto"]["medianaHz"]
+        if h1 > 0 and h2 > 0:
+            diferenca_cents = round(1200.0 * math.log2(h1 / h2), 1)
+
+    return {
+        "motores": resumo,
+        "diferencaCents": diferenca_cents,
+    }

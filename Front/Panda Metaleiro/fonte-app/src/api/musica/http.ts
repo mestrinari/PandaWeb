@@ -1,0 +1,81 @@
+import { z } from "zod";
+import {
+  capacidadeMusicaSchema,
+  idSchema,
+  jobMusicaSchema,
+  saudeLocalSchema,
+  takeEnviadoSchema,
+  type OperacaoMusica,
+  type ServicoMusica,
+} from "./contrato";
+
+const mensagens: Record<number, string> = {
+  400: "O gateway local rejeitou os parâmetros da análise.",
+  401: "Sessão local expirada. Verifique a conexão novamente.",
+  403: "Origem não autorizada pelo gateway local.",
+  404: "Take ou job não encontrado no gateway local.",
+  409: "Conflito de tentativa ao enviar a análise.",
+  413: "O áudio excede o limite do gateway local.",
+  415: "Formato de áudio não aceito pelo gateway local.",
+  429: "Fila de análises cheia. Aguarde alguns segundos.",
+};
+
+export class ErroMusica extends Error {
+  constructor(readonly status: number, mensagem: string) {
+    super(mensagem);
+  }
+}
+
+export function criarClienteMusica(origem: string, fetcher = fetch, prazo = 30000): ServicoMusica {
+  const urlOrigem = new URL(origem).origin;
+
+  async function pedir<T>(caminho: string, schema: z.ZodType<T>, sinal: AbortSignal, init: RequestInit = {}) {
+    const limite = new AbortController();
+    const timer = setTimeout(() => limite.abort(), prazo);
+    try {
+      const resposta = await fetcher(new URL(caminho, urlOrigem), {
+        ...init,
+        signal: AbortSignal.any([sinal, limite.signal]),
+        credentials: "same-origin",
+        redirect: "error",
+        cache: "no-store",
+      });
+      if (!resposta.ok) {
+        throw new ErroMusica(resposta.status, mensagens[resposta.status] ?? "Serviço musical local indisponível.");
+      }
+      const dados = schema.safeParse(await resposta.json());
+      if (!dados.success) throw new ErroMusica(0, "Resposta incompatível do gateway local.");
+      return dados.data;
+    } catch (erro) {
+      sinal.throwIfAborted();
+      if (limite.signal.aborted) throw new ErroMusica(0, "Tempo limite esgotado ao comunicar com o gateway local.");
+      if (erro instanceof ErroMusica) throw erro;
+      throw new ErroMusica(0, "Gateway local offline ou inacessível.");
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  return {
+    destino: urlOrigem,
+    saude: (atualizar, sinal) => pedir(`/api/local/v1/saude${atualizar ? "?atualizar=1" : ""}`, saudeLocalSchema, sinal),
+    capacidade: (sinal) => pedir("/api/musica/v1/capacidade", capacidadeMusicaSchema, sinal),
+    enviarTake: (wav, sinal) =>
+      pedir("/api/musica/v1/takes", takeEnviadoSchema, sinal, {
+        method: "POST",
+        body: wav,
+        headers: { "Content-Type": "audio/wav" },
+      }),
+    criarJob: (operacao: OperacaoMusica, takeToken: string, tentativa: string, config: Record<string, unknown>, sinal: AbortSignal) =>
+      pedir("/api/musica/v1/jobs", jobMusicaSchema, sinal, {
+        method: "POST",
+        body: JSON.stringify({ operacao, takeToken, config }),
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": idSchema.parse(tentativa),
+        },
+      }),
+    consultarJob: (id, sinal) => pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}`, jobMusicaSchema, sinal),
+    cancelarJob: (id, sinal) => pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}`, jobMusicaSchema, sinal, { method: "DELETE" }),
+  };
+}

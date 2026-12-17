@@ -10,7 +10,8 @@
     "format": "oxfmt",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build:transcricao": "vite build --mode transcricao"
+    "build:transcricao": "vite build --mode transcricao",
+    "build:local": "vite build --mode gateway"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.21",

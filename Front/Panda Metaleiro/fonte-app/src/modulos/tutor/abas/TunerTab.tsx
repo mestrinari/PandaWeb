@@ -1,12 +1,28 @@
 import { useState } from "react";
 import { BotaoTutor as B, CampoTutor as F, Icon as G } from "../../../compartilhado/ui";
+import { jobMusicaTerminal } from "../../../api/musica/contrato";
 import { type SessaoAudio } from "../../../audio/sessao/SessaoAudio";
+import { useEstadoAudio } from "../../../audio/sessao/useSessaoAudio";
 import { cordas, medirAfinacao, nomeNota } from "../../../audio/afinador/pitch";
 import { useAfinador } from "../../../audio/afinador/useAfinador";
 import { Medidor } from "../../../audio/visualizacao/Medidor";
+import type { useAnaliseMusical } from "../useAnaliseMusical";
 import { Section } from "../Paineis";
 
-export default function TunerTab({ sessao, dispositivo }: { sessao: SessaoAudio; dispositivo: string }) {
+export default function TunerTab({
+  sessao,
+  dispositivo,
+  analise,
+}: {
+  sessao: SessaoAudio;
+  dispositivo: string;
+  analise?: ReturnType<typeof useAnaliseMusical>;
+}) {
+  const take = useEstadoAudio(sessao).take;
+  const jobTuner = analise?.jobsAtivos.tuner;
+  const rodandoTuner = Boolean(jobTuner && !jobMusicaTerminal(jobTuner));
+  const resultadoNeural = analise?.resultados?.tuner;
+  const erroNeural = analise?.erros.tuner;
   const afinador = useAfinador(sessao);
   const [corda, setCorda] = useState("");
   const [referencia, setReferencia] = useState("440");
@@ -58,6 +74,35 @@ export default function TunerTab({ sessao, dispositivo }: { sessao: SessaoAudio;
       </Section>
       <Section title="Ajuste da corda">
         <div className="tuning-advice"><G name="leaf" /><p>{orientacao}. Abafe as outras cordas durante a leitura.</p></div>
+      </Section>
+      <Section title="Análise neural do take" note="SwiftF0 + PESTO (pós-take)">
+        <div className="live-actions">
+          <B
+            primary
+            disabled={!analise?.disponivel || !take || rodandoTuner}
+            onClick={() => void analise?.executar("tuner")}
+          >
+            {rodandoTuner ? "Analisando take…" : "Analisar take (SwiftF0 + PESTO)"}
+          </B>
+          {rodandoTuner && <B onClick={() => void analise?.cancelar("tuner")}>Cancelar</B>}
+        </div>
+        {erroNeural && <p role="alert">{erroNeural}</p>}
+        {resultadoNeural ? (
+          <div className="engine-result">
+            {Object.entries(resultadoNeural.motores).map(([nome, m]) => (
+              <div key={nome}>
+                <span>{nome.toUpperCase()}</span>{" "}
+                <strong>{m.nota} ({m.medianaHz.toFixed(1)} Hz · {m.cents >= 0 ? `+${m.cents}` : m.cents} cents)</strong>{" "}
+                <small>conf. {Math.round(m.confiancaMedia * 100)}%</small>
+              </div>
+            ))}
+            {resultadoNeural.diferencaCents !== null && (
+              <small>Diferença entre motores: {resultadoNeural.diferencaCents} cents</small>
+            )}
+          </div>
+        ) : (
+          <p>{take ? "Pronto para analisar o take carregado." : "Importe ou grave um take para comparar SwiftF0 e PESTO."}</p>
+        )}
       </Section>
     </div>
   </div>;

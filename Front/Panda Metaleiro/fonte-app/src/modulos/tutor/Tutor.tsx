@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useContext, useEffect, useState } from "react";
+import { QueryClient, QueryClientContext, QueryClientProvider } from "@tanstack/react-query";
 import {
   Icon as G,
   Abas,
@@ -15,6 +16,8 @@ import { esquemaSessao } from "./presets/esquemas";
 import { useEstadoAudio, useSessaoAudio } from "../../audio/sessao/useSessaoAudio";
 import type { PresetEstudo, SugestaoEstudo } from "../../audio/estudo/preset";
 import { TransporteAudio } from "../../audio/visualizacao/Controles";
+import { criarClienteMusica } from "../../api/musica/http";
+import { useAnaliseMusical } from "./useAnaliseMusical";
 
 const PainelEstudo = lazy(() => import("../../audio/estudo/PainelEstudo"));
 const HarmonyTab = lazy(() => import("./abas/HarmonyTab"));
@@ -29,6 +32,18 @@ const RagModal = lazy(() => import("./RagModal"));
 const MixerModal = lazy(() => import("./MixerModal"));
 const RenameModal = lazy(() => import("./RenameModal"));
 export default function MusicTutor({ onClose }: { onClose: () => void }) {
+  const existente = useContext(QueryClientContext);
+  const [clienteLocal] = useState(() => (existente ? null : new QueryClient()));
+  useEffect(() => () => clienteLocal?.clear(), [clienteLocal]);
+  if (existente) return <ConteudoTutor onClose={onClose} />;
+  return (
+    <QueryClientProvider client={clienteLocal!}>
+      <ConteudoTutor onClose={onClose} />
+    </QueryClientProvider>
+  );
+}
+
+function ConteudoTutor({ onClose }: { onClose: () => void }) {
   const focoInicial = useFocoDoModulo();
   const [tab, setTab] = useState("Afinador");
   const [ajusteEstudo, definirAjuste] = useState<{ takeId: number; valor: PresetEstudo } | null>(null);
@@ -37,6 +52,12 @@ export default function MusicTutor({ onClose }: { onClose: () => void }) {
   const [visitouEstudo, visitarEstudo] = useState(false);
   const audio = useSessaoAudio();
   const take = useEstadoAudio(audio).take;
+  const [servicoMusica] = useState(() =>
+    import.meta.env.DEV || import.meta.env.MODE === "gateway" || import.meta.env.MODE === "transcricao"
+      ? criarClienteMusica(window.location.origin)
+      : null,
+  );
+  const analise = useAnaliseMusical(servicoMusica, audio, take);
   const [dispositivo, setDispositivo] = useState("");
   const [ragOpen, setRagOpen] = useState(false);
   const [stemsOpen, setStemsOpen] = useState(false);
@@ -70,7 +91,19 @@ export default function MusicTutor({ onClose }: { onClose: () => void }) {
           </div>
           <span className="title-leaves">⌁ 〰</span>
           <div className="tutor-system">
-            <i /> Motores acordados
+            <i />{" "}
+            {!analise.disponivel
+              ? "Modo estático local"
+              : analise.verificandoSaude
+                ? "Verificando motores…"
+                : analise.saude
+                  ? `Motores prontos (${Object.values(analise.saude.motores).filter(m => m.ok).length}/${Object.keys(analise.saude.motores).length})`
+                  : "Gateway local offline"}{" "}
+            {analise.disponivel && (
+              <button type="button" onClick={() => void analise.verificarSaude()} disabled={analise.verificandoSaude}>
+                Saúde
+              </button>
+            )}
           </div>
           <button disabled aria-label="Minimizar">
             —
@@ -130,12 +163,12 @@ export default function MusicTutor({ onClose }: { onClose: () => void }) {
                 sugestao={sugestaoEstudo} confirmar={valor => definirAjuste({ takeId: take.id, valor })} />}
             </Suspense>
             <Suspense fallback={<p role="status">Carregando aba…</p>}>
-              {tab === "Afinador" && <TunerTab sessao={audio} dispositivo={dispositivo} />}
-              {tab === "Acordes & Harmonia" && <HarmonyTab />}
+              {tab === "Afinador" && <TunerTab sessao={audio} dispositivo={dispositivo} analise={analise} />}
+              {tab === "Acordes & Harmonia" && <HarmonyTab audio={audio} take={take} analise={analise} />}
               {tab === "Ritmo" && <RhythmTab nomeSessao={sessao.nome} revisaoSessao={sessao.revisao} temTake={!!take}
                 ajusteEstudo={take && ajusteEstudo?.takeId === take.id ? ajusteEstudo.valor : undefined}
                 sugerirEstudo={sugerirEstudo} />}
-              {tab === "Estrutura" && <StructureTab temTake={!!take} />}
+              {tab === "Estrutura" && <StructureTab audio={audio} take={take} analise={analise} sugerirEstudo={sugerirEstudo} />}
               {tab === "Transcrição" && <TranscriptionTab />}
               {tab === "MusicXML" && <XmlTab />}
               {tab === "Tutor Panda" && <PandaTutorTab panda={panda} />}

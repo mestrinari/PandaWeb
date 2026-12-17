@@ -1,0 +1,181 @@
+"""Testes unitários do gateway local Panda (sem depender do WSL ativo)."""
+from __future__ import annotations
+
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+from threading import Thread
+import time
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+from urllib.request import HTTPCookieProcessor, Request, build_opener
+from uuid import uuid4
+import wave
+
+SERVICO_DIR = Path(__file__).resolve().parent
+if str(SERVICO_DIR) not in sys.path:
+    sys.path.insert(0, str(SERVICO_DIR))
+
+from executor import caminho_para_wsl, expandir_wsl, testar_wsl
+from posprocessamento import consolidar_afinador, consolidar_estrutura, consolidar_harmonia
+from servidor import ServidorLocal
+
+
+def wav_teste(canais: int = 2, taxa: int = 44100, segundos: float = 0.5) -> bytes:
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(canais)
+        w.setsampwidth(2)
+        w.setframerate(taxa)
+        w.writeframes(b"\x00\x01" * int(taxa * segundos) * canais)
+    return buf.getvalue()
+
+
+class TestesUnitariosGateway(unittest.TestCase):
+    def test_traducao_wsl(self):
+        self.assertEqual(
+            caminho_para_wsl(r"D:\Laboratorio\03-Inteligencia-Artificial\Modelos\BTC.pt"),
+            "/mnt/d/Laboratorio/03-Inteligencia-Artificial/Modelos/BTC.pt",
+        )
+        self.assertEqual(expandir_wsl("$HOME/AI-LAB/venvs/ia-base/bin/python", "/home/eriko"), "/home/eriko/AI-LAB/venvs/ia-base/bin/python")
+        self.assertEqual(caminho_para_wsl("/mnt/c/teste.wav"), "/mnt/c/teste.wav")
+
+    def test_consolidar_harmonia(self):
+        bruto = {
+            "chords": {
+                "engines": {
+                    "chordino": {"segments": [{"start": 0.0, "end": 2.0, "chord": "G"}, {"start": 2.0, "end": 4.0, "chord": "D"}]},
+                    "btc": {"segments": [{"start": 0.0, "end": 2.0, "chord": "G"}, {"start": 2.0, "end": 4.0, "chord": "D:maj"}]},
+                }
+            }
+        }
+        res = consolidar_harmonia(bruto)
+        self.assertEqual(res["tonalidade"], "G maior")
+        self.assertEqual(res["acordesDistintos"], 2)
+        self.assertEqual(res["acordoMedioPct"], 100)
+        self.assertEqual(len(res["comparativo"]), 2)
+
+    def test_consolidar_estrutura(self):
+        bruto = {
+            "engine": "msaf-foote",
+            "durationSeconds": 12.0,
+            "boundaries": [4.0, 8.0],
+            "descriptors": [[1.0, 0.0], [0.0, 1.0], [1.0, 0.0]],
+        }
+        res = consolidar_estrutura(bruto)
+        self.assertEqual(len(res["secoes"]), 3)
+        self.assertEqual([s["grupo"] for s in res["secoes"]], ["A", "B", "A"])
+
+    def test_consolidar_afinador(self):
+        bruto = {
+            "tuner": {
+                "engines": {
+                    "swiftf0": {"median_hz": 440.0, "mean_confidence": 0.95, "voiced_frames": 30, "latency_ms": 12.0},
+                    "pesto": {"median_hz": 440.0, "mean_confidence": 0.91, "voiced_frames": 28, "latency_ms": 20.0},
+                }
+            }
+        }
+        res = consolidar_afinador(bruto)
+        self.assertEqual(res["motores"]["swiftf0"]["nota"], "A4")
+        self.assertEqual(res["diferencaCents"], 0.0)
+
+    def test_wsl_timeout_retorna_false(self):
+        with patch("executor.subprocess.run", side_effect=subprocess.TimeoutExpired(["wsl.exe"], 30)):
+            ok, erro = testar_wsl()
+        self.assertFalse(ok)
+        self.assertIn("30s", erro)
+
+
+class TestesHttpGateway(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.config = {
+            "wsl": {"habilitado": False},
+            "tools_dir": "../../Tools",
+            "motores": {
+                "analyze_music": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/analyze_music.py"},
+                "measure_loudness": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/measure_loudness.py"},
+                "segment_structure": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/segment_structure.py"},
+            },
+        }
+
+        def fake_exec(motor_cfg, _tools_dir, args_cli, **_kwargs):
+            script = motor_cfg["script"]
+            if "measure_loudness" in script:
+                return {"schemaVersion": 1, "durationSeconds": 0.5, "integratedLufs": -14.2, "samplePeakDbfs": -1.1}
+            if "segment_structure" in script:
+                return {"schemaVersion": 2, "engine": "msaf-foote", "durationSeconds": 10.0, "boundaries": [5.0], "descriptors": [[1.0, 0.0], [0.0, 1.0]]}
+            if "--mode" in args_cli and "chords" in args_cli:
+                return {"chords": {"engines": {"btc": {"segments": [{"start": 0.0, "end": 2.0, "chord": "C"}]}}}}
+            return {"tuner": {"engines": {"swiftf0": {"median_hz": 82.41, "mean_confidence": 0.9, "voiced_frames": 10, "latency_ms": 5.0}}}}
+
+        cls.srv = ServidorLocal(0, None, cls.config, SERVICO_DIR, executor_fn=fake_exec)
+        cls.thread = Thread(target=cls.srv.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.base = cls.srv.origem
+        cls.opener = build_opener(HTTPCookieProcessor())
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.shutdown()
+        cls.srv.server_close()
+        cls.srv.fila_musica.fechar()
+
+    def _req(self, path: str, method: str = "GET", body: bytes | None = None, headers: dict[str, str] | None = None):
+        hdrs = {"Origin": self.base, **(headers or {})}
+        req = Request(self.base + path, data=body, method=method, headers=hdrs)
+        with self.opener.open(req) as resp:
+            return resp.status, json.loads(resp.read().decode())
+
+    def test_fluxo_completo_take_e_jobs(self):
+        status, cap = self._req("/api/musica/v1/capacidade")
+        self.assertEqual(status, 200)
+        self.assertIn("chords", cap["operacoes"])
+
+        wav = wav_teste()
+        status, take = self._req("/api/musica/v1/takes", method="POST", body=wav, headers={"Content-Type": "audio/wav"})
+        self.assertEqual(status, 201)
+        token = take["takeToken"]
+
+        for op in ("loudness", "structure", "chords", "tuner"):
+            chave = str(uuid4())
+            payload = json.dumps({"operacao": op, "takeToken": token}).encode()
+            st, job = self._req(
+                "/api/musica/v1/jobs",
+                method="POST",
+                body=payload,
+                headers={"Content-Type": "application/json", "Idempotency-Key": chave},
+            )
+            self.assertEqual(st, 202)
+            for _ in range(30):
+                _, estado = self._req(f"/api/musica/v1/jobs/{job['id']}")
+                if estado["estado"] == "concluido":
+                    self.assertIn(op, estado["resultado"])
+                    break
+                time.sleep(0.05)
+            else:
+                self.fail(f"Job {op} não concluiu a tempo.")
+
+        # Idempotência: mesma chave com payload diferente -> 409
+        chave_conflito = str(uuid4())
+        self._req(
+            "/api/musica/v1/jobs",
+            method="POST",
+            body=json.dumps({"operacao": "loudness", "takeToken": token}).encode(),
+            headers={"Content-Type": "application/json", "Idempotency-Key": chave_conflito},
+        )
+        with self.assertRaises(HTTPError) as ctx:
+            self._req(
+                "/api/musica/v1/jobs",
+                method="POST",
+                body=json.dumps({"operacao": "chords", "takeToken": token}).encode(),
+                headers={"Content-Type": "application/json", "Idempotency-Key": chave_conflito},
+            )
+        self.assertEqual(ctx.exception.code, 409)
+
+
+if __name__ == "__main__":
+    unittest.main()

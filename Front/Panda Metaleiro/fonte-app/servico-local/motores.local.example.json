@@ -1,0 +1,82 @@
+{
+  "wsl": {
+    "habilitado": true,
+    "distro": ""
+  },
+  "tools_dir": "../../Tools",
+  "modelos_dir": "D:\\Laboratorio\\03-Inteligencia-Artificial\\Modelos",
+  "motores": {
+    "analyze_music": {
+      "executor": "wsl",
+      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "script": "MusicAudio/analyze_music.py",
+      "args_extras": [
+        "--btc-checkpoint",
+        "D:\\Laboratorio\\03-Inteligencia-Artificial\\Modelos\\Audio\\BTC\\btc_model_large_voca.pt"
+      ]
+    },
+    "measure_loudness": {
+      "executor": "wsl",
+      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "script": "MusicAudio/measure_loudness.py",
+      "args_extras": []
+    },
+    "segment_structure": {
+      "executor": "wsl",
+      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "script": "MusicAudio/segment_structure.py",
+      "args_extras": []
+    },
+    "track_beats": {
+      "executor": "wsl",
+      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "script": "MusicAudio/track_beats.py",
+      "args_extras": [
+        "--checkpoint",
+        "D:\\Laboratorio\\03-Inteligencia-Artificial\\Modelos\\Audio\\BeatThis\\final0.ckpt"
+      ]
+    },
+    "detect_onsets": {
+      "executor": "wsl",
+      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "script": "MusicAudio/detect_onsets.py",
+      "args_extras": []
+    },
+    "segment_tempo": {
+      "executor": "wsl",
+      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "script": "MusicAudio/segment_tempo.py",
+      "args_extras": []
+    },
+    "separate_stems": {
+      "executor": "wsl",
+      "python": "$HOME/AI-LAB/venvs/audio-stems/bin/python",
+      "script": "MusicAudio/separate_stems.py",
+      "args_extras": [
+        "--cache-dir",
+        "D:\\Laboratorio\\03-Inteligencia-Artificial\\Modelos\\Audio\\Demucs"
+      ]
+    },
+    "analyze_piano": {
+      "executor": "wsl",
+      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "script": "MusicAudio/analyze_piano.py",
+      "args_extras": []
+    },
+    "separate_guitar_timbres": {
+      "executor": "wsl",
+      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "script": "MusicAudio/separate_guitar_timbres.py",
+      "args_extras": []
+    },
+    "separate_guitar_banquet": {
+      "executor": "wsl",
+      "python": "$HOME/AI-LAB/venvs/audio-banquet/bin/python",
+      "script": "MusicAudio/separate_guitar_banquet.py",
+      "args_extras": [
+        "--checkpoint",
+        "D:\\Laboratorio\\03-Inteligencia-Artificial\\Modelos\\Audio\\Banquet\\ev-pre-aug.ckpt"
+      ]
+    }
+  }
+}

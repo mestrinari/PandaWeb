@@ -1,0 +1,144 @@
+import { z } from "zod";
+
+export const idSchema = z.uuid();
+export const operacaoMusicaSchema = z.enum(["tuner", "chords", "structure", "loudness"]);
+export type OperacaoMusica = z.infer<typeof operacaoMusicaSchema>;
+
+export const motorSaudeSchema = z.object({
+  ok: z.boolean(),
+  status: z.enum(["pronto", "ausente", "erro"]),
+  detalhes: z.record(z.string(), z.unknown()),
+  avisos: z.array(z.string()),
+});
+
+export const saudeLocalSchema = z.object({
+  versao: z.number().int(),
+  verificadoEm: z.iso.datetime(),
+  host: z.string(),
+  wslDisponivel: z.boolean(),
+  motores: z.record(z.string(), motorSaudeSchema),
+});
+
+export const capacidadeMusicaSchema = z.object({
+  nome: z.string().trim().min(1).max(160),
+  formato: z.literal("audio/wav"),
+  maxBytes: z.number().int().positive(),
+  maxSegundos: z.number().positive(),
+  cancelar: z.boolean(),
+  intervaloMs: z.number().int().min(200).max(30000),
+  operacoes: z.array(operacaoMusicaSchema),
+});
+
+export const takeEnviadoSchema = z.object({
+  takeToken: idSchema,
+  segundos: z.number().positive(),
+  taxa: z.number().int().positive(),
+  canais: z.number().int().min(1).max(2),
+  bytes: z.number().int().positive(),
+});
+
+export const harmoniaResultadoSchema = z.object({
+  tonalidade: z.string(),
+  acordeBase: z.string(),
+  confiancaTonalidade: z.number(),
+  acordesDistintos: z.number().int().nonnegative(),
+  acordoMedioPct: z.number(),
+  sequencia: z.array(z.object({
+    inicio: z.number(),
+    fim: z.number(),
+    acorde: z.string(),
+    duracao: z.number(),
+  })),
+  comparativo: z.array(z.object({
+    inicio: z.number(),
+    fim: z.number(),
+    chordino: z.string(),
+    btc: z.string(),
+    acordoPct: z.number(),
+  })),
+  motores: z.object({ chordino: z.boolean(), btc: z.boolean() }),
+});
+
+export const estruturaResultadoSchema = z.object({
+  engine: z.string(),
+  duracao: z.number(),
+  gruposDistintos: z.number().int().nonnegative(),
+  secoes: z.array(z.object({
+    id: z.string(),
+    grupo: z.string(),
+    rotulo: z.string(),
+    inicio: z.number(),
+    fim: z.number(),
+    duracao: z.number(),
+  })),
+});
+
+export const loudnessResultadoSchema = z.object({
+  schemaVersion: z.number().int().optional(),
+  durationSeconds: z.number(),
+  integratedLufs: z.number().nullable(),
+  samplePeakDbfs: z.number().nullable(),
+});
+
+export const afinadorMotorSchema = z.object({
+  medianaHz: z.number(),
+  nota: z.string(),
+  cents: z.number(),
+  confiancaMedia: z.number(),
+  framesValidos: z.number().int(),
+  latenciaMs: z.number(),
+});
+
+export const afinadorResultadoSchema = z.object({
+  motores: z.record(z.string(), afinadorMotorSchema),
+  diferencaCents: z.number().nullable(),
+});
+
+export const resultadoMusicaSchema = z.object({
+  chords: harmoniaResultadoSchema.optional(),
+  structure: estruturaResultadoSchema.optional(),
+  loudness: loudnessResultadoSchema.optional(),
+  tuner: afinadorResultadoSchema.optional(),
+  warnings: z.array(z.string()).optional(),
+});
+
+const baseJob = z.object({
+  id: idSchema,
+  tentativa: idSchema,
+  operacao: operacaoMusicaSchema,
+  revisao: z.number().int().nonnegative(),
+  atualizadoEm: z.iso.datetime(),
+  filaMs: z.number().nonnegative().optional(),
+  processamentoMs: z.number().nonnegative().optional(),
+});
+
+export const jobMusicaSchema = z.discriminatedUnion("estado", [
+  baseJob.extend({ estado: z.literal("enfileirado") }),
+  baseJob.extend({ estado: z.literal("processando") }),
+  baseJob.extend({ estado: z.literal("cancelado") }),
+  baseJob.extend({ estado: z.literal("falhou"), motivo: z.enum(["motor", "prazo"]), detalhe: z.string().optional() }),
+  baseJob.extend({ estado: z.literal("concluido"), resultado: resultadoMusicaSchema }),
+]);
+
+export type SaudeLocal = z.infer<typeof saudeLocalSchema>;
+export type CapacidadeMusica = z.infer<typeof capacidadeMusicaSchema>;
+export type TakeEnviado = z.infer<typeof takeEnviadoSchema>;
+export type HarmoniaResultado = z.infer<typeof harmoniaResultadoSchema>;
+export type EstruturaResultado = z.infer<typeof estruturaResultadoSchema>;
+export type LoudnessResultado = z.infer<typeof loudnessResultadoSchema>;
+export type AfinadorResultado = z.infer<typeof afinadorResultadoSchema>;
+export type JobMusica = z.infer<typeof jobMusicaSchema>;
+
+export interface ServicoMusica {
+  destino: string;
+  saude(atualizar: boolean, sinal: AbortSignal): Promise<SaudeLocal>;
+  capacidade(sinal: AbortSignal): Promise<CapacidadeMusica>;
+  enviarTake(wav: Blob, sinal: AbortSignal): Promise<TakeEnviado>;
+  criarJob(operacao: OperacaoMusica, takeToken: string, tentativa: string, config: Record<string, unknown>, sinal: AbortSignal): Promise<JobMusica>;
+  consultarJob(id: string, sinal: AbortSignal): Promise<JobMusica>;
+  cancelarJob(id: string, sinal: AbortSignal): Promise<JobMusica>;
+}
+
+export function jobMusicaTerminal(job?: JobMusica) {
+  return job?.estado === "concluido" || job?.estado === "falhou" || job?.estado === "cancelado";
+}

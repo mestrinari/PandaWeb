@@ -1,4 +1,5 @@
 import { exportarWavTranscricao } from "../navegador/wav-transcricao";
+import { exportarWavMusical } from "../navegador/wav-musical";
 import { gravarNavegador, Microfone, type Gravacao } from "../navegador/captura";
 import { inspecionarMidia, lerDuracao, MAX_SEGUNDOS, validarPCM } from "../navegador/formatos";
 
@@ -326,6 +327,17 @@ export class SessaoAudio {
     const wav = await exportarWavTranscricao(this.buffer, sinal);
     if (this.estado.take?.id !== id || this.estado.fase !== "pronto") {
       throw new Error("O take mudou. Confirme o envio do take atual.");
+    }
+    return wav;
+  }
+
+  async exportarParaAnaliseMusical(id: number, sinal: AbortSignal) {
+    if (this.estado.fase !== "pronto" || this.estado.take?.id !== id || !this.buffer) {
+      throw new Error("O take mudou. Aguarde o take atual estar pronto.");
+    }
+    const wav = await exportarWavMusical(this.buffer, sinal);
+    if (this.estado.take?.id !== id || this.estado.fase !== "pronto") {
+      throw new Error("O take mudou durante a exportação.");
     }
     return wav;
   }
