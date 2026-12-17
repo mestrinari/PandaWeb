@@ -6,7 +6,10 @@ import { mensagemPersistencia } from "../../../persistencia/feedback";
 import { esquemaPreset, presetsIniciais, type Preset } from "../presets/esquemas";
 import { usePresets } from "../presets/usePresets";
 import { BotaoTutor as B, CampoTutor as F, Icon as G } from "../../../compartilhado/ui";
+import { jobMusicaTerminal } from "../../../api/musica/contrato";
 import type { PresetEstudo, SugestaoEstudo } from "../../../audio/estudo/preset";
+import type { Take } from "../../../audio/sessao/SessaoAudio";
+import type { useAnaliseMusical } from "../useAnaliseMusical";
 import { Section, Waveform } from "../Paineis";
 const RenameModal = lazy(() => import("../RenameModal"));
 
@@ -14,10 +17,22 @@ function tempo(segundos: number) {
   return `${String(Math.floor(segundos / 60)).padStart(2, "0")}:${String(segundos % 60).padStart(2, "0")}`;
 }
 
-export default function RhythmTab({ nomeSessao, revisaoSessao, temTake, ajusteEstudo, sugerirEstudo }: {
-  nomeSessao: string; revisaoSessao: number; temTake: boolean; ajusteEstudo?: PresetEstudo;
-  sugerirEstudo(valor: SugestaoEstudo): void;
+export default function RhythmTab({ nomeSessao, revisaoSessao, temTake, take, analise, ajusteEstudo, sugerirEstudo }: {
+  nomeSessao: string; revisaoSessao: number; temTake: boolean;
+  take?: Take | null; analise?: ReturnType<typeof useAnaliseMusical>;
+  ajusteEstudo?: PresetEstudo; sugerirEstudo(valor: SugestaoEstudo): void;
 }) {
+  const [modoRitmo, setModoRitmo] = useState<"direct" | "hpss">("direct");
+  const [highpassHz, setHighpassHz] = useState(80);
+  const [prominenceRatio, setProminenceRatio] = useState(0.06);
+  const [minDistanceMs, setMinDistanceMs] = useState(40);
+  const jobRitmo = analise?.jobsAtivos.rhythm;
+  const rodandoRitmo = Boolean(jobRitmo && !jobMusicaTerminal(jobRitmo));
+  const jobLoudness = analise?.jobsAtivos.loudness;
+  const rodandoLoudness = Boolean(jobLoudness && !jobMusicaTerminal(jobLoudness));
+  const ritmo = analise?.resultados?.rhythm;
+  const loudness = analise?.resultados?.loudness;
+  const erroAnalise = analise?.erros.rhythm ?? analise?.erros.loudness;
   const presets = usePresets(revisaoSessao);
   const [mensagem, setMensagem] = useState("");
   const importacao = useRef<HTMLInputElement>(null);
@@ -97,21 +112,86 @@ export default function RhythmTab({ nomeSessao, revisaoSessao, temTake, ajusteEs
     setMensagem("");
     reset(carregar(id) ?? { ...presetsIniciais.refrao, nome: "" });
   }
+  function exportarRitmoJson() {
+    const dados = { ritmo: ritmo ?? null, loudness: loudness ?? null };
+    const blob = new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "panda-ritmo.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   return (
     <div className="tab-stack">
-      {!temTake && <div className="rhythm-toolbar">
-        <B primary>Analisar ritmo</B>
+      <div className="rhythm-toolbar">
+        <B
+          primary
+          disabled={!analise?.disponivel || !temTake || rodandoRitmo}
+          onClick={() =>
+            void analise?.executar("rhythm", {
+              mode: modoRitmo,
+              highpass_hz: highpassHz,
+              prominence_ratio: prominenceRatio,
+              min_distance_ms: minDistanceMs,
+            })
+          }
+        >
+          {rodandoRitmo ? "Analisando ritmo…" : "Analisar ritmo"}
+        </B>
+        {rodandoRitmo && <B onClick={() => void analise?.cancelar("rhythm")}>Cancelar</B>}
         <div className="seg-control">
-          <button className="active">Áudio direto</button>
-          <button>Percussão HPSS</button>
+          <button
+            type="button"
+            className={modoRitmo === "direct" ? "active" : ""}
+            onClick={() => setModoRitmo("direct")}
+          >
+            Áudio direto
+          </button>
+          <button
+            type="button"
+            className={modoRitmo === "hpss" ? "active" : ""}
+            onClick={() => setModoRitmo("hpss")}
+          >
+            Percussão HPSS
+          </button>
         </div>
-        <B>Escolher checkpoint</B>
-        <B>Verificar</B>
-        <B>Verificar ambiente</B>
+        <B
+          disabled={!analise?.disponivel || !temTake || rodandoLoudness}
+          onClick={() => void analise?.executar("loudness")}
+        >
+          {rodandoLoudness ? "Medindo…" : "Medir loudness"}
+        </B>
+        <B
+          disabled={!analise?.disponivel || analise.verificandoSaude}
+          onClick={() => void analise?.verificarSaude()}
+        >
+          {analise?.verificandoSaude ? "Verificando…" : "Verificar ambiente"}
+        </B>
         <span />
-        <B>Guia de cliques</B>
-        <B>JSON</B>
-      </div>}
+        <B disabled={!ritmo && !loudness} onClick={exportarRitmoJson}>JSON</B>
+      </div>
+      {erroAnalise && <p role="alert">{erroAnalise}</p>}
+      {(ritmo || loudness) && (
+        <div className="summary-strip">
+          <div>
+            <small>ANDAMENTO DETECTADO</small>
+            <strong>{ritmo ? `${ritmo.bpm || "—"} BPM` : "—"}</strong>
+            <span>{ritmo ? `${ritmo.compasso} · modo ${ritmo.modo}` : "Aguardando análise de ritmo"}</span>
+          </div>
+          <div>
+            <small>BATIDAS E ATAQUES</small>
+            <strong>{ritmo ? `${ritmo.totalBeats} beats` : "—"}</strong>
+            <span>{ritmo ? `${ritmo.totalDownbeats} compassos · ${ritmo.totalOnsets} onsets` : "Beat This! + Onsets"}</span>
+          </div>
+          <div>
+            <small>LOUDNESS INTEGRADO</small>
+            <strong>{loudness?.integratedLufs != null ? `${loudness.integratedLufs.toFixed(1)} LUFS` : "—"}</strong>
+            <span>{loudness?.samplePeakDbfs != null ? `Pico ${loudness.samplePeakDbfs.toFixed(1)} dBFS` : "ITU-R BS.1770"}</span>
+          </div>
+        </div>
+      )}
       <div className="rhythm-layout">
         {!temTake && <Section
           title="Prévia ilustrativa de Ritmo"
@@ -192,7 +272,7 @@ export default function RhythmTab({ nomeSessao, revisaoSessao, temTake, ajusteEs
               }}>Excluir ajuste</button>
             </div>}
           </Section>
-          {!temTake && <Section title="BPM & compasso">
+          <Section title="BPM & compasso">
             <div className="global-row">
               <F label="BPM manual">
                 <input inputMode="numeric" type="number" min={30} max={300} disabled={!formPronto} {...register("bpm", { valueAsNumber: true })} />
@@ -205,36 +285,77 @@ export default function RhythmTab({ nomeSessao, revisaoSessao, temTake, ajusteEs
                 </select>
               </F>
             </div>
-            <B>Medir loudness</B>
-          </Section>}
+            {ritmo && ritmo.bpm > 0 && (
+              <B
+                onClick={() => {
+                  form.setValue("bpm", Math.min(300, Math.max(30, ritmo.bpm)), { shouldDirty: true });
+                  form.setValue("compasso", ritmo.compasso, { shouldDirty: true });
+                  setMensagem(`BPM ${ritmo.bpm} e compasso ${ritmo.compasso} aplicados ao formulário.`);
+                }}
+              >
+                Aplicar {ritmo.bpm} BPM ({ritmo.compasso})
+              </B>
+            )}
+          </Section>
         </div>
       </div>
-      {!temTake && <details className="t-accordion">
+      <details className="t-accordion">
         <summary>
-          Beat This! / Onsets / Ruptures <span>3 motores ativos</span>
+          Beat This! / Onsets / Ruptures <span>3 motores · {modoRitmo === "hpss" ? "HPSS" : "Direto"}</span>
         </summary>
         <div className="accordion-body parameter-grid">
-          <F label="Threshold">
-            <input type="range" defaultValue="48" />
+          <F label="Highpass (Hz)">
+            <input type="number" min={20} max={500} value={highpassHz} onChange={(e) => setHighpassHz(Number(e.target.value) || 80)} />
           </F>
-          <F label="Hop length">
-            <select>
-              <option>512</option>
-            </select>
+          <F label="Proeminência">
+            <input type="number" min={0.01} max={0.5} step={0.01} value={prominenceRatio} onChange={(e) => setProminenceRatio(Number(e.target.value) || 0.06)} />
           </F>
-          <F label="Min. intervalo">
-            <input defaultValue="0.18 s" />
+          <F label="Distância mín. (ms)">
+            <input type="number" min={10} max={500} value={minDistanceMs} onChange={(e) => setMinDistanceMs(Number(e.target.value) || 40)} />
           </F>
         </div>
-      </details>}
-      {!temTake && <Section title="Resultado por trecho">
+      </details>
+      <Section title="Resultado por trecho" note={ritmo ? "Clique em um trecho para preparar o loop no painel de estudo" : "Prévia ilustrativa até analisar o take"}>
         <div className="result-chips">
-          <span>Intro · 94 BPM</span>
-          <span>Verso · 96 BPM</span>
-          <span>Refrão · 97 BPM</span>
-          <span>Ponte · 95 BPM</span>
+          {ritmo ? (
+            ritmo.trechos.length ? (
+              ritmo.trechos.map((t) => (
+                <button
+                  type="button"
+                  key={`${t.rotulo}-${t.inicio}`}
+                  onClick={() => {
+                    if (!temTake) return;
+                    sugerirEstudo({
+                      nome: t.rotulo,
+                      legado: {
+                        inicio: t.inicio,
+                        fim: t.fim,
+                        bpm: Math.min(300, Math.max(30, t.bpm || ritmo.bpm || 96)),
+                        compasso: ritmo.compasso,
+                        contagem: "4",
+                        repetir: true,
+                        velocidade: 100,
+                        cliques: 62,
+                      },
+                    });
+                  }}
+                >
+                  {t.rotulo} · {t.bpm} BPM ({Math.round(t.inicio)}s–{Math.round(t.fim)}s)
+                </button>
+              ))
+            ) : (
+              <span>Nenhuma batida detectada neste trecho.</span>
+            )
+          ) : (
+            <>
+              <span>Intro · 94 BPM</span>
+              <span>Verso · 96 BPM</span>
+              <span>Refrão · 97 BPM</span>
+              <span>Ponte · 95 BPM</span>
+            </>
+          )}
         </div>
-      </Section>}
+      </Section>
       <details className="t-accordion">
         <summary>Histórico local de ajustes e sessões</summary>
         <div className="accordion-body">

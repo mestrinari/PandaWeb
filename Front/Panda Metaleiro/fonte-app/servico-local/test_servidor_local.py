@@ -19,8 +19,8 @@ SERVICO_DIR = Path(__file__).resolve().parent
 if str(SERVICO_DIR) not in sys.path:
     sys.path.insert(0, str(SERVICO_DIR))
 
-from executor import caminho_para_wsl, expandir_wsl, testar_wsl
-from posprocessamento import consolidar_afinador, consolidar_estrutura, consolidar_harmonia
+from executor import caminho_para_wsl, executar_script, expandir_wsl, testar_wsl
+from posprocessamento import consolidar_afinador, consolidar_estrutura, consolidar_harmonia, consolidar_ritmo
 from servidor import ServidorLocal
 
 
@@ -69,6 +69,14 @@ class TestesUnitariosGateway(unittest.TestCase):
         self.assertEqual(len(res["secoes"]), 3)
         self.assertEqual([s["grupo"] for s in res["secoes"]], ["A", "B", "A"])
 
+    def test_consolidar_ritmo(self):
+        beats = {"durationSeconds": 6.0, "beats": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0], "downbeats": [0.5, 2.5]}
+        onsets = {"durationSeconds": 6.0, "onsets": [0.5, 1.0, 1.5]}
+        res = consolidar_ritmo(beats, onsets, [3], "direct")
+        self.assertEqual(res["bpm"], 120)
+        self.assertEqual(res["compasso"], "4/4")
+        self.assertEqual(len(res["trechos"]), 2)
+
     def test_consolidar_afinador(self):
         bruto = {
             "tuner": {
@@ -88,6 +96,15 @@ class TestesUnitariosGateway(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("30s", erro)
 
+    def test_executar_script_saida_grande_sem_deadlock(self):
+        motor_cfg = {"executor": "windows", "python": sys.executable, "script": "dummy.py"}
+        with patch("executor.montar_comando", return_value=[
+            sys.executable, "-c", "import json; print(json.dumps({'ok': True, 'dados': 'x' * 150000}))"
+        ]):
+            res = executar_script(motor_cfg, SERVICO_DIR, [], timeout_s=10.0)
+        self.assertTrue(res["ok"])
+        self.assertEqual(len(res["dados"]), 150000)
+
 
 class TestesHttpGateway(unittest.TestCase):
     @classmethod
@@ -99,6 +116,8 @@ class TestesHttpGateway(unittest.TestCase):
                 "analyze_music": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/analyze_music.py"},
                 "measure_loudness": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/measure_loudness.py"},
                 "segment_structure": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/segment_structure.py"},
+                "track_beats": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/track_beats.py"},
+                "detect_onsets": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/detect_onsets.py"},
             },
         }
 
@@ -108,6 +127,10 @@ class TestesHttpGateway(unittest.TestCase):
                 return {"schemaVersion": 1, "durationSeconds": 0.5, "integratedLufs": -14.2, "samplePeakDbfs": -1.1}
             if "segment_structure" in script:
                 return {"schemaVersion": 2, "engine": "msaf-foote", "durationSeconds": 10.0, "boundaries": [5.0], "descriptors": [[1.0, 0.0], [0.0, 1.0]]}
+            if "track_beats" in script:
+                return {"schemaVersion": 1, "source": "direct", "durationSeconds": 4.0, "beats": [0.5, 1.0, 1.5, 2.0], "downbeats": [0.5, 2.5]}
+            if "detect_onsets" in script:
+                return {"schemaVersion": 1, "durationSeconds": 4.0, "onsets": [0.5, 1.0]}
             if "--mode" in args_cli and "chords" in args_cli:
                 return {"chords": {"engines": {"btc": {"segments": [{"start": 0.0, "end": 2.0, "chord": "C"}]}}}}
             return {"tuner": {"engines": {"swiftf0": {"median_hz": 82.41, "mean_confidence": 0.9, "voiced_frames": 10, "latency_ms": 5.0}}}}
@@ -140,7 +163,7 @@ class TestesHttpGateway(unittest.TestCase):
         self.assertEqual(status, 201)
         token = take["takeToken"]
 
-        for op in ("loudness", "structure", "chords", "tuner"):
+        for op in ("loudness", "structure", "chords", "tuner", "rhythm"):
             chave = str(uuid4())
             payload = json.dumps({"operacao": op, "takeToken": token}).encode()
             st, job = self._req(

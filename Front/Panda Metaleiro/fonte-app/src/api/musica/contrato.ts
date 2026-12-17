@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const idSchema = z.uuid();
-export const operacaoMusicaSchema = z.enum(["tuner", "chords", "structure", "loudness"]);
+export const operacaoMusicaSchema = z.enum(["tuner", "chords", "structure", "loudness", "rhythm"]);
 export type OperacaoMusica = z.infer<typeof operacaoMusicaSchema>;
 
 export const motorSaudeSchema = z.object({
@@ -94,11 +94,28 @@ export const afinadorResultadoSchema = z.object({
   diferencaCents: z.number().nullable(),
 });
 
+export const ritmoResultadoSchema = z.object({
+  bpm: z.number(),
+  compasso: z.enum(["4/4", "3/4", "6/8"]),
+  modo: z.enum(["direct", "hpss"]),
+  totalBeats: z.number().int().nonnegative(),
+  totalDownbeats: z.number().int().nonnegative(),
+  totalOnsets: z.number().int().nonnegative(),
+  duracao: z.number(),
+  trechos: z.array(z.object({
+    rotulo: z.string(),
+    inicio: z.number(),
+    fim: z.number(),
+    bpm: z.number(),
+  })),
+});
+
 export const resultadoMusicaSchema = z.object({
   chords: harmoniaResultadoSchema.optional(),
   structure: estruturaResultadoSchema.optional(),
   loudness: loudnessResultadoSchema.optional(),
   tuner: afinadorResultadoSchema.optional(),
+  rhythm: ritmoResultadoSchema.optional(),
   warnings: z.array(z.string()).optional(),
 });
 
@@ -127,6 +144,7 @@ export type HarmoniaResultado = z.infer<typeof harmoniaResultadoSchema>;
 export type EstruturaResultado = z.infer<typeof estruturaResultadoSchema>;
 export type LoudnessResultado = z.infer<typeof loudnessResultadoSchema>;
 export type AfinadorResultado = z.infer<typeof afinadorResultadoSchema>;
+export type RitmoResultado = z.infer<typeof ritmoResultadoSchema>;
 export type JobMusica = z.infer<typeof jobMusicaSchema>;
 
 export interface ServicoMusica {

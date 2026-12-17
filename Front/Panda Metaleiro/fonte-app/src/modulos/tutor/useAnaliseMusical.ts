@@ -9,6 +9,7 @@ import {
   type JobMusica,
   type LoudnessResultado,
   type OperacaoMusica,
+  type RitmoResultado,
   type ServicoMusica,
 } from "../../api/musica/contrato";
 
@@ -17,6 +18,7 @@ export type ResultadosMusica = {
   chords?: HarmoniaResultado;
   structure?: EstruturaResultado;
   loudness?: LoudnessResultado;
+  rhythm?: RitmoResultado;
   warnings?: string[];
 };
 

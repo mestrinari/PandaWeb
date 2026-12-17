@@ -206,3 +206,88 @@ def consolidar_afinador(payload: dict[str, Any]) -> dict[str, Any]:
         "motores": resumo,
         "diferencaCents": diferenca_cents,
     }
+
+
+def _mediana(valores: list[float]) -> float:
+    if not valores:
+        return 0.0
+    ordenados = sorted(valores)
+    meio = len(ordenados) // 2
+    if len(ordenados) % 2 == 1:
+        return ordenados[meio]
+    return (ordenados[meio - 1] + ordenados[meio]) / 2.0
+
+
+def calcular_curva_bpm(beats: list[float]) -> tuple[list[float], list[float]]:
+    bpms: list[float] = []
+    seconds: list[float] = []
+    for a, b in zip(beats, beats[1:]):
+        dt = b - a
+        if dt > 0.05:
+            bpm = 60.0 / dt
+            if 25.0 <= bpm <= 320.0:
+                bpms.append(round(bpm, 3))
+                seconds.append(round((a + b) / 2.0, 4))
+    return bpms, seconds
+
+
+def consolidar_ritmo(
+    beats_payload: dict[str, Any],
+    onsets_payload: dict[str, Any] | None = None,
+    breakpoints: list[int] | None = None,
+    modo: str = "direct",
+) -> dict[str, Any]:
+    beats = [float(t) for t in (beats_payload.get("beats") or [])]
+    downbeats = [float(t) for t in (beats_payload.get("downbeats") or [])]
+    onsets = [float(t) for t in ((onsets_payload or {}).get("onsets") or [])]
+    duracao = float(beats_payload.get("durationSeconds") or (onsets_payload or {}).get("durationSeconds") or 0.0)
+
+    bpms, seconds = calcular_curva_bpm(beats)
+    bpm_global = round(_mediana(bpms)) if bpms else 0
+
+    # Inferir compasso pela mediana de batidas entre downbeats consecutivos
+    compasso = "4/4"
+    if len(downbeats) >= 2 and len(beats) >= 3:
+        contagens = []
+        for d1, d2 in zip(downbeats, downbeats[1:]):
+            qtd = sum(1 for b in beats if d1 - 0.02 <= b < d2 - 0.02)
+            if qtd > 0:
+                contagens.append(float(qtd))
+        med = round(_mediana(contagens)) if contagens else 4
+        if med == 3:
+            compasso = "3/4"
+        elif med == 6:
+            compasso = "6/8"
+
+    trechos: list[dict[str, Any]] = []
+    pontos_idx = [i for i in (breakpoints or []) if 0 < i < len(bpms)]
+    if duracao > 0:
+        limites_t = [0.0]
+        for idx in sorted(set(pontos_idx)):
+            limites_t.append(seconds[idx])
+        limites_t.append(duracao)
+
+        for idx in range(len(limites_t) - 1):
+            ini = round(limites_t[idx], 3)
+            fim = round(limites_t[idx + 1], 3)
+            if fim <= ini:
+                continue
+            locais = [b for b, s in zip(bpms, seconds) if ini <= s <= fim]
+            bpm_trecho = round(_mediana(locais)) if locais else bpm_global
+            trechos.append({
+                "rotulo": f"Trecho {idx + 1}",
+                "inicio": ini,
+                "fim": fim,
+                "bpm": bpm_trecho,
+            })
+
+    return {
+        "bpm": bpm_global,
+        "compasso": compasso,
+        "modo": modo,
+        "totalBeats": len(beats),
+        "totalDownbeats": len(downbeats),
+        "totalOnsets": len(onsets),
+        "duracao": round(duracao, 3),
+        "trechos": trechos,
+    }

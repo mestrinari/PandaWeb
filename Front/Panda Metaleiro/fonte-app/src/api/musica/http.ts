@@ -29,9 +29,9 @@ export class ErroMusica extends Error {
 export function criarClienteMusica(origem: string, fetcher = fetch, prazo = 30000): ServicoMusica {
   const urlOrigem = new URL(origem).origin;
 
-  async function pedir<T>(caminho: string, schema: z.ZodType<T>, sinal: AbortSignal, init: RequestInit = {}) {
+  async function pedir<T>(caminho: string, schema: z.ZodType<T>, sinal: AbortSignal, init: RequestInit = {}, prazoOverride?: number) {
     const limite = new AbortController();
-    const timer = setTimeout(() => limite.abort(), prazo);
+    const timer = setTimeout(() => limite.abort(), prazoOverride ?? prazo);
     try {
       const resposta = await fetcher(new URL(caminho, urlOrigem), {
         ...init,
@@ -58,7 +58,7 @@ export function criarClienteMusica(origem: string, fetcher = fetch, prazo = 3000
 
   return {
     destino: urlOrigem,
-    saude: (atualizar, sinal) => pedir(`/api/local/v1/saude${atualizar ? "?atualizar=1" : ""}`, saudeLocalSchema, sinal),
+    saude: (atualizar, sinal) => pedir(`/api/local/v1/saude${atualizar ? "?atualizar=1" : ""}`, saudeLocalSchema, sinal, {}, 60000),
     capacidade: (sinal) => pedir("/api/musica/v1/capacidade", capacidadeMusicaSchema, sinal),
     enviarTake: (wav, sinal) =>
       pedir("/api/musica/v1/takes", takeEnviadoSchema, sinal, {

@@ -8,7 +8,7 @@
   "motores": {
     "analyze_music": {
       "executor": "wsl",
-      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "python": "$HOME/AI-LAB/venvs/audio-fast/bin/python",
       "script": "MusicAudio/analyze_music.py",
       "args_extras": [
         "--btc-checkpoint",
@@ -17,34 +17,34 @@
     },
     "measure_loudness": {
       "executor": "wsl",
-      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "python": "$HOME/AI-LAB/venvs/audio-rhythm/bin/python",
       "script": "MusicAudio/measure_loudness.py",
       "args_extras": []
     },
     "segment_structure": {
       "executor": "wsl",
-      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "python": "$HOME/AI-LAB/venvs/audio-rhythm/bin/python",
       "script": "MusicAudio/segment_structure.py",
       "args_extras": []
     },
     "track_beats": {
       "executor": "wsl",
-      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "python": "$HOME/AI-LAB/venvs/audio-rhythm/bin/python",
       "script": "MusicAudio/track_beats.py",
       "args_extras": [
         "--checkpoint",
-        "D:\\Laboratorio\\03-Inteligencia-Artificial\\Modelos\\Audio\\BeatThis\\final0.ckpt"
+        "D:\\Laboratorio\\03-Inteligencia-Artificial\\Modelos\\BeatThis\\final0.ckpt"
       ]
     },
     "detect_onsets": {
       "executor": "wsl",
-      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "python": "$HOME/AI-LAB/venvs/audio-rhythm/bin/python",
       "script": "MusicAudio/detect_onsets.py",
       "args_extras": []
     },
     "segment_tempo": {
       "executor": "wsl",
-      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "python": "$HOME/AI-LAB/venvs/audio-rhythm/bin/python",
       "script": "MusicAudio/segment_tempo.py",
       "args_extras": []
     },
@@ -59,13 +59,13 @@
     },
     "analyze_piano": {
       "executor": "wsl",
-      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "python": "$HOME/AI-LAB/venvs/audio-piano/bin/python",
       "script": "MusicAudio/analyze_piano.py",
       "args_extras": []
     },
     "separate_guitar_timbres": {
       "executor": "wsl",
-      "python": "$HOME/AI-LAB/venvs/ia-base/bin/python",
+      "python": "$HOME/AI-LAB/venvs/audio-fast/bin/python",
       "script": "MusicAudio/separate_guitar_timbres.py",
       "args_extras": []
     },

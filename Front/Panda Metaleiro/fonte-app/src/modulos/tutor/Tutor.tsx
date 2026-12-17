@@ -166,6 +166,7 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
               {tab === "Afinador" && <TunerTab sessao={audio} dispositivo={dispositivo} analise={analise} />}
               {tab === "Acordes & Harmonia" && <HarmonyTab audio={audio} take={take} analise={analise} />}
               {tab === "Ritmo" && <RhythmTab nomeSessao={sessao.nome} revisaoSessao={sessao.revisao} temTake={!!take}
+                take={take} analise={analise}
                 ajusteEstudo={take && ajusteEstudo?.takeId === take.id ? ajusteEstudo.valor : undefined}
                 sugerirEstudo={sugerirEstudo} />}
               {tab === "Estrutura" && <StructureTab audio={audio} take={take} analise={analise} sugerirEstudo={sugerirEstudo} />}

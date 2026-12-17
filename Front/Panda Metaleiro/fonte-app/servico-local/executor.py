@@ -1,11 +1,13 @@
 """Executor multi-venv para scripts Python no Windows e no WSL."""
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 from threading import Event, Lock
 from time import monotonic
 from typing import Any
@@ -125,44 +127,48 @@ def executar_script(
     incluir_extras: bool = True,
 ) -> dict[str, Any]:
     cmd = montar_comando(motor_cfg, tools_dir, args_cli, wsl_cfg=wsl_cfg, incluir_extras=incluir_extras)
-    proc = subprocess.Popen(
-        cmd,
-        stdin=subprocess.PIPE if stdin_bytes is not None else subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
-    inicio = monotonic()
+    with tempfile.TemporaryFile() as out_f, tempfile.TemporaryFile() as err_f:
+        proc = subprocess.Popen(
+            cmd,
+            stdin=subprocess.PIPE if stdin_bytes is not None else subprocess.DEVNULL,
+            stdout=out_f,
+            stderr=err_f,
+        )
+        inicio = monotonic()
 
-    if stdin_bytes is not None and proc.stdin is not None:
-        try:
-            proc.stdin.write(stdin_bytes)
-            proc.stdin.close()
-        except BrokenPipeError:
-            pass
-
-    while proc.poll() is None:
-        if evento_cancelar is not None and evento_cancelar.is_set():
-            proc.terminate()
+        if stdin_bytes is not None and proc.stdin is not None:
             try:
-                proc.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                proc.kill()
-                proc.wait(timeout=2)
-            raise InterruptedError("Execução cancelada pelo usuário.")
-        if monotonic() - inicio >= timeout_s:
-            proc.terminate()
-            try:
-                proc.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                proc.kill()
-                proc.wait(timeout=2)
-            raise TimeoutError(f"Tempo limite excedido ({timeout_s:.0f}s).")
-        if evento_cancelar is not None:
-            evento_cancelar.wait(0.15)
-        else:
-            Event().wait(0.15)
+                proc.stdin.write(stdin_bytes)
+                proc.stdin.close()
+            except BrokenPipeError:
+                pass
 
-    stdout_bytes, stderr_bytes = proc.communicate()
+        while proc.poll() is None:
+            if evento_cancelar is not None and evento_cancelar.is_set():
+                proc.terminate()
+                try:
+                    proc.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=2)
+                raise InterruptedError("Execução cancelada pelo usuário.")
+            if monotonic() - inicio >= timeout_s:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=2)
+                raise TimeoutError(f"Tempo limite excedido ({timeout_s:.0f}s).")
+            if evento_cancelar is not None:
+                evento_cancelar.wait(0.15)
+            else:
+                Event().wait(0.15)
+
+        out_f.seek(0)
+        err_f.seek(0)
+        stdout_bytes = out_f.read()
+        stderr_bytes = err_f.read()
     stdout_txt = stdout_bytes.decode("utf-8", errors="replace").strip()
     stderr_txt = stderr_bytes.decode("utf-8", errors="replace").strip()
 
@@ -203,28 +209,32 @@ def verificar_saude(config: dict[str, Any], base_dir: Path) -> dict[str, Any]:
     wsl_erro = ""
     if wsl_cfg.get("habilitado", True):
         wsl_ok, wsl_erro = testar_wsl(wsl_cfg.get("distro", ""))
+        if wsl_ok:
+            try:
+                resolver_home_wsl(wsl_cfg.get("distro", ""))
+            except Exception as erro:
+                wsl_ok = False
+                wsl_erro = str(erro)
 
     motores_cfg = config.get("motores") or {}
     resultados: dict[str, Any] = {}
 
-    for nome, args_diag in DIAGNOSTICOS_SAUDE.items():
+    def checar_um(nome: str, args_diag: list[str]) -> tuple[str, dict[str, Any]]:
         cfg = motores_cfg.get(nome)
         if not cfg:
-            resultados[nome] = {
+            return nome, {
                 "ok": False,
                 "status": "ausente",
                 "detalhes": {},
                 "avisos": ["Motor não configurado em motores.local.json."],
             }
-            continue
         if cfg.get("executor", "wsl") == "wsl" and not wsl_ok:
-            resultados[nome] = {
+            return nome, {
                 "ok": False,
                 "status": "erro",
                 "detalhes": {},
                 "avisos": [f"WSL indisponível: {wsl_erro}"],
             }
-            continue
 
         usar_extras = nome in ("analyze_music", "separate_stems", "analyze_piano")
         try:
@@ -239,7 +249,7 @@ def verificar_saude(config: dict[str, Any], base_dir: Path) -> dict[str, Any]:
             ok = bool(bruto.get("ok", True))
             avisos = list(bruto.get("warnings") or [])
             status = "pronto" if ok else ("ausente" if avisos else "erro")
-            resultados[nome] = {
+            return nome, {
                 "ok": ok,
                 "status": status,
                 "detalhes": bruto,
@@ -248,12 +258,16 @@ def verificar_saude(config: dict[str, Any], base_dir: Path) -> dict[str, Any]:
         except Exception as erro:
             msg = str(erro)
             status = "ausente" if ("ausente" in msg.lower() or "no such file" in msg.lower()) else "erro"
-            resultados[nome] = {
+            return nome, {
                 "ok": False,
                 "status": status,
                 "detalhes": {},
                 "avisos": [msg],
             }
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for nome, res in pool.map(lambda item: checar_um(*item), DIAGNOSTICOS_SAUDE.items()):
+            resultados[nome] = res
 
     return {
         "versao": 1,

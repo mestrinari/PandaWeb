@@ -34,17 +34,21 @@ from executor import (
     verificar_saude,
 )
 from posprocessamento import (
+    calcular_curva_bpm,
     consolidar_afinador,
     consolidar_estrutura,
     consolidar_harmonia,
+    consolidar_ritmo,
 )
 
 MAX_BYTES_MUSICA = 128 * 1024 * 1024
 MAX_SEGUNDOS_MUSICA = 600
+MAX_SEGUNDOS_TRANSCRICAO = 180
+MAX_BYTES_TRANSCRICAO = 44 + 16000 * 2 * MAX_SEGUNDOS_TRANSCRICAO
 RETENCAO = 900
 PRAZO_JOB = 300
 TERMINAIS = {"concluido", "falhou", "cancelado"}
-OPERACOES_SUPORTADAS = ("tuner", "chords", "structure", "loudness")
+OPERACOES_SUPORTADAS = ("tuner", "chords", "structure", "loudness", "rhythm")
 COOKIE = "panda_sessao"
 _ORIGIN_LOCAL_RE = re.compile(r"^https?://(127\.0\.0\.1|localhost)(:\d+)?$")
 
@@ -294,6 +298,53 @@ class FilaMusica:
                 return {"chords": consolidar_harmonia(bruto), "warnings": bruto.get("warnings") or []}
             return {"tuner": consolidar_afinador(bruto), "warnings": bruto.get("warnings") or []}
 
+        if op == "rhythm":
+            modo = "hpss" if cfg.get("mode") == "hpss" else "direct"
+            beats_payload = self.executor_fn(
+                motores["track_beats"],
+                self.tools_dir,
+                ["--mode", modo, "--audio", wav],
+                wsl_cfg=wsl_cfg,
+                timeout_s=PRAZO_JOB,
+                evento_cancelar=job.interrupcao,
+            )
+            onsets_cfg = {
+                k: cfg[k]
+                for k in ("highpass_hz", "prominence_ratio", "min_distance_ms")
+                if k in cfg
+            }
+            onsets_args = ["--audio", wav]
+            if onsets_cfg:
+                onsets_args.extend(["--config-json", json.dumps(onsets_cfg)])
+            onsets_payload = self.executor_fn(
+                motores["detect_onsets"],
+                self.tools_dir,
+                onsets_args,
+                wsl_cfg=wsl_cfg,
+                timeout_s=PRAZO_JOB,
+                evento_cancelar=job.interrupcao,
+            )
+            breakpoints: list[int] = []
+            bpms, seconds = calcular_curva_bpm([float(t) for t in (beats_payload.get("beats") or [])])
+            if len(bpms) >= 8 and "segment_tempo" in motores:
+                req_seg = json.dumps({
+                    "bpms": bpms,
+                    "seconds": seconds,
+                    "minimumSegmentIntervals": 4,
+                    "penalty": float(cfg.get("penalty", 0.002)),
+                }).encode("utf-8")
+                seg_res = self.executor_fn(
+                    motores["segment_tempo"],
+                    self.tools_dir,
+                    [],
+                    wsl_cfg=wsl_cfg,
+                    timeout_s=60.0,
+                    evento_cancelar=job.interrupcao,
+                    stdin_bytes=req_seg,
+                )
+                breakpoints = [int(i) for i in (seg_res.get("breakpoints") or [])]
+            return {"rhythm": consolidar_ritmo(beats_payload, onsets_payload, breakpoints, modo)}
+
         raise ValueError(f"Operação não implementada: {op}")
 
     def processar(self, job: JobMusica, take: TakeLocal):
@@ -528,14 +579,13 @@ class HandlerLocal(SimpleHTTPRequestHandler):
             self._validar_origem_mutacao()
         if caminho == "capacidade" and metodo == "GET":
             dono, cab = self._emitir_cookie_se_ausente(dono)
-            from servidor import MAX_BYTES as MAX_BYTES_TR, MAX_SEGUNDOS as MAX_SEG_TR  # type: ignore
             self.json(
                 200,
                 {
                     "nome": "Panda local · faster-whisper",
                     "formato": "audio/wav",
-                    "maxBytes": MAX_BYTES_TR,
-                    "maxSegundos": MAX_SEG_TR,
+                    "maxBytes": MAX_BYTES_TRANSCRICAO,
+                    "maxSegundos": MAX_SEGUNDOS_TRANSCRICAO,
                     "cancelar": True,
                     "intervaloMs": 1000,
                 },
@@ -545,11 +595,10 @@ class HandlerLocal(SimpleHTTPRequestHandler):
         if dono is None:
             raise Recusa(401, "sessao")
         if caminho == "jobs" and metodo == "POST":
-            from servidor import MAX_BYTES as MAX_BYTES_TR  # type: ignore
             tentativa = identificador(self.headers.get("Idempotency-Key"))
             if self.headers.get("Content-Type") != "audio/wav":
                 raise Recusa(415, "formato")
-            dados = self._ler_corpo(MAX_BYTES_TR)
+            dados = self._ler_corpo(MAX_BYTES_TRANSCRICAO)
             self.json(202, fila.criar(dono, tentativa, dados))
             return
         partes = caminho.split("/")
