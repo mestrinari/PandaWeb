@@ -4,13 +4,17 @@ import type { SessaoAudio, Take } from "../../audio/sessao/SessaoAudio";
 import {
   jobMusicaTerminal,
   type AfinadorResultado,
+  type ArtefatoRef,
   type EstruturaResultado,
+  type GuitarSeparateResultado,
+  type GuitarSuggestResultado,
   type HarmoniaResultado,
   type JobMusica,
   type LoudnessResultado,
   type OperacaoMusica,
   type RitmoResultado,
   type ServicoMusica,
+  type StemsResultado,
 } from "../../api/musica/contrato";
 
 export type ResultadosMusica = {
@@ -19,6 +23,9 @@ export type ResultadosMusica = {
   structure?: EstruturaResultado;
   loudness?: LoudnessResultado;
   rhythm?: RitmoResultado;
+  stems?: StemsResultado;
+  guitarSuggest?: GuitarSuggestResultado;
+  guitarSeparate?: GuitarSeparateResultado;
   warnings?: string[];
 };
 
@@ -64,16 +71,16 @@ export function useAnaliseMusical(servico: ServicoMusica | null, audio: SessaoAu
   );
 
   const executar = useCallback(
-    async (operacao: OperacaoMusica, config: Record<string, unknown> = {}) => {
-      if (!servico || !take) return;
+    async (operacao: OperacaoMusica, config: Record<string, unknown> = {}, artefatoRef?: ArtefatoRef) => {
+      if (!servico || (!take && !artefatoRef)) return;
       abortadores.current[operacao]?.abort();
       const ctrl = new AbortController();
       abortadores.current[operacao] = ctrl;
       setErros((prev) => ({ ...prev, [operacao]: undefined }));
 
       try {
-        const token = await garantirTakeToken(take, ctrl.signal);
-        let job = await servico.criarJob(operacao, token, crypto.randomUUID(), config, ctrl.signal);
+        const token = artefatoRef ? "" : await garantirTakeToken(take!, ctrl.signal);
+        let job = await servico.criarJob(operacao, token, crypto.randomUUID(), config, ctrl.signal, artefatoRef);
         setJobsAtivos((prev) => ({ ...prev, [operacao]: job }));
 
         while (!jobMusicaTerminal(job)) {
@@ -92,7 +99,7 @@ export function useAnaliseMusical(servico: ServicoMusica | null, audio: SessaoAu
           setJobsAtivos((prev) => ({ ...prev, [operacao]: job }));
         }
 
-        if (job.estado === "concluido") {
+        if (job.estado === "concluido" && take) {
           setResultadosPorTake((prev) => ({
             ...prev,
             [take.id]: {
@@ -135,6 +142,14 @@ export function useAnaliseMusical(servico: ServicoMusica | null, audio: SessaoAu
 
   const resultados = take ? resultadosPorTake[take.id] : undefined;
 
+  const abrirPasta = useCallback(
+    async (jobId: string) => {
+      if (!servico) return;
+      await servico.abrirPasta(jobId, AbortSignal.timeout(5000));
+    },
+    [servico],
+  );
+
   return {
     disponivel: Boolean(servico),
     saude: saude.data,
@@ -146,5 +161,6 @@ export function useAnaliseMusical(servico: ServicoMusica | null, audio: SessaoAu
     erros,
     executar,
     cancelar,
+    abrirPasta,
   };
 }

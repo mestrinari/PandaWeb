@@ -11,6 +11,7 @@ from http.cookies import SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
+import os
 from pathlib import Path
 import re
 import secrets
@@ -41,16 +42,17 @@ from posprocessamento import (
     consolidar_ritmo,
 )
 
-MAX_BYTES_MUSICA = 128 * 1024 * 1024
-MAX_SEGUNDOS_MUSICA = 600
-MAX_SEGUNDOS_TRANSCRICAO = 180
-MAX_BYTES_TRANSCRICAO = 44 + 16000 * 2 * MAX_SEGUNDOS_TRANSCRICAO
-RETENCAO = 900
-PRAZO_JOB = 300
+MAX_BYTES_MUSICA = 2 * 1024 * 1024 * 1024
+MAX_SEGUNDOS_MUSICA = 86400
+MAX_SEGUNDOS_TRANSCRICAO = 86400
+MAX_BYTES_TRANSCRICAO = 2 * 1024 * 1024 * 1024
+RETENCAO = 7200
+PRAZO_JOB = 86400
 TERMINAIS = {"concluido", "falhou", "cancelado"}
-OPERACOES_SUPORTADAS = ("tuner", "chords", "structure", "loudness", "rhythm")
+OPERACOES_SUPORTADAS = ("tuner", "chords", "structure", "loudness", "rhythm", "stems", "guitar_suggest", "guitar_separate")
 COOKIE = "panda_sessao"
 _ORIGIN_LOCAL_RE = re.compile(r"^https?://(127\.0\.0\.1|localhost)(:\d+)?$")
+_ARTEFATO_RE = re.compile(r"^[A-Za-z0-9._-]+\.wav$")
 
 
 class Recusa(Exception):
@@ -115,6 +117,7 @@ class JobMusica:
     operacao: str
     take_token: str
     config: dict[str, Any]
+    artefato_ref: dict[str, str] | None = None
     id: str = field(default_factory=lambda: str(uuid4()))
     interrupcao: Event = field(default_factory=Event)
     chegada: float = field(default_factory=monotonic)
@@ -159,6 +162,8 @@ class FilaMusica:
         self.takes: dict[str, TakeLocal] = {}
         self.jobs: dict[str, JobMusica] = {}
         self.tentativas: dict[tuple[str, str], JobMusica] = {}
+        self.artefatos: dict[tuple[str, str], Path] = {}
+        self.pastas_jobs: dict[str, Path] = {}
         self.em_execucao = 0
 
     def fechar(self):
@@ -206,17 +211,22 @@ class FilaMusica:
 
     def criar_job(self, dono: str, tentativa: str, corpo: dict[str, Any]) -> dict[str, Any]:
         operacao = corpo.get("operacao")
-        take_token = corpo.get("takeToken")
+        take_token = corpo.get("takeToken") or ""
         cfg = corpo.get("config") or {}
+        artefato_ref = corpo.get("artefatoRef")
         if operacao not in OPERACOES_SUPORTADAS:
             raise Recusa(400, "operacao_invalida")
-        if not isinstance(take_token, str) or not take_token:
-            raise Recusa(400, "take_invalido")
         if not isinstance(cfg, dict):
             raise Recusa(400, "config_invalida")
+        if artefato_ref is not None:
+            if (not isinstance(artefato_ref, dict) or not isinstance(artefato_ref.get("jobId"), str)
+                    or not isinstance(artefato_ref.get("arquivo"), str)):
+                raise Recusa(400, "artefato_invalido")
+        elif not isinstance(take_token, str) or not take_token:
+            raise Recusa(400, "take_invalido")
 
         assinatura = hashlib.sha256(
-            json.dumps({"op": operacao, "take": take_token, "cfg": cfg}, sort_keys=True).encode()
+            json.dumps({"op": operacao, "take": take_token, "ref": artefato_ref, "cfg": cfg}, sort_keys=True).encode()
         ).digest()
 
         with self.lock:
@@ -226,17 +236,45 @@ class FilaMusica:
                 if assinatura != existente.assinatura:
                     raise Recusa(409, "tentativa_conflitante")
                 return existente.resposta.copy()
-            take = self.takes.get(take_token)
-            if take is None or take.dono != dono or not take.caminho.is_file():
-                raise Recusa(404, "take_desconhecido")
+
+            take: TakeLocal | None = None
+            if artefato_ref is not None:
+                ref_job = self.jobs.get(artefato_ref["jobId"])
+                caminho_art = self.artefatos.get((artefato_ref["jobId"], artefato_ref["arquivo"]))
+                if ref_job is None or ref_job.dono != dono or caminho_art is None or not caminho_art.is_file():
+                    raise Recusa(404, "artefato_desconhecido")
+                take = TakeLocal(token="", dono=dono, caminho=caminho_art, segundos=0.0, taxa=44100, canais=2, bytes_total=0)
+            else:
+                take = self.takes.get(take_token)
+                if take is None or take.dono != dono or not take.caminho.is_file():
+                    raise Recusa(404, "take_desconhecido")
+
             if self.em_execucao >= 3 or len(self.jobs) >= 200:
                 raise Recusa(429, "fila_cheia", 5)
 
-            job = JobMusica(dono, tentativa, assinatura, operacao, take_token, cfg)
+            job = JobMusica(dono, tentativa, assinatura, operacao, take_token, cfg, artefato_ref=artefato_ref)
             self.jobs[job.id] = self.tentativas[dono, tentativa] = job
             self.em_execucao += 1
             self.executor.submit(self.processar, job, take)
             return job.resposta.copy()
+
+    def obter_artefato(self, dono: str, job_id: str, arquivo: str) -> Path:
+        if not _ARTEFATO_RE.fullmatch(arquivo):
+            raise Recusa(400, "artefato_invalido")
+        with self.lock:
+            job = self.jobs.get(job_id)
+            caminho = self.artefatos.get((job_id, arquivo))
+            if job is None or job.dono != dono or caminho is None or not caminho.is_file():
+                raise Recusa(404, "artefato_desconhecido")
+            return caminho
+
+    def obter_pasta_job(self, dono: str, job_id: str) -> Path:
+        with self.lock:
+            job = self.jobs.get(job_id)
+            pasta = self.pastas_jobs.get(job_id)
+            if job is None or job.dono != dono or pasta is None or not pasta.is_dir():
+                raise Recusa(404, "pasta_desconhecida")
+            return pasta
 
     def estado(self, dono: str, chave: str, tentativa: bool = False, cancelar: bool = False) -> dict[str, Any]:
         with self.lock:
@@ -345,6 +383,111 @@ class FilaMusica:
                 breakpoints = [int(i) for i in (seg_res.get("breakpoints") or [])]
             return {"rhythm": consolidar_ritmo(beats_payload, onsets_payload, breakpoints, modo)}
 
+        if op == "stems":
+            modelo = "htdemucs" if cfg.get("model") == "htdemucs" else "htdemucs_6s"
+            out_dir = Path(self.temp_dir.name) / f"stems-{job.id}"
+            out_dir.mkdir(parents=True, exist_ok=True)
+            args = ["--mode", "separate", "--input", wav, "--output-dir", str(out_dir), "--model", modelo]
+            stems_cfg = {k: cfg[k] for k in ("shifts", "overlap", "segment") if cfg.get(k) is not None}
+            if stems_cfg:
+                args.extend(["--config-json", json.dumps(stems_cfg)])
+            bruto = self.executor_fn(
+                motores["separate_stems"],
+                self.tools_dir,
+                args,
+                wsl_cfg=wsl_cfg,
+                timeout_s=PRAZO_JOB,
+                evento_cancelar=job.interrupcao,
+            )
+            track_dir = out_dir / modelo / take.caminho.stem
+            itens = []
+            nomes_pt = {
+                "vocals": "Voz",
+                "drums": "Bateria",
+                "bass": "Baixo",
+                "guitar": "Guitarra",
+                "piano": "Piano",
+                "other": "Outros",
+            }
+            if track_dir.is_dir():
+                for wav_stem in sorted(track_dir.glob("*.wav")):
+                    with self.lock:
+                        self.artefatos[(job.id, wav_stem.name)] = wav_stem
+                    itens.append({
+                        "id": wav_stem.stem,
+                        "nome": nomes_pt.get(wav_stem.stem, wav_stem.stem.title()),
+                        "arquivo": wav_stem.name,
+                        "url": f"/api/musica/v1/jobs/{job.id}/artefatos/{wav_stem.name}",
+                        "bytes": wav_stem.stat().st_size,
+                    })
+                with self.lock:
+                    self.pastas_jobs[job.id] = track_dir
+            return {
+                "stems": {
+                    "jobId": job.id,
+                    "model": bruto.get("model", modelo),
+                    "latencyMs": bruto.get("latency_ms", 0),
+                    "pasta": str(track_dir),
+                    "itens": itens,
+                }
+            }
+
+        if op == "guitar_suggest":
+            bruto = self.executor_fn(
+                motores["separate_guitar_timbres"],
+                self.tools_dir,
+                ["suggest", wav],
+                wsl_cfg=wsl_cfg,
+                timeout_s=PRAZO_JOB,
+                evento_cancelar=job.interrupcao,
+            )
+            return {"guitarSuggest": {"references": bruto.get("references")}}
+
+        if op == "guitar_separate":
+            refs = cfg.get("references")
+            if not isinstance(refs, list) or len(refs) != 4:
+                raise ValueError("Informe 4 tempos de referência [aInicio, aFim, bInicio, bFim].")
+            out_dir = Path(self.temp_dir.name) / f"guitar-{job.id}"
+            out_dir.mkdir(parents=True, exist_ok=True)
+            args = [
+                "separate",
+                wav,
+                "--output",
+                str(out_dir),
+                "--references",
+                *(str(float(x)) for x in refs),
+                "--iterations",
+                str(int(cfg.get("iterations", 18))),
+                "--smoothing",
+                str(float(cfg.get("smoothing", 0.25))),
+                "--mask-power",
+                str(float(cfg.get("mask_power", 2))),
+            ]
+            self.executor_fn(
+                motores["separate_guitar_timbres"],
+                self.tools_dir,
+                args,
+                wsl_cfg=wsl_cfg,
+                timeout_s=PRAZO_JOB,
+                evento_cancelar=job.interrupcao,
+            )
+            itens = []
+            for arquivo_nome, label in (("guitarra-a.wav", "Guitarra A"), ("guitarra-b.wav", "Guitarra B")):
+                arq = out_dir / arquivo_nome
+                if arq.is_file():
+                    with self.lock:
+                        self.artefatos[(job.id, arquivo_nome)] = arq
+                    itens.append({
+                        "id": arq.stem,
+                        "nome": label,
+                        "arquivo": arquivo_nome,
+                        "url": f"/api/musica/v1/jobs/{job.id}/artefatos/{arquivo_nome}",
+                        "bytes": arq.stat().st_size,
+                    })
+            with self.lock:
+                self.pastas_jobs[job.id] = out_dir
+            return {"guitarSeparate": {"jobId": job.id, "pasta": str(out_dir), "itens": itens}}
+
         raise ValueError(f"Operação não implementada: {op}")
 
     def processar(self, job: JobMusica, take: TakeLocal):
@@ -451,7 +594,7 @@ class HandlerLocal(SimpleHTTPRequestHandler):
         pass
 
     def setup(self):
-        self.request.settimeout(30)
+        self.request.settimeout(300)
         super().setup()
 
     def end_headers(self):
@@ -564,6 +707,20 @@ class HandlerLocal(SimpleHTTPRequestHandler):
         partes = caminho.split("/")
         if len(partes) == 2 and partes[0] == "jobs" and metodo in {"GET", "DELETE"}:
             self.json(200, self.server.fila_musica.estado(dono, identificador(partes[1]), cancelar=metodo == "DELETE"))
+        elif len(partes) == 4 and partes[0] == "jobs" and partes[2] == "artefatos" and metodo == "GET":
+            arq = self.server.fila_musica.obter_artefato(dono, identificador(partes[1]), partes[3])
+            dados = arq.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "audio/wav")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(dados)))
+            self.end_headers()
+            self.wfile.write(dados)
+        elif len(partes) == 3 and partes[0] == "jobs" and partes[2] == "abrir-pasta" and metodo == "POST":
+            pasta = self.server.fila_musica.obter_pasta_job(dono, identificador(partes[1]))
+            if sys.platform == "win32":
+                os.startfile(str(pasta))  # type: ignore[attr-defined]
+            self.json(200, {"ok": True, "pasta": str(pasta)})
         elif len(partes) == 2 and partes[0] == "tentativas" and metodo == "GET":
             self.json(200, self.server.fila_musica.estado(dono, identificador(partes[1]), tentativa=True))
         else:

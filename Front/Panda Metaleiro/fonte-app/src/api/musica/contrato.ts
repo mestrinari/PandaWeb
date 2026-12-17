@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const idSchema = z.uuid();
-export const operacaoMusicaSchema = z.enum(["tuner", "chords", "structure", "loudness", "rhythm"]);
+export const operacaoMusicaSchema = z.enum(["tuner", "chords", "structure", "loudness", "rhythm", "stems", "guitar_suggest", "guitar_separate"]);
 export type OperacaoMusica = z.infer<typeof operacaoMusicaSchema>;
 
 export const motorSaudeSchema = z.object({
@@ -110,12 +110,41 @@ export const ritmoResultadoSchema = z.object({
   })),
 });
 
+export const stemItemSchema = z.object({
+  id: z.string(),
+  nome: z.string(),
+  arquivo: z.string(),
+  url: z.string(),
+  bytes: z.number().int().nonnegative(),
+});
+
+export const stemsResultadoSchema = z.object({
+  jobId: idSchema,
+  model: z.string(),
+  latencyMs: z.number(),
+  pasta: z.string(),
+  itens: z.array(stemItemSchema),
+});
+
+export const guitarSuggestSchema = z.object({
+  references: z.array(z.number()).length(4).nullable(),
+});
+
+export const guitarSeparateSchema = z.object({
+  jobId: idSchema,
+  pasta: z.string(),
+  itens: z.array(stemItemSchema),
+});
+
 export const resultadoMusicaSchema = z.object({
   chords: harmoniaResultadoSchema.optional(),
   structure: estruturaResultadoSchema.optional(),
   loudness: loudnessResultadoSchema.optional(),
   tuner: afinadorResultadoSchema.optional(),
   rhythm: ritmoResultadoSchema.optional(),
+  stems: stemsResultadoSchema.optional(),
+  guitarSuggest: guitarSuggestSchema.optional(),
+  guitarSeparate: guitarSeparateSchema.optional(),
   warnings: z.array(z.string()).optional(),
 });
 
@@ -145,16 +174,23 @@ export type EstruturaResultado = z.infer<typeof estruturaResultadoSchema>;
 export type LoudnessResultado = z.infer<typeof loudnessResultadoSchema>;
 export type AfinadorResultado = z.infer<typeof afinadorResultadoSchema>;
 export type RitmoResultado = z.infer<typeof ritmoResultadoSchema>;
+export type StemItem = z.infer<typeof stemItemSchema>;
+export type StemsResultado = z.infer<typeof stemsResultadoSchema>;
+export type GuitarSuggestResultado = z.infer<typeof guitarSuggestSchema>;
+export type GuitarSeparateResultado = z.infer<typeof guitarSeparateSchema>;
 export type JobMusica = z.infer<typeof jobMusicaSchema>;
+
+export type ArtefatoRef = { jobId: string; arquivo: string };
 
 export interface ServicoMusica {
   destino: string;
   saude(atualizar: boolean, sinal: AbortSignal): Promise<SaudeLocal>;
   capacidade(sinal: AbortSignal): Promise<CapacidadeMusica>;
   enviarTake(wav: Blob, sinal: AbortSignal): Promise<TakeEnviado>;
-  criarJob(operacao: OperacaoMusica, takeToken: string, tentativa: string, config: Record<string, unknown>, sinal: AbortSignal): Promise<JobMusica>;
+  criarJob(operacao: OperacaoMusica, takeToken: string, tentativa: string, config: Record<string, unknown>, sinal: AbortSignal, artefatoRef?: ArtefatoRef): Promise<JobMusica>;
   consultarJob(id: string, sinal: AbortSignal): Promise<JobMusica>;
   cancelarJob(id: string, sinal: AbortSignal): Promise<JobMusica>;
+  abrirPasta(jobId: string, sinal: AbortSignal): Promise<{ ok: boolean; pasta: string }>;
 }
 
 export function jobMusicaTerminal(job?: JobMusica) {

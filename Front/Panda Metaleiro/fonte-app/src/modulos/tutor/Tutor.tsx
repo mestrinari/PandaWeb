@@ -61,6 +61,7 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
   const [dispositivo, setDispositivo] = useState("");
   const [ragOpen, setRagOpen] = useState(false);
   const [stemsOpen, setStemsOpen] = useState(false);
+  const [sessaoMixer, setSessaoMixer] = useState<Record<string, unknown> | null>(null);
   const [renameOpen, setRenameOpen] = useState(false);
   const repositorio = useRepositorio();
   const [sessao, setSessao] = useState({ nome: "take_07.wav", revisao: 0 });
@@ -174,7 +175,18 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
               {tab === "MusicXML" && <XmlTab />}
               {tab === "Tutor Panda" && <PandaTutorTab panda={panda} />}
               {tab === "Laboratório IA & Fusão" && <LabTab />}
-              {tab === "Stems (Demucs)" && <StemsTab openMixer={() => setStemsOpen(true)} />}
+              {tab === "Stems (Demucs)" && (
+                <StemsTab
+                  audio={audio}
+                  take={take}
+                  analise={analise}
+                  openMixer={() => setStemsOpen(true)}
+                  onImportMixerSession={(dados) => {
+                    setSessaoMixer(dados);
+                    setStemsOpen(true);
+                  }}
+                />
+              )}
             </Suspense>
           </section>
         </div>
@@ -192,7 +204,16 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
       </section>
       <Suspense fallback={<p role="status">Carregando diálogo…</p>}>
         {ragOpen && <RagModal onClose={() => setRagOpen(false)} />}
-        {stemsOpen && <MixerModal onClose={() => setStemsOpen(false)} />}
+        {stemsOpen && (
+          <MixerModal
+            stems={[
+              ...(analise.resultados?.stems?.itens ?? []),
+              ...(analise.resultados?.guitarSeparate?.itens ?? []),
+            ]}
+            sessaoInicial={sessaoMixer}
+            onClose={() => setStemsOpen(false)}
+          />
+        )}
         {renameOpen && <RenameModal titulo="Renomear sessão do Tutor" nome={sessao.nome} onClose={() => setRenameOpen(false)}
           onSave={async nome => {
             const r = await repositorio.gravar("tutor/sessao", esquemaSessao, { nome }, sessao.revisao, { acao: "renomear", nome });

@@ -5,6 +5,7 @@ import {
   jobMusicaSchema,
   saudeLocalSchema,
   takeEnviadoSchema,
+  type ArtefatoRef,
   type OperacaoMusica,
   type ServicoMusica,
 } from "./contrato";
@@ -26,7 +27,7 @@ export class ErroMusica extends Error {
   }
 }
 
-export function criarClienteMusica(origem: string, fetcher = fetch, prazo = 30000): ServicoMusica {
+export function criarClienteMusica(origem: string, fetcher = fetch, prazo = 120000): ServicoMusica {
   const urlOrigem = new URL(origem).origin;
 
   async function pedir<T>(caminho: string, schema: z.ZodType<T>, sinal: AbortSignal, init: RequestInit = {}, prazoOverride?: number) {
@@ -66,10 +67,10 @@ export function criarClienteMusica(origem: string, fetcher = fetch, prazo = 3000
         body: wav,
         headers: { "Content-Type": "audio/wav" },
       }),
-    criarJob: (operacao: OperacaoMusica, takeToken: string, tentativa: string, config: Record<string, unknown>, sinal: AbortSignal) =>
+    criarJob: (operacao: OperacaoMusica, takeToken: string, tentativa: string, config: Record<string, unknown>, sinal: AbortSignal, artefatoRef?: ArtefatoRef) =>
       pedir("/api/musica/v1/jobs", jobMusicaSchema, sinal, {
         method: "POST",
-        body: JSON.stringify({ operacao, takeToken, config }),
+        body: JSON.stringify({ operacao, takeToken, config, ...(artefatoRef ? { artefatoRef } : {}) }),
         headers: {
           "Content-Type": "application/json",
           "Idempotency-Key": idSchema.parse(tentativa),
@@ -77,5 +78,6 @@ export function criarClienteMusica(origem: string, fetcher = fetch, prazo = 3000
       }),
     consultarJob: (id, sinal) => pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}`, jobMusicaSchema, sinal),
     cancelarJob: (id, sinal) => pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}`, jobMusicaSchema, sinal, { method: "DELETE" }),
+    abrirPasta: (id, sinal) => pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}/abrir-pasta`, z.object({ ok: z.boolean(), pasta: z.string() }), sinal, { method: "POST" }),
   };
 }

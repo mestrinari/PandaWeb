@@ -1,8 +1,10 @@
 import { z } from "zod";
 
-export const MAX_BYTES = 32 * 1024 * 1024;
-export const MAX_SEGUNDOS = 180;
-const MAX_PCM = 96 * 1024 * 1024;
+const modoLocalIrrestrito = import.meta.env.MODE !== "test" && (import.meta.env.DEV || import.meta.env.MODE === "gateway");
+
+export const MAX_BYTES = modoLocalIrrestrito ? 2 * 1024 * 1024 * 1024 : 32 * 1024 * 1024;
+export const MAX_SEGUNDOS = modoLocalIrrestrito ? 7200 : 180;
+const MAX_PCM = modoLocalIrrestrito ? 4 * 1024 * 1024 * 1024 : 96 * 1024 * 1024;
 
 const metadados = z.object({
   segundos: z.number().positive().max(MAX_SEGUNDOS),

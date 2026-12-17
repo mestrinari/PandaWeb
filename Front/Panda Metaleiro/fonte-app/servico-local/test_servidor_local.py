@@ -118,6 +118,8 @@ class TestesHttpGateway(unittest.TestCase):
                 "segment_structure": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/segment_structure.py"},
                 "track_beats": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/track_beats.py"},
                 "detect_onsets": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/detect_onsets.py"},
+                "separate_stems": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/separate_stems.py"},
+                "separate_guitar_timbres": {"executor": "windows", "python": sys.executable, "script": "MusicAudio/separate_guitar_timbres.py"},
             },
         }
 
@@ -131,6 +133,24 @@ class TestesHttpGateway(unittest.TestCase):
                 return {"schemaVersion": 1, "source": "direct", "durationSeconds": 4.0, "beats": [0.5, 1.0, 1.5, 2.0], "downbeats": [0.5, 2.5]}
             if "detect_onsets" in script:
                 return {"schemaVersion": 1, "durationSeconds": 4.0, "onsets": [0.5, 1.0]}
+            if "separate_stems" in script:
+                out_idx = args_cli.index("--output-dir") + 1
+                inp_idx = args_cli.index("--input") + 1
+                mdl_idx = args_cli.index("--model") + 1
+                track_dir = Path(args_cli[out_idx]) / args_cli[mdl_idx] / Path(args_cli[inp_idx]).stem
+                track_dir.mkdir(parents=True, exist_ok=True)
+                (track_dir / "vocals.wav").write_bytes(wav_teste())
+                (track_dir / "guitar.wav").write_bytes(wav_teste())
+                return {"schema_version": "1.0", "model": args_cli[mdl_idx], "latency_ms": 10.0, "stems": []}
+            if "separate_guitar_timbres" in script:
+                if args_cli[0] == "suggest":
+                    return {"schemaVersion": 1, "references": [0.5, 2.0, 3.0, 4.5]}
+                out_idx = args_cli.index("--output") + 1
+                out_dir = Path(args_cli[out_idx])
+                out_dir.mkdir(parents=True, exist_ok=True)
+                (out_dir / "guitarra-a.wav").write_bytes(wav_teste())
+                (out_dir / "guitarra-b.wav").write_bytes(wav_teste())
+                return {"schemaVersion": 1, "frames": 100}
             if "--mode" in args_cli and "chords" in args_cli:
                 return {"chords": {"engines": {"btc": {"segments": [{"start": 0.0, "end": 2.0, "chord": "C"}]}}}}
             return {"tuner": {"engines": {"swiftf0": {"median_hz": 82.41, "mean_confidence": 0.9, "voiced_frames": 10, "latency_ms": 5.0}}}}
@@ -163,7 +183,7 @@ class TestesHttpGateway(unittest.TestCase):
         self.assertEqual(status, 201)
         token = take["takeToken"]
 
-        for op in ("loudness", "structure", "chords", "tuner", "rhythm"):
+        for op in ("loudness", "structure", "chords", "tuner", "rhythm", "stems", "guitar_suggest"):
             chave = str(uuid4())
             payload = json.dumps({"operacao": op, "takeToken": token}).encode()
             st, job = self._req(
@@ -176,7 +196,14 @@ class TestesHttpGateway(unittest.TestCase):
             for _ in range(30):
                 _, estado = self._req(f"/api/musica/v1/jobs/{job['id']}")
                 if estado["estado"] == "concluido":
-                    self.assertIn(op, estado["resultado"])
+                    chave_res = {"guitar_suggest": "guitarSuggest"}.get(op, op)
+                    self.assertIn(chave_res, estado["resultado"])
+                    if op == "stems":
+                        itens = estado["resultado"]["stems"]["itens"]
+                        self.assertEqual(len(itens), 2)
+                        with self.opener.open(self.base + itens[0]["url"]) as art_resp:
+                            self.assertEqual(art_resp.status, 200)
+                            self.assertTrue(art_resp.read().startswith(b"RIFF"))
                     break
                 time.sleep(0.05)
             else:
