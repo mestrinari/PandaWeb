@@ -15,12 +15,14 @@ import os
 from pathlib import Path
 import re
 import secrets
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from threading import BoundedSemaphore, Event, Lock
 from time import monotonic
 from typing import Any, Callable
 from urllib.parse import parse_qs, urlsplit
+from urllib.request import Request as UrlRequest, urlopen
 from uuid import UUID, uuid4
 import wave
 
@@ -29,6 +31,7 @@ if str(SERVICO_LOCAL_DIR) not in sys.path:
     sys.path.insert(0, str(SERVICO_LOCAL_DIR))
 
 from executor import (
+    caminho_para_wsl,
     carregar_config_motores,
     executar_script,
     resolver_tools_dir,
@@ -53,6 +56,75 @@ OPERACOES_SUPORTADAS = ("tuner", "chords", "structure", "loudness", "rhythm", "s
 COOKIE = "panda_sessao"
 _ORIGIN_LOCAL_RE = re.compile(r"^https?://(127\.0\.0\.1|localhost)(:\d+)?$")
 _ARTEFATO_RE = re.compile(r"^[A-Za-z0-9._-]+\.wav$")
+_YOUTUBE_HOST_RE = re.compile(r"^(www\.|m\.|music\.)?(youtube\.com|youtu\.be)$")
+
+
+def validar_url_youtube(url: str) -> str:
+    if not isinstance(url, str):
+        raise Recusa(400, "youtube_url_invalida")
+    limpa = url.strip()
+    partes = urlsplit(limpa)
+    if partes.scheme not in ("http", "https") or not partes.hostname or not _YOUTUBE_HOST_RE.fullmatch(partes.hostname.lower()):
+        raise Recusa(400, "youtube_url_invalida")
+    return limpa
+
+
+def resolver_stream_youtube(url: str) -> dict[str, Any]:
+    cmd = [
+        sys.executable,
+        "-m",
+        "yt_dlp",
+        "--no-playlist",
+        "-f",
+        "bestaudio[ext=webm]/bestaudio[ext=m4a]/bestaudio",
+        "--dump-single-json",
+        url,
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30, check=False)
+    if proc.returncode != 0 or not proc.stdout.strip():
+        raise Recusa(502, "youtube_resolver_falhou")
+    info = json.loads(proc.stdout)
+    stream_url = info.get("url")
+    if not isinstance(stream_url, str) or not stream_url.startswith(("http://", "https://")):
+        raise Recusa(502, "youtube_stream_indisponivel")
+    return {
+        "url": stream_url,
+        "headers": dict(info.get("http_headers") or {}),
+        "titulo": str(info.get("title") or "YouTube Áudio"),
+        "duracao": float(info.get("duration") or 0.0),
+    }
+
+
+def baixar_audio_youtube(url: str, formato: str, pasta_destino: Path) -> tuple[Path, str, str]:
+    if formato not in ("mp3", "wav"):
+        raise Recusa(400, "formato_invalido")
+    resolvido = resolver_stream_youtube(url)
+    arquivo_id = str(uuid4())
+    saida_win = pasta_destino / f"{arquivo_id}.{formato}"
+    saida_wsl = caminho_para_wsl(saida_win)
+    codec_args = (
+        ["-c:a", "libmp3lame", "-q:a", "2"]
+        if formato == "mp3"
+        else ["-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2"]
+    )
+    cmd = [
+        "wsl.exe",
+        "--exec",
+        "ffmpeg",
+        "-y",
+        "-loglevel",
+        "error",
+        "-i",
+        resolvido["url"],
+        "-vn",
+        *codec_args,
+        saida_wsl,
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600, check=False)
+    if proc.returncode != 0 or not saida_win.is_file():
+        raise Recusa(502, "youtube_conversao_falhou")
+    mime = "audio/mpeg" if formato == "mp3" else "audio/wav"
+    return saida_win, resolvido["titulo"], mime
 
 
 class Recusa(Exception):
@@ -552,6 +624,9 @@ class ServidorLocal(ThreadingHTTPServer):
         self.config_dir = config_dir
         self.fila_musica = FilaMusica(config_motores, config_dir, executor_fn=executor_fn)
         self.fila_transcricao = fila_transcricao
+        self.youtube_streams: dict[str, dict[str, Any]] = {}
+        self.youtube_downloads: dict[str, dict[str, Any]] = {}
+        self._yt_lock = Lock()
         self.slots = BoundedSemaphore(16)
         self._saude_lock = Lock()
         self._saude_cache: tuple[float, dict[str, Any]] | None = None
@@ -721,6 +796,105 @@ class HandlerLocal(SimpleHTTPRequestHandler):
             if sys.platform == "win32":
                 os.startfile(str(pasta))  # type: ignore[attr-defined]
             self.json(200, {"ok": True, "pasta": str(pasta)})
+        elif len(partes) == 2 and partes[0] == "youtube" and partes[1] == "resolver" and metodo == "POST":
+            if not (self.headers.get("Content-Type") or "").startswith("application/json"):
+                raise Recusa(415, "formato")
+            bruto = self._ler_corpo(16384)
+            try:
+                corpo = json.loads(bruto.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as erro:
+                raise Recusa(400, "json_invalido") from erro
+            url_limpa = validar_url_youtube(corpo.get("url", ""))
+            resolvido = resolver_stream_youtube(url_limpa)
+            stream_id = str(uuid4())
+            with self.server._yt_lock:
+                agora = monotonic()
+                for sid in [k for k, v in self.server.youtube_streams.items() if agora - v["criado_em"] > RETENCAO]:
+                    del self.server.youtube_streams[sid]
+                self.server.youtube_streams[stream_id] = {
+                    "dono": dono,
+                    "url": resolvido["url"],
+                    "headers": resolvido["headers"],
+                    "criado_em": agora,
+                }
+            self.json(
+                200,
+                {
+                    "streamId": stream_id,
+                    "titulo": resolvido["titulo"],
+                    "duracao": resolvido["duracao"],
+                    "streamPath": f"/api/musica/v1/youtube/stream/{stream_id}",
+                },
+            )
+        elif len(partes) == 3 and partes[0] == "youtube" and partes[1] == "stream" and metodo == "GET":
+            stream_id = identificador(partes[2])
+            with self.server._yt_lock:
+                item = self.server.youtube_streams.get(stream_id)
+            if item is None or item["dono"] != dono:
+                raise Recusa(404, "stream_desconhecido")
+            hdrs = dict(item["headers"])
+            if "Range" in self.headers:
+                hdrs["Range"] = self.headers["Range"]
+            req_yt = UrlRequest(item["url"], headers=hdrs)
+            with urlopen(req_yt, timeout=30) as upstream:
+                self.send_response(upstream.status)
+                for h_nome in ("Content-Type", "Content-Length", "Content-Range", "Accept-Ranges"):
+                    val = upstream.headers.get(h_nome)
+                    if val:
+                        self.send_header(h_nome, val)
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                while True:
+                    chunk = upstream.read(65536)
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+        elif len(partes) == 2 and partes[0] == "youtube" and partes[1] == "baixar" and metodo == "POST":
+            if not (self.headers.get("Content-Type") or "").startswith("application/json"):
+                raise Recusa(415, "formato")
+            bruto = self._ler_corpo(16384)
+            try:
+                corpo = json.loads(bruto.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as erro:
+                raise Recusa(400, "json_invalido") from erro
+            url_limpa = validar_url_youtube(corpo.get("url", ""))
+            formato = str(corpo.get("formato") or "wav").lower()
+            pasta_temp = Path(self.server.fila_musica.temp_dir.name)
+            arq, titulo, mime = baixar_audio_youtube(url_limpa, formato, pasta_temp)
+            dl_id = str(uuid4())
+            nome_limpo = re.sub(r"[^\w\s-]", "", titulo).strip()[:50] or "youtube"
+            nome_arquivo = f"{nome_limpo}.{formato}"
+            with self.server._yt_lock:
+                self.server.youtube_downloads[dl_id] = {
+                    "dono": dono,
+                    "caminho": arq,
+                    "mime": mime,
+                    "arquivo": nome_arquivo,
+                    "criado_em": monotonic(),
+                }
+            self.json(
+                200,
+                {
+                    "downloadId": dl_id,
+                    "titulo": titulo,
+                    "arquivo": nome_arquivo,
+                    "mime": mime,
+                    "url": f"/api/musica/v1/youtube/arquivo/{dl_id}",
+                },
+            )
+        elif len(partes) == 3 and partes[0] == "youtube" and partes[1] == "arquivo" and metodo == "GET":
+            dl_id = identificador(partes[2])
+            with self.server._yt_lock:
+                item = self.server.youtube_downloads.get(dl_id)
+            if item is None or item["dono"] != dono or not item["caminho"].is_file():
+                raise Recusa(404, "arquivo_desconhecido")
+            dados = item["caminho"].read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", item["mime"])
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(dados)))
+            self.end_headers()
+            self.wfile.write(dados)
         elif len(partes) == 2 and partes[0] == "tentativas" and metodo == "GET":
             self.json(200, self.server.fila_musica.estado(dono, identificador(partes[1]), tentativa=True))
         else:

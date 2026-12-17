@@ -113,6 +113,23 @@
     )
     5;
 }
+.yt-capture-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.yt-inline-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: #314424;
+}
+.yt-inline-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
 .global-block {
   padding: 11px 13px;
   position: relative;

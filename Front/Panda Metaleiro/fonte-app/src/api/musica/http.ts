@@ -5,6 +5,8 @@ import {
   jobMusicaSchema,
   saudeLocalSchema,
   takeEnviadoSchema,
+  youtubeBaixadoSchema,
+  youtubeResolvidoSchema,
   type ArtefatoRef,
   type OperacaoMusica,
   type ServicoMusica,
@@ -79,5 +81,23 @@ export function criarClienteMusica(origem: string, fetcher = fetch, prazo = 1200
     consultarJob: (id, sinal) => pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}`, jobMusicaSchema, sinal),
     cancelarJob: (id, sinal) => pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}`, jobMusicaSchema, sinal, { method: "DELETE" }),
     abrirPasta: (id, sinal) => pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}/abrir-pasta`, z.object({ ok: z.boolean(), pasta: z.string() }), sinal, { method: "POST" }),
+    resolverYoutube: (url, sinal) =>
+      pedir("/api/musica/v1/youtube/resolver", youtubeResolvidoSchema, sinal, {
+        method: "POST",
+        body: JSON.stringify({ url }),
+        headers: { "Content-Type": "application/json" },
+      }),
+    baixarYoutube: (url, formato, sinal) =>
+      pedir(
+        "/api/musica/v1/youtube/baixar",
+        youtubeBaixadoSchema,
+        sinal,
+        {
+          method: "POST",
+          body: JSON.stringify({ url, formato }),
+          headers: { "Content-Type": "application/json" },
+        },
+        300000,
+      ),
   };
 }

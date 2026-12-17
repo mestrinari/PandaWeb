@@ -136,6 +136,21 @@ export const guitarSeparateSchema = z.object({
   itens: z.array(stemItemSchema),
 });
 
+export const youtubeResolvidoSchema = z.object({
+  streamId: idSchema,
+  titulo: z.string(),
+  duracao: z.number(),
+  streamPath: z.string(),
+});
+
+export const youtubeBaixadoSchema = z.object({
+  downloadId: idSchema,
+  titulo: z.string(),
+  arquivo: z.string(),
+  mime: z.string(),
+  url: z.string(),
+});
+
 export const resultadoMusicaSchema = z.object({
   chords: harmoniaResultadoSchema.optional(),
   structure: estruturaResultadoSchema.optional(),
@@ -178,6 +193,8 @@ export type StemItem = z.infer<typeof stemItemSchema>;
 export type StemsResultado = z.infer<typeof stemsResultadoSchema>;
 export type GuitarSuggestResultado = z.infer<typeof guitarSuggestSchema>;
 export type GuitarSeparateResultado = z.infer<typeof guitarSeparateSchema>;
+export type YoutubeResolvido = z.infer<typeof youtubeResolvidoSchema>;
+export type YoutubeBaixado = z.infer<typeof youtubeBaixadoSchema>;
 export type JobMusica = z.infer<typeof jobMusicaSchema>;
 
 export type ArtefatoRef = { jobId: string; arquivo: string };
@@ -191,6 +208,8 @@ export interface ServicoMusica {
   consultarJob(id: string, sinal: AbortSignal): Promise<JobMusica>;
   cancelarJob(id: string, sinal: AbortSignal): Promise<JobMusica>;
   abrirPasta(jobId: string, sinal: AbortSignal): Promise<{ ok: boolean; pasta: string }>;
+  resolverYoutube(url: string, sinal: AbortSignal): Promise<YoutubeResolvido>;
+  baixarYoutube(url: string, formato: "mp3" | "wav", sinal: AbortSignal): Promise<YoutubeBaixado>;
 }
 
 export function jobMusicaTerminal(job?: JobMusica) {

@@ -21,7 +21,7 @@ if str(SERVICO_DIR) not in sys.path:
 
 from executor import caminho_para_wsl, executar_script, expandir_wsl, testar_wsl
 from posprocessamento import consolidar_afinador, consolidar_estrutura, consolidar_harmonia, consolidar_ritmo
-from servidor import ServidorLocal
+from servidor import Recusa, ServidorLocal, validar_url_youtube
 
 
 def wav_teste(canais: int = 2, taxa: int = 44100, segundos: float = 0.5) -> bytes:
@@ -104,6 +104,12 @@ class TestesUnitariosGateway(unittest.TestCase):
             res = executar_script(motor_cfg, SERVICO_DIR, [], timeout_s=10.0)
         self.assertTrue(res["ok"])
         self.assertEqual(len(res["dados"]), 150000)
+
+    def test_validar_url_youtube(self):
+        self.assertEqual(validar_url_youtube("https://www.youtube.com/watch?v=dQw4w9WgXcQ"), "https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+        self.assertEqual(validar_url_youtube("https://youtu.be/dQw4w9WgXcQ"), "https://youtu.be/dQw4w9WgXcQ")
+        with self.assertRaises(Recusa):
+            validar_url_youtube("https://evil.example.com/watch?v=123")
 
 
 class TestesHttpGateway(unittest.TestCase):
@@ -225,6 +231,67 @@ class TestesHttpGateway(unittest.TestCase):
                 headers={"Content-Type": "application/json", "Idempotency-Key": chave_conflito},
             )
         self.assertEqual(ctx.exception.code, 409)
+
+    def test_youtube_resolver_e_stream_mock(self):
+        self._req("/api/musica/v1/capacidade")
+        fake_wav = wav_teste()
+
+        class FakeUpstream:
+            status = 200
+            headers = {"Content-Type": "audio/wav", "Content-Length": str(len(fake_wav))}
+
+            def __init__(self):
+                self._buf = io.BytesIO(fake_wav)
+
+            def read(self, n=-1):
+                return self._buf.read(n)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        with patch("servidor.resolver_stream_youtube", return_value={
+            "url": "https://rr1---sn.googlevideo.com/videoplayback",
+            "headers": {"User-Agent": "Test"},
+            "titulo": "Teste YouTube",
+            "duracao": 12.5,
+        }):
+            st, res = self._req(
+                "/api/musica/v1/youtube/resolver",
+                method="POST",
+                body=json.dumps({"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"}).encode(),
+                headers={"Content-Type": "application/json"},
+            )
+        self.assertEqual(st, 200)
+        self.assertEqual(res["titulo"], "Teste YouTube")
+        with patch("servidor.urlopen", return_value=FakeUpstream()):
+            with self.opener.open(self.base + res["streamPath"]) as resp:
+                self.assertEqual(resp.status, 200)
+                self.assertEqual(resp.read(), fake_wav)
+
+    def test_youtube_baixar_direto_mock(self):
+        self._req("/api/musica/v1/capacidade")
+        fake_wav = wav_teste()
+
+        def fake_baixar(_url, formato, pasta):
+            arq = pasta / f"mock.{formato}"
+            arq.write_bytes(fake_wav)
+            return arq, "Teste Direto", "audio/wav"
+
+        with patch("servidor.baixar_audio_youtube", side_effect=fake_baixar):
+            st, res = self._req(
+                "/api/musica/v1/youtube/baixar",
+                method="POST",
+                body=json.dumps({"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "formato": "wav"}).encode(),
+                headers={"Content-Type": "application/json"},
+            )
+        self.assertEqual(st, 200)
+        self.assertEqual(res["arquivo"], "Teste Direto.wav")
+        with self.opener.open(self.base + res["url"]) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.read(), fake_wav)
 
 
 if __name__ == "__main__":

@@ -62,7 +62,14 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
   const [ragOpen, setRagOpen] = useState(false);
   const [stemsOpen, setStemsOpen] = useState(false);
   const [sessaoMixer, setSessaoMixer] = useState<Record<string, unknown> | null>(null);
+  const [dispararStems, setDispararStems] = useState(false);
   const [renameOpen, setRenameOpen] = useState(false);
+
+  useEffect(() => {
+    if (!dispararStems || !take || !analise.disponivel) return;
+    setDispararStems(false);
+    void analise.executar("stems", { model: "htdemucs_6s" });
+  }, [dispararStems, take, analise]);
   const repositorio = useRepositorio();
   const [sessao, setSessao] = useState({ nome: "take_07.wav", revisao: 0 });
   const [carregandoSessao, setCarregandoSessao] = useState(true);
@@ -121,6 +128,12 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
           dispositivo={dispositivo}
           setDispositivo={setDispositivo}
           openRag={() => setRagOpen(true)}
+          servicoMusica={servicoMusica}
+          take={take}
+          aoCapturarParaStems={() => {
+            setTab("Stems (Demucs)");
+            setDispararStems(true);
+          }}
         />
         <div className="tutor-main">
           <Abas
