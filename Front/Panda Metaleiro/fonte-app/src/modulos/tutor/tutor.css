@@ -13,6 +13,7 @@
   min-height: 700px;
   position: relative;
   z-index: 2;
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -129,6 +130,79 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+}
+.tutor-busy-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: rgba(31, 44, 22, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.tutor-busy-card {
+  width: min(460px, 100%);
+  background: #f7f5df;
+  border: 2px solid #687d4b;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #233219;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+.tutor-busy-card button {
+  align-self: flex-end;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid #687d4b;
+  background: #e5ebd0;
+  color: #233219;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tutor-skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tutor-skeleton-list i {
+  display: block;
+  height: 16px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #dde3c4 25%, #eef2dc 50%, #dde3c4 75%);
+  background-size: 200% 100%;
+  animation: tutor-skeleton-pulse 1.2s ease-in-out infinite;
+}
+@keyframes tutor-skeleton-pulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.take-wave-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.take-wave-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.take-wave-viewport {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #b8c796;
+  border-radius: 10px;
+  background: #f4f6e6;
+}
+.take-wave-canvas {
+  display: block;
+  height: 110px;
+  cursor: crosshair;
 }
 .global-block {
   padding: 11px 13px;

@@ -121,6 +121,17 @@ export function TransporteAudio({ sessao }: { sessao: SessaoAudio }) {
             aria-valuetext={`${tempo(segundos)} de ${tempo(take.duracao)}`} onChange={e => sessao.buscar(e.target.valueAsNumber)} />
         </label>
         <time className="audio-tempo">{tempo(segundos)} / {tempo(take.duracao)}</time>
+        <label className="audio-volume">Volume
+          <input
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={Math.round(estado.volume * 100)}
+            aria-valuetext={`${Math.round(estado.volume * 100)}%`}
+            onChange={(e) => sessao.definirVolume(e.target.valueAsNumber / 100)}
+          />
+        </label>
         <Button kind="ghost" icon="trash" onClick={sessao.descartar}>Descartar take</Button>
       </div>
     </> : <p>Importe ou grave áudio para ouvir o take e navegar pela forma de onda.</p>}

@@ -128,14 +128,7 @@ export default function StemsTab({
         tamanho: `${(s.bytes / (1024 * 1024)).toFixed(1)} MB`,
         real: s,
       }))
-    : [
-        { id: "vocals", nome: "Voz", arquivo: "stem_voz.wav", tamanho: "prévia", real: null },
-        { id: "drums", nome: "Bateria", arquivo: "stem_bateria.wav", tamanho: "prévia", real: null },
-        { id: "bass", nome: "Baixo", arquivo: "stem_baixo.wav", tamanho: "prévia", real: null },
-        { id: "guitar", nome: "Guitarra", arquivo: "stem_guitarra.wav", tamanho: "prévia", real: null },
-        { id: "piano", nome: "Piano", arquivo: "stem_piano.wav", tamanho: "prévia", real: null },
-        { id: "other", nome: "Outros", arquivo: "stem_outros.wav", tamanho: "prévia", real: null },
-      ];
+    : [];
 
   return (
     <div className="tab-stack">
@@ -285,7 +278,7 @@ export default function StemsTab({
           />
         </F>
         <div className="stem-list">
-          {itensExibidos.map((s) => {
+          {itensExibidos.length ? itensExibidos.map((s) => {
             const selecionado = (ativo?.id ?? "guitar") === s.id;
             return (
               <div
@@ -319,7 +312,9 @@ export default function StemsTab({
                 )}
               </div>
             );
-          })}
+          }) : (
+            <p>Nenhum stem separado ainda. Escolha uma música e clique em Separar Instrumentos.</p>
+          )}
         </div>
       </Section>
 

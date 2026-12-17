@@ -19,6 +19,7 @@ export type EstadoAudio = {
   fase: Fase;
   take: Take | null;
   tocando: boolean;
+  volume: number;
   medidor: AnalyserNode | null;
   mensagem: string;
   iniciadaEm: number | null;
@@ -55,7 +56,7 @@ const navegador: PlataformaAudio = {
   agora: () => performance.now(),
 };
 
-const inicial: EstadoAudio = { fase: "inicial", take: null, tocando: false, medidor: null, mensagem: "", iniciadaEm: null };
+const inicial: EstadoAudio = { fase: "inicial", take: null, tocando: false, volume: 1, medidor: null, mensagem: "", iniciadaEm: null };
 
 export function mensagemAudio(erro: unknown, alternativa: string) {
   switch ((erro as { name?: string } | null)?.name) {
@@ -100,6 +101,7 @@ export class SessaoAudio {
   private limparCaptura: (() => void) | null = null;
   private buffer: AudioBuffer | null = null;
   private fonte: AudioBufferSourceNode | null = null;
+  private ganhoSaida: GainNode | null = null;
   private deslocamento = 0;
   private base = 0;
   private id = 0;
@@ -395,20 +397,36 @@ export class SessaoAudio {
   private partir(contexto: AudioContext, buffer: AudioBuffer) {
     const fonte = contexto.createBufferSource();
     fonte.buffer = buffer;
-    fonte.connect(contexto.destination);
+    const ganho = typeof contexto.createGain === "function" ? contexto.createGain() : null;
+    if (ganho) {
+      ganho.gain.value = this.estado.volume;
+      fonte.connect(ganho);
+      ganho.connect(contexto.destination);
+    } else {
+      fonte.connect(contexto.destination);
+    }
+    this.ganhoSaida = ganho;
     fonte.onended = () => {
       if (this.fonte !== fonte) return;
       fonte.disconnect();
+      this.ganhoSaida?.disconnect();
+      this.ganhoSaida = null;
       this.fonte = null;
       this.deslocamento = buffer.duration;
       this.publicar({ tocando: false });
     };
     try { fonte.start(0, this.deslocamento); }
-    catch (erro) { fonte.onended = null; fonte.disconnect(); throw erro; }
+    catch (erro) { fonte.onended = null; fonte.disconnect(); this.ganhoSaida?.disconnect(); this.ganhoSaida = null; throw erro; }
     this.fonte = fonte;
     this.base = contexto.currentTime;
     this.publicar({ tocando: true });
   }
+
+  definirVolume = (valor: number) => {
+    const volume = Math.max(0, Math.min(1, Number.isFinite(valor) ? valor : 1));
+    if (this.ganhoSaida) this.ganhoSaida.gain.value = volume;
+    this.publicar({ volume });
+  };
 
   private pararFonte() {
     this.intento++;
@@ -418,6 +436,8 @@ export class SessaoAudio {
     fonte.onended = null;
     try { fonte.stop(); } catch { /* A fonte já terminou. */ }
     fonte.disconnect();
+    this.ganhoSaida?.disconnect();
+    this.ganhoSaida = null;
   }
 
   pausar = () => {

@@ -26,19 +26,9 @@ export default function HarmonyTab({
   const resultado = analise?.resultados?.chords;
   const erro = analise?.erros.chords;
 
-  const sequencia = resultado?.sequencia ?? [
-    { inicio: 0, fim: 1.8, acorde: "G", duracao: 1.8 },
-    { inicio: 1.8, fim: 3.6, acorde: "D", duracao: 1.8 },
-    { inicio: 3.6, fim: 5.7, acorde: "Em", duracao: 2.1 },
-    { inicio: 5.7, fim: 7.5, acorde: "C", duracao: 1.8 },
-  ];
+  const sequencia = resultado?.sequencia ?? [];
 
-  const comparativo = resultado?.comparativo ?? [
-    { inicio: 0, fim: 3, chordino: "G", btc: "G", acordoPct: 98 },
-    { inicio: 3, fim: 6, chordino: "D", btc: "D/F#", acordoPct: 72 },
-    { inicio: 6, fim: 9, chordino: "Em", btc: "Em7", acordoPct: 81 },
-    { inicio: 9, fim: 12, chordino: "C", btc: "C", acordoPct: 96 },
-  ];
+  const comparativo = resultado?.comparativo ?? [];
 
   return (
     <div className="tab-stack">
@@ -71,21 +61,21 @@ export default function HarmonyTab({
       <div className="summary-strip">
         <div>
           <small>TONALIDADE ESTIMADA</small>
-          <strong>{resultado ? resultado.tonalidade : "Sol maior"}</strong>
+          <strong>{resultado ? resultado.tonalidade : "—"}</strong>
           <span>
             {resultado
               ? `${resultado.acordeBase} · ${Math.round(resultado.confiancaTonalidade * 100)}% de peso`
-              : "G · 86% de confiança (prévia)"}
+              : "Aguardando análise"}
           </span>
         </div>
         <div>
           <small>ACORDES ENCONTRADOS</small>
-          <strong>{resultado ? resultado.acordesDistintos : 4}</strong>
-          <span>{resultado ? `${resultado.sequencia.length} segmentos` : "em 8 compassos"}</span>
+          <strong>{resultado ? resultado.acordesDistintos : "—"}</strong>
+          <span>{resultado ? `${resultado.sequencia.length} segmentos` : "Sem segmentos"}</span>
         </div>
         <div>
           <small>ACORDO ENTRE MOTORES</small>
-          <strong>{resultado ? `${resultado.acordoMedioPct}%` : "87%"}</strong>
+          <strong>{resultado ? `${resultado.acordoMedioPct}%` : "—"}</strong>
           <span>
             {resultado
               ? `Chordino: ${resultado.motores.chordino ? "ok" : "off"} · BTC: ${resultado.motores.btc ? "ok" : "off"}`
@@ -94,9 +84,9 @@ export default function HarmonyTab({
         </div>
       </div>
 
-      <Section title="Sequência de acordes" note={resultado ? "Clique em um acorde para ouvir o trecho" : "Prévia ilustrativa"}>
+      <Section title="Sequência de acordes" note={resultado ? "Clique em um acorde para ouvir o trecho" : "Nenhum acorde analisado ainda"}>
         <div className="chord-timeline">
-          {sequencia.slice(0, 24).map((seg, i) => (
+          {sequencia.length ? sequencia.slice(0, 24).map((seg, i) => (
             <button
               type="button"
               key={`${seg.inicio}-${i}`}
@@ -109,7 +99,7 @@ export default function HarmonyTab({
               <strong>{seg.acorde}</strong>
               <span>{seg.duracao.toFixed(1)} s</span>
             </button>
-          ))}
+          )) : <p>Importe um take e clique em Analisar harmonia.</p>}
         </div>
       </Section>
 

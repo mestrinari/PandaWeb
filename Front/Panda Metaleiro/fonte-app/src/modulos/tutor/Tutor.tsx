@@ -17,6 +17,7 @@ import { useEstadoAudio, useSessaoAudio } from "../../audio/sessao/useSessaoAudi
 import type { PresetEstudo, SugestaoEstudo } from "../../audio/estudo/preset";
 import { TransporteAudio } from "../../audio/visualizacao/Controles";
 import { criarClienteMusica } from "../../api/musica/http";
+import { jobMusicaTerminal } from "../../api/musica/contrato";
 import { useAnaliseMusical } from "./useAnaliseMusical";
 
 const PainelEstudo = lazy(() => import("../../audio/estudo/PainelEstudo"));
@@ -30,6 +31,7 @@ const LabTab = lazy(() => import("./abas/LabTab"));
 const StemsTab = lazy(() => import("./abas/StemsTab"));
 const RagModal = lazy(() => import("./RagModal"));
 const MixerModal = lazy(() => import("./MixerModal"));
+const TakeEditorModal = lazy(() => import("./TakeEditorModal"));
 const RenameModal = lazy(() => import("./RenameModal"));
 export default function MusicTutor({ onClose }: { onClose: () => void }) {
   const existente = useContext(QueryClientContext);
@@ -61,9 +63,11 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
   const [dispositivo, setDispositivo] = useState("");
   const [ragOpen, setRagOpen] = useState(false);
   const [stemsOpen, setStemsOpen] = useState(false);
+  const [editorTakeOpen, setEditorTakeOpen] = useState(false);
   const [sessaoMixer, setSessaoMixer] = useState<Record<string, unknown> | null>(null);
   const [dispararStems, setDispararStems] = useState(false);
   const [renameOpen, setRenameOpen] = useState(false);
+  const separandoStems = Boolean(analise.jobsAtivos.stems && !jobMusicaTerminal(analise.jobsAtivos.stems));
 
   useEffect(() => {
     if (!dispararStems || !take || !analise.disponivel) return;
@@ -168,7 +172,10 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
               </div>
               <div className="wood-chip">
                 <span>Modo Completo · {sessao.nome}</span>{" "}
-                <button type="button" disabled={carregandoSessao} onClick={() => setRenameOpen(true)}>Renomear sessão</button>
+                <button type="button" disabled={carregandoSessao} onClick={() => setRenameOpen(true)}>Renomear sessão</button>{" "}
+                {take && (
+                  <button type="button" onClick={() => setEditorTakeOpen(true)}>Editar take…</button>
+                )}
               </div>
             </div>
             {take && !emEstudo && <div className="tutor-audio-transporte"><TransporteAudio sessao={audio} /></div>}
@@ -214,6 +221,23 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
           </div>
 
         </BarraStatus>
+        {separandoStems && (
+          <div className="tutor-busy-overlay" role="status" aria-live="polite">
+            <div className="tutor-busy-card">
+              <strong>Separando instrumentos (Demucs)…</strong>
+              <p>Aguarde enquanto a faixa é processada em CPU. A janela permanecerá bloqueada até concluir.</p>
+              <div className="tutor-skeleton-list" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+              </div>
+              <button type="button" onClick={() => void analise.cancelar("stems")}>
+                Cancelar separação
+              </button>
+            </div>
+          </div>
+        )}
       </section>
       <Suspense fallback={<p role="status">Carregando diálogo…</p>}>
         {ragOpen && <RagModal onClose={() => setRagOpen(false)} />}
@@ -225,6 +249,14 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
             ]}
             sessaoInicial={sessaoMixer}
             onClose={() => setStemsOpen(false)}
+          />
+        )}
+        {editorTakeOpen && take && (
+          <TakeEditorModal
+            audio={audio}
+            take={take}
+            analises={analise.resultados}
+            onClose={() => setEditorTakeOpen(false)}
           />
         )}
         {renameOpen && <RenameModal titulo="Renomear sessão do Tutor" nome={sessao.nome} onClose={() => setRenameOpen(false)}

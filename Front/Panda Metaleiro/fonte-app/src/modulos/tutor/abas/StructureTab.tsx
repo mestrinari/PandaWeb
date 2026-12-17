@@ -35,13 +35,7 @@ export default function StructureTab({
   const loudness = analise?.resultados?.loudness;
   const erro = analise?.erros.structure ?? analise?.erros.loudness;
 
-  const secoes = estrutura?.secoes ?? [
-    { id: "prev-1", grupo: "A", rotulo: "Intro", inicio: 0, fim: 12, duracao: 12 },
-    { id: "prev-2", grupo: "B", rotulo: "Verso 1", inicio: 12, fim: 36, duracao: 24 },
-    { id: "prev-3", grupo: "C", rotulo: "Refrão", inicio: 36, fim: 58, duracao: 22 },
-    { id: "prev-4", grupo: "B", rotulo: "Verso 2", inicio: 58, fim: 78, duracao: 20 },
-    { id: "prev-5", grupo: "D", rotulo: "Final", inicio: 78, fim: 102, duracao: 24 },
-  ];
+  const secoes = estrutura?.secoes ?? [];
 
   const ativa = secoes[Math.min(selecionada, Math.max(0, secoes.length - 1))];
 
@@ -144,9 +138,9 @@ export default function StructureTab({
       <div className="structure-layout">
         <Section
           title="Seções estimadas do áudio"
-          note={estrutura ? "Segmentação real via MSAF Foote" : "Prévia ilustrativa até detectar seções"}
+          note={estrutura ? "Segmentação real via MSAF Foote" : "Nenhuma seção detectada ainda"}
         >
-          {secoes.map((s, i) => (
+          {secoes.length ? secoes.map((s, i) => (
             <button
               type="button"
               className={`section-row ${i === selecionada ? "active" : ""}`}
@@ -163,7 +157,7 @@ export default function StructureTab({
               </div>
               <em>{i === selecionada ? "Selecionada" : "Selecionar"}</em>
             </button>
-          ))}
+          )) : <p>Importe um take e clique em Detectar seções.</p>}
           <div className="group-nav">
             <B disabled={selecionada <= 0} onClick={() => setSelecionada((n) => Math.max(0, n - 1))}>
               ← Anterior

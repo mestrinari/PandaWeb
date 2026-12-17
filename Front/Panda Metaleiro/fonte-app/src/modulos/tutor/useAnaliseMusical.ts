@@ -77,6 +77,16 @@ export function useAnaliseMusical(servico: ServicoMusica | null, audio: SessaoAu
       const ctrl = new AbortController();
       abortadores.current[operacao] = ctrl;
       setErros((prev) => ({ ...prev, [operacao]: undefined }));
+      if (operacao === "stems" && take) {
+        setResultadosPorTake((prev) => ({
+          ...prev,
+          [take.id]: {
+            ...prev[take.id],
+            stems: undefined,
+            guitarSeparate: undefined,
+          },
+        }));
+      }
 
       try {
         const token = artefatoRef ? "" : await garantirTakeToken(take!, ctrl.signal);

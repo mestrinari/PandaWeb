@@ -347,12 +347,7 @@ export default function RhythmTab({ nomeSessao, revisaoSessao, temTake, take, an
               <span>Nenhuma batida detectada neste trecho.</span>
             )
           ) : (
-            <>
-              <span>Intro · 94 BPM</span>
-              <span>Verso · 96 BPM</span>
-              <span>Refrão · 97 BPM</span>
-              <span>Ponte · 95 BPM</span>
-            </>
+            <span>Nenhum trecho analisado ainda.</span>
           )}
         </div>
       </Section>
