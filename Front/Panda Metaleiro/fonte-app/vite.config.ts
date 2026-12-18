@@ -27,10 +27,12 @@ export default defineConfig({
             {
               name: "kubb-gerados-base",
               test: /src[\\/]api[\\/]kubb[\\/]/,
+              maxSize: 400_000,
             },
             {
               name: "kubb-gerados-extras",
               test: /src[\\/]api[\\/]kubb-(ky|mcp|validonce)[\\/]/,
+              maxSize: 400_000,
             },
           ],
         },

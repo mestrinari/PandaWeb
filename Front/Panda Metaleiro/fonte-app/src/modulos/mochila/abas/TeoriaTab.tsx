@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { QueryClient, QueryClientContext, QueryClientProvider } from "@tanstack/react-query";
 import { createFetch, type Transport } from "../../../api/kubb/.kubb/client";
-import { getApiV1NotasPorNome } from "../../../api/kubb/clients/getApiV1NotasPorNome";
+import { getApiV1NotasPorCifra } from "../../../api/kubb/clients/getApiV1NotasPorCifra";
 import type { RespostaListaNotasDto } from "../../../api/kubb/types/RespostaListaNotasDto";
+import { useMaestroConfigStore } from "../../../api/maestro/useMaestroSessao";
 import PainelMochila from "../PainelMochila";
+import PainelTecladoEscalasMaestro from "./maestro/PainelTecladoEscalasMaestro";
 import {
   ACORDES,
   ESCALAS,
@@ -20,16 +23,15 @@ import {
 } from "../dados/teoria";
 import { TEORIA_INICIAL, esquemaTeoriaMochila } from "../persistencia/esquemas";
 import { usePersistenciaMochila } from "../persistencia/usePersistenciaMochila";
-import { NOMES_NOTAS, NOMES_NOTAS_PT } from "@/componentes/afinador/afinador";
 
-function criarTransporteSimuladoNotas(notaPt: string): Transport {
+function criarTransporteSimuladoNotas(notaPt: string, referenciaHz: number): Transport {
   const semitom = notaParaSemitom(notaPt);
   const cifra = NOTAS_PARA_CIFRA[notaPt] ?? "C";
   const oitavas = [3, 4, 5];
 
   return async (request) => {
     const payload: RespostaListaNotasDto = {
-      referenciaHz: 440,
+      referenciaHz,
       itens: oitavas.map((oitava, indice) => {
         const midi = (oitava + 1) * 12 + semitom;
         return {
@@ -37,7 +39,7 @@ function criarTransporteSimuladoNotas(notaPt: string): Transport {
           nome: `${notaPt}${oitava}`,
           cifra: `${cifra}${oitava}`,
           midi,
-          hz: frequenciaPorMidi(midi, 440),
+          hz: frequenciaPorMidi(midi, referenciaHz),
           oitava,
         };
       }),
@@ -58,10 +60,15 @@ export default function TeoriaTab() {
     TEORIA_INICIAL,
   );
   const [modoKubb, setModoKubb] = useState<"simulado" | "real">("simulado");
-  const [urlApi, setUrlApi] = useState("https://localhost:7174");
+  const [urlApi, setUrlApi] = useState("http://localhost:5187");
   const [consultandoKubb, setConsultandoKubb] = useState(false);
   const [resultadoKubb, setResultadoKubb] = useState<RespostaListaNotasDto | null>(null);
   const [erroKubb, setErroKubb] = useState("");
+  const queryClientExistente = useContext(QueryClientContext);
+  const [queryClientLocal] = useState(
+    () => new QueryClient({ defaultOptions: { queries: { retry: false } } }),
+  );
+  const referenciaHzGlobal = useMaestroConfigStore((s) => s.referenciaHz);
 
   const root = (NOTAS as readonly string[]).includes(teoria.root) ? teoria.root : "DO";
   const scale = (teoria.scale in ESCALAS ? teoria.scale : "Maior") as NomeEscala;
@@ -106,14 +113,15 @@ export default function TeoriaTab() {
         modoKubb === "simulado"
           ? createFetch({
               baseURL: "https://simulado.local",
-              transport: criarTransporteSimuladoNotas(root),
+              transport: criarTransporteSimuladoNotas(root, referenciaHzGlobal),
             })
-          : createFetch({ baseURL: urlApi.trim() || "https://localhost:7174" });
+          : createFetch({ baseURL: urlApi.trim() || "http://localhost:5187" });
 
-      const resposta = await getApiV1NotasPorNome({
+      const resposta = await getApiV1NotasPorCifra({
         client,
         query: {
-          nome: root.toUpperCase() as keyof typeof NOMES_NOTAS_PT,
+          cifra: NOTAS_PARA_CIFRA[root] ?? "C",
+          referenciaHz: referenciaHzGlobal,
         },
       });
 
@@ -220,7 +228,7 @@ export default function TeoriaTab() {
             <span className="mochila-eyebrow">Integração Kubb + Zod</span>
             <p className="mochila-sub" style={{ marginTop: 4 }}>
               Consultar frequências e MIDI para <strong>{root}</strong> ({NOTAS_PARA_CIFRA[root]}) em{" "}
-              <code>GET /api/v1/notas/por-nome</code>
+              <code>GET /api/v1/notas/por-cifra</code> (A4 = {referenciaHzGlobal} Hz)
             </p>
           </div>
           <div className="mochila-modo-bar" style={{ marginBottom: 0 }}>
@@ -289,6 +297,14 @@ export default function TeoriaTab() {
           </div>
         )}
       </section>
+
+      {queryClientExistente ? (
+        <PainelTecladoEscalasMaestro />
+      ) : (
+        <QueryClientProvider client={queryClientLocal}>
+          <PainelTecladoEscalasMaestro />
+        </QueryClientProvider>
+      )}
     </PainelMochila>
   );
 }
