@@ -38,21 +38,21 @@ export interface PicoEspectral {
   classeMidi: number;
 }
 
-export const NOMES_NOTAS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] as const;
+export const NOMES_NOTAS = ["DO", "DO#", "RE", "RE#", "MI", "FA", "FA#", "SOL", "SOL#", "LA", "LA#", "SI"] as const;
 
 export const NOMES_NOTAS_PT: Record<string, string> = {
-  C: "Dó",
-  "C#": "Dó#",
-  D: "Ré",
-  "D#": "Ré#",
-  E: "Mi",
-  F: "Fá",
-  "F#": "Fá#",
-  G: "Sol",
-  "G#": "Sol#",
-  A: "Lá",
-  "A#": "Lá#",
-  B: "Si",
+  DO: "Dó",
+  "DO#": "Dó#",
+  RE: "Ré",
+  "RE#": "Ré#",
+  MI: "Mi",
+  FA: "Fá",
+  "FA#": "Fá#",
+  SOL: "Sol",
+  "SOL#": "Sol#",
+  LA: "Lá",
+  "LA#": "Lá#",
+  SI: "Si",
 };
 
 export function calcularRms(amostras: Float32Array): number {

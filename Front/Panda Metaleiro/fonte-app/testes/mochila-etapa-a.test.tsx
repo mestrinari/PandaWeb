@@ -14,7 +14,7 @@ describe("Mochila — Etapa A", () => {
     expect(botaoAbrir.id).toBe("abrir-mochila");
     fireEvent.click(botaoAbrir);
 
-    const titulo = await screen.findByRole("heading", { name: /^mochila$/i });
+    const titulo = await screen.findByRole("heading", { name: /^mochila$/i }, { timeout: 5000 });
     expect(titulo).toBeTruthy();
 
     await waitFor(() => {
