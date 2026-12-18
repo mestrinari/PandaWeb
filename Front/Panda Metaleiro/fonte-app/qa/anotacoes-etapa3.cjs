@@ -113,6 +113,8 @@ async function main() {
       headless: true,
       viewport: { width: 1280, height: 900 },
     })
+    // Configura a URL do Maestro somente no perfil descartavel de QA.
+    await context.addInitScript(() => localStorage.setItem("panda-metaleiro:maestro-base-url", "http://127.0.0.1:45999"))
     await context.route("https://**/*", async (route) => {
       const req = route.request()
       const url = req.url()

@@ -4,7 +4,7 @@ A aba Anotações da Mochila está integrada à PandaApi, com login Google, múl
 
 ## Executar
 
-Usar Node 22 e pnpm 10.34.3 conforme README. O `.env.local` ignorado contém as quatro configurações públicas Firebase (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`) e `VITE_ANOTACOES_API_URL=http://localhost:7174`. A chave privada da conta de serviço permanece somente no backend; não entra em VITE ou em arquivos públicos.
+Usar Node 22 e pnpm 10.34.3 conforme README. O `.env.local` ignorado contém as quatro configurações públicas Firebase (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`) e `VITE_ANOTACOES_API_URL=https://localhost:7174`. A chave privada da conta de serviço permanece somente no backend; não entra em VITE ou em arquivos públicos.
 
 No backend, executar `dotnet build` e `./Infraestrutura/Execucao/Iniciar-Api.ps1 -Porta 7174`. No front, `pnpm dev`. A configuração já instalada usa Google habilitado e localhost autorizado. Reiniciar Vite após mudar `.env.local`.
 
