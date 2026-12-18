@@ -1,5 +1,5 @@
 import type { ServerContext } from "@modelcontextprotocol/server";
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import * as v from "valibot";
 import { createFetch } from "../../api/kubb/.kubb/client";
 import { getApiHarmoniaV1Status } from "../../api/kubb/clients/getApiHarmoniaV1Status";
@@ -28,12 +28,14 @@ import { Abas, Icon, useFocoDoModulo, type Aba } from "../../compartilhado/ui";
 import {
   ENDPOINTS_RECONHECIDOS,
   LIBS_KUBB,
+  MAPA_DUPLICIDADE_KUBB,
   SCHEMAS_RECONHECIDOS,
   SPEC_INFO,
 } from "./catalogo-kubb";
 import { iniciarMswNavegador, pararMswNavegador } from "./msw-browser";
-import PlaygroundFinal from "./PlaygroundFinal";
 import "./kubb.css";
+
+const PlaygroundFinal = lazy(() => import("./PlaygroundFinal"));
 
 const ABAS_KUBB: readonly Aba[] = [
   { nome: "Playground Final", icon: "lab", meta: "21 rotas · 27 schemas · 12 libs" },
@@ -45,7 +47,7 @@ const ABAS_KUBB: readonly Aba[] = [
   { nome: "Plano em Etapas", icon: "list", meta: "4 etapas" },
 ];
 
-type FiltroLibs = "todas" | "ativas" | "aguardando";
+type FiltroLibs = "todas" | "ativas" | "aguardando" | "unicas" | "complementares" | "duplicadas";
 type ModeloPlayground = "StatusHarmonia" | "ResultadoAnalise";
 
 interface ResultadoValidacao {
@@ -875,6 +877,13 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
   const libsVisiveis = useMemo(() => {
     if (filtroLibs === "ativas") return LIBS_KUBB.filter((lib) => lib.status === "ativa");
     if (filtroLibs === "aguardando") return LIBS_KUBB.filter((lib) => lib.status === "aguardando");
+    if (filtroLibs === "unicas") return LIBS_KUBB.filter((lib) => lib.duplicidade === "unica");
+    if (filtroLibs === "complementares") {
+      return LIBS_KUBB.filter((lib) => lib.duplicidade === "complementar");
+    }
+    if (filtroLibs === "duplicadas") {
+      return LIBS_KUBB.filter((lib) => lib.duplicidade === "duplicada");
+    }
     return LIBS_KUBB;
   }, [filtroLibs]);
 
@@ -1052,11 +1061,55 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
       />
 
       {abaAtiva === "Playground Final" && (
-        <PlaygroundFinal baseURL={baseURL} onChangeBaseURL={setBaseURL} />
+        <Suspense fallback={<p role="status">Carregando Playground Final…</p>}>
+          <PlaygroundFinal baseURL={baseURL} onChangeBaseURL={setBaseURL} />
+        </Suspense>
       )}
 
       {abaAtiva === "Status das Libs" && (
         <div role="tabpanel" aria-label="Status das Libs">
+          <section
+            className="kubb-card kubb-mapa-duplicidade"
+            aria-label="Mapa de Duplicidade e Recomendações no Projeto"
+            style={{ marginBottom: 14 }}
+          >
+            <div className="kubb-card-topo">
+              <div>
+                <h2>Mapa de Duplicidade e Recomendações no Projeto</h2>
+                <span className="kubb-versao">
+                  5 únicas · 3 complementares · 4 duplicadas em 2 pares para comparativo
+                </span>
+              </div>
+              <span className="kubb-badge">Guia de adoção</span>
+            </div>
+
+            <div className="kubb-playground">
+              {MAPA_DUPLICIDADE_KUBB.duplicadas.map((par) => (
+                <div key={par.categoria} className="kubb-item-spec" style={{ display: "grid", gap: 4 }}>
+                  <span>
+                    <strong>Duplicada — {par.categoria}:</strong>{" "}
+                    <code>{par.libs[0]}</code> vs <code>{par.libs[1]}</code>
+                  </span>
+                  <span>{par.resumo}</span>
+                  <small style={{ color: "var(--tinta-2, #525d54)" }}>
+                    <strong>Onde comparar no app:</strong> {par.ondeComparar}
+                  </small>
+                </div>
+              ))}
+            </div>
+
+            <dl className="kubb-detalhes">
+              <div>
+                <dt>Complementares (não concorrem — trabalham em camadas diferentes)</dt>
+                <dd>{MAPA_DUPLICIDADE_KUBB.complementares.join(" · ")}</dd>
+              </div>
+              <div>
+                <dt>Únicas (papel exclusivo no pipeline Kubb)</dt>
+                <dd>{MAPA_DUPLICIDADE_KUBB.unicas.join(" · ")}</dd>
+              </div>
+            </dl>
+          </section>
+
           <div className="kubb-filtros" style={{ marginBottom: 14 }}>
             <button
               type="button"
@@ -1079,9 +1132,30 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
             >
               Aguardando validação (0)
             </button>
+            <button
+              type="button"
+              className={`kubb-btn ${filtroLibs === "unicas" ? "kubb-btn--primario" : ""}`}
+              onClick={() => setFiltroLibs("unicas")}
+            >
+              Únicas (5)
+            </button>
+            <button
+              type="button"
+              className={`kubb-btn ${filtroLibs === "complementares" ? "kubb-btn--primario" : ""}`}
+              onClick={() => setFiltroLibs("complementares")}
+            >
+              Complementares (3)
+            </button>
+            <button
+              type="button"
+              className={`kubb-btn ${filtroLibs === "duplicadas" ? "kubb-btn--primario" : ""}`}
+              onClick={() => setFiltroLibs("duplicadas")}
+            >
+              Duplicadas / Comparativo (4)
+            </button>
           </div>
 
-          <div className="kubb-grid">
+          <div className="kubb-grid kubb-grid--status">
             {libsVisiveis.map((lib) => (
               <article
                 key={lib.nome}
@@ -1094,13 +1168,34 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
                       v{lib.versao} · Etapa {lib.etapa}
                     </span>
                   </div>
-                  <span
-                    className={`kubb-badge ${
-                      lib.status === "ativa" ? "" : "kubb-badge--pendente"
-                    }`}
-                  >
-                    {lib.status === "ativa" ? "Ativa" : "Aguardando validação"}
-                  </span>
+                  <div className="kubb-acoes-linha" style={{ justifyContent: "flex-end" }}>
+                    <span
+                      className={`kubb-badge ${
+                        lib.duplicidade === "duplicada"
+                          ? "kubb-badge--pendente"
+                          : lib.duplicidade === "complementar"
+                            ? "kubb-badge--info"
+                            : ""
+                      }`}
+                    >
+                      {lib.duplicidade === "unica"
+                        ? "Única"
+                        : lib.duplicidade === "complementar"
+                          ? "Complementar"
+                          : "Duplicada"}
+                    </span>
+                    <span
+                      className={`kubb-badge ${
+                        lib.status === "ativa" ? "" : "kubb-badge--pendente"
+                      }`}
+                    >
+                      {lib.status === "ativa" ? "Ativa" : "Aguardando validação"}
+                    </span>
+                  </div>
+                </div>
+
+                <div>
+                  <span className="kubb-badge kubb-badge--info">{lib.recomendacaoNivel}</span>
                 </div>
 
                 <dl className="kubb-detalhes">
@@ -1109,11 +1204,49 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
                     <dd>{lib.papel}</dd>
                   </div>
                   <div>
+                    <dt>Recursos e funcionalidades</dt>
+                    <dd>
+                      <ul className="kubb-lista-recursos">
+                        {lib.recursos.map((rec) => (
+                          <li key={rec}>{rec}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Resultado esperado</dt>
+                    <dd>{lib.resultadoEsperado}</dd>
+                  </div>
+                  <div>
+                    <dt>Recomendação no projeto</dt>
+                    <dd>{lib.recomendacaoProjeto}</dd>
+                  </div>
+                  <div>
+                    <dt>Indicações gerais</dt>
+                    <dd>{lib.indicacoesGerais}</dd>
+                  </div>
+                  <div>
+                    <dt>Indicações pontuais</dt>
+                    <dd>{lib.indicacoesPontuais}</dd>
+                  </div>
+                  <div>
+                    <dt>Duplicidade / sobreposição</dt>
+                    <dd>{lib.concorreOuComplementa}</dd>
+                  </div>
+                  <div>
+                    <dt>Possíveis locais de uso no Panda Metaleiro</dt>
+                    <dd className="kubb-chips-locais">
+                      {lib.locaisPossiveisNoProjeto.map((local) => (
+                        <code key={local}>{local}</code>
+                      ))}
+                    </dd>
+                  </div>
+                  <div>
                     <dt>O que foi reconhecido</dt>
                     <dd>{lib.reconhecido}</dd>
                   </div>
                   <div>
-                    <dt>Uso no projeto</dt>
+                    <dt>Uso atual no projeto</dt>
                     <dd>{lib.usadoNoProjeto}</dd>
                   </div>
                   <div>

@@ -44,22 +44,38 @@ describe("Laboratório Kubb", () => {
 
     fireEvent.click(screen.getByRole("tab", { name: /status das libs/i }));
 
-    expect(screen.getByText("@kubb/plugin-ts")).toBeTruthy();
-    expect(screen.getByText("@kubb/plugin-mcp")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-ts" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-mcp" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: /ativas nas etapas 1–4 \(12\)/i }));
-    expect(screen.getByText("@kubb/plugin-zod")).toBeTruthy();
-    expect(screen.getByText("@kubb/plugin-react-query")).toBeTruthy();
-    expect(screen.getByText("@kubb/plugin-msw")).toBeTruthy();
-    expect(screen.getByText("@kubb/plugin-ky")).toBeTruthy();
-    expect(screen.getByText("@kubb/plugin-valibot")).toBeTruthy();
-    expect(screen.getByText("kubb-plugin-validonce")).toBeTruthy();
-    expect(screen.getByText("@kubb/plugin-redoc")).toBeTruthy();
-    expect(screen.getByText("@kubb/plugin-mcp")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-zod" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-react-query" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-msw" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-ky" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-valibot" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "kubb-plugin-validonce" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-redoc" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-mcp" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: /aguardando validação \(0\)/i }));
-    expect(screen.queryByText("@kubb/plugin-zod")).toBeNull();
-    expect(screen.queryByText("@kubb/plugin-mcp")).toBeNull();
+    expect(screen.queryByRole("heading", { name: "@kubb/plugin-zod" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "@kubb/plugin-mcp" })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /duplicadas \/ comparativo \(4\)/i }));
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-fetch" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-ky" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-zod" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "@kubb/plugin-valibot" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "@kubb/plugin-redoc" })).toBeNull();
+
+    expect(
+      screen.getByRole("heading", { name: /mapa de duplicidade e recomendações no projeto/i }),
+    ).toBeTruthy();
+    expect(screen.getAllByText(/recomendação no projeto/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/resultado esperado/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(/possíveis locais de uso no panda metaleiro/i).length,
+    ).toBeGreaterThan(0);
   });
 
   it("valida mock Faker com Zod v4 e simula GET /status no Playground Etapa 1", async () => {

@@ -4,7 +4,39 @@ import { fileURLToPath, URL } from "node:url";
 
 export default defineConfig({
   plugins: [react()],
-  build: { manifest: true },
+  build: {
+    manifest: true,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: "vendor-faker",
+              test: /node_modules[\\/]@faker-js[\\/]faker/,
+              maxSize: 400_000,
+            },
+            {
+              name: "vendor-msw",
+              test: /node_modules[\\/]msw/,
+              maxSize: 400_000,
+            },
+            {
+              name: "vendor-validadores",
+              test: /node_modules[\\/](zod|valibot|validonce|ky)/,
+            },
+            {
+              name: "kubb-gerados-base",
+              test: /src[\\/]api[\\/]kubb[\\/]/,
+            },
+            {
+              name: "kubb-gerados-extras",
+              test: /src[\\/]api[\\/]kubb-(ky|mcp|validonce)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
+  },
   server: {
     proxy: {
       "/api": {

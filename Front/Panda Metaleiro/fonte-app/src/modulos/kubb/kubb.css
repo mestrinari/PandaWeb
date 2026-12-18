@@ -431,3 +431,36 @@
   flex: 1;
   min-height: 80px;
 }
+
+.kubb-grid--status {
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+}
+
+.kubb-mapa-duplicidade {
+  border-color: rgba(45, 108, 138, 0.3);
+}
+
+.kubb-badge--info {
+  background: rgba(32, 108, 152, 0.13);
+  color: #165175;
+}
+
+.kubb-lista-recursos {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 2px;
+}
+
+.kubb-chips-locais {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.kubb-chips-locais code {
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: rgba(58, 125, 68, 0.1);
+  font-size: 0.73rem;
+}

@@ -51,9 +51,13 @@ describe("RedimensionamentoGlobal", () => {
       </QueryClientProvider>,
     );
 
+    await waitFor(() => {
+      const lateral = document.querySelector<HTMLElement>(".kubb-lista-lateral");
+      expect(lateral?.dataset.redimAlvo).toBe("true");
+    });
+
     const grid = document.querySelector<HTMLElement>(".kubb-split");
     const lateral = document.querySelector<HTMLElement>(".kubb-lista-lateral");
-    expect(lateral?.dataset.redimAlvo).toBe("true");
 
     const alcaX = lateral?.querySelector<HTMLElement>('[data-redim-handle="x"]');
     expect(alcaX).toBeTruthy();
