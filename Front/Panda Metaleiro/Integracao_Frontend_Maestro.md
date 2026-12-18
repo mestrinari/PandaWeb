@@ -6,7 +6,7 @@ Referências: [OpenAPI completo](Validacao/Entrega/openapi.json), [inventário d
 
 ## Configuração e convenções
 
-- Base ilustrativa local: `http://localhost:5187/api/v1`. Porta/origem são configuração do ambiente.
+- Base ilustrativa local: `http://localhost:7174/api/v1`. Porta/origem são configuração do ambiente.
 - Envie `Accept: application/json`; nos três POSTs, também `Content-Type: application/json`.
 - Queries e JSON usam camelCase; números usam ponto decimal. GET não recebe corpo.
 - IDs de nota incluem **0**. Não use testes de verdade como `if (!notaId)` para validar seleção: compare com null/undefined.
@@ -28,7 +28,7 @@ A política atual não habilita credenciais de cookies entre origens. O servidor
 ## Cliente HTTP mínimo
 
 ```js
-const API_BASE = "http://localhost:5187/api/v1"; // configuração do ambiente
+const API_BASE = "http://localhost:7174/api/v1"; // configuração do ambiente
 
 class MaestroError extends Error {
   constructor(status, erro) {

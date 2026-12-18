@@ -4,9 +4,9 @@ A aba Anotações da Mochila está integrada à PandaApi, com login Google, múl
 
 ## Executar
 
-Usar Node 22 e pnpm 10.34.3 conforme README. O `.env.local` ignorado contém as quatro configurações públicas Firebase (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`) e `VITE_ANOTACOES_API_URL=http://localhost:5187`. A chave privada da conta de serviço permanece somente no backend; não entra em VITE ou em arquivos públicos.
+Usar Node 22 e pnpm 10.34.3 conforme README. O `.env.local` ignorado contém as quatro configurações públicas Firebase (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`) e `VITE_ANOTACOES_API_URL=http://localhost:7174`. A chave privada da conta de serviço permanece somente no backend; não entra em VITE ou em arquivos públicos.
 
-No backend, executar `dotnet build` e `./Infraestrutura/Execucao/Iniciar-Api.ps1 -Porta 5187`. No front, `pnpm dev`. A configuração já instalada usa Google habilitado e localhost autorizado. Reiniciar Vite após mudar `.env.local`.
+No backend, executar `dotnet build` e `./Infraestrutura/Execucao/Iniciar-Api.ps1 -Porta 7174`. No front, `pnpm dev`. A configuração já instalada usa Google habilitado e localhost autorizado. Reiniciar Vite após mudar `.env.local`.
 
 Para testar reinício sem rede: `pnpm build`, `pnpm preview`, abrir `http://localhost:4173/anotacoes-offline/`, fazer login online e aguardar **Modo offline preparado neste navegador**. Usar sempre a mesma origem/perfil. Depois é possível fechar o navegador e reabrir essa URL sem rede. O app inteiro não é offline.
 

@@ -2,7 +2,7 @@
 
 A aba Plano de estudo usa a mesma sessão Google, configuração Firebase e URL de API das etapas anteriores. Entrega definições de planos pontuais, fixos e recorrentes, atividades livres/vinculadas e regras semanais. Este editor altera definições. O painel separado **Execuções e histórico**, entregue na [etapa 6](SESSOES.md), materializa checklists e registra a prática por ação explícita.
 
-No backend: `dotnet build PandaApi.csproj` e `./Infraestrutura/Execucao/Iniciar-Api.ps1 -Porta 5187`. No front: `pnpm dev`, ou build/preview. Google/CORS em [ANOTACOES.md](ANOTACOES.md).
+No backend: `dotnet build PandaApi.csproj` e `./Infraestrutura/Execucao/Iniciar-Api.ps1 -Porta 7174`. No front: `pnpm dev`, ou build/preview. Google/CORS em [ANOTACOES.md](ANOTACOES.md).
 
 ## Uso
 

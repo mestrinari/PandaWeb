@@ -32,7 +32,7 @@ Artefatos Kubb gerados: `src/api/kubb/` (**68 clients**, **132 schemas Zod**, **
 
 - **Arquivos:**
   - `src/api/maestro/erros.ts`: `MaestroError` (`status`, `codigo`, `detalhes`, `correlacaoId`) e diferenciação de `400`, `404`, `422`, `500`, `AbortError` e erro de rede/proxy sem JSON.
-  - `src/api/maestro/cliente.ts`: wrapper sobre `createFetch` do Kubb com `baseURL` configurável (padrão `http://localhost:5187`, persistida em `localStorage`), sanitização de query (`URLSearchParams`, preservando `0`/`false`, omitindo `null`/`undefined` e bloqueando `acidente=""`), checagem `Number.isFinite` e `AbortController` por chave.
+  - `src/api/maestro/cliente.ts`: wrapper sobre `createFetch` do Kubb com `baseURL` configurável (padrão `http://localhost:7174`, persistida em `localStorage`), sanitização de query (`URLSearchParams`, preservando `0`/`false`, omitindo `null`/`undefined` e bloqueando `acidente=""`), checagem `Number.isFinite` e `AbortController` por chave.
   - `src/api/maestro/audio.ts`: reprodutor WebAudio usando exclusivamente `nota.hz` do servidor, fechando o `AudioContext` anterior e com controles de iniciar/parar/duração/volume.
   - `src/api/maestro/useMaestroSessao.ts`: carrega `T03 /api/v1/teoria-musical/inicializacao` uma vez por sessão via React Query, gerencia `referenciaHz` global (`420–460`) na `queryKey` e oferece teste de conexão via `T01 /api/v1/teoria-musical/resumo`.
   - `vite.config.ts`: ajustar `maxSize: 400_000` em `kubb-gerados-base` / `kubb-gerados-extras` e isolar o motor OSMD para manter o build sem avisos `> 500 kB`.

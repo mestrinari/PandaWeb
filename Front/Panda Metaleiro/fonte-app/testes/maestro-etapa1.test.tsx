@@ -38,7 +38,7 @@ describe("Maestro — Etapa 1 (Cliente, Erros, QueryKeys e Sessão T03/T01)", ()
   })
 
   it("sanitiza queries e constrói URL preservando 0, false e # como %23", () => {
-    expect(normalizarBaseUrlMaestro("http://localhost:5187/api/v1/")).toBe("http://localhost:5187")
+    expect(normalizarBaseUrlMaestro("http://localhost:7174/api/v1/")).toBe("http://localhost:7174")
 
     const limpa = sanitizarQueryMaestro({
       id: 0,
@@ -49,12 +49,12 @@ describe("Maestro — Etapa 1 (Cliente, Erros, QueryKeys e Sessão T03/T01)", ()
     })
     expect(limpa).toEqual({ id: 0, somentePrincipais: false })
 
-    const url = construirUrlMaestro("http://localhost:5187", "/api/v1/notas/por-cifra", {
+    const url = construirUrlMaestro("http://localhost:7174", "/api/v1/notas/por-cifra", {
       cifra: "C#",
       oitava: 0,
       acidente: "   ",
     })
-    expect(url).toBe("http://localhost:5187/api/v1/notas/por-cifra?cifra=C%23&oitava=0")
+    expect(url).toBe("http://localhost:7174/api/v1/notas/por-cifra?cifra=C%23&oitava=0")
 
     expect(() => sanitizarQueryMaestro({ acidente: "dobrado" })).toThrow(MaestroError)
     expect(() => sanitizarQueryMaestro({ referenciaHz: Number.NaN })).toThrow(MaestroError)
@@ -85,7 +85,7 @@ describe("Maestro — Etapa 1 (Cliente, Erros, QueryKeys e Sessão T03/T01)", ()
       },
       status: 422,
       statusText: "Unprocessable Entity",
-      request: new Request("http://localhost:5187/api/v1/escalas/1/gerar"),
+      request: new Request("http://localhost:7174/api/v1/escalas/1/gerar"),
       response: resp422,
     })
 
@@ -98,7 +98,7 @@ describe("Maestro — Etapa 1 (Cliente, Erros, QueryKeys e Sessão T03/T01)", ()
       data: undefined,
       status: 502,
       statusText: "Bad Gateway",
-      request: new Request("http://localhost:5187/api/v1/inexistente"),
+      request: new Request("http://localhost:7174/api/v1/inexistente"),
       response: new Response("Bad Gateway", { status: 502 }),
     })
     const normProxy = normalizarErroMaestro(erroProxy)

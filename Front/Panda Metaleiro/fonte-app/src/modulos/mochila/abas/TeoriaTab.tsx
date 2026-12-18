@@ -1,3 +1,4 @@
+import { criarClienteMaestro } from "../../../api/maestro/cliente"
 import { useContext, useState } from "react"
 
 import { QueryClient, QueryClientContext, QueryClientProvider } from "@tanstack/react-query"
@@ -62,7 +63,8 @@ export default function TeoriaTab() {
     TEORIA_INICIAL,
   )
   const [modoKubb, setModoKubb] = useState<"simulado" | "real">("simulado")
-  const [urlApi, setUrlApi] = useState("http://localhost:5187")
+  const urlApi = useMaestroConfigStore((s) => s.baseURL)
+  const setUrlApi = useMaestroConfigStore((s) => s.setBaseURL)
   const [consultandoKubb, setConsultandoKubb] = useState(false)
   const [resultadoKubb, setResultadoKubb] = useState<RespostaListaNotasDto | null>(null)
   const [erroKubb, setErroKubb] = useState("")
@@ -117,7 +119,7 @@ export default function TeoriaTab() {
               baseURL: "https://simulado.local",
               transport: criarTransporteSimuladoNotas(root, referenciaHzGlobal),
             })
-          : createFetch({ baseURL: urlApi.trim() || "http://localhost:5187" })
+          : criarClienteMaestro({ baseURL: urlApi })
 
       const resposta = await getApiV1NotasPorCifra({
         client,

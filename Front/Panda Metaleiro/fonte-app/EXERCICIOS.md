@@ -2,7 +2,7 @@
 
 A aba Exercícios da Mochila usa a PandaApi quando a configuração Firebase da etapa de anotações está presente. Usa a mesma sessão Google, Project ID e URL da API no `.env.local` ignorado pelo Git. Sem configuração Firebase, conserva o catálogo local legado. Nenhum exemplo estático foi cadastrado no banco real.
 
-No backend: `dotnet build PandaApi.csproj` e `./Infraestrutura/Execucao/Iniciar-Api.ps1 -Porta 5187`. No front: `pnpm dev`, ou `pnpm build`/`pnpm preview`. Configuração detalhada de Google/CORS em [ANOTACOES.md](ANOTACOES.md).
+No backend: `dotnet build PandaApi.csproj` e `./Infraestrutura/Execucao/Iniciar-Api.ps1 -Porta 7174`. No front: `pnpm dev`, ou `pnpm build`/`pnpm preview`. Configuração detalhada de Google/CORS em [ANOTACOES.md](ANOTACOES.md).
 
 ## Fluxo entregue
 

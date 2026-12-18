@@ -11,6 +11,7 @@ import {
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 
+import ConfiguracaoApi from "./compartilhado/ConfiguracaoApi"
 import RedimensionamentoGlobal from "./compartilhado/RedimensionamentoGlobal"
 import { Tema } from "./compartilhado/tema"
 import Home from "./paginas/inicio/Home"
@@ -62,6 +63,7 @@ export default function App() {
     <QueryClientProvider client={cliente}>
       <Tema nome={modulo === "pet" ? "urbano" : "bambu"}>
         <RedimensionamentoGlobal />
+        <ConfiguracaoApi />
         {modulo === "home" ? (
           <Home openModule={setModulo} />
         ) : (

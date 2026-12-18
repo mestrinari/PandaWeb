@@ -210,7 +210,7 @@ export default function PainelTecladoEscalasMaestro() {
               aria-label="URL do servidor Maestro"
               value={sessao.baseURL}
               onChange={(e) => sessao.setBaseURL(e.target.value)}
-              placeholder="http://localhost:5187"
+              placeholder="http://localhost:7174"
             />
           </label>
         )}

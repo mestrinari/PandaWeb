@@ -1,7 +1,8 @@
-import { type ClientInstance, type Transport, createFetch } from "../kubb/.kubb/client"
+import { obterTokenApi } from "../autenticacao"
+import { type ClientInstance, type Transport, createFetch, defaultTransport } from "../kubb/.kubb/client"
 import { MaestroError } from "./erros"
 
-export const MAESTRO_URL_PADRAO = "http://localhost:5187"
+export const MAESTRO_URL_PADRAO = "http://localhost:7174"
 export const MAESTRO_REFERENCIA_PADRAO = 440
 export const MAESTRO_REFERENCIA_MIN = 420
 export const MAESTRO_REFERENCIA_MAX = 460
@@ -153,7 +154,13 @@ export function criarClienteMaestro(
     headers: {
       Accept: "application/json",
     },
-    ...(opcoes.transport ? { transport: opcoes.transport } : {}),
+    transport: async (request) => {
+      const token = await obterTokenApi()
+      const headers = new Headers(request.headers)
+      if (token) headers.set("Authorization", `Bearer ${token}`)
+      const autenticada = { ...request, headers: Object.fromEntries(headers.entries()) }
+      return opcoes.transport ? opcoes.transport(autenticada) : defaultTransport(autenticada)
+    },
   })
 }
 

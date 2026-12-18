@@ -1,3 +1,5 @@
+import { definirProvedorTokenApi, obterTokenApi } from "../../../api/autenticacao"
+import { obterUrlMaestroSalva } from "../../../api/maestro/cliente"
 import { getApp, getApps, initializeApp } from "firebase/app"
 import {
   GoogleAuthProvider,
@@ -31,10 +33,7 @@ export function obterAuthAnotacoes() {
   )
 }
 export function sessaoDoUsuario(user: User): SessaoAnotacoes {
-  const ambiente = (import.meta.env.VITE_ANOTACOES_API_URL || "http://localhost:5187").replace(
-    /\/+$/,
-    "",
-  )
+  const ambiente = obterUrlMaestroSalva()
   const url = new URL(ambiente)
   if (
     url.protocol !== "https:" &&
@@ -45,15 +44,24 @@ export function sessaoDoUsuario(user: User): SessaoAnotacoes {
     uid: user.uid,
     projeto: config.projectId!,
     ambiente,
-    obterToken: (renovar) => user.getIdToken(renovar),
+    obterToken: async (renovar) => await obterTokenApi(renovar) || await user.getIdToken(renovar),
   }
 }
-export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null) => void) =>
-  onAuthStateChanged(obterAuthAnotacoes(), (user) => {
+definirProvedorTokenApi(async (renovar) => firebaseConfigurado ? obterAuthAnotacoes().currentUser?.getIdToken(renovar) : undefined)
+export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null) => void) => {
+  const atualizar = (user: User | null) => {
     const s = user ? sessaoDoUsuario(user) : null
     definirContaSincronizacao(s)
     callback(s)
-  })
+  }
+  const cancelar = onAuthStateChanged(obterAuthAnotacoes(), atualizar)
+  const configurar = () => atualizar(obterAuthAnotacoes().currentUser)
+  window.addEventListener("maestro-api-config", configurar)
+  return () => {
+    cancelar()
+    window.removeEventListener("maestro-api-config", configurar)
+  }
+}
 export async function entrarAnotacoes() {
   const auth = obterAuthAnotacoes()
   await setPersistence(auth, browserLocalPersistence)
