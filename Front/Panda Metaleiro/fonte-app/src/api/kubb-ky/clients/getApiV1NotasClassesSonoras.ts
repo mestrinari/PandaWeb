@@ -4,9 +4,10 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
+import type { ApiErroDto } from '../types/ApiErroDto'
 import type { ClasseSonoraDto } from '../types/ClasseSonoraDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasClassesSonorasResponseSchema } from '../valibot/getApiV1NotasClassesSonorasSchema'
+import { getApiV1NotasClassesSonorasResponseSchema, getApiV1NotasClassesSonorasStatus500Schema } from '../valibot/getApiV1NotasClassesSonorasSchema'
 
 type GetApiV1NotasClassesSonorasResponses = {
   '200': {
@@ -18,6 +19,16 @@ type GetApiV1NotasClassesSonorasResponses = {
   } | {
     contentType: 'text/json';
     data: (ClasseSonoraDto[]);
+  };
+  '500': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
   };
 }
 
@@ -33,5 +44,5 @@ export function getApiV1NotasClassesSonoras<ThrowOnError extends boolean = true>
 }), ThrowOnError> = {}): Unwrappable<RequestResult<GetApiV1NotasClassesSonorasResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasClassesSonorasResponses, ThrowOnError>>(apiClient<GetApiV1NotasClassesSonorasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/classes-sonoras', ...config, validator: { response: getApiV1NotasClassesSonorasResponseSchema, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasClassesSonorasResponses, ThrowOnError>>(apiClient<GetApiV1NotasClassesSonorasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/classes-sonoras', ...config, validator: { response: getApiV1NotasClassesSonorasResponseSchema, error: { 500: getApiV1NotasClassesSonorasStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

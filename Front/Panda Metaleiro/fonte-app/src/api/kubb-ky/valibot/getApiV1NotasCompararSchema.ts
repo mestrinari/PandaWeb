@@ -67,11 +67,27 @@ export const getApiV1NotasCompararStatus404Schema = v.union([getApiV1NotasCompar
 
 export type GetApiV1NotasCompararStatus404SchemaType = v.InferOutput<typeof getApiV1NotasCompararStatus404Schema>
 
+export const getApiV1NotasCompararStatus500SchemaPlain = v.string()
+
+export type GetApiV1NotasCompararStatus500SchemaPlainType = v.InferOutput<typeof getApiV1NotasCompararStatus500SchemaPlain>
+
+export const getApiV1NotasCompararStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasCompararStatus500SchemaJsonType = v.InferOutput<typeof getApiV1NotasCompararStatus500SchemaJson>
+
+export const getApiV1NotasCompararStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasCompararStatus500SchemaJson2Type = v.InferOutput<typeof getApiV1NotasCompararStatus500SchemaJson2>
+
+export const getApiV1NotasCompararStatus500Schema = v.union([getApiV1NotasCompararStatus500SchemaPlain, getApiV1NotasCompararStatus500SchemaJson, getApiV1NotasCompararStatus500SchemaJson2])
+
+export type GetApiV1NotasCompararStatus500SchemaType = v.InferOutput<typeof getApiV1NotasCompararStatus500Schema>
+
 export const getApiV1NotasCompararResponseSchema = getApiV1NotasCompararStatus200Schema
 
 export type GetApiV1NotasCompararResponseSchemaType = v.InferOutput<typeof getApiV1NotasCompararResponseSchema>
 
-export const getApiV1NotasCompararErrorSchema = v.union([getApiV1NotasCompararStatus400Schema, getApiV1NotasCompararStatus404Schema])
+export const getApiV1NotasCompararErrorSchema = v.union([getApiV1NotasCompararStatus400Schema, getApiV1NotasCompararStatus404Schema, getApiV1NotasCompararStatus500Schema])
 
 export type GetApiV1NotasCompararErrorSchemaType = v.InferOutput<typeof getApiV1NotasCompararErrorSchema>
 
@@ -133,6 +149,20 @@ export const getApiV1NotasCompararResponsesSchema = v.object({
     v.object({
       contentType: v.literal('text/json'),
       data: getApiV1NotasCompararStatus404SchemaJson2,
+    }),
+  ]),
+  '500': v.union([
+    v.object({
+      contentType: v.literal('text/plain'),
+      data: getApiV1NotasCompararStatus500SchemaPlain,
+    }),
+    v.object({
+      contentType: v.literal('application/json'),
+      data: getApiV1NotasCompararStatus500SchemaJson,
+    }),
+    v.object({
+      contentType: v.literal('text/json'),
+      data: getApiV1NotasCompararStatus500SchemaJson2,
     }),
   ]),
 })

@@ -51,11 +51,27 @@ export const getApiV1NotasPrincipaisStatus400Schema = v.union([getApiV1NotasPrin
 
 export type GetApiV1NotasPrincipaisStatus400SchemaType = v.InferOutput<typeof getApiV1NotasPrincipaisStatus400Schema>
 
+export const getApiV1NotasPrincipaisStatus500SchemaPlain = v.string()
+
+export type GetApiV1NotasPrincipaisStatus500SchemaPlainType = v.InferOutput<typeof getApiV1NotasPrincipaisStatus500SchemaPlain>
+
+export const getApiV1NotasPrincipaisStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasPrincipaisStatus500SchemaJsonType = v.InferOutput<typeof getApiV1NotasPrincipaisStatus500SchemaJson>
+
+export const getApiV1NotasPrincipaisStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasPrincipaisStatus500SchemaJson2Type = v.InferOutput<typeof getApiV1NotasPrincipaisStatus500SchemaJson2>
+
+export const getApiV1NotasPrincipaisStatus500Schema = v.union([getApiV1NotasPrincipaisStatus500SchemaPlain, getApiV1NotasPrincipaisStatus500SchemaJson, getApiV1NotasPrincipaisStatus500SchemaJson2])
+
+export type GetApiV1NotasPrincipaisStatus500SchemaType = v.InferOutput<typeof getApiV1NotasPrincipaisStatus500Schema>
+
 export const getApiV1NotasPrincipaisResponseSchema = getApiV1NotasPrincipaisStatus200Schema
 
 export type GetApiV1NotasPrincipaisResponseSchemaType = v.InferOutput<typeof getApiV1NotasPrincipaisResponseSchema>
 
-export const getApiV1NotasPrincipaisErrorSchema = getApiV1NotasPrincipaisStatus400Schema
+export const getApiV1NotasPrincipaisErrorSchema = v.union([getApiV1NotasPrincipaisStatus400Schema, getApiV1NotasPrincipaisStatus500Schema])
 
 export type GetApiV1NotasPrincipaisErrorSchemaType = v.InferOutput<typeof getApiV1NotasPrincipaisErrorSchema>
 
@@ -103,6 +119,20 @@ export const getApiV1NotasPrincipaisResponsesSchema = v.object({
     v.object({
       contentType: v.literal('text/json'),
       data: getApiV1NotasPrincipaisStatus400SchemaJson2,
+    }),
+  ]),
+  '500': v.union([
+    v.object({
+      contentType: v.literal('text/plain'),
+      data: getApiV1NotasPrincipaisStatus500SchemaPlain,
+    }),
+    v.object({
+      contentType: v.literal('application/json'),
+      data: getApiV1NotasPrincipaisStatus500SchemaJson,
+    }),
+    v.object({
+      contentType: v.literal('text/json'),
+      data: getApiV1NotasPrincipaisStatus500SchemaJson2,
     }),
   ]),
 })

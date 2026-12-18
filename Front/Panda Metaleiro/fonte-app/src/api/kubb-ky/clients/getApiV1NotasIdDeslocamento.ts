@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { DeslocamentoCromaticoDto } from '../types/DeslocamentoCromaticoDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasIdDeslocamentoResponseSchema, getApiV1NotasIdDeslocamentoStatus400Schema, getApiV1NotasIdDeslocamentoStatus404Schema, getApiV1NotasIdDeslocamentoStatus422Schema } from '../valibot/getApiV1NotasIdDeslocamentoSchema'
+import { getApiV1NotasIdDeslocamentoResponseSchema, getApiV1NotasIdDeslocamentoStatus400Schema, getApiV1NotasIdDeslocamentoStatus404Schema, getApiV1NotasIdDeslocamentoStatus422Schema, getApiV1NotasIdDeslocamentoStatus500Schema } from '../valibot/getApiV1NotasIdDeslocamentoSchema'
 
 type GetApiV1NotasIdDeslocamentoResponses = {
   '200': {
@@ -50,6 +50,16 @@ type GetApiV1NotasIdDeslocamentoResponses = {
     contentType: 'text/json';
     data: ApiErroDto;
   };
+  '500': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
 }
 
 /**
@@ -69,5 +79,5 @@ export function getApiV1NotasIdDeslocamento<ThrowOnError extends boolean = true>
 }), ThrowOnError>): Unwrappable<RequestResult<GetApiV1NotasIdDeslocamentoResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasIdDeslocamentoResponses, ThrowOnError>>(apiClient<GetApiV1NotasIdDeslocamentoResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/{id}/deslocamento', ...config, validator: { response: getApiV1NotasIdDeslocamentoResponseSchema, error: { 400: getApiV1NotasIdDeslocamentoStatus400Schema, 404: getApiV1NotasIdDeslocamentoStatus404Schema, 422: getApiV1NotasIdDeslocamentoStatus422Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasIdDeslocamentoResponses, ThrowOnError>>(apiClient<GetApiV1NotasIdDeslocamentoResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/{id}/deslocamento', ...config, validator: { response: getApiV1NotasIdDeslocamentoResponseSchema, error: { 400: getApiV1NotasIdDeslocamentoStatus400Schema, 404: getApiV1NotasIdDeslocamentoStatus404Schema, 422: getApiV1NotasIdDeslocamentoStatus422Schema, 500: getApiV1NotasIdDeslocamentoStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

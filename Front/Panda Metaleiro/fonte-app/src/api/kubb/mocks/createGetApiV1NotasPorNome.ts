@@ -13,6 +13,8 @@ type GetApiV1NotasPorNomeStatus200 = string | RespostaListaNotasDto
 
 type GetApiV1NotasPorNomeStatus400 = string | ApiErroDto
 
+type GetApiV1NotasPorNomeStatus500 = string | ApiErroDto
+
 faker.seed([42])
 
 export function createGetApiV1NotasPorNomeQuery<TData extends Partial<({
@@ -85,6 +87,34 @@ export function createGetApiV1NotasPorNomeStatus400Json2(data?: Partial<ApiErroD
  */
 export function createGetApiV1NotasPorNomeStatus400(data?: Partial<GetApiV1NotasPorNomeStatus400>): GetApiV1NotasPorNomeStatus400 {
   return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasPorNomeStatus400Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasPorNomeStatus400Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasPorNomeStatus400Plain(), createGetApiV1NotasPorNomeStatus400Json(), createGetApiV1NotasPorNomeStatus400Json2()])) as GetApiV1NotasPorNomeStatus400
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasPorNomeStatus500Plain(data?: string): string {
+  return data ?? faker.string.alpha()
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasPorNomeStatus500Json(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasPorNomeStatus500Json2(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasPorNomeStatus500(data?: Partial<GetApiV1NotasPorNomeStatus500>): GetApiV1NotasPorNomeStatus500 {
+  return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasPorNomeStatus500Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasPorNomeStatus500Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasPorNomeStatus500Plain(), createGetApiV1NotasPorNomeStatus500Json(), createGetApiV1NotasPorNomeStatus500Json2()])) as GetApiV1NotasPorNomeStatus500
 }
 
 export function createGetApiV1NotasPorNomeResponse(data?: Partial<GetApiV1NotasPorNomeStatus200>): GetApiV1NotasPorNomeStatus200 {

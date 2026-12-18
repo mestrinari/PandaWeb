@@ -3,7 +3,9 @@
 * Do not edit manually.
 */
 
+import type { ApiErroDto } from '../types/ApiErroDto'
 import type { ClasseSonoraDto } from '../types/ClasseSonoraDto'
+import { createApiErroDto } from './createApiErroDto'
 import { createClasseSonoraDto } from './createClasseSonoraDto'
 import { fakerEN as faker } from '@faker-js/faker'
 
@@ -12,6 +14,8 @@ type GetApiV1NotasClassesSonorasStatus200Json = ClasseSonoraDto[]
 type GetApiV1NotasClassesSonorasStatus200Json2 = ClasseSonoraDto[]
 
 type GetApiV1NotasClassesSonorasStatus200 = string | GetApiV1NotasClassesSonorasStatus200Json
+
+type GetApiV1NotasClassesSonorasStatus500 = string | ApiErroDto
 
 faker.seed([42])
 
@@ -47,6 +51,34 @@ export function createGetApiV1NotasClassesSonorasStatus200Json2(data?: Partial<G
  */
 export function createGetApiV1NotasClassesSonorasStatus200(data?: Partial<GetApiV1NotasClassesSonorasStatus200>): GetApiV1NotasClassesSonorasStatus200 {
   return (data ?? faker.helpers.arrayElement([createGetApiV1NotasClassesSonorasStatus200Plain(), createGetApiV1NotasClassesSonorasStatus200Json(), createGetApiV1NotasClassesSonorasStatus200Json2()])) as GetApiV1NotasClassesSonorasStatus200
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasClassesSonorasStatus500Plain(data?: string): string {
+  return data ?? faker.string.alpha()
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasClassesSonorasStatus500Json(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasClassesSonorasStatus500Json2(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasClassesSonorasStatus500(data?: Partial<GetApiV1NotasClassesSonorasStatus500>): GetApiV1NotasClassesSonorasStatus500 {
+  return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasClassesSonorasStatus500Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasClassesSonorasStatus500Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasClassesSonorasStatus500Plain(), createGetApiV1NotasClassesSonorasStatus500Json(), createGetApiV1NotasClassesSonorasStatus500Json2()])) as GetApiV1NotasClassesSonorasStatus500
 }
 
 export function createGetApiV1NotasClassesSonorasResponse(data?: Partial<GetApiV1NotasClassesSonorasStatus200>): GetApiV1NotasClassesSonorasStatus200 {

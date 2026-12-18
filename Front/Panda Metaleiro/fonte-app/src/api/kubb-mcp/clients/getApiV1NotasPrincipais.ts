@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { RespostaListaNotasDto } from '../types/RespostaListaNotasDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasPrincipaisResponseSchema, getApiV1NotasPrincipaisStatus400Schema } from '../zod/getApiV1NotasPrincipaisSchema'
+import { getApiV1NotasPrincipaisResponseSchema, getApiV1NotasPrincipaisStatus400Schema, getApiV1NotasPrincipaisStatus500Schema } from '../zod/getApiV1NotasPrincipaisSchema'
 
 type GetApiV1NotasPrincipaisResponses = {
   '200': {
@@ -21,6 +21,16 @@ type GetApiV1NotasPrincipaisResponses = {
     data: RespostaListaNotasDto;
   };
   '400': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
+  '500': {
     contentType: 'text/plain';
     data: string;
   } | {
@@ -48,5 +58,5 @@ export function getApiV1NotasPrincipais<ThrowOnError extends boolean = true>(opt
 }), ThrowOnError> = {}): Unwrappable<RequestResult<GetApiV1NotasPrincipaisResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasPrincipaisResponses, ThrowOnError>>(apiClient<GetApiV1NotasPrincipaisResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/principais', ...config, validator: { response: getApiV1NotasPrincipaisResponseSchema, error: { 400: getApiV1NotasPrincipaisStatus400Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasPrincipaisResponses, ThrowOnError>>(apiClient<GetApiV1NotasPrincipaisResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/principais', ...config, validator: { response: getApiV1NotasPrincipaisResponseSchema, error: { 400: getApiV1NotasPrincipaisStatus400Schema, 500: getApiV1NotasPrincipaisStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

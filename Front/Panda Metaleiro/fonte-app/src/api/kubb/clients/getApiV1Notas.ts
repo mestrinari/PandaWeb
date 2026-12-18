@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { RespostaListaNotasDto } from '../types/RespostaListaNotasDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasResponseSchema, getApiV1NotasStatus400Schema } from '../zod/getApiV1NotasSchema'
+import { getApiV1NotasResponseSchema, getApiV1NotasStatus400Schema, getApiV1NotasStatus500Schema } from '../zod/getApiV1NotasSchema'
 
 type GetApiV1NotasResponses = {
   '200': {
@@ -30,6 +30,16 @@ type GetApiV1NotasResponses = {
     contentType: 'text/json';
     data: ApiErroDto;
   };
+  '500': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
 }
 
 /**
@@ -40,20 +50,20 @@ export function getApiV1Notas<ThrowOnError extends boolean = true>(options: Opti
   body?: never;
   path?: never;
   query?: ({
-  Nome?: string;
-  Cifra?: string;
-  Midi?: number | string;
-  MidiInicial?: number | string;
-  MidiFinal?: number | string;
-  Oitava?: number | string;
-  SomentePrincipais?: boolean;
-  SomenteNaturais?: boolean;
-  Acidente?: string;
-  ReferenciaHz?: number | string;
+  nome?: string;
+  cifra?: string;
+  midi?: number | string;
+  midiInicial?: number | string;
+  midiFinal?: number | string;
+  oitava?: number | string;
+  somentePrincipais?: boolean;
+  somenteNaturais?: boolean;
+  acidente?: string;
+  referenciaHz?: number | string;
 });
   headers?: never;
 }), ThrowOnError> = {}): Unwrappable<RequestResult<GetApiV1NotasResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasResponses, ThrowOnError>>(apiClient<GetApiV1NotasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas', ...config, validator: { response: getApiV1NotasResponseSchema, error: { 400: getApiV1NotasStatus400Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasResponses, ThrowOnError>>(apiClient<GetApiV1NotasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas', ...config, validator: { response: getApiV1NotasResponseSchema, error: { 400: getApiV1NotasStatus400Schema, 500: getApiV1NotasStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

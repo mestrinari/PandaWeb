@@ -17,6 +17,8 @@ type GetApiV1NotasIdDeslocamentoStatus404 = string | ApiErroDto
 
 type GetApiV1NotasIdDeslocamentoStatus422 = string | ApiErroDto
 
+type GetApiV1NotasIdDeslocamentoStatus500 = string | ApiErroDto
+
 faker.seed([42])
 
 export function createGetApiV1NotasIdDeslocamentoPath<TData extends Partial<({
@@ -155,6 +157,34 @@ export function createGetApiV1NotasIdDeslocamentoStatus422Json2(data?: Partial<A
  */
 export function createGetApiV1NotasIdDeslocamentoStatus422(data?: Partial<GetApiV1NotasIdDeslocamentoStatus422>): GetApiV1NotasIdDeslocamentoStatus422 {
   return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasIdDeslocamentoStatus422Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasIdDeslocamentoStatus422Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasIdDeslocamentoStatus422Plain(), createGetApiV1NotasIdDeslocamentoStatus422Json(), createGetApiV1NotasIdDeslocamentoStatus422Json2()])) as GetApiV1NotasIdDeslocamentoStatus422
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasIdDeslocamentoStatus500Plain(data?: string): string {
+  return data ?? faker.string.alpha()
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasIdDeslocamentoStatus500Json(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasIdDeslocamentoStatus500Json2(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasIdDeslocamentoStatus500(data?: Partial<GetApiV1NotasIdDeslocamentoStatus500>): GetApiV1NotasIdDeslocamentoStatus500 {
+  return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasIdDeslocamentoStatus500Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasIdDeslocamentoStatus500Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasIdDeslocamentoStatus500Plain(), createGetApiV1NotasIdDeslocamentoStatus500Json(), createGetApiV1NotasIdDeslocamentoStatus500Json2()])) as GetApiV1NotasIdDeslocamentoStatus500
 }
 
 export function createGetApiV1NotasIdDeslocamentoResponse(data?: Partial<GetApiV1NotasIdDeslocamentoStatus200>): GetApiV1NotasIdDeslocamentoStatus200 {

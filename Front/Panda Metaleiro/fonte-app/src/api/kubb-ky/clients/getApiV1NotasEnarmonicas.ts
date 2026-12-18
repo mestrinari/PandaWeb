@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { RespostaListaNotasDto } from '../types/RespostaListaNotasDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasEnarmonicasResponseSchema, getApiV1NotasEnarmonicasStatus400Schema } from '../valibot/getApiV1NotasEnarmonicasSchema'
+import { getApiV1NotasEnarmonicasResponseSchema, getApiV1NotasEnarmonicasStatus400Schema, getApiV1NotasEnarmonicasStatus500Schema } from '../valibot/getApiV1NotasEnarmonicasSchema'
 
 type GetApiV1NotasEnarmonicasResponses = {
   '200': {
@@ -21,6 +21,16 @@ type GetApiV1NotasEnarmonicasResponses = {
     data: RespostaListaNotasDto;
   };
   '400': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
+  '500': {
     contentType: 'text/plain';
     data: string;
   } | {
@@ -48,5 +58,5 @@ export function getApiV1NotasEnarmonicas<ThrowOnError extends boolean = true>(op
 }), ThrowOnError> = {}): Unwrappable<RequestResult<GetApiV1NotasEnarmonicasResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasEnarmonicasResponses, ThrowOnError>>(apiClient<GetApiV1NotasEnarmonicasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/enarmonicas', ...config, validator: { response: getApiV1NotasEnarmonicasResponseSchema, error: { 400: getApiV1NotasEnarmonicasStatus400Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasEnarmonicasResponses, ThrowOnError>>(apiClient<GetApiV1NotasEnarmonicasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/enarmonicas', ...config, validator: { response: getApiV1NotasEnarmonicasResponseSchema, error: { 400: getApiV1NotasEnarmonicasStatus400Schema, 500: getApiV1NotasEnarmonicasStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

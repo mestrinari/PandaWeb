@@ -51,11 +51,27 @@ export const getApiV1NotasEnarmonicasStatus400Schema = v.union([getApiV1NotasEna
 
 export type GetApiV1NotasEnarmonicasStatus400SchemaType = v.InferOutput<typeof getApiV1NotasEnarmonicasStatus400Schema>
 
+export const getApiV1NotasEnarmonicasStatus500SchemaPlain = v.string()
+
+export type GetApiV1NotasEnarmonicasStatus500SchemaPlainType = v.InferOutput<typeof getApiV1NotasEnarmonicasStatus500SchemaPlain>
+
+export const getApiV1NotasEnarmonicasStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasEnarmonicasStatus500SchemaJsonType = v.InferOutput<typeof getApiV1NotasEnarmonicasStatus500SchemaJson>
+
+export const getApiV1NotasEnarmonicasStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasEnarmonicasStatus500SchemaJson2Type = v.InferOutput<typeof getApiV1NotasEnarmonicasStatus500SchemaJson2>
+
+export const getApiV1NotasEnarmonicasStatus500Schema = v.union([getApiV1NotasEnarmonicasStatus500SchemaPlain, getApiV1NotasEnarmonicasStatus500SchemaJson, getApiV1NotasEnarmonicasStatus500SchemaJson2])
+
+export type GetApiV1NotasEnarmonicasStatus500SchemaType = v.InferOutput<typeof getApiV1NotasEnarmonicasStatus500Schema>
+
 export const getApiV1NotasEnarmonicasResponseSchema = getApiV1NotasEnarmonicasStatus200Schema
 
 export type GetApiV1NotasEnarmonicasResponseSchemaType = v.InferOutput<typeof getApiV1NotasEnarmonicasResponseSchema>
 
-export const getApiV1NotasEnarmonicasErrorSchema = getApiV1NotasEnarmonicasStatus400Schema
+export const getApiV1NotasEnarmonicasErrorSchema = v.union([getApiV1NotasEnarmonicasStatus400Schema, getApiV1NotasEnarmonicasStatus500Schema])
 
 export type GetApiV1NotasEnarmonicasErrorSchemaType = v.InferOutput<typeof getApiV1NotasEnarmonicasErrorSchema>
 
@@ -103,6 +119,20 @@ export const getApiV1NotasEnarmonicasResponsesSchema = v.object({
     v.object({
       contentType: v.literal('text/json'),
       data: getApiV1NotasEnarmonicasStatus400SchemaJson2,
+    }),
+  ]),
+  '500': v.union([
+    v.object({
+      contentType: v.literal('text/plain'),
+      data: getApiV1NotasEnarmonicasStatus500SchemaPlain,
+    }),
+    v.object({
+      contentType: v.literal('application/json'),
+      data: getApiV1NotasEnarmonicasStatus500SchemaJson,
+    }),
+    v.object({
+      contentType: v.literal('text/json'),
+      data: getApiV1NotasEnarmonicasStatus500SchemaJson2,
     }),
   ]),
 })

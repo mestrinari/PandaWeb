@@ -4,6 +4,7 @@
 */
 
 import * as z from 'zod'
+import { apiErroDtoSchema } from './apiErroDtoSchema'
 import { classeSonoraDtoSchema } from './classeSonoraDtoSchema'
 
 export const getApiV1NotasClassesSonorasStatus200SchemaPlain = z.string()
@@ -22,9 +23,29 @@ export const getApiV1NotasClassesSonorasStatus200Schema = z.union([getApiV1Notas
 
 export type GetApiV1NotasClassesSonorasStatus200SchemaType = z.infer<typeof getApiV1NotasClassesSonorasStatus200Schema>
 
+export const getApiV1NotasClassesSonorasStatus500SchemaPlain = z.string()
+
+export type GetApiV1NotasClassesSonorasStatus500SchemaPlainType = z.infer<typeof getApiV1NotasClassesSonorasStatus500SchemaPlain>
+
+export const getApiV1NotasClassesSonorasStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasClassesSonorasStatus500SchemaJsonType = z.infer<typeof getApiV1NotasClassesSonorasStatus500SchemaJson>
+
+export const getApiV1NotasClassesSonorasStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasClassesSonorasStatus500SchemaJson2Type = z.infer<typeof getApiV1NotasClassesSonorasStatus500SchemaJson2>
+
+export const getApiV1NotasClassesSonorasStatus500Schema = z.union([getApiV1NotasClassesSonorasStatus500SchemaPlain, getApiV1NotasClassesSonorasStatus500SchemaJson, getApiV1NotasClassesSonorasStatus500SchemaJson2])
+
+export type GetApiV1NotasClassesSonorasStatus500SchemaType = z.infer<typeof getApiV1NotasClassesSonorasStatus500Schema>
+
 export const getApiV1NotasClassesSonorasResponseSchema = getApiV1NotasClassesSonorasStatus200Schema
 
 export type GetApiV1NotasClassesSonorasResponseSchemaType = z.infer<typeof getApiV1NotasClassesSonorasResponseSchema>
+
+export const getApiV1NotasClassesSonorasErrorSchema = getApiV1NotasClassesSonorasStatus500Schema
+
+export type GetApiV1NotasClassesSonorasErrorSchemaType = z.infer<typeof getApiV1NotasClassesSonorasErrorSchema>
 
 export const getApiV1NotasClassesSonorasOptionsSchema = z.object({
   body: z.never().optional(),
@@ -48,6 +69,20 @@ export const getApiV1NotasClassesSonorasResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: getApiV1NotasClassesSonorasStatus200SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: getApiV1NotasClassesSonorasStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: getApiV1NotasClassesSonorasStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: getApiV1NotasClassesSonorasStatus500SchemaJson2,
     }),
   ]),
 })

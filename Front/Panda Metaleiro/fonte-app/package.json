@@ -20,6 +20,7 @@
     "ky": "^2.3.0",
     "lucide-react": "1.93.0",
     "motion": "15.0.3",
+    "opensheetmusicdisplay": "^3.0.0",
     "pitchy": "^4.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

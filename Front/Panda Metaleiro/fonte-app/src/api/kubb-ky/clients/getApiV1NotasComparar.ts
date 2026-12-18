@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { NotaComparacaoDto } from '../types/NotaComparacaoDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasCompararResponseSchema, getApiV1NotasCompararStatus400Schema, getApiV1NotasCompararStatus404Schema } from '../valibot/getApiV1NotasCompararSchema'
+import { getApiV1NotasCompararResponseSchema, getApiV1NotasCompararStatus400Schema, getApiV1NotasCompararStatus404Schema, getApiV1NotasCompararStatus500Schema } from '../valibot/getApiV1NotasCompararSchema'
 
 type GetApiV1NotasCompararResponses = {
   '200': {
@@ -40,6 +40,16 @@ type GetApiV1NotasCompararResponses = {
     contentType: 'text/json';
     data: ApiErroDto;
   };
+  '500': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
 }
 
 /**
@@ -58,5 +68,5 @@ export function getApiV1NotasComparar<ThrowOnError extends boolean = true>(optio
 }), ThrowOnError> = {}): Unwrappable<RequestResult<GetApiV1NotasCompararResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasCompararResponses, ThrowOnError>>(apiClient<GetApiV1NotasCompararResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/comparar', ...config, validator: { response: getApiV1NotasCompararResponseSchema, error: { 400: getApiV1NotasCompararStatus400Schema, 404: getApiV1NotasCompararStatus404Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasCompararResponses, ThrowOnError>>(apiClient<GetApiV1NotasCompararResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/comparar', ...config, validator: { response: getApiV1NotasCompararResponseSchema, error: { 400: getApiV1NotasCompararStatus400Schema, 404: getApiV1NotasCompararStatus404Schema, 500: getApiV1NotasCompararStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

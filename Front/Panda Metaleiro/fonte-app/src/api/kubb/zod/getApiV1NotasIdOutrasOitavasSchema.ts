@@ -63,11 +63,27 @@ export const getApiV1NotasIdOutrasOitavasStatus404Schema = z.union([getApiV1Nota
 
 export type GetApiV1NotasIdOutrasOitavasStatus404SchemaType = z.infer<typeof getApiV1NotasIdOutrasOitavasStatus404Schema>
 
+export const getApiV1NotasIdOutrasOitavasStatus500SchemaPlain = z.string()
+
+export type GetApiV1NotasIdOutrasOitavasStatus500SchemaPlainType = z.infer<typeof getApiV1NotasIdOutrasOitavasStatus500SchemaPlain>
+
+export const getApiV1NotasIdOutrasOitavasStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasIdOutrasOitavasStatus500SchemaJsonType = z.infer<typeof getApiV1NotasIdOutrasOitavasStatus500SchemaJson>
+
+export const getApiV1NotasIdOutrasOitavasStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasIdOutrasOitavasStatus500SchemaJson2Type = z.infer<typeof getApiV1NotasIdOutrasOitavasStatus500SchemaJson2>
+
+export const getApiV1NotasIdOutrasOitavasStatus500Schema = z.union([getApiV1NotasIdOutrasOitavasStatus500SchemaPlain, getApiV1NotasIdOutrasOitavasStatus500SchemaJson, getApiV1NotasIdOutrasOitavasStatus500SchemaJson2])
+
+export type GetApiV1NotasIdOutrasOitavasStatus500SchemaType = z.infer<typeof getApiV1NotasIdOutrasOitavasStatus500Schema>
+
 export const getApiV1NotasIdOutrasOitavasResponseSchema = getApiV1NotasIdOutrasOitavasStatus200Schema
 
 export type GetApiV1NotasIdOutrasOitavasResponseSchemaType = z.infer<typeof getApiV1NotasIdOutrasOitavasResponseSchema>
 
-export const getApiV1NotasIdOutrasOitavasErrorSchema = z.union([getApiV1NotasIdOutrasOitavasStatus400Schema, getApiV1NotasIdOutrasOitavasStatus404Schema])
+export const getApiV1NotasIdOutrasOitavasErrorSchema = z.union([getApiV1NotasIdOutrasOitavasStatus400Schema, getApiV1NotasIdOutrasOitavasStatus404Schema, getApiV1NotasIdOutrasOitavasStatus500Schema])
 
 export type GetApiV1NotasIdOutrasOitavasErrorSchemaType = z.infer<typeof getApiV1NotasIdOutrasOitavasErrorSchema>
 
@@ -133,6 +149,20 @@ export const getApiV1NotasIdOutrasOitavasResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: getApiV1NotasIdOutrasOitavasStatus404SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: getApiV1NotasIdOutrasOitavasStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: getApiV1NotasIdOutrasOitavasStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: getApiV1NotasIdOutrasOitavasStatus500SchemaJson2,
     }),
   ]),
 })

@@ -63,11 +63,27 @@ export const getApiV1NotasPorFrequenciaStatus422Schema = v.union([getApiV1NotasP
 
 export type GetApiV1NotasPorFrequenciaStatus422SchemaType = v.InferOutput<typeof getApiV1NotasPorFrequenciaStatus422Schema>
 
+export const getApiV1NotasPorFrequenciaStatus500SchemaPlain = v.string()
+
+export type GetApiV1NotasPorFrequenciaStatus500SchemaPlainType = v.InferOutput<typeof getApiV1NotasPorFrequenciaStatus500SchemaPlain>
+
+export const getApiV1NotasPorFrequenciaStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasPorFrequenciaStatus500SchemaJsonType = v.InferOutput<typeof getApiV1NotasPorFrequenciaStatus500SchemaJson>
+
+export const getApiV1NotasPorFrequenciaStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasPorFrequenciaStatus500SchemaJson2Type = v.InferOutput<typeof getApiV1NotasPorFrequenciaStatus500SchemaJson2>
+
+export const getApiV1NotasPorFrequenciaStatus500Schema = v.union([getApiV1NotasPorFrequenciaStatus500SchemaPlain, getApiV1NotasPorFrequenciaStatus500SchemaJson, getApiV1NotasPorFrequenciaStatus500SchemaJson2])
+
+export type GetApiV1NotasPorFrequenciaStatus500SchemaType = v.InferOutput<typeof getApiV1NotasPorFrequenciaStatus500Schema>
+
 export const getApiV1NotasPorFrequenciaResponseSchema = getApiV1NotasPorFrequenciaStatus200Schema
 
 export type GetApiV1NotasPorFrequenciaResponseSchemaType = v.InferOutput<typeof getApiV1NotasPorFrequenciaResponseSchema>
 
-export const getApiV1NotasPorFrequenciaErrorSchema = v.union([getApiV1NotasPorFrequenciaStatus400Schema, getApiV1NotasPorFrequenciaStatus422Schema])
+export const getApiV1NotasPorFrequenciaErrorSchema = v.union([getApiV1NotasPorFrequenciaStatus400Schema, getApiV1NotasPorFrequenciaStatus422Schema, getApiV1NotasPorFrequenciaStatus500Schema])
 
 export type GetApiV1NotasPorFrequenciaErrorSchemaType = v.InferOutput<typeof getApiV1NotasPorFrequenciaErrorSchema>
 
@@ -128,6 +144,20 @@ export const getApiV1NotasPorFrequenciaResponsesSchema = v.object({
     v.object({
       contentType: v.literal('text/json'),
       data: getApiV1NotasPorFrequenciaStatus422SchemaJson2,
+    }),
+  ]),
+  '500': v.union([
+    v.object({
+      contentType: v.literal('text/plain'),
+      data: getApiV1NotasPorFrequenciaStatus500SchemaPlain,
+    }),
+    v.object({
+      contentType: v.literal('application/json'),
+      data: getApiV1NotasPorFrequenciaStatus500SchemaJson,
+    }),
+    v.object({
+      contentType: v.literal('text/json'),
+      data: getApiV1NotasPorFrequenciaStatus500SchemaJson2,
     }),
   ]),
 })

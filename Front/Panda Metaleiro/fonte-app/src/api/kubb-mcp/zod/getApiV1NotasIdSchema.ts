@@ -63,11 +63,27 @@ export const getApiV1NotasIdStatus404Schema = z.union([getApiV1NotasIdStatus404S
 
 export type GetApiV1NotasIdStatus404SchemaType = z.infer<typeof getApiV1NotasIdStatus404Schema>
 
+export const getApiV1NotasIdStatus500SchemaPlain = z.string()
+
+export type GetApiV1NotasIdStatus500SchemaPlainType = z.infer<typeof getApiV1NotasIdStatus500SchemaPlain>
+
+export const getApiV1NotasIdStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasIdStatus500SchemaJsonType = z.infer<typeof getApiV1NotasIdStatus500SchemaJson>
+
+export const getApiV1NotasIdStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasIdStatus500SchemaJson2Type = z.infer<typeof getApiV1NotasIdStatus500SchemaJson2>
+
+export const getApiV1NotasIdStatus500Schema = z.union([getApiV1NotasIdStatus500SchemaPlain, getApiV1NotasIdStatus500SchemaJson, getApiV1NotasIdStatus500SchemaJson2])
+
+export type GetApiV1NotasIdStatus500SchemaType = z.infer<typeof getApiV1NotasIdStatus500Schema>
+
 export const getApiV1NotasIdResponseSchema = getApiV1NotasIdStatus200Schema
 
 export type GetApiV1NotasIdResponseSchemaType = z.infer<typeof getApiV1NotasIdResponseSchema>
 
-export const getApiV1NotasIdErrorSchema = z.union([getApiV1NotasIdStatus400Schema, getApiV1NotasIdStatus404Schema])
+export const getApiV1NotasIdErrorSchema = z.union([getApiV1NotasIdStatus400Schema, getApiV1NotasIdStatus404Schema, getApiV1NotasIdStatus500Schema])
 
 export type GetApiV1NotasIdErrorSchemaType = z.infer<typeof getApiV1NotasIdErrorSchema>
 
@@ -133,6 +149,20 @@ export const getApiV1NotasIdResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: getApiV1NotasIdStatus404SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: getApiV1NotasIdStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: getApiV1NotasIdStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: getApiV1NotasIdStatus500SchemaJson2,
     }),
   ]),
 })

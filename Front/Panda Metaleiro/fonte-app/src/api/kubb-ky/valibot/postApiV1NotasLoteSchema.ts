@@ -40,11 +40,27 @@ export const postApiV1NotasLoteStatus400Schema = v.union([postApiV1NotasLoteStat
 
 export type PostApiV1NotasLoteStatus400SchemaType = v.InferOutput<typeof postApiV1NotasLoteStatus400Schema>
 
+export const postApiV1NotasLoteStatus500SchemaPlain = v.string()
+
+export type PostApiV1NotasLoteStatus500SchemaPlainType = v.InferOutput<typeof postApiV1NotasLoteStatus500SchemaPlain>
+
+export const postApiV1NotasLoteStatus500SchemaJson = apiErroDtoSchema
+
+export type PostApiV1NotasLoteStatus500SchemaJsonType = v.InferOutput<typeof postApiV1NotasLoteStatus500SchemaJson>
+
+export const postApiV1NotasLoteStatus500SchemaJson2 = apiErroDtoSchema
+
+export type PostApiV1NotasLoteStatus500SchemaJson2Type = v.InferOutput<typeof postApiV1NotasLoteStatus500SchemaJson2>
+
+export const postApiV1NotasLoteStatus500Schema = v.union([postApiV1NotasLoteStatus500SchemaPlain, postApiV1NotasLoteStatus500SchemaJson, postApiV1NotasLoteStatus500SchemaJson2])
+
+export type PostApiV1NotasLoteStatus500SchemaType = v.InferOutput<typeof postApiV1NotasLoteStatus500Schema>
+
 export const postApiV1NotasLoteResponseSchema = postApiV1NotasLoteStatus200Schema
 
 export type PostApiV1NotasLoteResponseSchemaType = v.InferOutput<typeof postApiV1NotasLoteResponseSchema>
 
-export const postApiV1NotasLoteErrorSchema = postApiV1NotasLoteStatus400Schema
+export const postApiV1NotasLoteErrorSchema = v.union([postApiV1NotasLoteStatus400Schema, postApiV1NotasLoteStatus500Schema])
 
 export type PostApiV1NotasLoteErrorSchemaType = v.InferOutput<typeof postApiV1NotasLoteErrorSchema>
 
@@ -100,6 +116,20 @@ export const postApiV1NotasLoteResponsesSchema = v.object({
     v.object({
       contentType: v.literal('text/json'),
       data: postApiV1NotasLoteStatus400SchemaJson2,
+    }),
+  ]),
+  '500': v.union([
+    v.object({
+      contentType: v.literal('text/plain'),
+      data: postApiV1NotasLoteStatus500SchemaPlain,
+    }),
+    v.object({
+      contentType: v.literal('application/json'),
+      data: postApiV1NotasLoteStatus500SchemaJson,
+    }),
+    v.object({
+      contentType: v.literal('text/json'),
+      data: postApiV1NotasLoteStatus500SchemaJson2,
     }),
   ]),
 })
