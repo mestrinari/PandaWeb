@@ -2150,3 +2150,59 @@ input[type="range"] {
 
 .wood-chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .wood-chip button { font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+
+.harmonia-api-modal {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.harmonia-api-id {
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.harmonia-api-tabela-wrap {
+  max-height: 360px;
+  overflow: auto;
+}
+.harmonia-api-notas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.harmonia-api-nota-chip {
+  padding: 4px 7px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: #31442b;
+  background: #f8f6e2;
+  border: 1px solid #b9c394;
+  border-radius: 7px;
+  font-size: 8px;
+}
+.harmonia-api-nota-chip small {
+  color: #6b785e;
+  font-size: 7px;
+}
+.harmonia-api-vazio {
+  color: #6b785e;
+  font-size: 8px;
+}
+.harmonia-api-json {
+  max-height: 260px;
+  overflow: auto;
+  padding: 10px;
+  color: #2c3828;
+  background: #fffef4;
+  border: 1px solid #b8c294;
+  border-radius: 8px;
+  font:
+    400 11px/1.45 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

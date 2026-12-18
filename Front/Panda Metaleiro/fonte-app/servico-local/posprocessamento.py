@@ -70,8 +70,24 @@ def _filtrar_acordes_curtos(segmentos: list[dict[str, Any]], duracao_minima_s: f
 def consolidar_harmonia(payload: dict[str, Any]) -> dict[str, Any]:
     chords = (payload.get("chords") or {}).get("engines") or {}
     duracao_minima = obter_duracao_minima_acorde_s()
-    chordino_segs = _filtrar_acordes_curtos(list((chords.get("chordino") or {}).get("segments") or []), duracao_minima)
-    btc_segs = _filtrar_acordes_curtos(list((chords.get("btc") or {}).get("segments") or []), duracao_minima)
+    chordino_bruto = list((chords.get("chordino") or {}).get("segments") or [])
+    btc_bruto = list((chords.get("btc") or {}).get("segments") or [])
+    print(
+        f"[HARMONIA:CONSOLIDAR] bruto chordino={len(chordino_bruto)} btc={len(btc_bruto)} "
+        f"duracao_minima_s={duracao_minima}",
+        flush=True,
+    )
+    if chordino_bruto:
+        print(f"[HARMONIA:CHORDINO_AMOSTRA] {chordino_bruto[:5]}", flush=True)
+    if btc_bruto:
+        print(f"[HARMONIA:BTC_AMOSTRA] {btc_bruto[:5]}", flush=True)
+
+    chordino_segs = _filtrar_acordes_curtos(chordino_bruto, duracao_minima)
+    btc_segs = _filtrar_acordes_curtos(btc_bruto, duracao_minima)
+    print(
+        f"[HARMONIA:FILTRADO] chordino={len(chordino_segs)} btc={len(btc_segs)}",
+        flush=True,
+    )
     principal = btc_segs if btc_segs else chordino_segs
 
     sequencia = [
@@ -113,12 +129,19 @@ def consolidar_harmonia(payload: dict[str, Any]) -> dict[str, Any]:
 
     acordes_distintos = len({s["acorde"] for s in sequencia if s["acorde"] != "N"})
     tonalidade = _estimar_tonalidade(principal)
+    acordo_medio = round(acordos / len(comparativo)) if comparativo else 0
+    print(
+        f"[HARMONIA:RESUMO] tonalidade={tonalidade['tonalidade']} "
+        f"acordeBase={tonalidade['acordeBase']} acordoMedioPct={acordo_medio} "
+        f"comparados={len(comparativo)}",
+        flush=True,
+    )
     return {
         "tonalidade": tonalidade["tonalidade"],
         "acordeBase": tonalidade["acordeBase"],
         "confiancaTonalidade": tonalidade["confianca"],
         "acordesDistintos": acordes_distintos,
-        "acordoMedioPct": round(acordos / len(comparativo)) if comparativo else 0,
+        "acordoMedioPct": acordo_medio,
         "sequencia": sequencia,
         "comparativo": comparativo,
         "motores": {

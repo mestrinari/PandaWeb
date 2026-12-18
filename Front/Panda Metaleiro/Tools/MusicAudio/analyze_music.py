@@ -1132,7 +1132,7 @@ def merge_chord_events(events: list[tuple[float, str]], total_duration: float) -
     segments: list[dict[str, Any]] = []
     for idx, (start, label) in enumerate(events):
         end = events[idx + 1][0] if idx + 1 < len(events) else max(total_duration, start)
-        if end <= start:
+        if end <= start +1:
             continue
         clean_label = label.strip() or ROTULO_SEM_ACORDE
         if UNIFICAR_ACORDES_CONSECUTIVOS and segments and segments[-1]["chord"] == clean_label:

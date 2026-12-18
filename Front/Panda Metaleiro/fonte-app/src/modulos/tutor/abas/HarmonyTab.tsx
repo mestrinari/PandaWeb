@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BotaoTutor as B, CampoTutor as F } from "../../../compartilhado/ui";
 import { jobMusicaTerminal } from "../../../api/musica/contrato";
+import type { AnaliseMusicalResponse } from "../../../api/harmonia/contrato";
+import { enviarAnaliseHarmonia } from "../../../api/harmonia/http";
 import type { SessaoAudio, Take } from "../../../audio/sessao/SessaoAudio";
 import type { useAnaliseMusical } from "../useAnaliseMusical";
+import HarmoniaApiModal from "../HarmoniaApiModal";
 import { Section } from "../Paineis";
 
 function fmtIntervalo(inicio: number, fim: number) {
@@ -21,6 +24,50 @@ export default function HarmonyTab({
 }) {
   const [vocabulario, setVocabulario] = useState("auto");
   const [unificar, setUnificar] = useState(true);
+  const [enviandoApi, setEnviandoApi] = useState(false);
+  const [erroApi, setErroApi] = useState<string | null>(null);
+  const [resultadoApi, setResultadoApi] = useState<AnaliseMusicalResponse | null>(null);
+  const [modalApiAberto, setModalApiAberto] = useState(false);
+  const abortApiRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    abortApiRef.current?.abort();
+    abortApiRef.current = null;
+    setEnviandoApi(false);
+    setErroApi(null);
+    setResultadoApi(null);
+    setModalApiAberto(false);
+    return () => {
+      abortApiRef.current?.abort();
+      abortApiRef.current = null;
+    };
+  }, [take?.id]);
+
+  async function enviarParaApi() {
+    if (!audio || !take || enviandoApi) return;
+    abortApiRef.current?.abort();
+    const ctrl = new AbortController();
+    abortApiRef.current = ctrl;
+    setEnviandoApi(true);
+    setErroApi(null);
+    try {
+      const wav = await audio.exportarParaAnaliseMusical(take.id, ctrl.signal);
+      const resposta = await enviarAnaliseHarmonia(wav, take.nome, ctrl.signal);
+      if (ctrl.signal.aborted) return;
+      setResultadoApi(resposta);
+      setModalApiAberto(true);
+    } catch (erro) {
+      if (!ctrl.signal.aborted) {
+        setErroApi(erro instanceof Error ? erro.message : "Falha ao enviar take para a API de harmonia.");
+      }
+    } finally {
+      if (abortApiRef.current === ctrl) {
+        abortApiRef.current = null;
+      }
+      setEnviandoApi(false);
+    }
+  }
+
   const job = analise?.jobsAtivos.chords;
   const rodando = Boolean(job && !jobMusicaTerminal(job));
   const resultado = analise?.resultados?.chords;
@@ -45,7 +92,17 @@ export default function HarmonyTab({
         >
           {rodando ? "Analisando harmonia…" : "Analisar harmonia"}
         </B>
+        
         {rodando && <B onClick={() => void analise?.cancelar("chords")}>Cancelar</B>}
+        <B disabled={!audio || !take || enviandoApi} onClick={() => void enviarParaApi()}>
+          {enviandoApi ? "Enviando para API…" : "Enviar para API"}
+        </B>
+        {enviandoApi && (
+          <B onClick={() => abortApiRef.current?.abort()}>Cancelar envio</B>
+        )}
+        {resultadoApi && !enviandoApi && (
+          <B onClick={() => setModalApiAberto(true)}>Ver retorno da API</B>
+        )}
         <span>
           {!analise?.disponivel
             ? "Modo estático (sem gateway local)"
@@ -57,6 +114,7 @@ export default function HarmonyTab({
         </span>
       </div>
       {erro && <p role="alert">{erro}</p>}
+      {erroApi && <p role="alert">{erroApi}</p>}
 
       <div className="summary-strip">
         <div>
@@ -144,6 +202,13 @@ export default function HarmonyTab({
           </div>
         </details>
       </div>
+      {modalApiAberto && resultadoApi && (
+        <HarmoniaApiModal
+          resultado={resultadoApi}
+          nomeTake={take?.nome}
+          onClose={() => setModalApiAberto(false)}
+        />
+      )}
     </div>
   );
 }

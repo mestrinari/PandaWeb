@@ -1,7 +1,7 @@
 {
   "versao": 1,
   "tonalidade_ativa": "C_maior.json",
-  "duracao_minima_acorde_s": 0.0,
+  "duracao_minima_acorde_s": 1.0,
   "enarmonias": {
     "Db": "C#",
     "Eb": "D#",
@@ -30,7 +30,7 @@
       ]
     },
     "Dm": {
-      "acorde": "Dm",
+      "acorde": "Dm7",
       "tonalidade": "C",
       "notas": [
         { "nome": "D", "funcaoHarmonica": "fundamental", "funcao": "T" },

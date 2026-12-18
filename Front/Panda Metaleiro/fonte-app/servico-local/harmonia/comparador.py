@@ -110,6 +110,10 @@ def comparar_acordes(acorde_chordino: str, acorde_btc: str) -> dict[str, Any]:
     c_btc = (acorde_btc or "N").strip()
 
     if c_ch == c_btc:
+        print(
+            f"[HARMONIA:COMPARAR] chordino={c_ch} btc={c_btc} -> origem=exato acordoPct=100",
+            flush=True,
+        )
         return {"acordoPct": 100, "origem": "exato", "notasComuns": []}
 
     enarmonias, acordes = carregar_base_acordes()
@@ -122,11 +126,23 @@ def comparar_acordes(acorde_chordino: str, acorde_btc: str) -> dict[str, Any]:
         uniao = notas_ch | notas_btc
         comuns = sorted(notas_ch & notas_btc)
         if not uniao:
+            print(
+                f"[HARMONIA:COMPARAR] chordino={c_ch} (tonalidade={def_ch.tonalidade}, notas={sorted(notas_ch)}) "
+                f"btc={c_btc} (tonalidade={def_btc.tonalidade}, notas={sorted(notas_btc)}) -> "
+                f"origem=base uniao_vazia acordoPct=0",
+                flush=True,
+            )
             return {"acordoPct": 0, "origem": "base", "notasComuns": [], "tonalidades": (def_ch.tonalidade, def_btc.tonalidade)}
 
         # === PONTO DE CÁLCULO DA COMPARAÇÃO ===
         # Personalize aqui a fórmula usando `def_ch.notas`, `def_btc.notas`, `n.funcao` e `n.funcao_harmonica`.
         acordo = round(100 * len(comuns) / len(uniao))
+        print(
+            f"[HARMONIA:COMPARAR] chordino={c_ch} (tonalidade={def_ch.tonalidade}, notas={sorted(notas_ch)}) "
+            f"btc={c_btc} (tonalidade={def_btc.tonalidade}, notas={sorted(notas_btc)}) -> "
+            f"origem=base notasComuns={comuns} acordoPct={acordo}",
+            flush=True,
+        )
         return {
             "acordoPct": acordo,
             "origem": "base",
@@ -138,4 +154,10 @@ def comparar_acordes(acorde_chordino: str, acorde_btc: str) -> dict[str, Any]:
     raiz_ch = _normalizar_nota(_raiz_simples(c_ch), enarmonias)
     raiz_btc = _normalizar_nota(_raiz_simples(c_btc), enarmonias)
     acordo_fb = 75 if (raiz_ch != "N" and raiz_ch == raiz_btc) else 0
+    print(
+        f"[HARMONIA:COMPARAR] chordino={c_ch} (cadastrado={def_ch is not None}, raiz={raiz_ch}) "
+        f"btc={c_btc} (cadastrado={def_btc is not None}, raiz={raiz_btc}) -> "
+        f"origem=fallback acordoPct={acordo_fb}",
+        flush=True,
+    )
     return {"acordoPct": acordo_fb, "origem": "fallback", "notasComuns": []}

@@ -110,6 +110,24 @@ export function useAnaliseMusical(servico: ServicoMusica | null, audio: SessaoAu
         }
 
         if (job.estado === "concluido" && take) {
+          if (job.resultado?.chords) {
+            const h = job.resultado.chords;
+            console.group(`[HARMONIA] Resultado consolidado (take=${take.id})`);
+            console.log("Resumo:", {
+              tonalidade: h.tonalidade,
+              acordeBase: h.acordeBase,
+              confiancaTonalidade: h.confiancaTonalidade,
+              acordesDistintos: h.acordesDistintos,
+              acordoMedioPct: h.acordoMedioPct,
+              motores: h.motores,
+              totalSequencia: h.sequencia?.length ?? 0,
+              totalComparativo: h.comparativo?.length ?? 0,
+            });
+            if (Array.isArray(h.comparativo) && h.comparativo.length > 0) {
+              console.table(h.comparativo);
+            }
+            console.groupEnd();
+          }
           setResultadosPorTake((prev) => ({
             ...prev,
             [take.id]: {
