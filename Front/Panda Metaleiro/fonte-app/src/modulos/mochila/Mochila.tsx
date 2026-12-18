@@ -1,7 +1,17 @@
 import { useEffect, useRef, useState } from "react";
+import { baixarPdfTexto } from "../../compartilhado/pdf";
 import { Abas, Icon, useFocoDoModulo, type Aba } from "../../compartilhado/ui";
 import ForestArt from "./ForestArt";
 import PainelMochila from "./PainelMochila";
+import {
+  ANOTACAO_INICIAL,
+  PLANO_ESTUDO_INICIAL,
+  TEORIA_INICIAL,
+  esquemaAnotacaoMochila,
+  esquemaPlanoEstudoMochila,
+  esquemaTeoriaMochila,
+} from "./persistencia/esquemas";
+import { usePersistenciaMochila } from "./persistencia/usePersistenciaMochila";
 import "./mochila.css";
 
 const ABAS_MOCHILA: readonly Aba[] = [
@@ -11,25 +21,6 @@ const ABAS_MOCHILA: readonly Aba[] = [
   { nome: "Exercícios", icon: "lab", meta: "Fichas e PDF" },
   { nome: "Plano de estudo", icon: "list", meta: "Checklist de treino" },
 ];
-
-function useSession<T>(key: string, initial: T) {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      const saved = sessionStorage.getItem(`mochila-${key}`);
-      return saved ? (JSON.parse(saved) as T) : initial;
-    } catch {
-      return initial;
-    }
-  });
-  useEffect(() => {
-    try {
-      sessionStorage.setItem(`mochila-${key}`, JSON.stringify(value));
-    } catch {
-      /* storage unavailable */
-    }
-  }, [key, value]);
-  return [value, setValue] as const;
-}
 
 const strings = [
   ["E2", 82.41],
@@ -411,10 +402,15 @@ function spell(root: string, offset: number, degree: number) {
 }
 
 function Theory() {
-  const [root, setRoot] = useSession("root", "Dó");
-  const [scale, setScale] = useSession<keyof typeof scales>("scale", "Maior");
-  const [chord, setChord] = useSession<keyof typeof chords>("chord", "Maior");
-  const [interval, setIntervalChoice] = useSession("interval", "Quinta justa");
+  const { valor: teoria, atualizar: atualizarTeoria } = usePersistenciaMochila(
+    "mochila/teoria",
+    esquemaTeoriaMochila,
+    TEORIA_INICIAL,
+  );
+  const root = notes.includes(teoria.root) ? teoria.root : "Dó";
+  const scale = (teoria.scale in scales ? teoria.scale : "Maior") as keyof typeof scales;
+  const chord = (teoria.chord in chords ? teoria.chord : "Maior") as keyof typeof chords;
+  const interval = intervals.includes(teoria.interval) ? teoria.interval : "Quinta justa";
   const i = intervals.indexOf(interval);
 
   const cards = [
@@ -456,20 +452,30 @@ function Theory() {
     >
       <div className="mochila-grid-4">
         {[
-          { name: "Nota", options: notes, value: root, set: setRoot },
+          {
+            name: "Nota",
+            options: notes,
+            value: root,
+            set: (v: string) => atualizarTeoria((ant) => ({ ...ant, root: v })),
+          },
           {
             name: "Escala",
             options: Object.keys(scales),
             value: scale,
-            set: (s: string) => setScale(s as keyof typeof scales),
+            set: (s: string) => atualizarTeoria((ant) => ({ ...ant, scale: s })),
           },
           {
             name: "Acorde",
             options: Object.keys(chords),
             value: chord,
-            set: (s: string) => setChord(s as keyof typeof chords),
+            set: (s: string) => atualizarTeoria((ant) => ({ ...ant, chord: s })),
           },
-          { name: "Intervalo", options: intervals, value: interval, set: setIntervalChoice },
+          {
+            name: "Intervalo",
+            options: intervals,
+            value: interval,
+            set: (v: string) => atualizarTeoria((ant) => ({ ...ant, interval: v })),
+          },
         ].map((f) => (
           <label key={f.name} className="mochila-label">
             {f.name}
@@ -572,65 +578,17 @@ const exercises = [
   },
 ];
 
-function downloadPdf(ex: (typeof exercises)[number]) {
-  const clean = (s: string) =>
-    s
-      .replaceAll("–", "-")
-      .replaceAll("↓", "B")
-      .replaceAll("↑", "C")
-      .replace(/[^\u0020-\u00ff]/g, "")
-      .replace(/[()\\]/g, "\\$&");
-  const wrap = (s: string) =>
-    s.split(" ").reduce<string[]>((lines, word) => {
-      const last = lines.at(-1) ?? "";
-      if (!lines.length || last.length + word.length > 75) lines.push(word);
-      else lines[lines.length - 1] = `${last} ${word}`;
-      return lines;
-    }, []);
-  const lines = [
-    ex.title,
-    `${ex.category} | ${ex.time}`,
-    "",
-    ...wrap(ex.intro),
-    "",
-    ...wrap(`Exemplo: ${ex.example}`),
-    ...(ex.category === "Ritmo" ? ["B = para baixo; C = para cima."] : []),
-    "",
-    ...ex.steps.flatMap((s, j) => [...wrap(`${j + 1}. ${s}`), ""]),
-  ];
-  const stream = `BT /F1 13 Tf 18 TL 50 778 Td ${lines
-    .map((s, j) => `${j ? "T* " : ""}(${clean(s)}) Tj`)
-    .join("\n")} ET`;
-  const objects = [
-    "<< /Type /Catalog /Pages 2 0 R >>",
-    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
-    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
-  ];
-  let pdf = "%PDF-1.4\n";
-  const offsets = objects.map((obj, j) => {
-    const at = pdf.length;
-    pdf += `${j + 1} 0 obj\n${obj}\nendobj\n`;
-    return at;
+function exportarExercicioPdf(ex: (typeof exercises)[number]) {
+  baixarPdfTexto({
+    titulo: ex.title,
+    subtitulo: `${ex.category} | ${ex.time}`,
+    blocos: [
+      ex.intro,
+      `Exemplo: ${ex.example}`,
+      ...(ex.category === "Ritmo" ? ["B = para baixo; C = para cima."] : []),
+      ...ex.steps.map((s, j) => `${j + 1}. ${s}`),
+    ],
   });
-  const pointer = pdf.length;
-  pdf += `xref\n0 6\n0000000000 65535 f \n${offsets
-    .map((n) => `${String(n).padStart(10, "0")} 00000 n \n`)
-    .join("")}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${pointer}\n%%EOF\n`;
-  const url = URL.createObjectURL(
-    new Blob([Uint8Array.from(pdf, (c) => c.charCodeAt(0))], { type: "application/pdf" }),
-  );
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `${ex.title
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/gi, "-")
-    .toLowerCase()
-    .replace(/-$/, "")}.pdf`;
-  a.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
 function Exercises() {
@@ -701,7 +659,7 @@ function Exercises() {
         <button
           type="button"
           className="mochila-btn mochila-btn--primario"
-          onClick={() => downloadPdf(ex)}
+          onClick={() => exportarExercicioPdf(ex)}
         >
           Baixar PDF ↓
         </button>
@@ -711,8 +669,11 @@ function Exercises() {
 }
 
 function Anotacao() {
-  const [text, setText] = useSession("notes", "");
-  const [title, setTitle] = useSession("title", "");
+  const {
+    valor: anotacao,
+    atualizar: atualizarAnotacao,
+    statusTexto,
+  } = usePersistenciaMochila("mochila/anotacao", esquemaAnotacaoMochila, ANOTACAO_INICIAL);
 
   return (
     <PainelMochila
@@ -725,8 +686,8 @@ function Anotacao() {
         <input
           className="mochila-input"
           placeholder="Ex.: Ideias para o próximo ensaio"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          value={anotacao.titulo}
+          onChange={(e) => atualizarAnotacao((ant) => ({ ...ant, titulo: e.target.value }))}
         />
       </label>
       <label className="mochila-label">
@@ -734,21 +695,40 @@ function Anotacao() {
         <textarea
           className="mochila-textarea"
           placeholder="O que descobri hoje no violão?"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
+          value={anotacao.texto}
+          onChange={(e) => atualizarAnotacao((ant) => ({ ...ant, texto: e.target.value }))}
         />
       </label>
-      <p className="mochila-nota-rodape">Rascunho salvo nesta sessão do navegador.</p>
+      <div className="mochila-row-wrap" style={{ justifyContent: "space-between" }}>
+        <p className="mochila-nota-rodape" style={{ marginTop: 0 }}>
+          {statusTexto}
+        </p>
+        <button
+          type="button"
+          className="mochila-btn"
+          disabled={!anotacao.titulo.trim() && !anotacao.texto.trim()}
+          onClick={() =>
+            baixarPdfTexto({
+              titulo: anotacao.titulo.trim() || "Anotacao Mochila",
+              subtitulo: "Panda Metaleiro · Mochila",
+              blocos: [anotacao.texto || "(Sem texto)"],
+            })
+          }
+        >
+          Baixar PDF ↓
+        </button>
+      </div>
     </PainelMochila>
   );
 }
 
 function StudyPlan() {
-  const [items, setItems] = useSession("plan", [
-    { id: 1, name: "Afinar e aquecer · 5 min", done: false },
-    { id: 2, name: "Praticar trocas de acordes · 10 min", done: false },
-    { id: 3, name: "Tocar uma música do início ao fim · 10 min", done: false },
-  ]);
+  const {
+    valor: plano,
+    atualizar: atualizarPlano,
+    statusTexto,
+  } = usePersistenciaMochila("mochila/plano", esquemaPlanoEstudoMochila, PLANO_ESTUDO_INICIAL);
+  const items = plano.itens;
   const [draft, setDraft] = useState("");
   const done = items.filter((x) => x.done).length;
 
@@ -778,9 +758,11 @@ function StudyPlan() {
                 type="checkbox"
                 checked={item.done}
                 onChange={() =>
-                  setItems((old) =>
-                    old.map((x) => (x.id === item.id ? { ...x, done: !x.done } : x)),
-                  )
+                  atualizarPlano((old) => ({
+                    itens: old.itens.map((x) =>
+                      x.id === item.id ? { ...x, done: !x.done } : x,
+                    ),
+                  }))
                 }
               />
               <span className={item.done ? "mochila-plan-done" : ""}>{item.name}</span>
@@ -789,7 +771,11 @@ function StudyPlan() {
               type="button"
               className="mochila-btn mochila-btn--compacto"
               aria-label={`Remover ${item.name}`}
-              onClick={() => setItems((old) => old.filter((x) => x.id !== item.id))}
+              onClick={() =>
+                atualizarPlano((old) => ({
+                  itens: old.itens.filter((x) => x.id !== item.id),
+                }))
+              }
             >
               ×
             </button>
@@ -803,7 +789,9 @@ function StudyPlan() {
         onSubmit={(e) => {
           e.preventDefault();
           if (!draft.trim()) return;
-          setItems((old) => [...old, { id: Date.now(), name: draft.trim(), done: false }]);
+          atualizarPlano((old) => ({
+            itens: [...old.itens, { id: Date.now(), name: draft.trim(), done: false }],
+          }));
           setDraft("");
         }}
       >
@@ -825,7 +813,25 @@ function StudyPlan() {
           Adicionar
         </button>
       </form>
-      <p className="mochila-nota-rodape">Plano salvo nesta sessão do navegador.</p>
+      <div className="mochila-row-wrap" style={{ justifyContent: "space-between" }}>
+        <p className="mochila-nota-rodape" style={{ marginTop: 0 }}>
+          {statusTexto}
+        </p>
+        <button
+          type="button"
+          className="mochila-btn"
+          disabled={items.length === 0}
+          onClick={() =>
+            baixarPdfTexto({
+              titulo: "Plano de estudo - Mochila",
+              subtitulo: `${done} de ${items.length} atividades concluídas`,
+              blocos: items.map((item) => `[${item.done ? "x" : " "}] ${item.name}`),
+            })
+          }
+        >
+          Baixar PDF ↓
+        </button>
+      </div>
     </PainelMochila>
   );
 }
