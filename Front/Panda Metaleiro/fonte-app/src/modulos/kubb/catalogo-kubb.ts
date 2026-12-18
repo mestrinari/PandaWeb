@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import * as kubbClients from "../../api/kubb/clients";
 import * as kubbHooks from "../../api/kubb/hooks";
 import * as kubbMocks from "../../api/kubb/mocks";
@@ -6,6 +7,7 @@ import * as kubbZod from "../../api/kubb/zod";
 import * as kubbKyClients from "../../api/kubb-ky/clients";
 import * as kubbValibot from "../../api/kubb-ky/valibot";
 import * as kubbValidonce from "../../api/kubb-validonce/validonce.gen";
+import { NOMES_SCHEMAS_OPENAPI, ROTAS_OPENAPI, type DominioEndpoint } from "./rotas-openapi";
 
 export type StatusLibKubb = "ativa" | "aguardando";
 export type TipoDuplicidadeLib = "unica" | "complementar" | "duplicada";
@@ -18,7 +20,7 @@ export type NivelRecomendacaoLib =
 export interface EndpointReconhecido {
   metodo: "GET" | "POST";
   caminho: string;
-  dominio: "Harmonia" | "Notas";
+  dominio: DominioEndpoint;
   clientExport: keyof typeof kubbClients;
 }
 
@@ -67,7 +69,7 @@ export const MAPA_DUPLICIDADE_KUBB = {
       resumo:
         "Ambas validam payloads da API em runtime com Standard Schema; Zod v4 já é o padrão do app (inclusive com Validonce e React Hook Form), enquanto Valibot oferece bundle menor.",
       ondeComparar:
-        "HarmonyTab (ResultadoAnalise), TunerTab / LabTab (notas/frequências) e Playground Final (Schemas 27).",
+        "HarmonyTab (ResultadoAnalise), TunerTab / LabTab (notas/frequências) e Playground Final (todos os schemas do v1.json).",
     },
   ] satisfies readonly ParDuplicadoKubb[],
   complementares: [
@@ -87,64 +89,19 @@ export const MAPA_DUPLICIDADE_KUBB = {
 export const SPEC_INFO = {
   arquivo: "v1.json",
   openApi: "3.1.1",
-  totalPaths: 21,
-  totalSchemas: 27,
-  arquivosGerados: 463,
+  totalPaths: ROTAS_OPENAPI.length,
+  totalSchemas: NOMES_SCHEMAS_OPENAPI.length,
+  arquivosGerados: Object.keys(import.meta.glob("../../api/kubb*/**/*.ts")).length,
 } as const;
 
-export const ENDPOINTS_RECONHECIDOS: readonly EndpointReconhecido[] = [
-  { metodo: "GET", caminho: "/api/harmonia/v1/status", dominio: "Harmonia", clientExport: "getApiHarmoniaV1Status" },
-  { metodo: "POST", caminho: "/api/harmonia/v1/analises", dominio: "Harmonia", clientExport: "postApiHarmoniaV1Analises" },
-  { metodo: "GET", caminho: "/api/v1/notas", dominio: "Notas", clientExport: "getApiV1Notas" },
-  { metodo: "GET", caminho: "/api/v1/notas/{id}", dominio: "Notas", clientExport: "getApiV1NotasId" },
-  { metodo: "GET", caminho: "/api/v1/notas/por-cifra", dominio: "Notas", clientExport: "getApiV1NotasPorCifra" },
-  { metodo: "GET", caminho: "/api/v1/notas/por-nome", dominio: "Notas", clientExport: "getApiV1NotasPorNome" },
-  { metodo: "GET", caminho: "/api/v1/notas/midi/{midi}", dominio: "Notas", clientExport: "getApiV1NotasMidiMidi" },
-  { metodo: "GET", caminho: "/api/v1/notas/midi/{midi}/principal", dominio: "Notas", clientExport: "getApiV1NotasMidiMidiPrincipal" },
-  { metodo: "GET", caminho: "/api/v1/notas/oitava/{oitava}", dominio: "Notas", clientExport: "getApiV1NotasOitavaOitava" },
-  { metodo: "GET", caminho: "/api/v1/notas/principais", dominio: "Notas", clientExport: "getApiV1NotasPrincipais" },
-  { metodo: "GET", caminho: "/api/v1/notas/enarmonicas", dominio: "Notas", clientExport: "getApiV1NotasEnarmonicas" },
-  { metodo: "GET", caminho: "/api/v1/notas/{id}/enarmonias", dominio: "Notas", clientExport: "getApiV1NotasIdEnarmonias" },
-  { metodo: "GET", caminho: "/api/v1/notas/{id}/outras-oitavas", dominio: "Notas", clientExport: "getApiV1NotasIdOutrasOitavas" },
-  { metodo: "GET", caminho: "/api/v1/notas/{id}/vizinhas", dominio: "Notas", clientExport: "getApiV1NotasIdVizinhas" },
-  { metodo: "GET", caminho: "/api/v1/notas/{id}/frequencia", dominio: "Notas", clientExport: "getApiV1NotasIdFrequencia" },
-  { metodo: "GET", caminho: "/api/v1/notas/{id}/deslocamento", dominio: "Notas", clientExport: "getApiV1NotasIdDeslocamento" },
-  { metodo: "GET", caminho: "/api/v1/notas/por-frequencia", dominio: "Notas", clientExport: "getApiV1NotasPorFrequencia" },
-  { metodo: "GET", caminho: "/api/v1/notas/classes-sonoras", dominio: "Notas", clientExport: "getApiV1NotasClassesSonoras" },
-  { metodo: "GET", caminho: "/api/v1/notas/oitavas", dominio: "Notas", clientExport: "getApiV1NotasOitavas" },
-  { metodo: "GET", caminho: "/api/v1/notas/comparar", dominio: "Notas", clientExport: "getApiV1NotasComparar" },
-  { metodo: "POST", caminho: "/api/v1/notas/lote", dominio: "Notas", clientExport: "postApiV1NotasLote" },
-] as const;
+export const ENDPOINTS_RECONHECIDOS: readonly EndpointReconhecido[] = ROTAS_OPENAPI.map((rota) => ({
+  metodo: rota.metodo,
+  caminho: rota.caminho,
+  dominio: rota.dominio,
+  clientExport: rota.id as keyof typeof kubbClients,
+}));
 
-export const SCHEMAS_RECONHECIDOS: readonly string[] = [
-  "ApiErroDto",
-  "ClasseSonoraDto",
-  "DeslocamentoCromaticoDto",
-  "ErroMotor",
-  "FrequenciaDto",
-  "IFormFile",
-  "ItemLoteNotaDto",
-  "JsonElement",
-  "NotaComparacaoDto",
-  "NotaDto",
-  "NotaPorFrequenciaDto",
-  "NotasPorMidiDto",
-  "NotasVizinhasDto",
-  "NotaTranscrita",
-  "ProblemDetails",
-  "ProntidaoMotor",
-  "RequisicaoLoteNotasDto",
-  "RespostaListaNotasDto",
-  "RespostaLoteNotasDto",
-  "RespostaNotaDto",
-  "ResultadoAnalise",
-  "ResultadoMotor",
-  "ResultadoTranscricao",
-  "ResumoReferenciaHarmonica",
-  "SegmentoAcorde",
-  "StatusHarmonia",
-  "VizinhaAlturaDto",
-] as const;
+export const SCHEMAS_RECONHECIDOS: readonly string[] = NOMES_SCHEMAS_OPENAPI;
 
 const totalClientsGerados = Object.keys(kubbClients).length;
 const totalHooksGerados = Object.keys(kubbHooks).length;
@@ -164,8 +121,8 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     papel:
       "Motor central e CLI que lê contratos OpenAPI (v1.json) em AST único e coordena todos os plugins em múltiplos alvos de saída.",
     peerDependency: "Nenhuma",
-    reconhecido: "OpenAPI 3.1.1 (21 paths, 27 schemas)",
-    usadoNoProjeto: "kubb.config.ts (5 alvos) + npm run kubb:generate gerando 463 arquivos.",
+    reconhecido: `OpenAPI 3.1.1 (${ROTAS_OPENAPI.length} paths, ${NOMES_SCHEMAS_OPENAPI.length} schemas)`,
+    usadoNoProjeto: `kubb.config.ts (5 alvos) + npm run kubb:generate gerando ${SPEC_INFO.arquivosGerados} arquivos TypeScript.`,
     pastaSaida: "src/api/kubb",
     contagemExportacoes: SPEC_INFO.arquivosGerados,
     duplicidade: "unica",
@@ -198,7 +155,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     papel:
       "Gera tipos e interfaces TypeScript puros para DTOs, parâmetros de path/query, payloads e uniões de respostas HTTP.",
     peerDependency: "Nenhuma",
-    reconhecido: "27 schemas de domínio + tipos de query/path/response dos 21 endpoints",
+    reconhecido: `${NOMES_SCHEMAS_OPENAPI.length} schemas de domínio + tipos de query/path/response dos ${ROTAS_OPENAPI.length} endpoints`,
     usadoNoProjeto: "Tipagem estática em src/api/kubb/types verificada com tsc --noEmit.",
     pastaSaida: "src/api/kubb/types",
     contagemExportacoes: SCHEMAS_RECONHECIDOS.length,
@@ -269,7 +226,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     etapa: 1,
     status: "ativa",
     papel:
-      "Gera fábricas determinísticas (seed: [42]) para produzir payloads realistas compatíveis com os 27 DTOs e 21 rotas.",
+      "Gera fábricas determinísticas (seed: [42]) para produzir payloads realistas compatíveis com todos os DTOs e rotas do v1.json.",
     peerDependency: "@faker-js/faker@10.6.0 (satisfeita)",
     reconhecido: `${totalMocksGerados} fábricas Faker (com normalizador para pattern inteiro do .NET)`,
     usadoNoProjeto: "Geração de dados simulados no Playground Final, MSW e suíte de testes Vitest.",
@@ -343,7 +300,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     papel:
       "Gera hooks useQuery/useMutation e fábricas queryOptions/mutationOptions integradas ao TanStack Query v5.",
     peerDependency: "@tanstack/react-query@5.108.7 (satisfeita)",
-    reconhecido: `${totalHooksGerados} exports (hooks, queryOptions e queryKeys dos 21 endpoints)`,
+    reconhecido: `${totalHooksGerados} exports (hooks, queryOptions e queryKeys dos ${ROTAS_OPENAPI.length} endpoints)`,
     usadoNoProjeto: "Playground Etapa 2 e bateria completa no Playground Final com QueryClientProvider.",
     pastaSaida: "src/api/kubb/hooks",
     contagemExportacoes: totalHooksGerados,
@@ -380,7 +337,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     papel:
       "Gera handlers Mock Service Worker (MSW v3) e helpers HttpResponse para interceptar requisições reais no navegador e Node/Vitest.",
     peerDependency: "msw@3.0.11 (satisfeita)",
-    reconhecido: `${totalMswGerados} exports (21 handlers HTTP + helpers de resposta + createHandlers)`,
+    reconhecido: `${totalMswGerados} exports (${ROTAS_OPENAPI.length} handlers HTTP + helpers de resposta + createHandlers)`,
     usadoNoProjeto: "Service Worker em public/mockServiceWorker.js, msw-browser.ts e testes msw/node.",
     pastaSaida: "src/api/kubb/msw",
     contagemExportacoes: totalMswGerados,
@@ -524,7 +481,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     papel:
       "Gera uma página HTML autônoma (standalone) com toda a referência interativa da API via Redoc a partir do v1.json.",
     peerDependency: "Nenhuma",
-    reconhecido: "Referência HTML standalone de v1.json (21 endpoints, 27 schemas)",
+    reconhecido: `Referência HTML standalone de v1.json (${ROTAS_OPENAPI.length} endpoints, ${NOMES_SCHEMAS_OPENAPI.length} schemas)`,
     usadoNoProjeto: "Servido em /redoc-api.html e integrado ao Playground Etapa 4 e Playground Final.",
     pastaSaida: "public/redoc-api.html",
     contagemExportacoes: 1,
@@ -556,12 +513,12 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     etapa: 4,
     status: "ativa",
     papel:
-      "Gera 21 handlers MCP (Model Context Protocol), server.ts, start.ts (stdio) e .mcp.json para expor a API a assistentes de IA.",
+      `Gera ${ROTAS_OPENAPI.length} handlers MCP (Model Context Protocol), server.ts, start.ts (stdio) e .mcp.json para expor a API a assistentes de IA.`,
     peerDependency: "@modelcontextprotocol/server@2.6.0 (satisfeita)",
-    reconhecido: "21 handlers MCP + server.ts + start.ts (stdio) + .mcp.json",
+    reconhecido: `${ROTAS_OPENAPI.length} handlers MCP + server.ts + start.ts (stdio) + .mcp.json`,
     usadoNoProjeto: "Alvo isolado src/api/kubb-mcp/mcp testado no Playground Final e Vitest.",
     pastaSaida: "src/api/kubb-mcp/mcp",
-    contagemExportacoes: 21,
+    contagemExportacoes: ROTAS_OPENAPI.length,
     duplicidade: "unica",
     concorreOuComplementa: "Única para protocolo MCP/IA (consome @kubb/plugin-fetch e @kubb/plugin-zod).",
     recomendacaoNivel: "Uso pontual / sob demanda",

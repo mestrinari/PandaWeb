@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import type { ServerContext } from "@modelcontextprotocol/server";
 import type { QueryClient } from "@tanstack/react-query";
 import * as v from "valibot";
@@ -37,6 +38,7 @@ import { getApiV1NotasPrincipaisHandler as mcpGetApiV1NotasPrincipais } from "..
 import { postApiHarmoniaV1AnalisesHandler as mcpPostApiHarmoniaV1Analises } from "../../api/kubb-mcp/mcp/postApiHarmoniaV1Analises";
 import { postApiV1NotasLoteHandler as mcpPostApiV1NotasLote } from "../../api/kubb-mcp/mcp/postApiV1NotasLote";
 import { notaTranscritaSchema as validonceNotaTranscritaSchema } from "../../api/kubb-validonce/validonce.gen";
+import { NOMES_SCHEMAS_OPENAPI, ROTAS_OPENAPI, type DominioEndpoint } from "./rotas-openapi";
 
 export type ModoExecucaoEndpoint = "simulado" | "real";
 
@@ -53,7 +55,7 @@ export interface EndpointInventario {
   id: keyof typeof kubbClients;
   metodo: "GET" | "POST";
   caminho: string;
-  dominio: "Harmonia" | "Notas";
+  dominio: DominioEndpoint;
   resumo: string;
   semParametros?: boolean;
   parametros: readonly ParametroEndpointSpec[];
@@ -165,6 +167,7 @@ function clampPorChave(chave: string, num: number): number {
  */
 export function normalizarPayloadDotNet(valor: unknown, chave = ""): unknown {
   if (valor === undefined || valor === null) return valor;
+  if (typeof valor === "bigint") return String(valor);
   if (typeof Blob !== "undefined" && valor instanceof Blob) return valor;
   if (Array.isArray(valor)) {
     return valor.map((item) => normalizarPayloadDotNet(item, chave));
@@ -242,35 +245,7 @@ function pascalParaCamel(nome: string): string {
   return nome.charAt(0).toLowerCase() + nome.slice(1);
 }
 
-const NOMES_SCHEMAS = [
-  "ApiErroDto",
-  "ClasseSonoraDto",
-  "DeslocamentoCromaticoDto",
-  "ErroMotor",
-  "FrequenciaDto",
-  "IFormFile",
-  "ItemLoteNotaDto",
-  "JsonElement",
-  "NotaComparacaoDto",
-  "NotaDto",
-  "NotaPorFrequenciaDto",
-  "NotasPorMidiDto",
-  "NotasVizinhasDto",
-  "NotaTranscrita",
-  "ProblemDetails",
-  "ProntidaoMotor",
-  "RequisicaoLoteNotasDto",
-  "RespostaListaNotasDto",
-  "RespostaLoteNotasDto",
-  "RespostaNotaDto",
-  "ResultadoAnalise",
-  "ResultadoMotor",
-  "ResultadoTranscricao",
-  "ResumoReferenciaHarmonica",
-  "SegmentoAcorde",
-  "StatusHarmonia",
-  "VizinhaAlturaDto",
-] as const;
+const NOMES_SCHEMAS = NOMES_SCHEMAS_OPENAPI;
 
 export const INVENTARIO_SCHEMAS: readonly SchemaInventario[] = NOMES_SCHEMAS.map((nome) => {
   const chaveSchema = `${pascalParaCamel(nome)}Schema`;
@@ -398,7 +373,7 @@ function criarSpecEndpoint(
   };
 }
 
-export const INVENTARIO_ENDPOINTS: readonly EndpointInventario[] = [
+const ENDPOINTS_MANUAIS: readonly EndpointInventario[] = [
   criarSpecEndpoint({
     id: "getApiHarmoniaV1Status",
     metodo: "GET",
@@ -652,7 +627,37 @@ export const INVENTARIO_ENDPOINTS: readonly EndpointInventario[] = [
   }),
 ];
 
+const MAPA_ENDPOINTS_MANUAIS = new Map(ENDPOINTS_MANUAIS.map((ep) => [String(ep.id), ep]));
+
+export const INVENTARIO_ENDPOINTS: readonly EndpointInventario[] = ROTAS_OPENAPI.map(
+  (rota) =>
+    MAPA_ENDPOINTS_MANUAIS.get(rota.id) ??
+    criarSpecEndpoint({
+      id: rota.id as keyof typeof kubbClients,
+      metodo: rota.metodo,
+      caminho: rota.caminho,
+      dominio: rota.dominio,
+      resumo: rota.resumo,
+      semParametros: rota.semParametros,
+      parametros: rota.parametros,
+    }),
+);
+
+const HANDLERS_MCP_GLOB = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<Record<string, (...args: any[]) => Promise<unknown>>>(
+      "../../api/kubb-mcp/mcp/*.ts",
+      { eager: true },
+    ),
+  ).flatMap(([arquivo, modulo]) => {
+    const id = arquivo.split("/").pop()!.replace(/\.ts$/, "");
+    const handler = modulo[`${id}Handler`];
+    return handler ? [[id, handler] as const] : [];
+  }),
+) as Record<string, (...args: any[]) => Promise<unknown>>;
+
 const HANDLERS_MCP: Record<string, (...args: any[]) => Promise<unknown>> = {
+  ...HANDLERS_MCP_GLOB,
   getApiHarmoniaV1Status: mcpGetApiHarmoniaV1Status,
   postApiHarmoniaV1Analises: mcpPostApiHarmoniaV1Analises,
   getApiV1Notas: mcpGetApiV1Notas,

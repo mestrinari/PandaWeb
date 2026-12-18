@@ -16,6 +16,7 @@ import {
   type ResultadoNota,
   type TipoVelocidadeLeitura,
 } from "./afinador.ts";
+import { useAfinadorMaestro } from "./useAfinadorMaestro";
 import "./Afinador.css";
 
 interface JanelaAudio {
@@ -64,7 +65,15 @@ export default function Afinador(): ReactElement {
   const [corteSuperior, setCorteSuperior] = useState(-1);
   const [sensibilidadeAcorde, setSensibilidadeAcorde] = useState(-58);
   const [mostrarConfiguracoes, setMostrarConfiguracoes] = useState(false);
+  const [modoMaestro, setModoMaestro] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+
+  const maestro = useAfinadorMaestro({
+    ativo: modoMaestro && ouvindo,
+    hzDetectado: leitura.frequencia > 0 ? leitura.frequencia : null,
+    referenciaHz: referenciaLa,
+    modoSimulado: true,
+  });
 
   const contexto = useRef<AudioContext | null>(null);
   const fluxo = useRef<MediaStream | null>(null);
@@ -211,7 +220,19 @@ export default function Afinador(): ReactElement {
 
       <div className="painel-acorde"><div className="titulo-painel"><span><Volume2 size={15} /> Harmônicos / acorde</span><em>{Math.round(acorde.confianca * 100)}%</em></div><strong>{ouvindo ? acorde.nome : "Aguardando sinal"}</strong><div className="notas-acorde">{acorde.notas.length ? acorde.notas.map((nota) => <span key={nota}>{nota}</span>) : <small>Toque duas ou mais notas simultaneamente para uma estimativa.</small>}</div></div>
 
-      <div className="barra-configuracoes"><span><Settings2 size={15} /> Ajustes de leitura</span><div><button type="button" className="botao-texto" onClick={zerarConfiguracoes}><RotateCcw size={13} /> Restaurar</button><button type="button" className="botao-texto" onClick={() => setMostrarConfiguracoes(!mostrarConfiguracoes)}>{mostrarConfiguracoes ? "Ocultar" : "Mostrar"}</button></div></div>
+      <div className="barra-configuracoes"><span><Settings2 size={15} /> Ajustes de leitura</span><div><button type="button" className="botao-texto" aria-pressed={modoMaestro} onClick={() => setModoMaestro((v) => !v)}>{modoMaestro ? "Maestro N15: Ativo" : "Precisão Maestro (N15)"}</button><button type="button" className="botao-texto" onClick={zerarConfiguracoes}><RotateCcw size={13} /> Restaurar</button><button type="button" className="botao-texto" onClick={() => setMostrarConfiguracoes(!mostrarConfiguracoes)}>{mostrarConfiguracoes ? "Ocultar" : "Mostrar"}</button></div></div>
+      {modoMaestro && (
+        <div className="painel-acorde" aria-label="Leitura Maestro N15">
+          <div className="titulo-painel"><span>Precisão Maestro (N15)</span><em>A4 = {referenciaLa} Hz</em></div>
+          {maestro.leituraMaestro ? (
+            <strong>
+              {maestro.leituraMaestro.notaPrincipal.cifra}{maestro.leituraMaestro.notaPrincipal.oitava} · MIDI real {Number(maestro.leituraMaestro.midiReal).toFixed(3)} · {Number(maestro.leituraMaestro.desvioCents).toFixed(1)} cents
+            </strong>
+          ) : (
+            <small>Ative o microfone e toque uma nota para consultar o servidor Maestro.</small>
+          )}
+        </div>
+      )}
       {mostrarConfiguracoes && <div className="configuracoes">
         <label>Referência A <output>{referenciaLa} Hz</output><input type="range" min="432" max="446" step="1" value={referenciaLa} onChange={(evento) => setReferenciaLa(Number(evento.target.value))} /></label>
         <label>Velocidade da leitura <output>{velocidade} ms · {LEITURAS_VELOCIDADE.find((item) => item.valor === velocidade)?.nome}</output><select value={velocidade} onChange={(evento) => setVelocidade(Number(evento.target.value) as TipoVelocidadeLeitura)}>{LEITURAS_VELOCIDADE.map((item) => <option value={item.valor} key={item.valor}>{item.valor} ms · {item.nome}</option>)}</select></label>

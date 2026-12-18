@@ -13,12 +13,15 @@ import {
   useMaestroSessao,
 } from "../../../../api/maestro/useMaestroSessao";
 import { escalaMaestroParaMusicXml } from "../../../OSMD/maestroParaMusicXml";
+import PainelAnaliseEscalasMaestro from "./PainelAnaliseEscalasMaestro";
+import PainelIntervalosMaestro from "./PainelIntervalosMaestro";
 import { criarTransportSimuladoMaestro } from "./transportSimuladoMaestro";
 
 const ScoreViewLazy = lazy(() => import("../../../OSMD/ScoreView"));
 
 export default function PainelTecladoEscalasMaestro() {
   const [modoApi, setModoApi] = useState<"simulado" | "real">("simulado");
+  const [subsecao, setSubsecao] = useState<"teclado" | "intervalos" | "analise">("teclado");
   const transportSimulado = useMemo(() => criarTransportSimuladoMaestro(), []);
 
   const sessao = useMaestroSessao({
@@ -230,6 +233,51 @@ export default function PainelTecladoEscalasMaestro() {
             : `Falha na conexão Maestro: ${sessao.ultimoTeste.erro?.message}`}
         </p>
       )}
+
+      <div className="mochila-modo-bar" style={{ marginTop: 14 }} role="group" aria-label="Ferramenta Maestro">
+        <button
+          type="button"
+          aria-pressed={subsecao === "teclado"}
+          className={`mochila-chip-modo ${subsecao === "teclado" ? "mochila-chip-modo--ativo" : ""}`}
+          onClick={() => setSubsecao("teclado")}
+        >
+          Teclado &amp; Escalas (T04/E12)
+        </button>
+        <button
+          type="button"
+          aria-pressed={subsecao === "intervalos"}
+          className={`mochila-chip-modo ${subsecao === "intervalos" ? "mochila-chip-modo--ativo" : ""}`}
+          onClick={() => setSubsecao("intervalos")}
+        >
+          Intervalos (I10–I15)
+        </button>
+        <button
+          type="button"
+          aria-pressed={subsecao === "analise"}
+          className={`mochila-chip-modo ${subsecao === "analise" ? "mochila-chip-modo--ativo" : ""}`}
+          onClick={() => setSubsecao("analise")}
+        >
+          Pertencimento &amp; Comparação (E13/E16)
+        </button>
+      </div>
+
+      {subsecao === "intervalos" && (
+        <PainelIntervalosMaestro
+          cliente={sessao.cliente}
+          referenciaHz={sessao.referenciaHz}
+          intervalos={sessao.inicializacao?.intervalos ?? []}
+        />
+      )}
+
+      {subsecao === "analise" && (
+        <PainelAnaliseEscalasMaestro
+          cliente={sessao.cliente}
+          escalas={escalasDisponiveis}
+        />
+      )}
+
+      {subsecao === "teclado" && (
+        <>
 
       {/* Teclado T04 */}
       <div className="mochila-row-wrap" style={{ alignItems: "flex-end" }}>
@@ -475,6 +523,8 @@ export default function PainelTecladoEscalasMaestro() {
             </div>
           )}
         </div>
+      )}
+        </>
       )}
     </section>
   );

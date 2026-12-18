@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { useMaestroConfigStore } from "../../../api/maestro/useMaestroSessao";
 import { detectarFrequenciaAutocorrelacao } from "../../../componentes/afinador/afinador.ts";
+import { useAfinadorMaestro } from "../../../componentes/afinador/useAfinadorMaestro";
 import PainelMochila from "../PainelMochila";
 
 const CORDAS = [
@@ -17,6 +19,17 @@ export default function AfinadorMochila() {
   const [hz, setHz] = useState<number | null>(null);
   const [confianca, setConfianca] = useState<number>(0);
   const [error, setError] = useState("");
+  const [modoMaestro, setModoMaestro] = useState(false);
+  const [modoSimulado, setModoSimulado] = useState(true);
+  const [hzManual, setHzManual] = useState("261.63");
+  const referenciaHz = useMaestroConfigStore((s) => s.referenciaHz);
+
+  const maestro = useAfinadorMaestro({
+    ativo: modoMaestro && listening,
+    hzDetectado: hz,
+    referenciaHz,
+    modoSimulado,
+  });
 
   useEffect(() => {
     if (!listening) return;
@@ -142,6 +155,115 @@ export default function AfinadorMochila() {
         <p role="alert" className="mochila-alerta">
           {error}
         </p>
+      )}
+
+      <div className="mochila-modo-bar" style={{ marginTop: 14 }} role="group" aria-label="Modo do afinador Mochila">
+        <button
+          type="button"
+          aria-pressed={!modoMaestro}
+          className={`mochila-chip-modo ${!modoMaestro ? "mochila-chip-modo--ativo" : ""}`}
+          onClick={() => setModoMaestro(false)}
+        >
+          Modo offline
+        </button>
+        <button
+          type="button"
+          aria-pressed={modoMaestro}
+          className={`mochila-chip-modo ${modoMaestro ? "mochila-chip-modo--ativo" : ""}`}
+          onClick={() => setModoMaestro(true)}
+        >
+          Precisão Maestro (N15)
+        </button>
+      </div>
+
+      {modoMaestro && (
+        <section className="mochila-kubb-box" style={{ marginTop: 12 }} aria-label="Painel Maestro N15">
+          <div className="mochila-row-wrap" style={{ marginTop: 0, justifyContent: "space-between" }}>
+            <span className="mochila-eyebrow">N15 · Afinador Maestro (A4 = {referenciaHz} Hz)</span>
+            <button
+              type="button"
+              className="mochila-chip-modo"
+              onClick={() => setModoSimulado((v) => !v)}
+            >
+              {modoSimulado ? "Simulado" : "API Real"}
+            </button>
+          </div>
+
+          <form
+            className="mochila-row-wrap"
+            style={{ alignItems: "flex-end" }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              void maestro.consultarFrequenciaManual(Number(hzManual));
+            }}
+          >
+            <label className="mochila-label" style={{ width: 130 }}>
+              Frequência (Hz)
+              <input
+                type="number"
+                step="0.01"
+                className="mochila-input"
+                aria-label="Frequência manual para N15"
+                value={hzManual}
+                onChange={(e) => setHzManual(e.target.value)}
+              />
+            </label>
+            <button type="submit" className="mochila-btn mochila-btn--compacto">
+              Identificar (N15)
+            </button>
+            {maestro.leituraMaestro && (
+              <button
+                type="button"
+                className="mochila-btn mochila-btn--compacto"
+                onClick={() => void maestro.consultarVizinhas(2)}
+              >
+                Ver vizinhas (N12)
+              </button>
+            )}
+          </form>
+
+          {maestro.erroMaestro && (
+            <p role="alert" className="mochila-alerta">
+              {maestro.erroMaestro.message}
+            </p>
+          )}
+
+          {maestro.leituraMaestro && (
+            <div style={{ marginTop: 10 }}>
+              <p className="mochila-sub" style={{ marginTop: 0 }}>
+                <strong>
+                  {maestro.leituraMaestro.notaPrincipal.cifra}
+                  {maestro.leituraMaestro.notaPrincipal.oitava}
+                </strong>{" "}
+                · MIDI real {Number(maestro.leituraMaestro.midiReal).toFixed(3)} · Desvio{" "}
+                {Number(maestro.leituraMaestro.desvioCents).toFixed(1)} cents (
+                {Number(maestro.leituraMaestro.desvioHz).toFixed(2)} Hz)
+              </p>
+              {maestro.leituraMaestro.enarmonias.length > 0 && (
+                <p className="mochila-sub">
+                  Enarmonias:{" "}
+                  {maestro.leituraMaestro.enarmonias
+                    .map((e) => `${e.cifra}${e.oitava}`)
+                    .join(", ")}
+                </p>
+              )}
+            </div>
+          )}
+
+          {maestro.vizinhas && (
+            <p className="mochila-sub" style={{ marginTop: 8 }}>
+              Vizinhas (N12):{" "}
+              {[
+                ...maestro.vizinhas.abaixo.map(
+                  (v) => `${v.notaPrincipal.cifra}${v.notaPrincipal.oitava} (−${v.distanciaSemitons})`,
+                ),
+                ...maestro.vizinhas.acima.map(
+                  (v) => `${v.notaPrincipal.cifra}${v.notaPrincipal.oitava} (+${v.distanciaSemitons})`,
+                ),
+              ].join(" · ")}
+            </p>
+          )}
+        </section>
       )}
     </PainelMochila>
   );
