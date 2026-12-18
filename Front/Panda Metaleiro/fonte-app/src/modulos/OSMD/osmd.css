@@ -1,0 +1,351 @@
+.osmd-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+}
+
+.osmd-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #d5ddc5;
+  background: #f5f7ec;
+  color: #233f31;
+}
+
+.osmd-toolbar-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.osmd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd3ba;
+  background: #fffdf5;
+  color: #233f31;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.osmd-btn:hover:not(:disabled) {
+  background: #e9efd9;
+}
+
+.osmd-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.osmd-btn--ativo {
+  border-color: #284e3e;
+  background: #284e3e;
+  color: #fffbed;
+}
+
+.osmd-zoom-label {
+  min-width: 44px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.osmd-select {
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid #cbd3ba;
+  background: #fffdf5;
+  color: #233f31;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.osmd-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.osmd-file-label {
+  position: relative;
+  overflow: hidden;
+}
+
+.osmd-file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.osmd-canvas-box {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #dce1cb;
+  background: #ffffff;
+}
+
+.osmd-erro {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2b4ab;
+  background: #fdf2f0;
+  color: #8e3d2e;
+  font-size: 0.85rem;
+}
+
+.osmd-page-shell {
+  min-height: 100vh;
+  background: #f5f4e9;
+  color: #233f31;
+  outline: none;
+}
+
+.osmd-page-header {
+  border-bottom: 1px solid #dbe0cb;
+  background: #fffdf4;
+}
+
+.osmd-page-header-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 16px clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.osmd-page-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.osmd-page-brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #294e3e;
+  color: #f5eccf;
+}
+
+.osmd-page-brand strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.osmd-page-brand span {
+  font-size: 0.875rem;
+  color: #526652;
+}
+
+.osmd-btn--cabecalho {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+}
+
+.osmd-page-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 20px clamp(20px, 3vw, 32px) 32px;
+}
+
+.osmd-page-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.osmd-panel {
+  min-width: 0;
+  border-radius: 20px;
+  border: 1px solid #dce1cd;
+  background: #fffdf5;
+  padding: 18px;
+  box-shadow: 0 4px 15px rgba(32, 62, 38, 0.06);
+}
+
+.osmd-section-title {
+  margin: 0 0 10px;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  color: #233f31;
+}
+
+.osmd-preset-list {
+  display: grid;
+  gap: 8px;
+}
+
+.osmd-btn--full {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 38px;
+  padding: 6px 12px;
+}
+
+.osmd-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.osmd-input,
+.osmd-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #cbd3ba;
+  background: #ffffff;
+  color: #233f31;
+  font-size: 0.85rem;
+}
+
+.osmd-input {
+  flex: 1;
+  min-width: 140px;
+}
+
+.osmd-textarea {
+  min-height: 150px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+.osmd-options-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.osmd-audio-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #d5ddc5;
+  background: #f3f6ea;
+  color: #233f31;
+}
+
+.osmd-audio-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.osmd-audio-status {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #355840;
+}
+
+.osmd-notas-ativas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.osmd-nota-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #284e3e;
+  color: #fffbed;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.osmd-audio-progress {
+  width: 100%;
+  accent-color: #284e3e;
+  cursor: pointer;
+}
+
+.osmd-audio-campo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.osmd-input--num {
+  width: 68px;
+  min-width: 68px;
+  padding: 4px 6px;
+}
+
+.osmd-input--mini {
+  width: 54px;
+  min-width: 54px;
+  padding: 4px 6px;
+}
+
+.osmd-compassos-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1;
+}
+
+.osmd-compasso-chip {
+  min-height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd3ba;
+  background: #fffdf5;
+  color: #233f31;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.osmd-compasso-chip:hover {
+  background: #e9efd9;
+}
+
+.osmd-compasso-chip--ativo {
+  border-color: #284e3e;
+  background: #284e3e;
+  color: #fffbed;
+}
+
+@media (max-width: 960px) {
+  .osmd-page-grid {
+    grid-template-columns: 1fr;
+  }
+}

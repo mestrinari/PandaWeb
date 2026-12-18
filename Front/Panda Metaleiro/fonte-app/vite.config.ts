@@ -32,6 +32,10 @@ export default defineConfig({
               name: "kubb-gerados-extras",
               test: /src[\\/]api[\\/]kubb-(ky|mcp|validonce)[\\/]/,
             },
+            {
+              name: "vendor-maestro-partitura",
+              test: /node_modules[\\/]maestro-partitura/,
+            },
           ],
         },
       },
