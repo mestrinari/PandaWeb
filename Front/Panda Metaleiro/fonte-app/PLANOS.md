@@ -31,7 +31,6 @@ Suíte geral: 169/175, com as mesmas seis falhas anteriores de Kubb/navegação/
 
 Contrato completo e critérios: `D:\Laboratorio\02-Desenvolvimento\Backend\PandaApi\Documentacao\UsuarioEstudo\Integracao-Etapa-5.md` e `Validacao\UsuarioEstudo\Resultado-Etapa-5.md` no mesmo backend.
 
-
 ## Atualização da etapa 7
 
 A fila persistente, os rascunhos e o modo de reinício offline foram entregues na etapa 7. As descrições anteriores de envio somente em memória representam o marco desta etapa. Consulte [SINCRONIZACAO.md](SINCRONIZACAO.md) para uso, retenção, conflitos e limites atuais. Etapa 8 não iniciada.

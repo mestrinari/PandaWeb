@@ -1,12 +1,7 @@
-import especificacao from "../../../v1.json";
+import especificacao from "../../../v1.json"
 
 export type DominioEndpoint =
-  | "Catálogos"
-  | "Escalas"
-  | "Intervalos"
-  | "Notas"
-  | "Teoria Musical"
-  | "Harmonia";
+  "Catálogos" | "Escalas" | "Intervalos" | "Notas" | "Teoria Musical" | "Harmonia"
 
 export const DOMINIOS_ENDPOINT: readonly DominioEndpoint[] = [
   "Catálogos",
@@ -15,34 +10,34 @@ export const DOMINIOS_ENDPOINT: readonly DominioEndpoint[] = [
   "Notas",
   "Teoria Musical",
   "Harmonia",
-];
+]
 
 export interface ParametroRotaOpenApi {
-  nome: string;
-  local: "path" | "query" | "body";
-  tipo: "string" | "number" | "boolean" | "json" | "file";
-  obrigatorio?: boolean;
-  valorPadrao: string;
-  descricao?: string;
+  nome: string
+  local: "path" | "query" | "body"
+  tipo: "string" | "number" | "boolean" | "json" | "file"
+  obrigatorio?: boolean
+  valorPadrao: string
+  descricao?: string
 }
 
 export interface RotaOpenApi {
-  id: string;
-  metodo: "GET" | "POST";
-  caminho: string;
-  dominio: DominioEndpoint;
-  resumo: string;
-  semParametros: boolean;
-  parametros: ParametroRotaOpenApi[];
+  id: string
+  metodo: "GET" | "POST"
+  caminho: string
+  dominio: DominioEndpoint
+  resumo: string
+  semParametros: boolean
+  parametros: ParametroRotaOpenApi[]
 }
 
 export function dominioDoCaminho(caminho: string): DominioEndpoint {
-  if (caminho.startsWith("/api/harmonia/")) return "Harmonia";
-  if (caminho.startsWith("/api/v1/catalogos")) return "Catálogos";
-  if (caminho.startsWith("/api/v1/escalas")) return "Escalas";
-  if (caminho.startsWith("/api/v1/intervalos")) return "Intervalos";
-  if (caminho.startsWith("/api/v1/teoria-musical")) return "Teoria Musical";
-  return "Notas";
+  if (caminho.startsWith("/api/harmonia/")) return "Harmonia"
+  if (caminho.startsWith("/api/v1/catalogos")) return "Catálogos"
+  if (caminho.startsWith("/api/v1/escalas")) return "Escalas"
+  if (caminho.startsWith("/api/v1/intervalos")) return "Intervalos"
+  if (caminho.startsWith("/api/v1/teoria-musical")) return "Teoria Musical"
+  return "Notas"
 }
 
 function pascal(segmento: string): string {
@@ -50,7 +45,7 @@ function pascal(segmento: string): string {
     .split("-")
     .filter(Boolean)
     .map((parte) => parte.charAt(0).toUpperCase() + parte.slice(1))
-    .join("");
+    .join("")
 }
 
 export function idClientKubb(metodo: "GET" | "POST", caminho: string): string {
@@ -59,12 +54,12 @@ export function idClientKubb(metodo: "GET" | "POST", caminho: string): string {
     .filter(Boolean)
     .map((seg) => {
       if (seg.startsWith("{") && seg.endsWith("}")) {
-        const nome = seg.slice(1, -1);
-        return nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase();
+        const nome = seg.slice(1, -1)
+        return nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase()
       }
-      return pascal(seg);
-    });
-  return `${metodo.toLowerCase()}${partes.join("")}`;
+      return pascal(seg)
+    })
+  return `${metodo.toLowerCase()}${partes.join("")}`
 }
 
 const PADROES_PARAMETRO: Record<string, string> = {
@@ -92,7 +87,7 @@ const PADROES_PARAMETRO: Record<string, string> = {
   simbolo: "5J",
   incluirEnarmonias: "true",
   incluirFechamento: "true",
-};
+}
 
 const BODIES_PADRAO: Record<string, string> = {
   postApiV1NotasLote: JSON.stringify({ ids: [60, 64, 67], referenciaHz: 440 }, null, 2),
@@ -106,49 +101,49 @@ const BODIES_PADRAO: Record<string, string> = {
     null,
     2,
   ),
-};
+}
 
 interface ParametroBruto {
-  name: string;
-  in: string;
-  required?: boolean;
-  schema?: { type?: string | string[]; format?: string };
+  name: string
+  in: string
+  required?: boolean
+  schema?: { type?: string | string[]; format?: string }
 }
 
 interface OperacaoBruta {
-  summary?: string;
-  parameters?: ParametroBruto[];
-  requestBody?: unknown;
+  summary?: string
+  parameters?: ParametroBruto[]
+  requestBody?: unknown
 }
 
 function tipoDoSchema(schema?: { type?: string | string[] }): ParametroRotaOpenApi["tipo"] {
-  const tipos = Array.isArray(schema?.type) ? schema.type : schema?.type ? [schema.type] : [];
-  if (tipos.includes("boolean")) return "boolean";
-  if (tipos.includes("integer") || tipos.includes("number")) return "number";
-  return "string";
+  const tipos = Array.isArray(schema?.type) ? schema.type : schema?.type ? [schema.type] : []
+  if (tipos.includes("boolean")) return "boolean"
+  if (tipos.includes("integer") || tipos.includes("number")) return "number"
+  return "string"
 }
 
 function construirRotas(): RotaOpenApi[] {
-  const caminhos = (especificacao as { paths: Record<string, Record<string, OperacaoBruta>> }).paths;
-  const rotas: RotaOpenApi[] = [];
+  const caminhos = (especificacao as { paths: Record<string, Record<string, OperacaoBruta>> }).paths
+  const rotas: RotaOpenApi[] = []
 
   for (const [caminho, operacoes] of Object.entries(caminhos)) {
     for (const metodoMin of ["get", "post"] as const) {
-      const operacao = operacoes[metodoMin];
-      if (!operacao) continue;
-      const metodo = metodoMin.toUpperCase() as "GET" | "POST";
-      const id = idClientKubb(metodo, caminho);
+      const operacao = operacoes[metodoMin]
+      if (!operacao) continue
+      const metodo = metodoMin.toUpperCase() as "GET" | "POST"
+      const id = idClientKubb(metodo, caminho)
 
-      const parametros: ParametroRotaOpenApi[] = [];
+      const parametros: ParametroRotaOpenApi[] = []
       for (const p of operacao.parameters ?? []) {
-        if (p.in !== "path" && p.in !== "query") continue;
+        if (p.in !== "path" && p.in !== "query") continue
         parametros.push({
           nome: p.name,
           local: p.in,
           tipo: tipoDoSchema(p.schema),
           obrigatorio: p.in === "path" ? true : p.required,
           valorPadrao: PADROES_PARAMETRO[p.name] ?? "",
-        });
+        })
       }
 
       if (metodo === "POST") {
@@ -160,7 +155,7 @@ function construirRotas(): RotaOpenApi[] {
             obrigatorio: true,
             valorPadrao: "amostra-kubb.wav",
             descricao: "Arquivo WAV PCM (campo multipart audio)",
-          });
+          })
         } else {
           parametros.push({
             nome: "body",
@@ -168,7 +163,7 @@ function construirRotas(): RotaOpenApi[] {
             tipo: "json",
             obrigatorio: true,
             valorPadrao: BODIES_PADRAO[id] ?? "{}",
-          });
+          })
         }
       }
 
@@ -180,23 +175,24 @@ function construirRotas(): RotaOpenApi[] {
         resumo: operacao.summary ?? id,
         semParametros: parametros.length === 0,
         parametros,
-      });
+      })
     }
   }
 
-  return rotas;
+  return rotas
 }
 
-export const ROTAS_OPENAPI: readonly RotaOpenApi[] = construirRotas();
+export const ROTAS_OPENAPI: readonly RotaOpenApi[] = construirRotas()
 
 export const NOMES_SCHEMAS_OPENAPI: readonly string[] = Object.keys(
   (especificacao as { components: { schemas: Record<string, unknown> } }).components.schemas,
-).sort((a, b) => a.localeCompare(b));
+).sort((a, b) => a.localeCompare(b))
 
-export const CONTAGEM_POR_DOMINIO: Readonly<Record<DominioEndpoint, number>> = DOMINIOS_ENDPOINT.reduce(
-  (acc, dominio) => {
-    acc[dominio] = ROTAS_OPENAPI.filter((r) => r.dominio === dominio).length;
-    return acc;
-  },
-  {} as Record<DominioEndpoint, number>,
-);
+export const CONTAGEM_POR_DOMINIO: Readonly<Record<DominioEndpoint, number>> =
+  DOMINIOS_ENDPOINT.reduce(
+    (acc, dominio) => {
+      acc[dominio] = ROTAS_OPENAPI.filter((r) => r.dominio === dominio).length
+      return acc
+    },
+    {} as Record<DominioEndpoint, number>,
+  )

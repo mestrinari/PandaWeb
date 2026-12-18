@@ -1,71 +1,77 @@
-import { EngravingRules } from "./EngravingRules";
-import { PlainSkyBottomLineBatchCalculatorBackend } from "./PlainSkyBottomLineBatchCalculatorBackend";
-import { SkyBottomLineCalculator } from "./SkyBottomLineCalculator";
-import { SkyBottomLineBatchCalculatorBackend } from "./SkyBottomLineBatchCalculatorBackend";
-import { SkyBottomLineCalculationResult } from "./SkyBottomLineCalculationResult";
-import { StaffLine } from "./StaffLine";
-import { VexFlowMeasure } from "./VexFlow/VexFlowMeasure";
-import { CollectionUtil } from "../../Util/CollectionUtil";
+import { CollectionUtil } from "../../Util/CollectionUtil"
+import { EngravingRules } from "./EngravingRules"
+import { PlainSkyBottomLineBatchCalculatorBackend } from "./PlainSkyBottomLineBatchCalculatorBackend"
+import { SkyBottomLineBatchCalculatorBackend } from "./SkyBottomLineBatchCalculatorBackend"
+import { SkyBottomLineCalculationResult } from "./SkyBottomLineCalculationResult"
+import { SkyBottomLineCalculator } from "./SkyBottomLineCalculator"
+import { StaffLine } from "./StaffLine"
+import { VexFlowMeasure } from "./VexFlow/VexFlowMeasure"
 
 interface IBatchEntry {
-    skyBottomLineCalculator: SkyBottomLineCalculator;
-    measures: VexFlowMeasure[];
+  skyBottomLineCalculator: SkyBottomLineCalculator
+  measures: VexFlowMeasure[]
 }
 
 interface IBatch {
-    backend: SkyBottomLineBatchCalculatorBackend;
-    entries: IBatchEntry[];
+  backend: SkyBottomLineBatchCalculatorBackend
+  entries: IBatchEntry[]
 }
 
 /**
  * This class calculates the skylines and the bottom lines for multiple stafflines.
  */
 export class SkyBottomLineBatchCalculator {
-    private batches: Map<EngravingRules, IBatch>;
+  private batches: Map<EngravingRules, IBatch>
 
-    constructor(staffLines: StaffLine[]) {
-        const batchEntryArrayList: Map<EngravingRules, IBatchEntry[]> = new Map<EngravingRules, IBatchEntry[]>();
-        for (const staffLine of staffLines) {
-            const rules: EngravingRules = staffLine.ParentMusicSystem.rules;
-            const batchEntryArray: IBatchEntry[] = ((): IBatchEntry[] => {
-                if (batchEntryArrayList.has(rules)) {
-                    return batchEntryArrayList.get(rules)!;
-                } else {
-                    const array: IBatchEntry[] = [];
-                    batchEntryArrayList.set(rules, array);
-                    return array;
-                }
-            })();
-            batchEntryArray.push({
-                skyBottomLineCalculator: staffLine.SkyBottomLineCalculator,
-                measures: staffLine.Measures as VexFlowMeasure[]
-            });
+  constructor(staffLines: StaffLine[]) {
+    const batchEntryArrayList: Map<EngravingRules, IBatchEntry[]> = new Map<
+      EngravingRules,
+      IBatchEntry[]
+    >()
+    for (const staffLine of staffLines) {
+      const rules: EngravingRules = staffLine.ParentMusicSystem.rules
+      const batchEntryArray: IBatchEntry[] = ((): IBatchEntry[] => {
+        if (batchEntryArrayList.has(rules)) {
+          return batchEntryArrayList.get(rules)!
+        } else {
+          const array: IBatchEntry[] = []
+          batchEntryArrayList.set(rules, array)
+          return array
         }
-
-        this.batches = new Map<EngravingRules, IBatch>();
-        for (const [rules, batchEntryArray] of batchEntryArrayList.entries()) {
-            const measures: VexFlowMeasure[] = CollectionUtil.flat(batchEntryArray.map(entry => entry.measures));
-            const backend: SkyBottomLineBatchCalculatorBackend = new PlainSkyBottomLineBatchCalculatorBackend(rules, measures).initialize();
-
-            this.batches.set(rules, {
-                backend,
-                entries: batchEntryArray
-            });
-        }
+      })()
+      batchEntryArray.push({
+        skyBottomLineCalculator: staffLine.SkyBottomLineCalculator,
+        measures: staffLine.Measures as VexFlowMeasure[],
+      })
     }
 
-    /**
-     * This method calculates the skylines and the bottom lines for the stafflines passed to the constructor.
-     */
-    public calculateLines(): void {
-        for (const [, { backend, entries }] of this.batches) {
-            const results: SkyBottomLineCalculationResult[] = backend.calculateLines();
-            let start: number = 0;
-            for (const { skyBottomLineCalculator, measures } of entries) {
-                const end: number = start + measures.length;
-                skyBottomLineCalculator.updateLines(results.slice(start, end));
-                start = end;
-            }
-        }
+    this.batches = new Map<EngravingRules, IBatch>()
+    for (const [rules, batchEntryArray] of batchEntryArrayList.entries()) {
+      const measures: VexFlowMeasure[] = CollectionUtil.flat(
+        batchEntryArray.map((entry) => entry.measures),
+      )
+      const backend: SkyBottomLineBatchCalculatorBackend =
+        new PlainSkyBottomLineBatchCalculatorBackend(rules, measures).initialize()
+
+      this.batches.set(rules, {
+        backend,
+        entries: batchEntryArray,
+      })
     }
+  }
+
+  /**
+   * This method calculates the skylines and the bottom lines for the stafflines passed to the constructor.
+   */
+  public calculateLines(): void {
+    for (const [, { backend, entries }] of this.batches) {
+      const results: SkyBottomLineCalculationResult[] = backend.calculateLines()
+      let start: number = 0
+      for (const { skyBottomLineCalculator, measures } of entries) {
+        const end: number = start + measures.length
+        skyBottomLineCalculator.updateLines(results.slice(start, end))
+        start = end
+      }
+    }
+  }
 }

@@ -12,24 +12,24 @@ A aba Plano de estudo integra definições de planos, atividades e regras semana
 
 Ambiente verificado com Node 22.24.0 e pnpm 10.34.3.
 
-~~~sh
+```sh
 pnpm install --frozen-lockfile
 pnpm run typecheck
 pnpm test
 pnpm run build
 pnpm run preview
-~~~
+```
 
 Para editar com atualização automática, execute `pnpm dev`. Para replicar a base da publicação do Sites, execute `pnpm run build --base /app/` e sirva `dist` sob `/app/`.
 
 ## Arquitetura
 
-| Área | Responsabilidade |
-| --- | --- |
-| `src/App.tsx` e `src/paginas/inicio` | Seleção de módulo, carregamento sob demanda, catálogo e foco de retorno |
-| `src/modulos/pet` | Abas, workspace, Campo Vivo, diagnóstico, captura simulada e diálogos |
-| `src/modulos/tutor` | Navegação do Tutor, nove abas, renderização da onda ilustrativa e diálogos |
-| `src/compartilhado` | Temas urbano e bambu do Styled Components, UI comum, ícones Lucide e diálogo nativo com Framer Motion |
+| Área                                 | Responsabilidade                                                                                      |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `src/App.tsx` e `src/paginas/inicio` | Seleção de módulo, carregamento sob demanda, catálogo e foco de retorno                               |
+| `src/modulos/pet`                    | Abas, workspace, Campo Vivo, diagnóstico, captura simulada e diálogos                                 |
+| `src/modulos/tutor`                  | Navegação do Tutor, nove abas, renderização da onda ilustrativa e diálogos                            |
+| `src/compartilhado`                  | Temas urbano e bambu do Styled Components, UI comum, ícones Lucide e diálogo nativo com Framer Motion |
 
 Os estilos de layout ficam próximos do módulo. Os tokens, estilos globais e elementos visuais genéricos ficam no tema e na UI compartilhada. As oito abas opcionais do Tutor são carregadas quando solicitadas. O Campo Vivo conserva edição em memória ao alternar abas no Pet. A persistência versionada faz parte do plano da Etapa 2.
 
@@ -51,12 +51,12 @@ As configurações do Pet guardam parâmetros editáveis. A chave da API Fish fi
 
 ### Registro local
 
-| Chave em `registros` | Conteúdo |
-| --- | --- |
-| `campo/{Chamado,Tarefa,Texto}/{principal,copia-UUID}` | Rascunho de cada modo |
-| `pet/config`, `pet/config/copia-UUID` | Preferências e parâmetros do Pet e suas cópias |
-| `tutor/sessao` | Nome da sessão corrente |
-| `tutor/preset/{id}` | Ajuste de estudo |
+| Chave em `registros`                                  | Conteúdo                                       |
+| ----------------------------------------------------- | ---------------------------------------------- |
+| `campo/{Chamado,Tarefa,Texto}/{principal,copia-UUID}` | Rascunho de cada modo                          |
+| `pet/config`, `pet/config/copia-UUID`                 | Preferências e parâmetros do Pet e suas cópias |
+| `tutor/sessao`                                        | Nome da sessão corrente                        |
+| `tutor/preset/{id}`                                   | Ajuste de estudo                               |
 
 O banco IndexedDB `panda-metaleiro` usa esquema v2. Cada registro contém chave, versão, revisão, carimbo de tempo, indicador de remoção e payload validado. Uma remoção grava somente a marca revisada e um payload nulo para impedir que uma aba desatualizada recrie o registro. O versionamento do banco migra envelopes v1 na transação de atualização. Se um envelope conhecido falhar na validação, a atualização é abortada e a base anterior permanece acessível.
 
@@ -87,13 +87,13 @@ Execute instalação congelada, typecheck, testes e build. Os testes de áudio c
 
 Para os testes em navegador, gere as amostras sintéticas com Python e FFmpeg:
 
-~~~sh
+```sh
 python qa/gerar-fixtures-audio.py /tmp/panda-fixtures
 PANDA_FIXTURES_AUDIO=/tmp/panda-fixtures node qa/audio.cjs
 PANDA_ETAPA=2 node qa/matriz.cjs
 node qa/perfil.cjs
 node qa/pitch.mjs
-~~~
+```
 
 Use as variáveis dos drivers da seção Matriz e sirva o build conforme a URL configurada. O teste de Chrome usa um WAV local de Mi grave como entrada sintética. O Firefox pode fornecer a própria fonte sintética. Para testar a saída e a compatibilidade do afinador em um host Linux sem dispositivos físicos, configure dois sinks nulos isolados no PulseAudio, envie o WAV de Mi grave a um deles e use seu monitor como fonte. Mantenha a saída padrão no outro sink e defina `PANDA_FIREFOX_MONITOR=1` para exercitar esse dispositivo em vez da fonte embutida. A negação de permissão nos testes de navegador é injetada para reproduzir o erro de forma determinística. A evidência registra quais codecs, navegadores, resoluções e dispositivos de fato foram testados.
 
@@ -141,13 +141,13 @@ Abra o endereço local impresso. Na edição com o build pré-compilado, indique
 
 ### Contrato v1 e privacidade
 
-| Operação | Contrato |
-|---|---|
-| `GET /api/transcricao/v1/capacidade` | Nome do serviço, MIME, teto de bytes e segundos, cancelamento e intervalo de consulta. Emite cookie de sessão HttpOnly e SameSite Strict. |
-| `POST /api/transcricao/v1/jobs` | Corpo WAV PCM mono, 16 kHz, 16 bits, chave UUID v4 no cabeçalho `Idempotency-Key`. Aceita até 180 s e 5.760.044 bytes. O cliente aplica o menor limite local ou anunciado. Retorna HTTP 202 e o job. |
-| `GET /api/transcricao/v1/tentativas/{uuid}` | Recupera o job relacionado à chave de idempotência na mesma sessão. O reenvio da mesma chave e PCM devolve o job existente. Mídia diferente na mesma chave retorna 409. |
-| `GET /api/transcricao/v1/jobs/{uuid}` | Estado, revisão monotônica, carimbo UTC e resultado com segmentos, quando disponível. Tempos de fila e processamento são devolvidos separadamente. Progresso numérico é opcional e o motor local informa o estado textual. |
-| `DELETE /api/transcricao/v1/jobs/{uuid}` | Cancela imediatamente na fila. Em execução solicita a parada cooperativa no próximo ponto em que o motor devolver controle. Se o resultado já foi concluído, o estado terminal prevalece. |
+| Operação                                    | Contrato                                                                                                                                                                                                                   |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/transcricao/v1/capacidade`        | Nome do serviço, MIME, teto de bytes e segundos, cancelamento e intervalo de consulta. Emite cookie de sessão HttpOnly e SameSite Strict.                                                                                  |
+| `POST /api/transcricao/v1/jobs`             | Corpo WAV PCM mono, 16 kHz, 16 bits, chave UUID v4 no cabeçalho `Idempotency-Key`. Aceita até 180 s e 5.760.044 bytes. O cliente aplica o menor limite local ou anunciado. Retorna HTTP 202 e o job.                       |
+| `GET /api/transcricao/v1/tentativas/{uuid}` | Recupera o job relacionado à chave de idempotência na mesma sessão. O reenvio da mesma chave e PCM devolve o job existente. Mídia diferente na mesma chave retorna 409.                                                    |
+| `GET /api/transcricao/v1/jobs/{uuid}`       | Estado, revisão monotônica, carimbo UTC e resultado com segmentos, quando disponível. Tempos de fila e processamento são devolvidos separadamente. Progresso numérico é opcional e o motor local informa o estado textual. |
+| `DELETE /api/transcricao/v1/jobs/{uuid}`    | Cancela imediatamente na fila. Em execução solicita a parada cooperativa no próximo ponto em que o motor devolver controle. Se o resultado já foi concluído, o estado terminal prevalece.                                  |
 
 O WAV é gerado a partir do take apenas após confirmação. O cliente envia o PCM sem nome do arquivo nem identificador local do take. O servidor usa memória transitória para áudio e resultados, aceita até três tarefas pendentes ou em execução, processa uma por vez, e remove metadados e resultado 15 minutos após o estado terminal. Um job tem janela de 300 s até expirar. O motor pode demorar a liberar a CPU quando está dentro de uma chamada nativa. O contrato não promete interrupção instantânea. Reiniciar o processo descarta toda a fila e resultados. O serviço tem bind loopback e valida Host, Origin e sessão. O destino mostrado é a própria máquina.
 
@@ -165,6 +165,5 @@ python qa/transcricao-real.py CAMINHO_DA_AMOSTRA.wav --porta 8787 --saida smoke-
 ```
 
 Para a matriz real, forneça os drivers descritos em “Matriz e instrumentação”, `PANDA_FIXTURE_TRANSCRICAO` com o WAV sintético e `PANDA_PREVIEW_URL` com o endereço do servidor local. Execute `node qa/transcricao-interface.cjs`. O script confirma que nenhum POST parte antes do consentimento, verifica o resultado real, controla as dimensões e reporta a rede sem guardar conteúdo transcrito. As suítes de regressão de áudio e navegação continuam nas seções anteriores.
-
 
 Integração de estudo (etapa 9): consulte [contratos, telas, PDF e validação](INTEGRACAO_ESTUDO.md). A etapa 10 permanece pendente.

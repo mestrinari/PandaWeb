@@ -1,5 +1,6 @@
 "use client"
-import { useState, useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
+
 import "./Metronomo.css"
 
 const sounds = ["Clique", "Grave", "Madeira", "Cowbell"]
@@ -12,9 +13,7 @@ type Settings = {
   levels: number[]
 }
 function pattern(beats: number, d: number) {
-  return Array.from({ length: beats * d }, (_, i) =>
-    i === 0 ? 2 : i % d === 0 ? 1 : 0,
-  )
+  return Array.from({ length: beats * d }, (_, i) => (i === 0 ? 2 : i % d === 0 ? 1 : 0))
 }
 class Session {
   ctx = new AudioContext({ latencyHint: "interactive" })
@@ -80,8 +79,7 @@ class Session {
       if (this.closed) return
       const time = ctx.getOutputTimestamp?.().contextTime ?? ctx.currentTime
       let index = -1
-      while (this.queue.length && this.queue[0].time <= time)
-        index = this.queue.shift()!.index
+      while (this.queue.length && this.queue[0].time <= time) index = this.queue.shift()!.index
       if (index >= 0) show(index)
       this.frame = requestAnimationFrame(draw)
     }
@@ -149,16 +147,9 @@ export default function Metronomo({
     try {
       current = new Session()
       session.current = current
-      const fallback = await current.start(
-        workletUrl,
-        () => latest.current,
-        highlight,
-      )
+      const fallback = await current.start(workletUrl, () => latest.current, highlight)
       if (session.current === current) {
-        if (fallback)
-          report(
-            "Modo alternativo ativo. Verifique o caminho de maestro-clock.js.",
-          )
+        if (fallback) report("Modo alternativo ativo. Verifique o caminho de maestro-clock.js.")
         if (current.node)
           current.node.onprocessorerror = () => {
             if (session.current === current) {
@@ -171,10 +162,7 @@ export default function Metronomo({
     } catch (e) {
       if (current && session.current !== current) return
       stop()
-      report(
-        "Falha ao iniciar. Confira HTTPS ou localhost e o caminho do worklet. " +
-          String(e),
-      )
+      report("Falha ao iniciar. Confira HTTPS ou localhost e o caminho do worklet. " + String(e))
     }
   }
   async function testOutput() {
@@ -216,7 +204,10 @@ export default function Metronomo({
     tempo(60000 / ((gaps[mid] + gaps[Math.floor((gaps.length - 1) / 2)]) / 2))
   }
   return (
-    <section className="maestro" aria-label="Metrônomo">
+    <section
+      className="maestro"
+      aria-label="Metrônomo"
+    >
       <header>
         <strong>Metrônomo</strong>
         <span>
@@ -251,7 +242,10 @@ export default function Metronomo({
         onChange={(e) => tempo(+e.target.value)}
       />
       <div className="controls">
-        <button type="button" onClick={tap}>
+        <button
+          type="button"
+          onClick={tap}
+        >
           Tap tempo
         </button>
         <label>
@@ -294,7 +288,10 @@ export default function Metronomo({
             ? ["Pulso", "Duína", "Colcheias", "4 iguais"]
             : ["Semínima", "Colcheias", "Tercina", "Semicolcheias"]
           ).map((v, i) => (
-            <option key={i} value={i + 1}>
+            <option
+              key={i}
+              value={i + 1}
+            >
               {v}
             </option>
           ))}
@@ -304,18 +301,23 @@ export default function Metronomo({
         <div
           className="matrix"
           style={{
-            gridTemplateColumns:
-              "106px repeat(" + beats * d + ", minmax(34px,1fr))",
+            gridTemplateColumns: "106px repeat(" + beats * d + ", minmax(34px,1fr))",
           }}
         >
           <small>Som / volume</small>
           {config.cells.map((_, i) => (
-            <strong key={i} className={i === active ? "on" : ""}>
+            <strong
+              key={i}
+              className={i === active ? "on" : ""}
+            >
               {i % d === 0 ? 1 + Math.floor(i / d) : "·" + (1 + (i % d))}
             </strong>
           ))}
           {sounds.map((name, s) => (
-            <div className="maestro-track" key={name}>
+            <div
+              className="maestro-track"
+              key={name}
+            >
               <label>
                 {name}
                 <input
@@ -325,11 +327,7 @@ export default function Metronomo({
                   max="100"
                   value={Math.round(levels[s] * 100)}
                   onChange={(e) =>
-                    setLevels(
-                      levels.map((v, j) =>
-                        s === j ? +e.target.value / 100 : v,
-                      ),
-                    )
+                    setLevels(levels.map((v, j) => (s === j ? +e.target.value / 100 : v)))
                   }
                 />
               </label>
@@ -341,19 +339,13 @@ export default function Metronomo({
                     key={i}
                     className={i === active ? "on" : ""}
                     aria-label={
-                      name +
-                      ", pulso " +
-                      (Math.floor(i / d) + 1) +
-                      ", divisão " +
-                      ((i % d) + 1)
+                      name + ", pulso " + (Math.floor(i / d) + 1) + ", divisão " + ((i % d) + 1)
                     }
                     aria-pressed={!!(mask & (1 << s))}
                     onClick={() =>
                       save({
                         ...patterns,
-                        [key]: cells.map((v, k) =>
-                          k === j ? v ^ (1 << s) : v,
-                        ),
+                        [key]: cells.map((v, k) => (k === j ? v ^ (1 << s) : v)),
                       })
                     }
                   >
@@ -365,15 +357,14 @@ export default function Metronomo({
           ))}
         </div>
       </div>
-      {!config.cells.some((mask) =>
-        levels.some((v, i) => v > 0 && mask & (1 << i)),
-      ) && (
-        <p role="alert">
-          Grade silenciosa. Ative um som com volume ou restaure a grade.
-        </p>
+      {!config.cells.some((mask) => levels.some((v, i) => v > 0 && mask & (1 << i))) && (
+        <p role="alert">Grade silenciosa. Ative um som com volume ou restaure a grade.</p>
       )}
       <footer>
-        <button type="button" onClick={testOutput}>
+        <button
+          type="button"
+          onClick={testOutput}
+        >
           Testar saída
         </button>
         <button
@@ -390,11 +381,7 @@ export default function Metronomo({
           className="play"
           onClick={status === "idle" ? start : stop}
         >
-          {status === "idle"
-            ? "▶ Iniciar"
-            : status === "starting"
-              ? "Cancelar"
-              : "■ Parar"}
+          {status === "idle" ? "▶ Iniciar" : status === "starting" ? "Cancelar" : "■ Parar"}
         </button>
       </footer>
       {error && <p role="alert">{error}</p>}

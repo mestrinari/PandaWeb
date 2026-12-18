@@ -1,24 +1,25 @@
-import { useState } from "react";
-import type { ClientInstance } from "../../../../api/kubb/.kubb/client";
-import { getApiV1IntervalosComparar } from "../../../../api/kubb/clients/getApiV1IntervalosComparar";
-import { getApiV1IntervalosIdAplicar } from "../../../../api/kubb/clients/getApiV1IntervalosIdAplicar";
-import { getApiV1IntervalosIdExpandir } from "../../../../api/kubb/clients/getApiV1IntervalosIdExpandir";
-import { getApiV1IntervalosIdInversao } from "../../../../api/kubb/clients/getApiV1IntervalosIdInversao";
-import { getApiV1IntervalosIdReduzir } from "../../../../api/kubb/clients/getApiV1IntervalosIdReduzir";
-import { postApiV1IntervalosCompararLote } from "../../../../api/kubb/clients/postApiV1IntervalosCompararLote";
-import type { IntervaloAplicacaoDto } from "../../../../api/kubb/types/IntervaloAplicacaoDto";
-import type { IntervaloComparacaoDto } from "../../../../api/kubb/types/IntervaloComparacaoDto";
-import type { IntervaloDto } from "../../../../api/kubb/types/IntervaloDto";
-import type { IntervaloTransformacaoDto } from "../../../../api/kubb/types/IntervaloTransformacaoDto";
-import type { RespostaLoteIntervalosDto } from "../../../../api/kubb/types/RespostaLoteIntervalosDto";
-import { tocarFrequenciasMaestro } from "../../../../api/maestro/audio";
-import { validarNumerosFinitos } from "../../../../api/maestro/cliente";
-import { MaestroError, normalizarErroMaestro } from "../../../../api/maestro/erros";
+import { useState } from "react"
+
+import type { ClientInstance } from "../../../../api/kubb/.kubb/client"
+import { getApiV1IntervalosComparar } from "../../../../api/kubb/clients/getApiV1IntervalosComparar"
+import { getApiV1IntervalosIdAplicar } from "../../../../api/kubb/clients/getApiV1IntervalosIdAplicar"
+import { getApiV1IntervalosIdExpandir } from "../../../../api/kubb/clients/getApiV1IntervalosIdExpandir"
+import { getApiV1IntervalosIdInversao } from "../../../../api/kubb/clients/getApiV1IntervalosIdInversao"
+import { getApiV1IntervalosIdReduzir } from "../../../../api/kubb/clients/getApiV1IntervalosIdReduzir"
+import { postApiV1IntervalosCompararLote } from "../../../../api/kubb/clients/postApiV1IntervalosCompararLote"
+import type { IntervaloAplicacaoDto } from "../../../../api/kubb/types/IntervaloAplicacaoDto"
+import type { IntervaloComparacaoDto } from "../../../../api/kubb/types/IntervaloComparacaoDto"
+import type { IntervaloDto } from "../../../../api/kubb/types/IntervaloDto"
+import type { IntervaloTransformacaoDto } from "../../../../api/kubb/types/IntervaloTransformacaoDto"
+import type { RespostaLoteIntervalosDto } from "../../../../api/kubb/types/RespostaLoteIntervalosDto"
+import { tocarFrequenciasMaestro } from "../../../../api/maestro/audio"
+import { validarNumerosFinitos } from "../../../../api/maestro/cliente"
+import { MaestroError, normalizarErroMaestro } from "../../../../api/maestro/erros"
 
 export interface PainelIntervalosMaestroProps {
-  cliente: ClientInstance;
-  referenciaHz: number;
-  intervalos: IntervaloDto[];
+  cliente: ClientInstance
+  referenciaHz: number
+  intervalos: IntervaloDto[]
 }
 
 export default function PainelIntervalosMaestro({
@@ -26,33 +27,32 @@ export default function PainelIntervalosMaestro({
   referenciaHz,
   intervalos,
 }: PainelIntervalosMaestroProps) {
-  const intervaloPadrao =
-    intervalos.find((i) => i.simbolo === "5J") ?? intervalos[0] ?? null;
+  const intervaloPadrao = intervalos.find((i) => i.simbolo === "5J") ?? intervalos[0] ?? null
 
   const [intervaloId, setIntervaloId] = useState<number>(
     intervaloPadrao ? Number(intervaloPadrao.id) : 9,
-  );
-  const [notaAplicarId, setNotaAplicarId] = useState<number>(66);
-  const [direcaoId, setDirecaoId] = useState<number>(1);
-  const [aplicacao, setAplicacao] = useState<IntervaloAplicacaoDto | null>(null);
-  const [erroAplicacao, setErroAplicacao] = useState<MaestroError | null>(null);
+  )
+  const [notaAplicarId, setNotaAplicarId] = useState<number>(66)
+  const [direcaoId, setDirecaoId] = useState<number>(1)
+  const [aplicacao, setAplicacao] = useState<IntervaloAplicacaoDto | null>(null)
+  const [erroAplicacao, setErroAplicacao] = useState<MaestroError | null>(null)
 
-  const [notaIniId, setNotaIniId] = useState<number>(60);
-  const [notaFimId, setNotaFimId] = useState<number>(67);
-  const [comparacao, setComparacao] = useState<IntervaloComparacaoDto | null>(null);
-  const [loteResp, setLoteResp] = useState<RespostaLoteIntervalosDto | null>(null);
-  const [erroComparacao, setErroComparacao] = useState<MaestroError | null>(null);
+  const [notaIniId, setNotaIniId] = useState<number>(60)
+  const [notaFimId, setNotaFimId] = useState<number>(67)
+  const [comparacao, setComparacao] = useState<IntervaloComparacaoDto | null>(null)
+  const [loteResp, setLoteResp] = useState<RespostaLoteIntervalosDto | null>(null)
+  const [erroComparacao, setErroComparacao] = useState<MaestroError | null>(null)
 
-  const [oitavasAdicionais, setOitavasAdicionais] = useState<number>(1);
-  const [transformacao, setTransformacao] = useState<IntervaloTransformacaoDto | null>(null);
-  const [erroTransf, setErroTransf] = useState<MaestroError | null>(null);
+  const [oitavasAdicionais, setOitavasAdicionais] = useState<number>(1)
+  const [transformacao, setTransformacao] = useState<IntervaloTransformacaoDto | null>(null)
+  const [erroTransf, setErroTransf] = useState<MaestroError | null>(null)
 
   const intervaloSelecionado =
-    intervalos.find((i) => Number(i.id) === intervaloId) ?? intervaloPadrao;
-  const ehUnissono = intervaloSelecionado?.simbolo === "1J";
+    intervalos.find((i) => Number(i.id) === intervaloId) ?? intervaloPadrao
+  const ehUnissono = intervaloSelecionado?.simbolo === "1J"
 
   async function executarAplicar() {
-    setErroAplicacao(null);
+    setErroAplicacao(null)
     try {
       const resp = await getApiV1IntervalosIdAplicar({
         client: cliente,
@@ -62,19 +62,19 @@ export default function PainelIntervalosMaestro({
           ...(ehUnissono ? {} : { direcaoId }),
           referenciaHz,
         },
-      });
+      })
       if (typeof resp.data === "string") {
-        throw new MaestroError(500, { mensagem: resp.data || "Resposta textual inesperada." });
+        throw new MaestroError(500, { mensagem: resp.data || "Resposta textual inesperada." })
       }
-      setAplicacao(resp.data);
+      setAplicacao(resp.data)
     } catch (erro) {
-      setAplicacao(null);
-      setErroAplicacao(normalizarErroMaestro(erro));
+      setAplicacao(null)
+      setErroAplicacao(normalizarErroMaestro(erro))
     }
   }
 
   async function executarComparar(ini = notaIniId, fim = notaFimId) {
-    setErroComparacao(null);
+    setErroComparacao(null)
     try {
       const resp = await getApiV1IntervalosComparar({
         client: cliente,
@@ -83,19 +83,19 @@ export default function PainelIntervalosMaestro({
           notaFinalId: fim,
           referenciaHz,
         },
-      });
+      })
       if (typeof resp.data === "string") {
-        throw new MaestroError(500, { mensagem: resp.data || "Resposta textual inesperada." });
+        throw new MaestroError(500, { mensagem: resp.data || "Resposta textual inesperada." })
       }
-      setComparacao(resp.data);
+      setComparacao(resp.data)
     } catch (erro) {
-      setComparacao(null);
-      setErroComparacao(normalizarErroMaestro(erro));
+      setComparacao(null)
+      setErroComparacao(normalizarErroMaestro(erro))
     }
   }
 
   async function executarLote() {
-    setErroComparacao(null);
+    setErroComparacao(null)
     try {
       const body = validarNumerosFinitos({
         pares: [
@@ -103,23 +103,23 @@ export default function PainelIntervalosMaestro({
           { notaInicialId: 60, notaFinalId: 99999 },
         ],
         referenciaHz,
-      });
+      })
       const resp = await postApiV1IntervalosCompararLote({
         client: cliente,
         body,
-      });
+      })
       if (typeof resp.data === "string") {
-        throw new MaestroError(500, { mensagem: resp.data || "Resposta textual inesperada." });
+        throw new MaestroError(500, { mensagem: resp.data || "Resposta textual inesperada." })
       }
-      setLoteResp(resp.data);
+      setLoteResp(resp.data)
     } catch (erro) {
-      setLoteResp(null);
-      setErroComparacao(normalizarErroMaestro(erro));
+      setLoteResp(null)
+      setErroComparacao(normalizarErroMaestro(erro))
     }
   }
 
   async function executarTransformacao(tipo: "inversao" | "reduzir" | "expandir") {
-    setErroTransf(null);
+    setErroTransf(null)
     try {
       const resp =
         tipo === "inversao"
@@ -130,14 +130,14 @@ export default function PainelIntervalosMaestro({
                 client: cliente,
                 path: { id: intervaloId },
                 query: { oitavasAdicionais },
-              });
+              })
       if (typeof resp.data === "string") {
-        throw new MaestroError(500, { mensagem: resp.data || "Resposta textual inesperada." });
+        throw new MaestroError(500, { mensagem: resp.data || "Resposta textual inesperada." })
       }
-      setTransformacao(resp.data);
+      setTransformacao(resp.data)
     } catch (erro) {
-      setTransformacao(null);
-      setErroTransf(normalizarErroMaestro(erro));
+      setTransformacao(null)
+      setErroTransf(normalizarErroMaestro(erro))
     }
   }
 
@@ -146,8 +146,14 @@ export default function PainelIntervalosMaestro({
       {/* I11: Aplicar intervalo */}
       <article className="mochila-card">
         <span className="mochila-eyebrow">I11 · Aplicar intervalo preservando grafia</span>
-        <div className="mochila-row-wrap" style={{ alignItems: "flex-end" }}>
-          <label className="mochila-label" style={{ minWidth: 150, flex: 1 }}>
+        <div
+          className="mochila-row-wrap"
+          style={{ alignItems: "flex-end" }}
+        >
+          <label
+            className="mochila-label"
+            style={{ minWidth: 150, flex: 1 }}
+          >
             Intervalo
             <select
               className="mochila-input"
@@ -156,13 +162,19 @@ export default function PainelIntervalosMaestro({
               onChange={(e) => setIntervaloId(Number(e.target.value))}
             >
               {intervalos.map((int) => (
-                <option key={Number(int.id)} value={Number(int.id)}>
+                <option
+                  key={Number(int.id)}
+                  value={Number(int.id)}
+                >
                   {int.simbolo} · {int.nome}
                 </option>
               ))}
             </select>
           </label>
-          <label className="mochila-label" style={{ width: 110 }}>
+          <label
+            className="mochila-label"
+            style={{ width: 110 }}
+          >
             Nota ID
             <input
               type="number"
@@ -172,7 +184,10 @@ export default function PainelIntervalosMaestro({
               onChange={(e) => setNotaAplicarId(Number(e.target.value))}
             />
           </label>
-          <label className="mochila-label" style={{ minWidth: 130 }}>
+          <label
+            className="mochila-label"
+            style={{ minWidth: 130 }}
+          >
             Direção
             <select
               className="mochila-input"
@@ -195,13 +210,19 @@ export default function PainelIntervalosMaestro({
         </div>
 
         {erroAplicacao && (
-          <p role="alert" className="mochila-alerta">
+          <p
+            role="alert"
+            className="mochila-alerta"
+          >
             {erroAplicacao.codigo}: {erroAplicacao.message}
           </p>
         )}
 
         {aplicacao && (
-          <div className="mochila-aviso-banner" style={{ marginTop: 12, marginBottom: 0 }}>
+          <div
+            className="mochila-aviso-banner"
+            style={{ marginTop: 12, marginBottom: 0 }}
+          >
             <span>
               <strong>
                 {aplicacao.notaInicial.cifra}
@@ -234,8 +255,14 @@ export default function PainelIntervalosMaestro({
       {/* I10 & I15: Comparar notas e lote */}
       <article className="mochila-card">
         <span className="mochila-eyebrow">I10 &amp; I15 · Comparação e Lote</span>
-        <div className="mochila-row-wrap" style={{ alignItems: "flex-end" }}>
-          <label className="mochila-label" style={{ width: 120 }}>
+        <div
+          className="mochila-row-wrap"
+          style={{ alignItems: "flex-end" }}
+        >
+          <label
+            className="mochila-label"
+            style={{ width: 120 }}
+          >
             Nota inicial ID
             <input
               type="number"
@@ -245,7 +272,10 @@ export default function PainelIntervalosMaestro({
               onChange={(e) => setNotaIniId(Number(e.target.value))}
             />
           </label>
-          <label className="mochila-label" style={{ width: 120 }}>
+          <label
+            className="mochila-label"
+            style={{ width: 120 }}
+          >
             Nota final ID
             <input
               type="number"
@@ -266,27 +296,40 @@ export default function PainelIntervalosMaestro({
             type="button"
             className="mochila-btn"
             onClick={() => {
-              setNotaIniId(63);
-              setNotaFimId(64);
-              void executarComparar(63, 64);
+              setNotaIniId(63)
+              setNotaFimId(64)
+              void executarComparar(63, 64)
             }}
           >
             Testar não catalogado (Eb4 → E4)
           </button>
-          <button type="button" className="mochila-btn" onClick={() => void executarLote()}>
+          <button
+            type="button"
+            className="mochila-btn"
+            onClick={() => void executarLote()}
+          >
             Comparar lote exemplo (I15)
           </button>
         </div>
 
         {erroComparacao && (
-          <p role="alert" className="mochila-alerta">
+          <p
+            role="alert"
+            className="mochila-alerta"
+          >
             {erroComparacao.codigo}: {erroComparacao.message}
           </p>
         )}
 
         {comparacao && (
-          <div className="mochila-kubb-box" style={{ marginTop: 12 }}>
-            <p className="mochila-sub" style={{ marginTop: 0 }}>
+          <div
+            className="mochila-kubb-box"
+            style={{ marginTop: 12 }}
+          >
+            <p
+              className="mochila-sub"
+              style={{ marginTop: 0 }}
+            >
               Estado: <strong>{comparacao.estado}</strong> · Grau {comparacao.grau} ·{" "}
               {comparacao.semitons} semitom(ns) ·{" "}
               {comparacao.intervalo
@@ -297,12 +340,20 @@ export default function PainelIntervalosMaestro({
         )}
 
         {loteResp && (
-          <ul className="mochila-plan-list" style={{ marginTop: 12 }} aria-label="Resultado do lote I15">
+          <ul
+            className="mochila-plan-list"
+            style={{ marginTop: 12 }}
+            aria-label="Resultado do lote I15"
+          >
             {loteResp.itens.map((item, idx) => (
-              <li key={idx} className="mochila-plan-item" style={{ padding: "8px 12px" }}>
+              <li
+                key={idx}
+                className="mochila-plan-item"
+                style={{ padding: "8px 12px" }}
+              >
                 <span>
-                  Par {item.notaInicialId} → {item.notaFinalId}:{" "}
-                  <strong>HTTP {item.status}</strong> ({item.codigo}){" "}
+                  Par {item.notaInicialId} → {item.notaFinalId}: <strong>HTTP {item.status}</strong>{" "}
+                  ({item.codigo}){" "}
                   {item.resultado?.intervalo
                     ? `· ${item.resultado.intervalo.simbolo}`
                     : item.mensagem
@@ -318,14 +369,28 @@ export default function PainelIntervalosMaestro({
       {/* I12, I13, I14: Transformações */}
       <article className="mochila-card">
         <span className="mochila-eyebrow">I12 / I13 / I14 · Inversão, Redução e Expansão</span>
-        <div className="mochila-row-wrap" style={{ alignItems: "flex-end" }}>
-          <button type="button" className="mochila-btn" onClick={() => void executarTransformacao("inversao")}>
+        <div
+          className="mochila-row-wrap"
+          style={{ alignItems: "flex-end" }}
+        >
+          <button
+            type="button"
+            className="mochila-btn"
+            onClick={() => void executarTransformacao("inversao")}
+          >
             Inverter (I12)
           </button>
-          <button type="button" className="mochila-btn" onClick={() => void executarTransformacao("reduzir")}>
+          <button
+            type="button"
+            className="mochila-btn"
+            onClick={() => void executarTransformacao("reduzir")}
+          >
             Reduzir (I13)
           </button>
-          <label className="mochila-label" style={{ width: 130 }}>
+          <label
+            className="mochila-label"
+            style={{ width: 130 }}
+          >
             Oitavas adicionais
             <input
               type="number"
@@ -337,30 +402,44 @@ export default function PainelIntervalosMaestro({
               onChange={(e) => setOitavasAdicionais(Number(e.target.value))}
             />
           </label>
-          <button type="button" className="mochila-btn" onClick={() => void executarTransformacao("expandir")}>
+          <button
+            type="button"
+            className="mochila-btn"
+            onClick={() => void executarTransformacao("expandir")}
+          >
             Expandir (I14)
           </button>
         </div>
 
         {erroTransf && (
-          <p role="alert" className="mochila-alerta">
+          <p
+            role="alert"
+            className="mochila-alerta"
+          >
             {erroTransf.codigo}: {erroTransf.message}
           </p>
         )}
 
         {transformacao && (
-          <div className="mochila-kubb-box" style={{ marginTop: 12 }}>
-            <p className="mochila-sub" style={{ marginTop: 0 }}>
+          <div
+            className="mochila-kubb-box"
+            style={{ marginTop: 12 }}
+          >
+            <p
+              className="mochila-sub"
+              style={{ marginTop: 0 }}
+            >
               Operação: <strong>{transformacao.operacao}</strong> · Estado:{" "}
               <strong>{transformacao.estado}</strong> · Resultado:{" "}
               {transformacao.intervaloResultado
                 ? `${transformacao.intervaloResultado.simbolo} (${transformacao.intervaloResultado.nome})`
                 : "Não catalogado (null)"}{" "}
-              · Grau {String(transformacao.grauResultado)} / {String(transformacao.semitonsResultado)} st
+              · Grau {String(transformacao.grauResultado)} /{" "}
+              {String(transformacao.semitonsResultado)} st
             </p>
           </div>
         )}
       </article>
     </div>
-  );
+  )
 }

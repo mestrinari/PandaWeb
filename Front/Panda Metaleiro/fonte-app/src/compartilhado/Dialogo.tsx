@@ -1,7 +1,10 @@
-import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
-import { motion, MotionConfig, useReducedMotion } from "motion/react";
-import styled from "styled-components";
-import { Icon } from "./ui";
+import { type ReactNode, useId, useLayoutEffect, useRef } from "react"
+
+import { MotionConfig, motion, useReducedMotion } from "motion/react"
+import styled from "styled-components"
+
+import { Icon } from "./ui"
+
 const Caixa = styled.dialog`
   color: ${({ theme }) => theme.texto};
   margin: auto;
@@ -15,7 +18,7 @@ const Caixa = styled.dialog`
   &::backdrop {
     background: rgba(7, 13, 11, 0.72);
   }
-`;
+`
 
 export function Dialogo({
   tema,
@@ -26,29 +29,29 @@ export function Dialogo({
   onClose,
   wide = false,
 }: {
-  tema: "urbano" | "bambu";
-  title: string;
-  subtitle: string;
-  children: ReactNode;
-  footer?: ReactNode;
-  onClose: () => void;
-  wide?: boolean;
+  tema: "urbano" | "bambu"
+  title: string
+  subtitle: string
+  children: ReactNode
+  footer?: ReactNode
+  onClose: () => void
+  wide?: boolean
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const tituloId = useId();
-  const reduzir = useReducedMotion();
+  const ref = useRef<HTMLDialogElement>(null)
+  const tituloId = useId()
+  const reduzir = useReducedMotion()
   useLayoutEffect(() => {
-    const dialogo = ref.current;
-    const gatilho = document.activeElement;
-    if (!dialogo) return;
-    if (typeof dialogo.showModal === "function") dialogo.showModal();
-    else dialogo.setAttribute("open", "");
-    (dialogo.querySelector<HTMLElement>("[autofocus], [data-foco-inicial]") ?? dialogo).focus();
+    const dialogo = ref.current
+    const gatilho = document.activeElement
+    if (!dialogo) return
+    if (typeof dialogo.showModal === "function") dialogo.showModal()
+    else dialogo.setAttribute("open", "")
+    ;(dialogo.querySelector<HTMLElement>("[autofocus], [data-foco-inicial]") ?? dialogo).focus()
     return () => {
-      if (typeof dialogo.close === "function" && dialogo.open) dialogo.close();
-      if (gatilho instanceof HTMLElement && gatilho.isConnected) gatilho.focus();
-    };
-  }, []);
+      if (typeof dialogo.close === "function" && dialogo.open) dialogo.close()
+      if (gatilho instanceof HTMLElement && gatilho.isConnected) gatilho.focus()
+    }
+  }, [])
   return (
     <Caixa
       ref={ref}
@@ -57,25 +60,25 @@ export function Dialogo({
       aria-modal="true"
       className={`${tema === "bambu" ? "t-modal" : "modal-window"} ${wide ? "wide" : ""}`}
       onCancel={(e) => {
-        e.preventDefault();
-        onClose();
+        e.preventDefault()
+        onClose()
       }}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
-          e.preventDefault();
-          onClose();
-          return;
+          e.preventDefault()
+          onClose()
+          return
         }
-        if (e.key !== "Tab") return;
+        if (e.key !== "Tab") return
         const ativos = [
           ...e.currentTarget.querySelectorAll<HTMLElement>(
             'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]',
           ),
-        ].filter((item) => item.getClientRects().length > 0);
-        const alvo = e.shiftKey ? ativos[0] : ativos.at(-1);
+        ].filter((item) => item.getClientRects().length > 0)
+        const alvo = e.shiftKey ? ativos[0] : ativos.at(-1)
         if (alvo === document.activeElement) {
-          e.preventDefault();
-          (e.shiftKey ? ativos.at(-1) : ativos[0])?.focus();
+          e.preventDefault()
+          ;(e.shiftKey ? ativos.at(-1) : ativos[0])?.focus()
         }
       }}
     >
@@ -93,7 +96,12 @@ export function Dialogo({
             <h2 id={tituloId}>{title}</h2>
             <p>{subtitle}</p>
           </div>
-          <button type="button" data-foco-inicial aria-label="Fechar" onClick={onClose}>
+          <button
+            type="button"
+            data-foco-inicial
+            aria-label="Fechar"
+            onClick={onClose}
+          >
             <Icon name="x" />
           </button>
         </motion.header>
@@ -103,5 +111,5 @@ export function Dialogo({
         <footer className={tema === "urbano" ? "modal-footer" : undefined}>{footer}</footer>
       )}
     </Caixa>
-  );
+  )
 }

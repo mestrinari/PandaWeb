@@ -1,4 +1,4 @@
 export enum SystemLinePosition {
-    MeasureBegin,
-    MeasureEnd
+  MeasureBegin,
+  MeasureEnd,
 }

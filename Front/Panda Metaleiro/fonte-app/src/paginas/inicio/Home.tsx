@@ -1,11 +1,15 @@
-import { AudioLines, Backpack, FlaskConical, Music } from "lucide-react";
-import pandaMetal from "../../assets/panda-metal.png";
-import Catalogo from "./Catalogo";
-import "./home.css";
+import { AudioLines, Backpack, FlaskConical, Music } from "lucide-react"
+
+import pandaMetal from "../../assets/panda-metal.png"
+import Catalogo from "./Catalogo"
+import "./home.css"
 
 function BambooSprig({ side = "left" }: { side?: "left" | "right" }) {
   return (
-    <div className={`bamboo-sprig ${side}`} aria-hidden="true">
+    <div
+      className={`bamboo-sprig ${side}`}
+      aria-hidden="true"
+    >
       <i />
       <i />
       <i />
@@ -13,13 +17,13 @@ function BambooSprig({ side = "left" }: { side?: "left" | "right" }) {
       <span />
       <span />
     </div>
-  );
+  )
 }
 
 export default function Home({
   openModule,
 }: {
-  openModule: (module: "pet" | "tutor" | "kubb" | "mochila" | "partitura") => void;
+  openModule: (module: "pet" | "tutor" | "kubb" | "mochila" | "partitura") => void
 }) {
   return (
     <main className="forest-home">
@@ -55,7 +59,10 @@ export default function Home({
             <strong>E aí, chefe!</strong>
             <span>Qual vai ser a aventura de hoje?</span>
           </div>
-          <img src={pandaMetal} alt="Panda Metaleiro na floresta de bambu" />
+          <img
+            src={pandaMetal}
+            alt="Panda Metaleiro na floresta de bambu"
+          />
           <div className="panda-shadow" />
         </div>
         <div className="launcher-panel">
@@ -69,7 +76,10 @@ export default function Home({
               onClick={() => openModule("pet")}
             >
               <span className="module-illustration">
-                <AudioLines aria-hidden size={28} />
+                <AudioLines
+                  aria-hidden
+                  size={28}
+                />
                 <i className="paw one" />
                 <i className="paw two" />
               </span>
@@ -82,7 +92,11 @@ export default function Home({
                 </b>
               </span>
               <span className="module-status">
-                <i aria-hidden className="status-dot green" /> PRONTO
+                <i
+                  aria-hidden
+                  className="status-dot green"
+                />{" "}
+                PRONTO
               </span>
             </button>
             <button
@@ -113,7 +127,10 @@ export default function Home({
               onClick={() => openModule("kubb")}
             >
               <span className="module-illustration bamboo-plus">
-                <FlaskConical aria-hidden size={24} />
+                <FlaskConical
+                  aria-hidden
+                  size={24}
+                />
               </span>
               <span className="module-copy">
                 <small>CONTRATO OPENAPI · ETAPA 1</small>
@@ -129,7 +146,10 @@ export default function Home({
               onClick={() => openModule("mochila")}
             >
               <span className="module-illustration bamboo-plus">
-                <Backpack aria-hidden size={24} />
+                <Backpack
+                  aria-hidden
+                  size={24}
+                />
               </span>
               <span className="module-copy">
                 <small>CLAREIRA DE ESTUDO</small>
@@ -145,7 +165,10 @@ export default function Home({
               onClick={() => openModule("partitura")}
             >
               <span className="module-illustration bamboo-plus">
-                <Music aria-hidden size={24} />
+                <Music
+                  aria-hidden
+                  size={24}
+                />
               </span>
               <span className="module-copy">
                 <small>NOTAÇÃO &amp; MUSICXML</small>
@@ -161,5 +184,5 @@ export default function Home({
         <span>Pet AI · uso pessoal · floresta local</span>
       </footer>
     </main>
-  );
+  )
 }

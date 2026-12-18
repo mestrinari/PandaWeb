@@ -1,8 +1,9 @@
-import { useState } from "react";
-import { Dialogo } from "../../../compartilhado/Dialogo";
-import { baixarPdfTexto } from "../../../compartilhado/pdf";
-import PainelMochila from "../PainelMochila";
-import { EXERCICIOS_MOCHILA, type ExercicioMochila } from "../dados/exercicios";
+import { useState } from "react"
+
+import { Dialogo } from "../../../compartilhado/Dialogo"
+import { baixarPdfTexto } from "../../../compartilhado/pdf"
+import PainelMochila from "../PainelMochila"
+import { EXERCICIOS_MOCHILA, type ExercicioMochila } from "../dados/exercicios"
 
 function exportarExercicioPdf(ex: ExercicioMochila) {
   baixarPdfTexto({
@@ -14,20 +15,20 @@ function exportarExercicioPdf(ex: ExercicioMochila) {
       ...(ex.category === "Ritmo" ? ["B = para baixo; C = para cima."] : []),
       ...ex.steps.map((s, j) => `${j + 1}. ${s}`),
     ],
-  });
+  })
 }
 
 export interface ExerciciosTabProps {
-  onEnviarParaTreino: (ex: ExercicioMochila) => void;
-  onAdicionarAoPlano: (ex: ExercicioMochila) => void;
+  onEnviarParaTreino: (ex: ExercicioMochila) => void
+  onAdicionarAoPlano: (ex: ExercicioMochila) => void
 }
 
 export default function ExerciciosTab({
   onEnviarParaTreino,
   onAdicionarAoPlano,
 }: ExerciciosTabProps) {
-  const [exercicioAberto, setExercicioAberto] = useState<ExercicioMochila | null>(null);
-  const [adicionadoMsg, setAdicionadoMsg] = useState("");
+  const [exercicioAberto, setExercicioAberto] = useState<ExercicioMochila | null>(null)
+  const [adicionadoMsg, setAdicionadoMsg] = useState("")
 
   return (
     <PainelMochila
@@ -35,28 +36,37 @@ export default function ExerciciosTab({
       detail="Escolha uma ficha para ver o passo a passo, enviar ao metrônomo ou baixar o PDF."
       icon="lab"
     >
-      <div className="mochila-grid-3" style={{ marginTop: 0 }}>
+      <div
+        className="mochila-grid-3"
+        style={{ marginTop: 0 }}
+      >
         {EXERCICIOS_MOCHILA.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => {
-              setAdicionadoMsg("");
-              setExercicioAberto(item);
+              setAdicionadoMsg("")
+              setExercicioAberto(item)
             }}
             className="mochila-ex-card"
           >
-            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 8 }}>
+            <div
+              style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 8 }}
+            >
               <span className="mochila-eyebrow">{item.category}</span>
               <span style={{ fontSize: "0.875rem", color: "#526652" }}>
                 {item.time} · {item.bpmSugerido} BPM
               </span>
             </div>
             <strong>{item.title}</strong>
-            <span style={{ display: "block", marginTop: 4, fontSize: "0.875rem", color: "#526652" }}>
+            <span
+              style={{ display: "block", marginTop: 4, fontSize: "0.875rem", color: "#526652" }}
+            >
               {item.intro}
             </span>
-            <span style={{ display: "block", marginTop: 12, fontSize: "0.875rem", fontWeight: 700 }}>
+            <span
+              style={{ display: "block", marginTop: 12, fontSize: "0.875rem", fontWeight: 700 }}
+            >
               Ver exercício →
             </span>
           </button>
@@ -70,15 +80,21 @@ export default function ExerciciosTab({
           subtitle={`${exercicioAberto.category} · ${exercicioAberto.time} · ${exercicioAberto.bpmSugerido} BPM (${exercicioAberto.compassoSugerido}/4)`}
           onClose={() => setExercicioAberto(null)}
           footer={
-            <div className="mochila-row-wrap" style={{ marginTop: 0, justifyContent: "space-between" }}>
-              <div className="mochila-row-wrap" style={{ marginTop: 0 }}>
+            <div
+              className="mochila-row-wrap"
+              style={{ marginTop: 0, justifyContent: "space-between" }}
+            >
+              <div
+                className="mochila-row-wrap"
+                style={{ marginTop: 0 }}
+              >
                 <button
                   type="button"
                   className="mochila-btn mochila-btn--primario"
                   onClick={() => {
-                    const alvo = exercicioAberto;
-                    setExercicioAberto(null);
-                    onEnviarParaTreino(alvo);
+                    const alvo = exercicioAberto
+                    setExercicioAberto(null)
+                    onEnviarParaTreino(alvo)
                   }}
                 >
                   Praticar no Metrônomo ({exercicioAberto.bpmSugerido} BPM)
@@ -87,8 +103,8 @@ export default function ExerciciosTab({
                   type="button"
                   className="mochila-btn"
                   onClick={() => {
-                    onAdicionarAoPlano(exercicioAberto);
-                    setAdicionadoMsg("Adicionado ao Plano de estudo!");
+                    onAdicionarAoPlano(exercicioAberto)
+                    setAdicionadoMsg("Adicionado ao Plano de estudo!")
                   }}
                 >
                   Adicionar ao Plano
@@ -131,12 +147,16 @@ export default function ExerciciosTab({
             ))}
           </ol>
           {adicionadoMsg && (
-            <p role="status" className="mochila-aviso-banner" style={{ marginTop: 8 }}>
+            <p
+              role="status"
+              className="mochila-aviso-banner"
+              style={{ marginTop: 8 }}
+            >
               {adicionadoMsg}
             </p>
           )}
         </Dialogo>
       )}
     </PainelMochila>
-  );
+  )
 }

@@ -1,51 +1,52 @@
 import {
+  type KeyboardEvent,
+  type ReactNode,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
-  type KeyboardEvent,
-  type ReactNode,
-} from "react";
+} from "react"
+
 import {
   Activity,
   AudioLines,
-  Sparkles,
-  Layers,
-  Settings,
-  RefreshCw,
-  Folder,
-  Play,
-  Square,
-  Send,
-  Volume2,
-  Copy,
-  Trash2,
-  Plus,
-  Undo2,
-  Redo2,
-  ChevronRight,
+  Boxes,
   Check,
-  X,
-  Eye,
-  KeyRound,
-  Database,
+  ChevronRight,
+  CodeXml,
+  Copy,
   Cpu,
+  Database,
+  Eye,
   File,
+  FlaskConical,
+  Folder,
+  Gauge,
+  Guitar,
+  KeyRound,
+  Layers,
+  Leaf,
   List,
   Mic,
-  Guitar,
-  Gauge,
   Music,
-  SlidersHorizontal,
-  Boxes,
-  CodeXml,
-  Leaf,
-  Search,
-  Save,
-  FlaskConical,
   Panda,
-} from "lucide-react";
-import styled from "styled-components";
+  Play,
+  Plus,
+  Redo2,
+  RefreshCw,
+  Save,
+  Search,
+  Send,
+  Settings,
+  SlidersHorizontal,
+  Sparkles,
+  Square,
+  Trash2,
+  Undo2,
+  Volume2,
+  X,
+} from "lucide-react"
+import styled from "styled-components"
 
 const icones = {
   mic: Mic,
@@ -88,11 +89,18 @@ const icones = {
   search: Search,
   save: Save,
   close: X,
-};
-export type IconName = keyof typeof icones;
+}
+export type IconName = keyof typeof icones
 export function Icon({ name, size = 17 }: { name: IconName; size?: number }) {
-  const Svg = icones[name];
-  return <Svg aria-hidden className="icon" size={size} strokeWidth={1.8} />;
+  const Svg = icones[name]
+  return (
+    <Svg
+      aria-hidden
+      className="icon"
+      size={size}
+      strokeWidth={1.8}
+    />
+  )
 }
 
 const Botao = styled.button`
@@ -104,14 +112,14 @@ const Botao = styled.button`
     cursor: default;
     opacity: 0.55;
   }
-`;
+`
 type PropsBotao = {
-  children: ReactNode;
-  icon?: IconName;
-  onClick?: () => void;
-  className?: string;
-  disabled?: boolean;
-};
+  children: ReactNode
+  icon?: IconName
+  onClick?: () => void
+  className?: string
+  disabled?: boolean
+}
 export function Button({
   children,
   kind = "secondary",
@@ -130,7 +138,7 @@ export function Button({
       {icon && <Icon name={icon} />}
       {children}
     </Botao>
-  );
+  )
 }
 export function BotaoTutor({
   children,
@@ -150,19 +158,19 @@ export function BotaoTutor({
       {icon && <Icon name={icon} />}
       {children}
     </Botao>
-  );
+  )
 }
 const Campo = styled.label`
   min-width: 0;
-`;
+`
 export function Field({
   label,
   children,
   hint,
 }: {
-  label: string;
-  children: ReactNode;
-  hint?: string;
+  label: string
+  children: ReactNode
+  hint?: string
 }) {
   return (
     <Campo className="field">
@@ -170,7 +178,7 @@ export function Field({
       {children}
       {hint && <span className="field-hint">{hint}</span>}
     </Campo>
-  );
+  )
 }
 export function CampoTutor({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -178,24 +186,29 @@ export function CampoTutor({ label, children }: { label: string; children: React
       <span>{label}</span>
       {children}
     </Campo>
-  );
+  )
 }
 export function StatusDot({ tone = "cyan" }: { tone?: "cyan" | "green" | "red" | "amber" }) {
-  return <span aria-hidden className={`status-dot ${tone}`} />;
+  return (
+    <span
+      aria-hidden
+      className={`status-dot ${tone}`}
+    />
+  )
 }
 export function useFocoDoModulo() {
-  const elemento = useRef<HTMLElement>(null);
+  const elemento = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
-    elemento.current?.focus();
-  }, []);
-  return elemento;
+    elemento.current?.focus()
+  }, [])
+  return elemento
 }
 export const BarraStatus = styled.footer`
   min-width: 0;
   flex-shrink: 0;
-`;
+`
 
-export type Aba = { nome: string; icon: IconName; meta: string };
+export type Aba = { nome: string; icon: IconName; meta: string }
 export function Abas({
   id,
   nome,
@@ -206,48 +219,51 @@ export function Abas({
   itens,
   arte,
 }: {
-  id: string;
-  nome: string;
-  classe: string;
-  vertical?: boolean;
-  ativa: string;
-  mudar: (v: string) => void;
-  itens: readonly Aba[];
-  arte?: ReactNode;
+  id: string
+  nome: string
+  classe: string
+  vertical?: boolean
+  ativa: string
+  mudar: (v: string) => void
+  itens: readonly Aba[]
+  arte?: ReactNode
 }) {
-  const [estreita, setEstreita] = useState(() => window.matchMedia("(max-width: 900px)").matches);
-  const [foco, setFoco] = useState<number | null>(null);
+  const [estreita, setEstreita] = useState(() => window.matchMedia("(max-width: 900px)").matches)
+  const [foco, setFoco] = useState<number | null>(null)
   useEffect(() => {
-    const largura = window.matchMedia("(max-width: 900px)");
-    const atualizar = () => setEstreita(largura.matches);
-    largura.addEventListener("change", atualizar);
-    return () => largura.removeEventListener("change", atualizar);
-  }, []);
-  const coluna = vertical && !estreita;
-  const botoes = useRef<(HTMLButtonElement | null)[]>([]);
+    const largura = window.matchMedia("(max-width: 900px)")
+    const atualizar = () => setEstreita(largura.matches)
+    largura.addEventListener("change", atualizar)
+    return () => largura.removeEventListener("change", atualizar)
+  }, [])
+  const coluna = vertical && !estreita
+  const botoes = useRef<(HTMLButtonElement | null)[]>([])
   function mover(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    let proximo: number;
+    let proximo: number
     switch (event.key) {
       case "Home":
-        proximo = 0;
-        break;
+        proximo = 0
+        break
       case "End":
-        proximo = itens.length - 1;
-        break;
+        proximo = itens.length - 1
+        break
       case coluna ? "ArrowDown" : "ArrowRight":
-        proximo = (index + 1) % itens.length;
-        break;
+        proximo = (index + 1) % itens.length
+        break
       case coluna ? "ArrowUp" : "ArrowLeft":
-        proximo = (index + itens.length - 1) % itens.length;
-        break;
+        proximo = (index + itens.length - 1) % itens.length
+        break
       default:
-        return;
+        return
     }
-    event.preventDefault();
-    botoes.current[proximo]?.focus();
+    event.preventDefault()
+    botoes.current[proximo]?.focus()
   }
   return (
-    <nav className={classe} aria-label={nome}>
+    <nav
+      className={classe}
+      aria-label={nome}
+    >
       {arte}
       <div
         role="tablist"
@@ -255,7 +271,7 @@ export function Abas({
         aria-orientation={coluna ? "vertical" : "horizontal"}
         className="lista-abas"
         onBlur={(evento) => {
-          if (!evento.currentTarget.contains(evento.relatedTarget)) setFoco(null);
+          if (!evento.currentTarget.contains(evento.relatedTarget)) setFoco(null)
         }}
       >
         {itens.map(({ nome: titulo, icon, meta }, i) => (
@@ -269,13 +285,16 @@ export function Abas({
             tabIndex={(foco === null ? ativa === titulo : foco === i) ? 0 : -1}
             onFocus={() => setFoco(i)}
             ref={(e) => {
-              botoes.current[i] = e;
+              botoes.current[i] = e
             }}
             className={ativa === titulo ? "active" : ""}
             onKeyDown={(e) => mover(e, i)}
             onClick={() => mudar(titulo)}
           >
-            <span className={vertical ? "nav-number" : "tab-index"} aria-hidden>
+            <span
+              className={vertical ? "nav-number" : "tab-index"}
+              aria-hidden
+            >
               {i + 1}
             </span>
             <span className={vertical ? "nav-icon" : "tab-icon"}>
@@ -289,5 +308,5 @@ export function Abas({
         ))}
       </div>
     </nav>
-  );
+  )
 }

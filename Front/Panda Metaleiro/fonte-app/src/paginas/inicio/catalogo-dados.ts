@@ -1,10 +1,10 @@
-import type { Aba } from "../../compartilhado/ui";
+import type { Aba } from "../../compartilhado/ui"
 
 export const abasPet = [
   { nome: "Transcrever", icon: "wave", meta: "Áudio e texto" },
   { nome: "Voz & Pet", icon: "spark", meta: "Ollama e síntese" },
   { nome: "Campo Vivo", icon: "layers", meta: "Estruturar e exportar" },
-] satisfies Aba[];
+] satisfies Aba[]
 
 export const abasTutor = [
   { nome: "Afinador", icon: "tuner", meta: "SwiftF0 + PESTO" },
@@ -18,4 +18,4 @@ export const abasTutor = [
   { nome: "Stems (Demucs)", icon: "stems", meta: "Demucs e mixagem" },
   { nome: "Utilidades", icon: "settings", meta: "Take, metrônomo e afinador" },
   { nome: "Maestro v2", icon: "activity", meta: "Metrônomo e afinador v2" },
-] satisfies Aba[];
+] satisfies Aba[]

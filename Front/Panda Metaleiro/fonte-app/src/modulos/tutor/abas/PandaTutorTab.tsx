@@ -1,19 +1,30 @@
-import { useMemo, useState } from "react";
-import { BotaoTutor as B, CampoTutor as F, Icon as G } from "../../../compartilhado/ui";
-import { Section, Waveform } from "../Paineis";
+import { useMemo, useState } from "react"
+
+import { BotaoTutor as B, CampoTutor as F, Icon as G } from "../../../compartilhado/ui"
+import { Section, Waveform } from "../Paineis"
+
 export default function PandaTutorTab({ panda }: { panda: string }) {
   return (
     <div className="tutor-panda-layout">
       <div className="side-stack">
-        <Section title="Tutor Panda" note="Feedback honesto, porém fofo">
+        <Section
+          title="Tutor Panda"
+          note="Feedback honesto, porém fofo"
+        >
           <div className="panda-coach">
-            <img src={panda} alt="Panda tutor" />
+            <img
+              src={panda}
+              alt="Panda tutor"
+            />
             <div>
               <strong>Ouvi seu take!</strong>
               <p>Tem coisa boa brotando aí. Vamos lapidar?</p>
             </div>
           </div>
-          <B primary className="full">
+          <B
+            primary
+            className="full"
+          >
             Pedir Feedback ao Panda
           </B>
           <div className="global-row">
@@ -49,7 +60,11 @@ export default function PandaTutorTab({ panda }: { panda: string }) {
             <B>Indexar Vetores</B>
           </div>
           <label className="check-line">
-            <input type="checkbox" defaultChecked /> Isolar na música atual
+            <input
+              type="checkbox"
+              defaultChecked
+            />{" "}
+            Isolar na música atual
           </label>
         </Section>
       </div>
@@ -61,7 +76,10 @@ export default function PandaTutorTab({ panda }: { panda: string }) {
           />
           <B primary>Perguntar à Base (RAG)</B>
         </Section>
-        <Section title="Feedback / Resposta do Panda" className="feedback-card">
+        <Section
+          title="Feedback / Resposta do Panda"
+          className="feedback-card"
+        >
           <div className="coach-answer">
             <p>
               <strong>Seu ritmo está firme em 92% do trecho.</strong> A troca de G para D atrasa
@@ -94,5 +112,5 @@ export default function PandaTutorTab({ panda }: { panda: string }) {
         </Section>
       </div>
     </div>
-  );
+  )
 }

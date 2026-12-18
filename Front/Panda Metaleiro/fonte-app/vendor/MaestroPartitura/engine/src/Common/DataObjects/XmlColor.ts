@@ -1,4 +1,4 @@
-const hex8: RegExp = /^#[0-9a-fA-F]{8}$/;
+const hex8: RegExp = /^#[0-9a-fA-F]{8}$/
 
 /**
  * MusicXML `color` attributes are `#RRGGBB` or `#AARRGGBB` (alpha first, see the MusicXML `color` data type).
@@ -9,10 +9,10 @@ const hex8: RegExp = /^#[0-9a-fA-F]{8}$/;
  * With `alphaLast` (see [[musicXmlColorsAreAlphaLast]]), 8-digit colors are already `#RRGGBBAA` and are returned unchanged too.
  */
 export function musicXmlColorToCss(color: string, alphaLast: boolean = false): string {
-    if (alphaLast || !color || !hex8.test(color)) {
-        return color;
-    }
-    return "#" + color.substring(3) + color.substring(1, 3);
+  if (alphaLast || !color || !hex8.test(color)) {
+    return color
+  }
+  return "#" + color.substring(3) + color.substring(1, 3)
 }
 
 /**
@@ -31,5 +31,5 @@ export function musicXmlColorToCss(color: string, alphaLast: boolean = false): s
  * @param software the `<identification><encoding><software>` values of the file
  */
 export function musicXmlColorsAreAlphaLast(software: string[]): boolean {
-    return software.some(name => (name ?? "").trim().startsWith("MuseScore"));
+  return software.some((name) => (name ?? "").trim().startsWith("MuseScore"))
 }

@@ -1,56 +1,56 @@
 /// <reference types="vite/client" />
-import * as kubbClients from "../../api/kubb/clients";
-import * as kubbHooks from "../../api/kubb/hooks";
-import * as kubbMocks from "../../api/kubb/mocks";
-import * as kubbMsw from "../../api/kubb/msw";
-import * as kubbZod from "../../api/kubb/zod";
-import * as kubbKyClients from "../../api/kubb-ky/clients";
-import * as kubbValibot from "../../api/kubb-ky/valibot";
-import * as kubbValidonce from "../../api/kubb-validonce/validonce.gen";
-import { NOMES_SCHEMAS_OPENAPI, ROTAS_OPENAPI, type DominioEndpoint } from "./rotas-openapi";
+import * as kubbKyClients from "../../api/kubb-ky/clients"
+import * as kubbValibot from "../../api/kubb-ky/valibot"
+import * as kubbValidonce from "../../api/kubb-validonce/validonce.gen"
+import * as kubbClients from "../../api/kubb/clients"
+import * as kubbHooks from "../../api/kubb/hooks"
+import * as kubbMocks from "../../api/kubb/mocks"
+import * as kubbMsw from "../../api/kubb/msw"
+import * as kubbZod from "../../api/kubb/zod"
+import { type DominioEndpoint, NOMES_SCHEMAS_OPENAPI, ROTAS_OPENAPI } from "./rotas-openapi"
 
-export type StatusLibKubb = "ativa" | "aguardando";
-export type TipoDuplicidadeLib = "unica" | "complementar" | "duplicada";
+export type StatusLibKubb = "ativa" | "aguardando"
+export type TipoDuplicidadeLib = "unica" | "complementar" | "duplicada"
 export type NivelRecomendacaoLib =
   | "Essencial no núcleo"
   | "Recomendada em produção"
   | "Comparativo (duplicada)"
-  | "Uso pontual / sob demanda";
+  | "Uso pontual / sob demanda"
 
 export interface EndpointReconhecido {
-  metodo: "GET" | "POST";
-  caminho: string;
-  dominio: DominioEndpoint;
-  clientExport: keyof typeof kubbClients;
+  metodo: "GET" | "POST"
+  caminho: string
+  dominio: DominioEndpoint
+  clientExport: keyof typeof kubbClients
 }
 
 export interface LibKubbInfo {
-  nome: string;
-  versao: string;
-  etapa: 1 | 2 | 3 | 4;
-  status: StatusLibKubb;
-  papel: string;
-  peerDependency: string;
-  reconhecido: string;
-  usadoNoProjeto: string;
-  pastaSaida: string;
-  contagemExportacoes: number;
-  duplicidade: TipoDuplicidadeLib;
-  concorreOuComplementa: string;
-  recomendacaoNivel: NivelRecomendacaoLib;
-  recomendacaoProjeto: string;
-  resultadoEsperado: string;
-  recursos: readonly string[];
-  indicacoesGerais: string;
-  indicacoesPontuais: string;
-  locaisPossiveisNoProjeto: readonly string[];
+  nome: string
+  versao: string
+  etapa: 1 | 2 | 3 | 4
+  status: StatusLibKubb
+  papel: string
+  peerDependency: string
+  reconhecido: string
+  usadoNoProjeto: string
+  pastaSaida: string
+  contagemExportacoes: number
+  duplicidade: TipoDuplicidadeLib
+  concorreOuComplementa: string
+  recomendacaoNivel: NivelRecomendacaoLib
+  recomendacaoProjeto: string
+  resultadoEsperado: string
+  recursos: readonly string[]
+  indicacoesGerais: string
+  indicacoesPontuais: string
+  locaisPossiveisNoProjeto: readonly string[]
 }
 
 export interface ParDuplicadoKubb {
-  categoria: string;
-  libs: readonly [string, string];
-  resumo: string;
-  ondeComparar: string;
+  categoria: string
+  libs: readonly [string, string]
+  resumo: string
+  ondeComparar: string
 }
 
 export const MAPA_DUPLICIDADE_KUBB = {
@@ -84,7 +84,7 @@ export const MAPA_DUPLICIDADE_KUBB = {
     "@kubb/plugin-redoc (documentação HTML estática)",
     "@kubb/plugin-mcp (ferramentas MCP para agentes IA)",
   ] as readonly string[],
-} as const;
+} as const
 
 export const SPEC_INFO = {
   arquivo: "v1.json",
@@ -92,25 +92,25 @@ export const SPEC_INFO = {
   totalPaths: ROTAS_OPENAPI.length,
   totalSchemas: NOMES_SCHEMAS_OPENAPI.length,
   arquivosGerados: Object.keys(import.meta.glob("../../api/kubb*/**/*.ts")).length,
-} as const;
+} as const
 
 export const ENDPOINTS_RECONHECIDOS: readonly EndpointReconhecido[] = ROTAS_OPENAPI.map((rota) => ({
   metodo: rota.metodo,
   caminho: rota.caminho,
   dominio: rota.dominio,
   clientExport: rota.id as keyof typeof kubbClients,
-}));
+}))
 
-export const SCHEMAS_RECONHECIDOS: readonly string[] = NOMES_SCHEMAS_OPENAPI;
+export const SCHEMAS_RECONHECIDOS: readonly string[] = NOMES_SCHEMAS_OPENAPI
 
-const totalClientsGerados = Object.keys(kubbClients).length;
-const totalHooksGerados = Object.keys(kubbHooks).length;
-const totalMswGerados = Object.keys(kubbMsw).length;
-const totalZodGerados = Object.keys(kubbZod).length;
-const totalMocksGerados = Object.keys(kubbMocks).length;
-const totalKyGerados = Object.keys(kubbKyClients).length;
-const totalValibotGerados = Object.keys(kubbValibot).length;
-const totalValidonceGerados = Object.keys(kubbValidonce).length;
+const totalClientsGerados = Object.keys(kubbClients).length
+const totalHooksGerados = Object.keys(kubbHooks).length
+const totalMswGerados = Object.keys(kubbMsw).length
+const totalZodGerados = Object.keys(kubbZod).length
+const totalMocksGerados = Object.keys(kubbMocks).length
+const totalKyGerados = Object.keys(kubbKyClients).length
+const totalValibotGerados = Object.keys(kubbValibot).length
+const totalValidonceGerados = Object.keys(kubbValidonce).length
 
 export const LIBS_KUBB: readonly LibKubbInfo[] = [
   {
@@ -139,8 +139,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     ],
     indicacoesGerais:
       "Rodar npm run kubb:generate sempre que atualizar v1.json antes de desenvolver novas telas.",
-    indicacoesPontuais:
-      "Validar em CI/pre-build se todos os alvos compilam com tsc --noEmit.",
+    indicacoesPontuais: "Validar em CI/pre-build se todos os alvos compilam com tsc --noEmit.",
     locaisPossiveisNoProjeto: [
       "fonte-app/kubb.config.ts",
       "fonte-app/v1.json",
@@ -192,7 +191,8 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
       "Gera schemas Zod v4 com tipos inferidos para validar entradas de formulários, parâmetros e respostas JSON em runtime.",
     peerDependency: "zod@4.6.7 (satisfeita)",
     reconhecido: `${totalZodGerados} exports Zod (schemas de DTOs, requisições e respostas)`,
-    usadoNoProjeto: "Validação de mocks e respostas no Playground e validador padrão do plugin-fetch.",
+    usadoNoProjeto:
+      "Validação de mocks e respostas no Playground e validador padrão do plugin-fetch.",
     pastaSaida: "src/api/kubb/zod",
     contagemExportacoes: totalZodGerados,
     duplicidade: "duplicada",
@@ -208,8 +208,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
       "Validação automática embutida nos clients Fetch e MCP",
       "Schemas por status de erro (ProblemDetails, ApiErroDto)",
     ],
-    indicacoesGerais:
-      "Validar respostas críticas da API e formulários com React Hook Form.",
+    indicacoesGerais: "Validar respostas críticas da API e formulários com React Hook Form.",
     indicacoesPontuais:
       "Substituir schemas manuais em HarmoniaApiModal e validar envio em lote /api/v1/notas/lote.",
     locaisPossiveisNoProjeto: [
@@ -233,7 +232,8 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     pastaSaida: "src/api/kubb/mocks",
     contagemExportacoes: totalMocksGerados,
     duplicidade: "unica",
-    concorreOuComplementa: "Única para geração de massa de dados fake; alimenta diretamente o @kubb/plugin-msw.",
+    concorreOuComplementa:
+      "Única para geração de massa de dados fake; alimenta diretamente o @kubb/plugin-msw.",
     recomendacaoNivel: "Essencial no núcleo",
     recomendacaoProjeto:
       "Usar em modo offline/demo na UI e em todos os testes automatizados sem depender do servidor .NET ligado.",
@@ -244,8 +244,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
       "Aceita overrides parciais tipados (ex.: tonalidade: 'Dó maior')",
       "Fábricas dedicadas para respostas 200 e erros 4xx/5xx",
     ],
-    indicacoesGerais:
-      "Gerar fixtures em testes Vitest e popular estados iniciais de demonstração.",
+    indicacoesGerais: "Gerar fixtures em testes Vitest e popular estados iniciais de demonstração.",
     indicacoesPontuais:
       "Simular respostas parciais (502/503/504) em HarmonyTab e listas de notas em TunerTab.",
     locaisPossiveisNoProjeto: [
@@ -273,15 +272,13 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     recomendacaoNivel: "Recomendada em produção",
     recomendacaoProjeto:
       "Usar como cliente HTTP padrão para chamadas simples e consultas rápidas de notas por zero dependências extras.",
-    resultadoEsperado:
-      "Chamadas tipadas com validação de resposta e menor peso no bundle final.",
+    resultadoEsperado: "Chamadas tipadas com validação de resposta e menor peso no bundle final.",
     recursos: [
       "Zero dependências externas (usa fetch do navegador)",
       "Suporte a transport injetável para simulações sem rede",
       "Upload multipart tipado para POST /api/harmonia/v1/analises",
     ],
-    indicacoesGerais:
-      "Consultas GET rápidas (/notas, /status, /frequencia) e chamadas pontuais.",
+    indicacoesGerais: "Consultas GET rápidas (/notas, /status, /frequencia) e chamadas pontuais.",
     indicacoesPontuais:
       "Comparar lado a lado com Ky em HarmonyTab (envio de WAV) e TunerTab (/por-frequencia).",
     locaisPossiveisNoProjeto: [
@@ -301,7 +298,8 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
       "Gera hooks useQuery/useMutation e fábricas queryOptions/mutationOptions integradas ao TanStack Query v5.",
     peerDependency: "@tanstack/react-query@5.108.7 (satisfeita)",
     reconhecido: `${totalHooksGerados} exports (hooks, queryOptions e queryKeys dos ${ROTAS_OPENAPI.length} endpoints)`,
-    usadoNoProjeto: "Playground Etapa 2 e bateria completa no Playground Final com QueryClientProvider.",
+    usadoNoProjeto:
+      "Playground Etapa 2 e bateria completa no Playground Final com QueryClientProvider.",
     pastaSaida: "src/api/kubb/hooks",
     contagemExportacoes: totalHooksGerados,
     duplicidade: "complementar",
@@ -338,7 +336,8 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
       "Gera handlers Mock Service Worker (MSW v3) e helpers HttpResponse para interceptar requisições reais no navegador e Node/Vitest.",
     peerDependency: "msw@3.0.11 (satisfeita)",
     reconhecido: `${totalMswGerados} exports (${ROTAS_OPENAPI.length} handlers HTTP + helpers de resposta + createHandlers)`,
-    usadoNoProjeto: "Service Worker em public/mockServiceWorker.js, msw-browser.ts e testes msw/node.",
+    usadoNoProjeto:
+      "Service Worker em public/mockServiceWorker.js, msw-browser.ts e testes msw/node.",
     pastaSaida: "src/api/kubb/msw",
     contagemExportacoes: totalMswGerados,
     duplicidade: "complementar",
@@ -426,8 +425,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
       "Compatível com Standard Schema (usado pelo plugin-ky)",
       "Geração de tipos InferOutput equivalentes ao Zod",
     ],
-    indicacoesGerais:
-      "Módulos com foco em bundle mínimo ou comparação direta contra Zod.",
+    indicacoesGerais: "Módulos com foco em bundle mínimo ou comparação direta contra Zod.",
     indicacoesPontuais:
       "Validar respostas leves de /api/v1/notas/por-frequencia em TunerTab e lotes em LabTab.",
     locaisPossiveisNoProjeto: [
@@ -447,7 +445,8 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     peerDependency: "validonce@0.7.0, zod@4.6.7 (satisfeitas)",
     reconhecido:
       "v1.json possui 0 regras x-validonce; alvo v1.validonce-demo.json gerou validonce.gen.ts (inicio <= fim em NotaTranscrita).",
-    usadoNoProjeto: "Alvo demonstrativo src/api/kubb-validonce/validonce.gen.ts e testes cross-field.",
+    usadoNoProjeto:
+      "Alvo demonstrativo src/api/kubb-validonce/validonce.gen.ts e testes cross-field.",
     pastaSaida: "src/api/kubb-validonce/validonce.gen.ts",
     contagemExportacoes: totalValidonceGerados,
     duplicidade: "complementar",
@@ -463,8 +462,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
       "Gera hash de sincronia (Validonce-Rules header)",
       "Reaproveita os próprios schemas do plugin-zod",
     ],
-    indicacoesGerais:
-      "Formulários e filtros com dependência entre dois ou mais campos.",
+    indicacoesGerais: "Formulários e filtros com dependência entre dois ou mais campos.",
     indicacoesPontuais:
       "Validar intervalos musicais (inicio <= fim em NotaTranscrita, midiInicial <= midiFinal em GET /notas/principais).",
     locaisPossiveisNoProjeto: [
@@ -482,7 +480,8 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
       "Gera uma página HTML autônoma (standalone) com toda a referência interativa da API via Redoc a partir do v1.json.",
     peerDependency: "Nenhuma",
     reconhecido: `Referência HTML standalone de v1.json (${ROTAS_OPENAPI.length} endpoints, ${NOMES_SCHEMAS_OPENAPI.length} schemas)`,
-    usadoNoProjeto: "Servido em /redoc-api.html e integrado ao Playground Etapa 4 e Playground Final.",
+    usadoNoProjeto:
+      "Servido em /redoc-api.html e integrado ao Playground Etapa 4 e Playground Final.",
     pastaSaida: "public/redoc-api.html",
     contagemExportacoes: 1,
     duplicidade: "unica",
@@ -499,8 +498,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     ],
     indicacoesGerais:
       "Consulta de contratos por devs frontend/backend e compartilhamento estático da API.",
-    indicacoesPontuais:
-      "Link de apoio dentro do KubbLab e em modal de diagnóstico/API.",
+    indicacoesPontuais: "Link de apoio dentro do KubbLab e em modal de diagnóstico/API.",
     locaisPossiveisNoProjeto: [
       "public/redoc-api.html",
       "KubbLab (Playground Final / Etapa 4)",
@@ -512,15 +510,15 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     versao: "5.9.13",
     etapa: 4,
     status: "ativa",
-    papel:
-      `Gera ${ROTAS_OPENAPI.length} handlers MCP (Model Context Protocol), server.ts, start.ts (stdio) e .mcp.json para expor a API a assistentes de IA.`,
+    papel: `Gera ${ROTAS_OPENAPI.length} handlers MCP (Model Context Protocol), server.ts, start.ts (stdio) e .mcp.json para expor a API a assistentes de IA.`,
     peerDependency: "@modelcontextprotocol/server@2.6.0 (satisfeita)",
     reconhecido: `${ROTAS_OPENAPI.length} handlers MCP + server.ts + start.ts (stdio) + .mcp.json`,
     usadoNoProjeto: "Alvo isolado src/api/kubb-mcp/mcp testado no Playground Final e Vitest.",
     pastaSaida: "src/api/kubb-mcp/mcp",
     contagemExportacoes: ROTAS_OPENAPI.length,
     duplicidade: "unica",
-    concorreOuComplementa: "Única para protocolo MCP/IA (consome @kubb/plugin-fetch e @kubb/plugin-zod).",
+    concorreOuComplementa:
+      "Única para protocolo MCP/IA (consome @kubb/plugin-fetch e @kubb/plugin-zod).",
     recomendacaoNivel: "Uso pontual / sob demanda",
     recomendacaoProjeto:
       "Manter isolado em src/api/kubb-mcp para uso com agentes/LLMs (stdio) sem contaminar o bundle web com módulos Node.",
@@ -531,8 +529,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
       "Retorno padronizado CallToolResult com structuredContent",
       "Handlers individuais reutilizáveis em testes ou UI",
     ],
-    indicacoesGerais:
-      "Automação e integração da API Panda Metaleiro com agentes MCP externos.",
+    indicacoesGerais: "Automação e integração da API Panda Metaleiro com agentes MCP externos.",
     indicacoesPontuais:
       "Expor ferramentas de teoria musical (/notas/*) e prontidão (/harmonia/v1/status) via .mcp.json.",
     locaisPossiveisNoProjeto: [
@@ -541,4 +538,4 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
       "KubbLab (Playground Final / Etapa 4)",
     ],
   },
-];
+]

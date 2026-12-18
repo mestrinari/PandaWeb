@@ -176,8 +176,12 @@
   animation: tutor-skeleton-pulse 1.2s ease-in-out infinite;
 }
 @keyframes tutor-skeleton-pulse {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 .take-wave-bar {
   display: flex;
@@ -2146,8 +2150,17 @@ input[type="range"] {
   }
 }
 
-.wood-chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-.wood-chip button { font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+.wood-chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.wood-chip button {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
 
 .harmonia-api-modal {
   padding: 16px;

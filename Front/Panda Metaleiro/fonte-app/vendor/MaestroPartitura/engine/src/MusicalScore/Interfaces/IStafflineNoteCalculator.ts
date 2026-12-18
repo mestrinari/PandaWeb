@@ -1,7 +1,7 @@
-import { GraphicalNote } from "../Graphical/GraphicalNote";
+import { GraphicalNote } from "../Graphical/GraphicalNote"
 
 export interface IStafflineNoteCalculator {
-    trackNote(graphicalNote: GraphicalNote): void;
-    positionNote(graphicalNote: GraphicalNote): GraphicalNote;
-    getStafflineUniquePositionCount(staffIndex: number): number;
+  trackNote(graphicalNote: GraphicalNote): void
+  positionNote(graphicalNote: GraphicalNote): GraphicalNote
+  getStafflineUniquePositionCount(staffIndex: number): number
 }

@@ -1,11 +1,11 @@
-import { createFetch, type ClientInstance, type Transport } from "../kubb/.kubb/client";
-import { MaestroError } from "./erros";
+import { type ClientInstance, type Transport, createFetch } from "../kubb/.kubb/client"
+import { MaestroError } from "./erros"
 
-export const MAESTRO_URL_PADRAO = "http://localhost:5187";
-export const MAESTRO_REFERENCIA_PADRAO = 440;
-export const MAESTRO_REFERENCIA_MIN = 420;
-export const MAESTRO_REFERENCIA_MAX = 460;
-export const CHAVE_STORAGE_URL_MAESTRO = "panda-metaleiro:maestro-base-url";
+export const MAESTRO_URL_PADRAO = "http://localhost:5187"
+export const MAESTRO_REFERENCIA_PADRAO = 440
+export const MAESTRO_REFERENCIA_MIN = 420
+export const MAESTRO_REFERENCIA_MAX = 460
+export const CHAVE_STORAGE_URL_MAESTRO = "panda-metaleiro:maestro-base-url"
 
 export const ACIDENTES_MAESTRO_VALIDOS = [
   "natural",
@@ -13,89 +13,89 @@ export const ACIDENTES_MAESTRO_VALIDOS = [
   "bemol",
   "duplo-sustenido",
   "duplo-bemol",
-] as const;
+] as const
 
-export type AcidenteMaestro = (typeof ACIDENTES_MAESTRO_VALIDOS)[number];
+export type AcidenteMaestro = (typeof ACIDENTES_MAESTRO_VALIDOS)[number]
 
 export function normalizarBaseUrlMaestro(url?: string): string {
-  const limpa = (url ?? "").trim();
-  if (!limpa) return MAESTRO_URL_PADRAO;
-  return limpa.replace(/\/+$/, "").replace(/\/api\/v1$/i, "");
+  const limpa = (url ?? "").trim()
+  if (!limpa) return MAESTRO_URL_PADRAO
+  return limpa.replace(/\/+$/, "").replace(/\/api\/v1$/i, "")
 }
 
 export function obterUrlMaestroSalva(): string {
-  if (typeof window === "undefined") return MAESTRO_URL_PADRAO;
+  if (typeof window === "undefined") return MAESTRO_URL_PADRAO
   try {
-    const salva = window.localStorage.getItem(CHAVE_STORAGE_URL_MAESTRO);
-    return salva ? normalizarBaseUrlMaestro(salva) : MAESTRO_URL_PADRAO;
+    const salva = window.localStorage.getItem(CHAVE_STORAGE_URL_MAESTRO)
+    return salva ? normalizarBaseUrlMaestro(salva) : MAESTRO_URL_PADRAO
   } catch {
-    return MAESTRO_URL_PADRAO;
+    return MAESTRO_URL_PADRAO
   }
 }
 
 export function salvarUrlMaestro(url: string): string {
-  const normalizada = normalizarBaseUrlMaestro(url);
+  const normalizada = normalizarBaseUrlMaestro(url)
   if (typeof window !== "undefined") {
     try {
-      window.localStorage.setItem(CHAVE_STORAGE_URL_MAESTRO, normalizada);
+      window.localStorage.setItem(CHAVE_STORAGE_URL_MAESTRO, normalizada)
     } catch {
       /* storage indisponível */
     }
   }
-  return normalizada;
+  return normalizada
 }
 
 export function ehIdNotaValido(id: number | null | undefined): id is number {
-  return typeof id === "number" && Number.isInteger(id) && id >= 0;
+  return typeof id === "number" && Number.isInteger(id) && id >= 0
 }
 
 export function normalizarReferenciaMaestro(hz: number): number {
-  if (!Number.isFinite(hz)) return MAESTRO_REFERENCIA_PADRAO;
-  return Math.min(MAESTRO_REFERENCIA_MAX, Math.max(MAESTRO_REFERENCIA_MIN, hz));
+  if (!Number.isFinite(hz)) return MAESTRO_REFERENCIA_PADRAO
+  return Math.min(MAESTRO_REFERENCIA_MAX, Math.max(MAESTRO_REFERENCIA_MIN, hz))
 }
 
 export function sanitizarQueryMaestro(
   query: Record<string, unknown>,
 ): Record<string, string | number | boolean> {
-  const saida: Record<string, string | number | boolean> = {};
+  const saida: Record<string, string | number | boolean> = {}
 
   for (const [chave, valor] of Object.entries(query)) {
-    if (valor === undefined || valor === null) continue;
+    if (valor === undefined || valor === null) continue
 
     if (typeof valor === "number") {
       if (!Number.isFinite(valor)) {
         throw new MaestroError(400, {
           codigo: "PARAMETRO_INVALIDO",
           mensagem: `Parâmetro numérico inválido em "${chave}".`,
-        });
+        })
       }
-      saida[chave] = valor;
-      continue;
+      saida[chave] = valor
+      continue
     }
 
     if (typeof valor === "boolean") {
-      saida[chave] = valor;
-      continue;
+      saida[chave] = valor
+      continue
     }
 
     if (typeof valor === "string") {
       if (chave === "acidente") {
-        const limpo = valor.trim();
-        if (!limpo) continue;
+        const limpo = valor.trim()
+        if (!limpo) continue
         if (!(ACIDENTES_MAESTRO_VALIDOS as readonly string[]).includes(limpo)) {
           throw new MaestroError(400, {
             codigo: "PARAMETRO_INVALIDO",
             mensagem: `Acidente inválido: "${valor}".`,
-          });
+          })
         }
-        saida[chave] = limpo;
-        continue;
+        saida[chave] = limpo
+        continue
       }
-      saida[chave] = valor;
+      saida[chave] = valor
     }
   }
 
-  return saida;
+  return saida
 }
 
 export function validarNumerosFinitos<T>(valor: T, caminho = "payload"): T {
@@ -104,23 +104,23 @@ export function validarNumerosFinitos<T>(valor: T, caminho = "payload"): T {
       throw new MaestroError(400, {
         codigo: "PARAMETRO_INVALIDO",
         mensagem: `Número não finito detectado em "${caminho}".`,
-      });
+      })
     }
-    return valor;
+    return valor
   }
 
   if (Array.isArray(valor)) {
-    valor.forEach((item, idx) => validarNumerosFinitos(item, `${caminho}[${idx}]`));
-    return valor;
+    valor.forEach((item, idx) => validarNumerosFinitos(item, `${caminho}[${idx}]`))
+    return valor
   }
 
   if (typeof valor === "object" && valor !== null) {
     for (const [chave, prop] of Object.entries(valor)) {
-      validarNumerosFinitos(prop, `${caminho}.${chave}`);
+      validarNumerosFinitos(prop, `${caminho}.${chave}`)
     }
   }
 
-  return valor;
+  return valor
 }
 
 export function construirUrlMaestro(
@@ -128,53 +128,55 @@ export function construirUrlMaestro(
   path: string,
   query?: Record<string, unknown>,
 ): string {
-  const baseLimpa = normalizarBaseUrlMaestro(baseURL);
-  const caminho = path.startsWith("/") ? path : `/${path}`;
-  const url = new URL(`${baseLimpa}${caminho}`);
+  const baseLimpa = normalizarBaseUrlMaestro(baseURL)
+  const caminho = path.startsWith("/") ? path : `/${path}`
+  const url = new URL(`${baseLimpa}${caminho}`)
 
   if (query) {
-    const limpa = sanitizarQueryMaestro(query);
+    const limpa = sanitizarQueryMaestro(query)
     for (const [chave, valor] of Object.entries(limpa)) {
-      url.searchParams.set(chave, String(valor));
+      url.searchParams.set(chave, String(valor))
     }
   }
 
-  return url.toString();
+  return url.toString()
 }
 
-export function criarClienteMaestro(opcoes: {
-  baseURL?: string;
-  transport?: Transport;
-} = {}): ClientInstance {
+export function criarClienteMaestro(
+  opcoes: {
+    baseURL?: string
+    transport?: Transport
+  } = {},
+): ClientInstance {
   return createFetch({
     baseURL: normalizarBaseUrlMaestro(opcoes.baseURL),
     headers: {
       Accept: "application/json",
     },
     ...(opcoes.transport ? { transport: opcoes.transport } : {}),
-  });
+  })
 }
 
 export class ControladorCancelamentoMaestro {
-  private controladores = new Map<string, AbortController>();
+  private controladores = new Map<string, AbortController>()
 
   public iniciar(chave: string): AbortSignal {
-    this.cancelar(chave);
-    const controller = new AbortController();
-    this.controladores.set(chave, controller);
-    return controller.signal;
+    this.cancelar(chave)
+    const controller = new AbortController()
+    this.controladores.set(chave, controller)
+    return controller.signal
   }
 
   public cancelar(chave: string): void {
-    const anterior = this.controladores.get(chave);
+    const anterior = this.controladores.get(chave)
     if (anterior) {
-      anterior.abort();
-      this.controladores.delete(chave);
+      anterior.abort()
+      this.controladores.delete(chave)
     }
   }
 
   public cancelarTodos(): void {
-    this.controladores.forEach((controller) => controller.abort());
-    this.controladores.clear();
+    this.controladores.forEach((controller) => controller.abort())
+    this.controladores.clear()
   }
 }

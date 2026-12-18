@@ -1,8 +1,8 @@
-import { Note } from "../VoiceData/Note";
+import { Note } from "../VoiceData/Note"
 
 export interface IQualityFeedbackTone {
-    ParentNote: Note;
-    TimingScore: number;
-    PitchScore: number;
-    getOverallQualityFeedbackScore(): number;
+  ParentNote: Note
+  TimingScore: number
+  PitchScore: number
+  getOverallQualityFeedbackScore(): number
 }

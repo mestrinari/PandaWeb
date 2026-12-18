@@ -1,67 +1,73 @@
-import type { ServerContext } from "@modelcontextprotocol/server";
-import { lazy, Suspense, useMemo, useState } from "react";
-import * as v from "valibot";
-import { createFetch } from "../../api/kubb/.kubb/client";
-import { getApiHarmoniaV1Status } from "../../api/kubb/clients/getApiHarmoniaV1Status";
-import * as kubbHooks from "../../api/kubb/hooks";
+import { Suspense, lazy, useMemo, useState } from "react"
+
+import type { ServerContext } from "@modelcontextprotocol/server"
+import * as v from "valibot"
+
+import { createKy } from "../../api/kubb-ky/.kubb/client"
+import { getApiHarmoniaV1Status as getApiHarmoniaV1StatusKy } from "../../api/kubb-ky/clients/getApiHarmoniaV1Status"
+import { statusHarmoniaSchema as valibotStatusHarmoniaSchema } from "../../api/kubb-ky/valibot/statusHarmoniaSchema"
+import {
+  defaultTransport as defaultMcpTransport,
+  client as mcpClient,
+} from "../../api/kubb-mcp/.kubb/client"
+import { getApiHarmoniaV1StatusHandler as getApiHarmoniaV1StatusMcpHandler } from "../../api/kubb-mcp/mcp/getApiHarmoniaV1Status"
+import { notaTranscritaSchema as validonceNotaTranscritaSchema } from "../../api/kubb-validonce/validonce.gen"
+import { createFetch } from "../../api/kubb/.kubb/client"
+import { getApiHarmoniaV1Status } from "../../api/kubb/clients/getApiHarmoniaV1Status"
+import * as kubbHooks from "../../api/kubb/hooks"
 import {
   getApiHarmoniaV1StatusQueryKey,
   useGetApiHarmoniaV1Status,
-} from "../../api/kubb/hooks/useGetApiHarmoniaV1Status";
-import { createResultadoAnalise } from "../../api/kubb/mocks/createResultadoAnalise";
-import { createResumoReferenciaHarmonica } from "../../api/kubb/mocks/createResumoReferenciaHarmonica";
-import { createStatusHarmonia } from "../../api/kubb/mocks/createStatusHarmonia";
-import { getApiHarmoniaV1StatusHandlerResponse200 } from "../../api/kubb/msw/getApiHarmoniaV1StatusHandler";
-import { handlers as mswHandlers } from "../../api/kubb/msw/handlers";
-import { resultadoAnaliseSchema } from "../../api/kubb/zod/resultadoAnaliseSchema";
-import { statusHarmoniaSchema } from "../../api/kubb/zod/statusHarmoniaSchema";
-import { createKy } from "../../api/kubb-ky/.kubb/client";
-import { getApiHarmoniaV1Status as getApiHarmoniaV1StatusKy } from "../../api/kubb-ky/clients/getApiHarmoniaV1Status";
-import { statusHarmoniaSchema as valibotStatusHarmoniaSchema } from "../../api/kubb-ky/valibot/statusHarmoniaSchema";
-import {
-  client as mcpClient,
-  defaultTransport as defaultMcpTransport,
-} from "../../api/kubb-mcp/.kubb/client";
-import { getApiHarmoniaV1StatusHandler as getApiHarmoniaV1StatusMcpHandler } from "../../api/kubb-mcp/mcp/getApiHarmoniaV1Status";
-import { notaTranscritaSchema as validonceNotaTranscritaSchema } from "../../api/kubb-validonce/validonce.gen";
-import { Abas, Icon, useFocoDoModulo, type Aba } from "../../compartilhado/ui";
+} from "../../api/kubb/hooks/useGetApiHarmoniaV1Status"
+import { createResultadoAnalise } from "../../api/kubb/mocks/createResultadoAnalise"
+import { createResumoReferenciaHarmonica } from "../../api/kubb/mocks/createResumoReferenciaHarmonica"
+import { createStatusHarmonia } from "../../api/kubb/mocks/createStatusHarmonia"
+import { getApiHarmoniaV1StatusHandlerResponse200 } from "../../api/kubb/msw/getApiHarmoniaV1StatusHandler"
+import { handlers as mswHandlers } from "../../api/kubb/msw/handlers"
+import { resultadoAnaliseSchema } from "../../api/kubb/zod/resultadoAnaliseSchema"
+import { statusHarmoniaSchema } from "../../api/kubb/zod/statusHarmoniaSchema"
+import { type Aba, Abas, Icon, useFocoDoModulo } from "../../compartilhado/ui"
 import {
   ENDPOINTS_RECONHECIDOS,
   LIBS_KUBB,
   MAPA_DUPLICIDADE_KUBB,
   SCHEMAS_RECONHECIDOS,
   SPEC_INFO,
-} from "./catalogo-kubb";
-import { iniciarMswNavegador, pararMswNavegador } from "./msw-browser";
-import { NOMES_SCHEMAS_OPENAPI, ROTAS_OPENAPI } from "./rotas-openapi";
-import "./kubb.css";
+} from "./catalogo-kubb"
+import "./kubb.css"
+import { iniciarMswNavegador, pararMswNavegador } from "./msw-browser"
+import { NOMES_SCHEMAS_OPENAPI, ROTAS_OPENAPI } from "./rotas-openapi"
 
-const PlaygroundFinal = lazy(() => import("./PlaygroundFinal"));
+const PlaygroundFinal = lazy(() => import("./PlaygroundFinal"))
 
 const ABAS_KUBB: readonly Aba[] = [
-  { nome: "Playground Final", icon: "lab", meta: `${ROTAS_OPENAPI.length} rotas · ${NOMES_SCHEMAS_OPENAPI.length} schemas · 12 libs` },
+  {
+    nome: "Playground Final",
+    icon: "lab",
+    meta: `${ROTAS_OPENAPI.length} rotas · ${NOMES_SCHEMAS_OPENAPI.length} schemas · 12 libs`,
+  },
   { nome: "Status das Libs", icon: "layers", meta: `${LIBS_KUBB.length} libs` },
   { nome: "Playground Etapa 1", icon: "lab", meta: "TS · Faker · Zod · Fetch" },
   { nome: "Playground Etapa 2", icon: "activity", meta: "React Query · MSW" },
   { nome: "Playground Etapa 3", icon: "spark", meta: "Ky · Valibot · Validonce" },
   { nome: "Playground Etapa 4", icon: "xml", meta: "Redoc · MCP" },
   { nome: "Plano em Etapas", icon: "list", meta: "4 etapas" },
-];
+]
 
-type FiltroLibs = "todas" | "ativas" | "aguardando" | "unicas" | "complementares" | "duplicadas";
-type ModeloPlayground = "StatusHarmonia" | "ResultadoAnalise";
+type FiltroLibs = "todas" | "ativas" | "aguardando" | "unicas" | "complementares" | "duplicadas"
+type ModeloPlayground = "StatusHarmonia" | "ResultadoAnalise"
 
 interface ResultadoValidacao {
-  ok: boolean;
-  mensagem: string;
-  detalhes?: string;
+  ok: boolean
+  mensagem: string
+  detalhes?: string
 }
 
 interface ResultadoFetch {
-  modo: "simulado" | "real";
-  ok: boolean;
-  statusTexto: string;
-  corpo: string;
+  modo: "simulado" | "real"
+  ok: boolean
+  statusTexto: string
+  corpo: string
 }
 
 const ETAPAS_PLANO = [
@@ -69,7 +75,13 @@ const ETAPAS_PLANO = [
     etapa: 1,
     titulo: "Etapa 1 — Essenciais + Zod + Faker + Fetch",
     status: "Aplicada",
-    libs: ["kubb", "@kubb/plugin-ts", "@kubb/plugin-zod", "@kubb/plugin-faker", "@kubb/plugin-fetch"],
+    libs: [
+      "kubb",
+      "@kubb/plugin-ts",
+      "@kubb/plugin-zod",
+      "@kubb/plugin-faker",
+      "@kubb/plugin-fetch",
+    ],
     resumo:
       "Geração ativa de tipos, schemas Zod v4, mocks determinísticos (seed 42) e clients HTTP em src/api/kubb/.",
     criterios: [
@@ -109,111 +121,114 @@ const ETAPAS_PLANO = [
     titulo: "Etapa 4 — Redoc + MCP",
     status: "Aplicada",
     libs: ["@kubb/plugin-redoc", "@kubb/plugin-mcp"],
-    resumo:
-      `Documentação HTML estática Redoc em public/redoc-api.html e ${ROTAS_OPENAPI.length} ferramentas MCP + servidor stdio gerados em src/api/kubb-mcp/.`,
+    resumo: `Documentação HTML estática Redoc em public/redoc-api.html e ${ROTAS_OPENAPI.length} ferramentas MCP + servidor stdio gerados em src/api/kubb-mcp/.`,
     criterios: [
       "@modelcontextprotocol/server@2.6.0 instalado e alvo kubb-mcp compilando sem erros.",
       "Documentação Redoc servida em /redoc-api.html e embutida no Playground Etapa 4.",
       "Handler MCP validado com contrato CallToolResult.",
     ],
   },
-] as const;
+] as const
 
 function gerarMockDeterministico(modelo: ModeloPlayground): string {
   if (modelo === "StatusHarmonia") {
     const mock = createStatusHarmonia({
       referencia: createResumoReferenciaHarmonica({ versao: 1 }),
-    });
-    return JSON.stringify(mock, null, 2);
+    })
+    return JSON.stringify(mock, null, 2)
   }
   const mock = createResultadoAnalise({
     referencia: createResumoReferenciaHarmonica({ versao: 1 }),
-  });
-  return JSON.stringify(mock, null, 2);
+  })
+  return JSON.stringify(mock, null, 2)
 }
 
 function PlaygroundEtapa2({
   baseURL,
   onChangeBaseURL,
 }: {
-  baseURL: string;
-  onChangeBaseURL: (url: string) => void;
+  baseURL: string
+  onChangeBaseURL: (url: string) => void
 }) {
-  const [modoRede, setModoRede] = useState<"simulado" | "rede">("simulado");
-  const [filtroHandlers, setFiltroHandlers] = useState("");
+  const [modoRede, setModoRede] = useState<"simulado" | "rede">("simulado")
+  const [filtroHandlers, setFiltroHandlers] = useState("")
   const [respostaMswPreview, setRespostaMswPreview] = useState<{
-    status: number;
-    contentType: string;
-    corpo: string;
-  } | null>(null);
-  const [mswAtivo, setMswAtivo] = useState(false);
-  const [statusMswMsg, setStatusMswMsg] = useState<string | null>(null);
+    status: number
+    contentType: string
+    corpo: string
+  } | null>(null)
+  const [mswAtivo, setMswAtivo] = useState(false)
+  const [statusMswMsg, setStatusMswMsg] = useState<string | null>(null)
 
   const queryClientFetch = useMemo(() => {
     if (modoRede === "rede") {
-      return createFetch({ baseURL });
+      return createFetch({ baseURL })
     }
     return createFetch({
       baseURL,
       transport: async (req) => {
         const payload = createStatusHarmonia({
           referencia: createResumoReferenciaHarmonica({ versao: 1 }),
-        });
-        const webResponse = getApiHarmoniaV1StatusHandlerResponse200(payload);
+        })
+        const webResponse = getApiHarmoniaV1StatusHandlerResponse200(payload)
         return {
           webResponse,
           request: new Request(req.url, { method: req.method }),
           response: webResponse,
-        };
+        }
       },
-    });
-  }, [baseURL, modoRede]);
+    })
+  }, [baseURL, modoRede])
 
   const queryStatus = useGetApiHarmoniaV1Status({
     query: { enabled: false },
     client: { client: queryClientFetch },
-  });
+  })
 
-  const queryKeyTexto = JSON.stringify(getApiHarmoniaV1StatusQueryKey());
-  const totalExportsHooks = Object.keys(kubbHooks).length;
+  const queryKeyTexto = JSON.stringify(getApiHarmoniaV1StatusQueryKey())
+  const totalExportsHooks = Object.keys(kubbHooks).length
 
   const handlersFiltrados = useMemo(() => {
-    const termo = filtroHandlers.trim().toLowerCase();
-    if (!termo) return mswHandlers;
+    const termo = filtroHandlers.trim().toLowerCase()
+    if (!termo) return mswHandlers
     return mswHandlers.filter((handler) => {
-      const metodo = String(handler.info.method).toLowerCase();
-      const caminho = String(handler.info.path).toLowerCase();
-      return metodo.includes(termo) || caminho.includes(termo);
-    });
-  }, [filtroHandlers]);
+      const metodo = String(handler.info.method).toLowerCase()
+      const caminho = String(handler.info.path).toLowerCase()
+      return metodo.includes(termo) || caminho.includes(termo)
+    })
+  }, [filtroHandlers])
 
   async function gerarPreviewMsw() {
     const payload = createStatusHarmonia({
       referencia: createResumoReferenciaHarmonica({ versao: 1 }),
-    });
-    const resp = getApiHarmoniaV1StatusHandlerResponse200(payload);
-    const corpo = await resp.text();
+    })
+    const resp = getApiHarmoniaV1StatusHandlerResponse200(payload)
+    const corpo = await resp.text()
     setRespostaMswPreview({
       status: resp.status,
       contentType: resp.headers.get("Content-Type") ?? "application/json",
       corpo,
-    });
+    })
   }
 
   async function alternarMswNavegador() {
     if (mswAtivo) {
-      const res = pararMswNavegador();
-      setMswAtivo(false);
-      setStatusMswMsg(res.mensagem);
-      return;
+      const res = pararMswNavegador()
+      setMswAtivo(false)
+      setStatusMswMsg(res.mensagem)
+      return
     }
-    const res = await iniciarMswNavegador(baseURL);
-    setMswAtivo(res.ok);
-    setStatusMswMsg(res.mensagem);
+    const res = await iniciarMswNavegador(baseURL)
+    setMswAtivo(res.ok)
+    setStatusMswMsg(res.mensagem)
   }
 
   return (
-    <div role="tabpanel" aria-label="Playground Etapa 2" className="kubb-playground">
+    <div
+      role="tabpanel"
+      aria-label="Playground Etapa 2"
+      className="kubb-playground"
+    >
       <section className="kubb-card">
         <div className="kubb-card-topo">
           <div>
@@ -260,10 +275,13 @@ function PlaygroundEtapa2({
             className="kubb-btn kubb-btn--primario"
             disabled={queryStatus.isFetching}
             onClick={() => {
-              void queryStatus.refetch();
+              void queryStatus.refetch()
             }}
           >
-            <Icon name="play" size={15} />
+            <Icon
+              name="play"
+              size={15}
+            />
             Executar useQuery (refetch)
           </button>
         </div>
@@ -271,7 +289,11 @@ function PlaygroundEtapa2({
         <div className="kubb-acoes-linha">
           <span
             className={`kubb-badge ${
-              queryStatus.isError ? "kubb-badge--erro" : queryStatus.isSuccess ? "" : "kubb-badge--pendente"
+              queryStatus.isError
+                ? "kubb-badge--erro"
+                : queryStatus.isSuccess
+                  ? ""
+                  : "kubb-badge--pendente"
             }`}
           >
             status: {queryStatus.status} · fetchStatus: {queryStatus.fetchStatus}
@@ -310,14 +332,24 @@ function PlaygroundEtapa2({
             type="button"
             className="kubb-btn kubb-btn--primario"
             onClick={() => {
-              void gerarPreviewMsw();
+              void gerarPreviewMsw()
             }}
           >
-            <Icon name="refresh" size={15} />
+            <Icon
+              name="refresh"
+              size={15}
+            />
             Gerar Response MSW (200)
           </button>
-          <button type="button" className="kubb-btn" onClick={() => void alternarMswNavegador()}>
-            <Icon name={mswAtivo ? "stop" : "activity"} size={15} />
+          <button
+            type="button"
+            className="kubb-btn"
+            onClick={() => void alternarMswNavegador()}
+          >
+            <Icon
+              name={mswAtivo ? "stop" : "activity"}
+              size={15}
+            />
             {mswAtivo ? "Parar MSW" : "Ativar MSW no navegador"}
           </button>
         </div>
@@ -333,7 +365,10 @@ function PlaygroundEtapa2({
             <span className="kubb-badge">
               HTTP {respostaMswPreview.status} · {respostaMswPreview.contentType}
             </span>
-            <pre className="kubb-pre" style={{ marginTop: 8 }}>
+            <pre
+              className="kubb-pre"
+              style={{ marginTop: 8 }}
+            >
               {respostaMswPreview.corpo}
             </pre>
           </div>
@@ -350,9 +385,15 @@ function PlaygroundEtapa2({
           />
         </label>
 
-        <div className="kubb-lista-scroll" aria-label="Handlers MSW gerados">
+        <div
+          className="kubb-lista-scroll"
+          aria-label="Handlers MSW gerados"
+        >
           {handlersFiltrados.map((handler, indice) => (
-            <div key={`${String(handler.info.method)}-${String(handler.info.path)}-${indice}`} className="kubb-item-spec">
+            <div
+              key={`${String(handler.info.method)}-${String(handler.info.path)}-${indice}`}
+              className="kubb-item-spec"
+            >
               <span>
                 <strong>{String(handler.info.method)}</strong>{" "}
                 <code>{String(handler.info.path)}</code>
@@ -363,22 +404,22 @@ function PlaygroundEtapa2({
         </div>
       </section>
     </div>
-  );
+  )
 }
 
 function PlaygroundEtapa3({
   baseURL,
   onChangeBaseURL,
 }: {
-  baseURL: string;
-  onChangeBaseURL: (url: string) => void;
+  baseURL: string
+  onChangeBaseURL: (url: string) => void
 }) {
-  const [carregandoKy, setCarregandoKy] = useState(false);
+  const [carregandoKy, setCarregandoKy] = useState(false)
   const [comparativoHttp, setComparativoHttp] = useState<{
-    ok: boolean;
-    resumo: string;
-    corpo: string;
-  } | null>(null);
+    ok: boolean
+    resumo: string
+    corpo: string
+  } | null>(null)
 
   const [jsonValibot, setJsonValibot] = useState(() =>
     JSON.stringify(
@@ -388,121 +429,121 @@ function PlaygroundEtapa3({
       null,
       2,
     ),
-  );
+  )
   const [comparativoValidacao, setComparativoValidacao] = useState<{
-    ok: boolean;
-    resumo: string;
-    detalhes: string;
-  } | null>(null);
+    ok: boolean
+    resumo: string
+    detalhes: string
+  } | null>(null)
 
   const [resultadoValidonce, setResultadoValidonce] = useState<{
-    ok: boolean;
-    resumo: string;
-    detalhes: string;
-  } | null>(null);
+    ok: boolean
+    resumo: string
+    detalhes: string
+  } | null>(null)
 
   async function simularKyVsFetch() {
-    setCarregandoKy(true);
+    setCarregandoKy(true)
     try {
       const payload = createStatusHarmonia({
         referencia: createResumoReferenciaHarmonica({ versao: 1 }),
-      });
+      })
 
-      const t0Ky = performance.now();
+      const t0Ky = performance.now()
       const clienteKySimulado = createKy({
         baseURL,
         transport: async (req) => {
           const webResponse = new Response(JSON.stringify(payload), {
             status: 200,
             headers: { "Content-Type": "application/json" },
-          });
+          })
           return {
             webResponse,
             request: new Request(req.url, { method: req.method }),
             response: webResponse,
-          };
+          }
         },
-      });
-      const respKy = await getApiHarmoniaV1StatusKy({ client: clienteKySimulado });
-      const msKy = (performance.now() - t0Ky).toFixed(2);
+      })
+      const respKy = await getApiHarmoniaV1StatusKy({ client: clienteKySimulado })
+      const msKy = (performance.now() - t0Ky).toFixed(2)
 
-      const t0Fetch = performance.now();
+      const t0Fetch = performance.now()
       const clienteFetchSimulado = createFetch({
         baseURL,
         transport: async (req) => {
           const webResponse = new Response(JSON.stringify(payload), {
             status: 200,
             headers: { "Content-Type": "application/json" },
-          });
+          })
           return {
             webResponse,
             request: new Request(req.url, { method: req.method }),
             response: webResponse,
-          };
+          }
         },
-      });
-      const respFetch = await getApiHarmoniaV1Status({ client: clienteFetchSimulado });
-      const msFetch = (performance.now() - t0Fetch).toFixed(2);
+      })
+      const respFetch = await getApiHarmoniaV1Status({ client: clienteFetchSimulado })
+      const msFetch = (performance.now() - t0Fetch).toFixed(2)
 
       setComparativoHttp({
         ok: true,
         resumo: `Ky + Valibot: ${msKy}ms (HTTP 200) · Fetch + Zod: ${msFetch}ms (HTTP 200)`,
         corpo: JSON.stringify({ kyValibot: respKy.data, fetchZod: respFetch.data }, null, 2),
-      });
+      })
     } catch (erro) {
       setComparativoHttp({
         ok: false,
         resumo: "Erro na simulação Ky vs Fetch",
         corpo: erro instanceof Error ? erro.message : String(erro),
-      });
+      })
     } finally {
-      setCarregandoKy(false);
+      setCarregandoKy(false)
     }
   }
 
   async function testarKyReal() {
-    setCarregandoKy(true);
+    setCarregandoKy(true)
     try {
-      const clienteKyReal = createKy({ baseURL });
-      const resp = await getApiHarmoniaV1StatusKy({ client: clienteKyReal });
+      const clienteKyReal = createKy({ baseURL })
+      const resp = await getApiHarmoniaV1StatusKy({ client: clienteKyReal })
       setComparativoHttp({
         ok: true,
         resumo: "HTTP 200 via Ky real + Valibot",
         corpo: JSON.stringify(resp.data, null, 2),
-      });
+      })
     } catch (erro) {
       setComparativoHttp({
         ok: false,
         resumo: "Falha ao consultar backend real com Ky",
         corpo: erro instanceof Error ? erro.message : String(erro),
-      });
+      })
     } finally {
-      setCarregandoKy(false);
+      setCarregandoKy(false)
     }
   }
 
   function compararValibotVsZod() {
-    let parsed: unknown;
+    let parsed: unknown
     try {
-      parsed = JSON.parse(jsonValibot);
+      parsed = JSON.parse(jsonValibot)
     } catch (erro) {
       setComparativoValidacao({
         ok: false,
         resumo: "JSON inválido",
         detalhes: erro instanceof Error ? erro.message : "Erro ao interpretar JSON.",
-      });
-      return;
+      })
+      return
     }
 
-    const t0Valibot = performance.now();
-    const resValibot = v.safeParse(valibotStatusHarmoniaSchema, parsed);
-    const msValibot = (performance.now() - t0Valibot).toFixed(3);
+    const t0Valibot = performance.now()
+    const resValibot = v.safeParse(valibotStatusHarmoniaSchema, parsed)
+    const msValibot = (performance.now() - t0Valibot).toFixed(3)
 
-    const t0Zod = performance.now();
-    const resZod = statusHarmoniaSchema.safeParse(parsed);
-    const msZod = (performance.now() - t0Zod).toFixed(3);
+    const t0Zod = performance.now()
+    const resZod = statusHarmoniaSchema.safeParse(parsed)
+    const msZod = (performance.now() - t0Zod).toFixed(3)
 
-    const ambosOk = resValibot.success && resZod.success;
+    const ambosOk = resValibot.success && resZod.success
     setComparativoValidacao({
       ok: ambosOk,
       resumo: `Valibot: ${resValibot.success ? "Válido" : `Inválido (${resValibot.issues.length})`} (${msValibot}ms) · Zod v4: ${resZod.success ? "Válido" : `Inválido (${resZod.error.issues.length})`} (${msZod}ms)`,
@@ -514,22 +555,22 @@ function PlaygroundEtapa3({
         null,
         2,
       ),
-    });
+    })
   }
 
   function testarValidonce(valido: boolean) {
     const exemplo = valido
       ? { notaOriginal: "C4", midi: 60, oitava: 4, inicio: 1.0, fim: 2.5 }
-      : { notaOriginal: "C4", midi: 60, oitava: 4, inicio: 3.0, fim: 1.5 };
+      : { notaOriginal: "C4", midi: 60, oitava: 4, inicio: 3.0, fim: 1.5 }
 
-    const res = validonceNotaTranscritaSchema.safeParse(exemplo);
+    const res = validonceNotaTranscritaSchema.safeParse(exemplo)
     if (res.success) {
       setResultadoValidonce({
         ok: true,
         resumo: "Válido segundo validonce.gen.ts (inicio <= fim)",
         detalhes: JSON.stringify(res.data, null, 2),
-      });
-      return;
+      })
+      return
     }
 
     setResultadoValidonce({
@@ -538,11 +579,15 @@ function PlaygroundEtapa3({
       detalhes: res.error.issues
         .map((issue) => `${issue.path.join(".") || "(raiz)"}: ${issue.message}`)
         .join("\n"),
-    });
+    })
   }
 
   return (
-    <div role="tabpanel" aria-label="Playground Etapa 3" className="kubb-playground">
+    <div
+      role="tabpanel"
+      aria-label="Playground Etapa 3"
+      className="kubb-playground"
+    >
       <section className="kubb-card">
         <div className="kubb-card-topo">
           <div>
@@ -569,7 +614,10 @@ function PlaygroundEtapa3({
             disabled={carregandoKy}
             onClick={() => void simularKyVsFetch()}
           >
-            <Icon name="play" size={15} />
+            <Icon
+              name="play"
+              size={15}
+            />
             Simular GET /status via Ky + Valibot
           </button>
           <button
@@ -578,7 +626,10 @@ function PlaygroundEtapa3({
             disabled={carregandoKy}
             onClick={() => void testarKyReal()}
           >
-            <Icon name="send" size={15} />
+            <Icon
+              name="send"
+              size={15}
+            />
             Testar GET /status real (Ky)
           </button>
         </div>
@@ -588,7 +639,10 @@ function PlaygroundEtapa3({
             <span className={`kubb-badge ${comparativoHttp.ok ? "" : "kubb-badge--erro"}`}>
               {comparativoHttp.resumo}
             </span>
-            <pre className="kubb-pre" style={{ marginTop: 8 }}>
+            <pre
+              className="kubb-pre"
+              style={{ marginTop: 8 }}
+            >
               {comparativoHttp.corpo}
             </pre>
           </div>
@@ -610,7 +664,10 @@ function PlaygroundEtapa3({
             className="kubb-btn kubb-btn--primario"
             onClick={compararValibotVsZod}
           >
-            <Icon name="check" size={15} />
+            <Icon
+              name="check"
+              size={15}
+            />
             Comparar Valibot vs Zod
           </button>
         </div>
@@ -630,7 +687,10 @@ function PlaygroundEtapa3({
             <span className={`kubb-badge ${comparativoValidacao.ok ? "" : "kubb-badge--erro"}`}>
               {comparativoValidacao.resumo}
             </span>
-            <pre className="kubb-pre" style={{ marginTop: 8 }}>
+            <pre
+              className="kubb-pre"
+              style={{ marginTop: 8 }}
+            >
               {comparativoValidacao.detalhes}
             </pre>
           </div>
@@ -647,10 +707,9 @@ function PlaygroundEtapa3({
         </div>
 
         <p style={{ margin: 0, fontSize: "0.84rem", color: "var(--tinta-2, #525d54)" }}>
-          O contrato <code>v1.json</code> ainda possui 0 regras <code>x-validonce</code>. Este
-          card usa o <code>validonce.gen.ts</code> gerado a partir de{" "}
-          <code>v1.validonce-demo.json</code> com a regra <code>inicio &lt;= fim</code> em{" "}
-          <code>NotaTranscrita</code>.
+          O contrato <code>v1.json</code> ainda possui 0 regras <code>x-validonce</code>. Este card
+          usa o <code>validonce.gen.ts</code> gerado a partir de <code>v1.validonce-demo.json</code>{" "}
+          com a regra <code>inicio &lt;= fim</code> em <code>NotaTranscrita</code>.
         </p>
 
         <div className="kubb-acoes-linha">
@@ -659,11 +718,21 @@ function PlaygroundEtapa3({
             className="kubb-btn kubb-btn--primario"
             onClick={() => testarValidonce(true)}
           >
-            <Icon name="check" size={15} />
+            <Icon
+              name="check"
+              size={15}
+            />
             Testar nota válida (inicio ≤ fim)
           </button>
-          <button type="button" className="kubb-btn" onClick={() => testarValidonce(false)}>
-            <Icon name="close" size={15} />
+          <button
+            type="button"
+            className="kubb-btn"
+            onClick={() => testarValidonce(false)}
+          >
+            <Icon
+              name="close"
+              size={15}
+            />
             Testar nota inválida (inicio &gt; fim)
           </button>
         </div>
@@ -673,42 +742,44 @@ function PlaygroundEtapa3({
             <span className={`kubb-badge ${resultadoValidonce.ok ? "" : "kubb-badge--erro"}`}>
               {resultadoValidonce.resumo}
             </span>
-            <pre className="kubb-pre" style={{ marginTop: 8 }}>
+            <pre
+              className="kubb-pre"
+              style={{ marginTop: 8 }}
+            >
               {resultadoValidonce.detalhes}
             </pre>
           </div>
         )}
       </section>
     </div>
-  );
+  )
 }
 
 function PlaygroundEtapa4({ baseURL }: { baseURL: string }) {
-  const [mostrarPreviaRedoc, setMostrarPreviaRedoc] = useState(false);
-  const [filtroToolsMcp, setFiltroToolsMcp] = useState("");
-  const [executandoMcp, setExecutandoMcp] = useState(false);
+  const [mostrarPreviaRedoc, setMostrarPreviaRedoc] = useState(false)
+  const [filtroToolsMcp, setFiltroToolsMcp] = useState("")
+  const [executandoMcp, setExecutandoMcp] = useState(false)
   const [resultadoMcp, setResultadoMcp] = useState<{
-    ok: boolean;
-    resumo: string;
-    corpo: string;
-  } | null>(null);
+    ok: boolean
+    resumo: string
+    corpo: string
+  } | null>(null)
 
   const toolsFiltradas = useMemo(() => {
-    const termo = filtroToolsMcp.trim().toLowerCase();
-    if (!termo) return ENDPOINTS_RECONHECIDOS;
+    const termo = filtroToolsMcp.trim().toLowerCase()
+    if (!termo) return ENDPOINTS_RECONHECIDOS
     return ENDPOINTS_RECONHECIDOS.filter(
       (ep) =>
-        ep.caminho.toLowerCase().includes(termo) ||
-        ep.clientExport.toLowerCase().includes(termo),
-    );
-  }, [filtroToolsMcp]);
+        ep.caminho.toLowerCase().includes(termo) || ep.clientExport.toLowerCase().includes(termo),
+    )
+  }, [filtroToolsMcp])
 
   async function executarHandlerMcpStatus() {
-    setExecutandoMcp(true);
+    setExecutandoMcp(true)
     const payload = createStatusHarmonia({
       referencia: createResumoReferenciaHarmonica({ versao: 1 }),
-    });
-    const controller = new AbortController();
+    })
+    const controller = new AbortController()
     try {
       mcpClient.setConfig({
         baseURL,
@@ -716,41 +787,45 @@ function PlaygroundEtapa4({ baseURL }: { baseURL: string }) {
           const webResponse = new Response(JSON.stringify(payload), {
             status: 200,
             headers: { "Content-Type": "application/json" },
-          });
+          })
           return {
             webResponse,
             request: new Request(req.url, { method: req.method }),
             response: webResponse,
-          };
+          }
         },
-      });
+      })
       const res = await getApiHarmoniaV1StatusMcpHandler({
         mcpReq: { signal: controller.signal },
-      } as ServerContext);
+      } as ServerContext)
 
-      const primeiroBloco = res.content[0];
+      const primeiroBloco = res.content[0]
       setResultadoMcp({
         ok: true,
         resumo: `CallToolResult OK · content[0].type = "${primeiroBloco?.type ?? "text"}"`,
         corpo: JSON.stringify(res, null, 2),
-      });
+      })
     } catch (erro) {
       setResultadoMcp({
         ok: false,
         resumo: "Erro ao executar handler MCP",
         corpo: erro instanceof Error ? erro.message : String(erro),
-      });
+      })
     } finally {
       mcpClient.setConfig({
         baseURL,
         transport: defaultMcpTransport,
-      });
-      setExecutandoMcp(false);
+      })
+      setExecutandoMcp(false)
     }
   }
 
   return (
-    <div role="tabpanel" aria-label="Playground Etapa 4" className="kubb-playground">
+    <div
+      role="tabpanel"
+      aria-label="Playground Etapa 4"
+      className="kubb-playground"
+    >
       <section className="kubb-card">
         <div className="kubb-card-topo">
           <div>
@@ -772,7 +847,10 @@ function PlaygroundEtapa4({ baseURL }: { baseURL: string }) {
             rel="noreferrer"
             className="kubb-btn kubb-btn--primario"
           >
-            <Icon name="eye" size={15} />
+            <Icon
+              name="eye"
+              size={15}
+            />
             Abrir Redoc em nova aba
           </a>
           <button
@@ -780,7 +858,10 @@ function PlaygroundEtapa4({ baseURL }: { baseURL: string }) {
             className="kubb-btn"
             onClick={() => setMostrarPreviaRedoc((atual) => !atual)}
           >
-            <Icon name="xml" size={15} />
+            <Icon
+              name="xml"
+              size={15}
+            />
             {mostrarPreviaRedoc ? "Ocultar prévia Redoc" : "Mostrar prévia Redoc"}
           </button>
         </div>
@@ -804,14 +885,16 @@ function PlaygroundEtapa4({ baseURL }: { baseURL: string }) {
         <div className="kubb-card-topo">
           <div>
             <h2>2. Ferramentas MCP</h2>
-            <span className="kubb-versao">@kubb/plugin-mcp + @modelcontextprotocol/server@2.6.0</span>
+            <span className="kubb-versao">
+              @kubb/plugin-mcp + @modelcontextprotocol/server@2.6.0
+            </span>
           </div>
           <span className="kubb-badge">{ROTAS_OPENAPI.length} handlers · server.ts</span>
         </div>
 
         <p style={{ margin: 0, fontSize: "0.84rem", color: "var(--tinta-2, #525d54)" }}>
-          Artefatos gerados em <code>src/api/kubb-mcp/mcp/</code>: {ROTAS_OPENAPI.length} handlers tipados,{" "}
-          <code>server.ts</code>, <code>start.ts</code> (stdio) e <code>.mcp.json</code>.
+          Artefatos gerados em <code>src/api/kubb-mcp/mcp/</code>: {ROTAS_OPENAPI.length} handlers
+          tipados, <code>server.ts</code>, <code>start.ts</code> (stdio) e <code>.mcp.json</code>.
         </p>
 
         <div className="kubb-acoes-linha">
@@ -821,7 +904,10 @@ function PlaygroundEtapa4({ baseURL }: { baseURL: string }) {
             disabled={executandoMcp}
             onClick={() => void executarHandlerMcpStatus()}
           >
-            <Icon name="play" size={15} />
+            <Icon
+              name="play"
+              size={15}
+            />
             Executar handler MCP (GET /status)
           </button>
         </div>
@@ -831,7 +917,10 @@ function PlaygroundEtapa4({ baseURL }: { baseURL: string }) {
             <span className={`kubb-badge ${resultadoMcp.ok ? "" : "kubb-badge--erro"}`}>
               {resultadoMcp.resumo}
             </span>
-            <pre className="kubb-pre" style={{ marginTop: 8 }}>
+            <pre
+              className="kubb-pre"
+              style={{ marginTop: 8 }}
+            >
               {resultadoMcp.corpo}
             </pre>
           </div>
@@ -848,9 +937,15 @@ function PlaygroundEtapa4({ baseURL }: { baseURL: string }) {
           />
         </label>
 
-        <div className="kubb-lista-scroll" aria-label="Ferramentas MCP geradas">
+        <div
+          className="kubb-lista-scroll"
+          aria-label="Ferramentas MCP geradas"
+        >
           {toolsFiltradas.map((ep) => (
-            <div key={ep.clientExport} className="kubb-item-spec">
+            <div
+              key={ep.clientExport}
+              className="kubb-item-spec"
+            >
               <span>
                 <strong>{ep.metodo}</strong> <code>{ep.caminho}</code>
               </span>
@@ -860,84 +955,86 @@ function PlaygroundEtapa4({ baseURL }: { baseURL: string }) {
         </div>
       </section>
     </div>
-  );
+  )
 }
 
 export default function KubbLab({ onClose }: { onClose: () => void }) {
-  const focoRef = useFocoDoModulo();
-  const [abaAtiva, setAbaAtiva] = useState<string>("Playground Final");
-  const [filtroLibs, setFiltroLibs] = useState<FiltroLibs>("todas");
-  const [buscaSpec, setBuscaSpec] = useState("");
-  const [modelo, setModelo] = useState<ModeloPlayground>("StatusHarmonia");
-  const [jsonTexto, setJsonTexto] = useState<string>(() => gerarMockDeterministico("StatusHarmonia"));
-  const [validacao, setValidacao] = useState<ResultadoValidacao | null>(null);
-  const [baseURL, setBaseURL] = useState("https://localhost:7174");
-  const [carregandoFetch, setCarregandoFetch] = useState(false);
-  const [resultadoFetch, setResultadoFetch] = useState<ResultadoFetch | null>(null);
+  const focoRef = useFocoDoModulo()
+  const [abaAtiva, setAbaAtiva] = useState<string>("Playground Final")
+  const [filtroLibs, setFiltroLibs] = useState<FiltroLibs>("todas")
+  const [buscaSpec, setBuscaSpec] = useState("")
+  const [modelo, setModelo] = useState<ModeloPlayground>("StatusHarmonia")
+  const [jsonTexto, setJsonTexto] = useState<string>(() =>
+    gerarMockDeterministico("StatusHarmonia"),
+  )
+  const [validacao, setValidacao] = useState<ResultadoValidacao | null>(null)
+  const [baseURL, setBaseURL] = useState("https://localhost:7174")
+  const [carregandoFetch, setCarregandoFetch] = useState(false)
+  const [resultadoFetch, setResultadoFetch] = useState<ResultadoFetch | null>(null)
 
   const libsVisiveis = useMemo(() => {
-    if (filtroLibs === "ativas") return LIBS_KUBB.filter((lib) => lib.status === "ativa");
-    if (filtroLibs === "aguardando") return LIBS_KUBB.filter((lib) => lib.status === "aguardando");
-    if (filtroLibs === "unicas") return LIBS_KUBB.filter((lib) => lib.duplicidade === "unica");
+    if (filtroLibs === "ativas") return LIBS_KUBB.filter((lib) => lib.status === "ativa")
+    if (filtroLibs === "aguardando") return LIBS_KUBB.filter((lib) => lib.status === "aguardando")
+    if (filtroLibs === "unicas") return LIBS_KUBB.filter((lib) => lib.duplicidade === "unica")
     if (filtroLibs === "complementares") {
-      return LIBS_KUBB.filter((lib) => lib.duplicidade === "complementar");
+      return LIBS_KUBB.filter((lib) => lib.duplicidade === "complementar")
     }
     if (filtroLibs === "duplicadas") {
-      return LIBS_KUBB.filter((lib) => lib.duplicidade === "duplicada");
+      return LIBS_KUBB.filter((lib) => lib.duplicidade === "duplicada")
     }
-    return LIBS_KUBB;
-  }, [filtroLibs]);
+    return LIBS_KUBB
+  }, [filtroLibs])
 
   const endpointsFiltrados = useMemo(() => {
-    const termo = buscaSpec.trim().toLowerCase();
-    if (!termo) return ENDPOINTS_RECONHECIDOS;
+    const termo = buscaSpec.trim().toLowerCase()
+    if (!termo) return ENDPOINTS_RECONHECIDOS
     return ENDPOINTS_RECONHECIDOS.filter(
       (ep) =>
         ep.caminho.toLowerCase().includes(termo) ||
         ep.clientExport.toLowerCase().includes(termo) ||
         ep.dominio.toLowerCase().includes(termo),
-    );
-  }, [buscaSpec]);
+    )
+  }, [buscaSpec])
 
   const schemasFiltrados = useMemo(() => {
-    const termo = buscaSpec.trim().toLowerCase();
-    if (!termo) return SCHEMAS_RECONHECIDOS;
-    return SCHEMAS_RECONHECIDOS.filter((nome) => nome.toLowerCase().includes(termo));
-  }, [buscaSpec]);
+    const termo = buscaSpec.trim().toLowerCase()
+    if (!termo) return SCHEMAS_RECONHECIDOS
+    return SCHEMAS_RECONHECIDOS.filter((nome) => nome.toLowerCase().includes(termo))
+  }, [buscaSpec])
 
   function trocarModelo(novoModelo: ModeloPlayground) {
-    setModelo(novoModelo);
-    setJsonTexto(gerarMockDeterministico(novoModelo));
-    setValidacao(null);
+    setModelo(novoModelo)
+    setJsonTexto(gerarMockDeterministico(novoModelo))
+    setValidacao(null)
   }
 
   function gerarNovoMock() {
-    setJsonTexto(gerarMockDeterministico(modelo));
-    setValidacao(null);
+    setJsonTexto(gerarMockDeterministico(modelo))
+    setValidacao(null)
   }
 
   function validarComZod() {
-    let parsed: unknown;
+    let parsed: unknown
     try {
-      parsed = JSON.parse(jsonTexto);
+      parsed = JSON.parse(jsonTexto)
     } catch (erro) {
       setValidacao({
         ok: false,
         mensagem: "JSON inválido",
         detalhes: erro instanceof Error ? erro.message : "Erro ao interpretar JSON.",
-      });
-      return;
+      })
+      return
     }
 
-    const schema = modelo === "StatusHarmonia" ? statusHarmoniaSchema : resultadoAnaliseSchema;
-    const resultado = schema.safeParse(parsed);
+    const schema = modelo === "StatusHarmonia" ? statusHarmoniaSchema : resultadoAnaliseSchema
+    const resultado = schema.safeParse(parsed)
     if (resultado.success) {
       setValidacao({
         ok: true,
         mensagem: `Válido segundo ${modelo}Schema (Zod v4)`,
         detalhes: JSON.stringify(resultado.data, null, 2),
-      });
-      return;
+      })
+      return
     }
 
     setValidacao({
@@ -946,73 +1043,73 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
       detalhes: resultado.error.issues
         .map((issue) => `${issue.path.join(".") || "(raiz)"}: ${issue.message}`)
         .join("\n"),
-    });
+    })
   }
 
   async function simularFetchLocal() {
-    setCarregandoFetch(true);
+    setCarregandoFetch(true)
     try {
       const payload = createStatusHarmonia({
         referencia: createResumoReferenciaHarmonica({ versao: 1 }),
-      });
+      })
       const clienteSimulado = createFetch({
         baseURL,
         transport: async (req) => {
           const webResponse = new Response(JSON.stringify(payload), {
             status: 200,
             headers: { "Content-Type": "application/json" },
-          });
+          })
           return {
             webResponse,
             request: new Request(req.url, { method: req.method }),
             response: webResponse,
-          };
+          }
         },
-      });
+      })
       const resposta = await getApiHarmoniaV1Status({
         client: clienteSimulado,
-      });
+      })
 
       setResultadoFetch({
         modo: "simulado",
         ok: true,
         statusTexto: "HTTP 200 (transport simulado + validação Zod)",
         corpo: JSON.stringify(resposta, null, 2),
-      });
+      })
     } catch (erro) {
       setResultadoFetch({
         modo: "simulado",
         ok: false,
         statusTexto: "Erro na simulação",
         corpo: erro instanceof Error ? erro.message : String(erro),
-      });
+      })
     } finally {
-      setCarregandoFetch(false);
+      setCarregandoFetch(false)
     }
   }
 
   async function testarFetchReal() {
-    setCarregandoFetch(true);
+    setCarregandoFetch(true)
     try {
-      const clienteReal = createFetch({ baseURL });
+      const clienteReal = createFetch({ baseURL })
       const resposta = await getApiHarmoniaV1Status({
         client: clienteReal,
-      });
+      })
       setResultadoFetch({
         modo: "real",
         ok: true,
         statusTexto: "HTTP 200 (backend real + validação Zod)",
         corpo: JSON.stringify(resposta, null, 2),
-      });
+      })
     } catch (erro) {
       setResultadoFetch({
         modo: "real",
         ok: false,
         statusTexto: "Falha ao consultar backend real",
         corpo: erro instanceof Error ? erro.message : String(erro),
-      });
+      })
     } finally {
-      setCarregandoFetch(false);
+      setCarregandoFetch(false)
     }
   }
 
@@ -1025,8 +1122,14 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
     >
       <header className="kubb-topo">
         <div className="kubb-topo-titulo">
-          <span className="kubb-icone-topo" aria-hidden>
-            <Icon name="lab" size={22} />
+          <span
+            className="kubb-icone-topo"
+            aria-hidden
+          >
+            <Icon
+              name="lab"
+              size={22}
+            />
           </span>
           <div>
             <h1>Laboratório Kubb</h1>
@@ -1046,7 +1149,10 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
             aria-label="Fechar Laboratório Kubb"
             onClick={onClose}
           >
-            <Icon name="close" size={16} />
+            <Icon
+              name="close"
+              size={16}
+            />
             Voltar ao início
           </button>
         </div>
@@ -1063,12 +1169,18 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
 
       {abaAtiva === "Playground Final" && (
         <Suspense fallback={<p role="status">Carregando Playground Final…</p>}>
-          <PlaygroundFinal baseURL={baseURL} onChangeBaseURL={setBaseURL} />
+          <PlaygroundFinal
+            baseURL={baseURL}
+            onChangeBaseURL={setBaseURL}
+          />
         </Suspense>
       )}
 
       {abaAtiva === "Status das Libs" && (
-        <div role="tabpanel" aria-label="Status das Libs">
+        <div
+          role="tabpanel"
+          aria-label="Status das Libs"
+        >
           <section
             className="kubb-card kubb-mapa-duplicidade"
             aria-label="Mapa de Duplicidade e Recomendações no Projeto"
@@ -1086,10 +1198,14 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
 
             <div className="kubb-playground">
               {MAPA_DUPLICIDADE_KUBB.duplicadas.map((par) => (
-                <div key={par.categoria} className="kubb-item-spec" style={{ display: "grid", gap: 4 }}>
+                <div
+                  key={par.categoria}
+                  className="kubb-item-spec"
+                  style={{ display: "grid", gap: 4 }}
+                >
                   <span>
-                    <strong>Duplicada — {par.categoria}:</strong>{" "}
-                    <code>{par.libs[0]}</code> vs <code>{par.libs[1]}</code>
+                    <strong>Duplicada — {par.categoria}:</strong> <code>{par.libs[0]}</code> vs{" "}
+                    <code>{par.libs[1]}</code>
                   </span>
                   <span>{par.resumo}</span>
                   <small style={{ color: "var(--tinta-2, #525d54)" }}>
@@ -1111,7 +1227,10 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
             </dl>
           </section>
 
-          <div className="kubb-filtros" style={{ marginBottom: 14 }}>
+          <div
+            className="kubb-filtros"
+            style={{ marginBottom: 14 }}
+          >
             <button
               type="button"
               className={`kubb-btn ${filtroLibs === "todas" ? "kubb-btn--primario" : ""}`}
@@ -1169,7 +1288,10 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
                       v{lib.versao} · Etapa {lib.etapa}
                     </span>
                   </div>
-                  <div className="kubb-acoes-linha" style={{ justifyContent: "flex-end" }}>
+                  <div
+                    className="kubb-acoes-linha"
+                    style={{ justifyContent: "flex-end" }}
+                  >
                     <span
                       className={`kubb-badge ${
                         lib.duplicidade === "duplicada"
@@ -1265,7 +1387,11 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
       )}
 
       {abaAtiva === "Playground Etapa 1" && (
-        <div role="tabpanel" aria-label="Playground Etapa 1" className="kubb-playground">
+        <div
+          role="tabpanel"
+          aria-label="Playground Etapa 1"
+          className="kubb-playground"
+        >
           <section className="kubb-card">
             <div className="kubb-card-topo">
               <div>
@@ -1288,9 +1414,15 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
               />
             </label>
 
-            <div className="kubb-lista-scroll" aria-label="Endpoints reconhecidos">
+            <div
+              className="kubb-lista-scroll"
+              aria-label="Endpoints reconhecidos"
+            >
               {endpointsFiltrados.map((ep) => (
-                <div key={ep.clientExport} className="kubb-item-spec">
+                <div
+                  key={ep.clientExport}
+                  className="kubb-item-spec"
+                >
                   <span>
                     <strong>{ep.metodo}</strong> <code>{ep.caminho}</code>
                   </span>
@@ -1299,9 +1431,15 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
               ))}
             </div>
 
-            <div className="kubb-lista-scroll" aria-label="Schemas reconhecidos">
+            <div
+              className="kubb-lista-scroll"
+              aria-label="Schemas reconhecidos"
+            >
               {schemasFiltrados.map((nome) => (
-                <div key={nome} className="kubb-item-spec">
+                <div
+                  key={nome}
+                  className="kubb-item-spec"
+                >
                   <code>{nome}</code>
                   <span>TypeScript + Zod</span>
                 </div>
@@ -1333,12 +1471,26 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
             </label>
 
             <div className="kubb-acoes-linha">
-              <button type="button" className="kubb-btn" onClick={gerarNovoMock}>
-                <Icon name="refresh" size={15} />
+              <button
+                type="button"
+                className="kubb-btn"
+                onClick={gerarNovoMock}
+              >
+                <Icon
+                  name="refresh"
+                  size={15}
+                />
                 Gerar mock Faker
               </button>
-              <button type="button" className="kubb-btn kubb-btn--primario" onClick={validarComZod}>
-                <Icon name="check" size={15} />
+              <button
+                type="button"
+                className="kubb-btn kubb-btn--primario"
+                onClick={validarComZod}
+              >
+                <Icon
+                  name="check"
+                  size={15}
+                />
                 Validar com Zod v4
               </button>
             </div>
@@ -1359,7 +1511,10 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
                   {validacao.mensagem}
                 </span>
                 {validacao.detalhes && (
-                  <pre className="kubb-pre" style={{ marginTop: 8 }}>
+                  <pre
+                    className="kubb-pre"
+                    style={{ marginTop: 8 }}
+                  >
                     {validacao.detalhes}
                   </pre>
                 )}
@@ -1393,7 +1548,10 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
                 disabled={carregandoFetch}
                 onClick={simularFetchLocal}
               >
-                <Icon name="play" size={15} />
+                <Icon
+                  name="play"
+                  size={15}
+                />
                 Simular GET /status (transport local)
               </button>
               <button
@@ -1402,7 +1560,10 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
                 disabled={carregandoFetch}
                 onClick={testarFetchReal}
               >
-                <Icon name="send" size={15} />
+                <Icon
+                  name="send"
+                  size={15}
+                />
                 Testar GET /status real
               </button>
             </div>
@@ -1412,7 +1573,10 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
                 <span className={`kubb-badge ${resultadoFetch.ok ? "" : "kubb-badge--erro"}`}>
                   {resultadoFetch.statusTexto}
                 </span>
-                <pre className="kubb-pre" style={{ marginTop: 8 }}>
+                <pre
+                  className="kubb-pre"
+                  style={{ marginTop: 8 }}
+                >
                   {resultadoFetch.corpo}
                 </pre>
               </div>
@@ -1422,17 +1586,27 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
       )}
 
       {abaAtiva === "Playground Etapa 2" && (
-        <PlaygroundEtapa2 baseURL={baseURL} onChangeBaseURL={setBaseURL} />
+        <PlaygroundEtapa2
+          baseURL={baseURL}
+          onChangeBaseURL={setBaseURL}
+        />
       )}
 
       {abaAtiva === "Playground Etapa 3" && (
-        <PlaygroundEtapa3 baseURL={baseURL} onChangeBaseURL={setBaseURL} />
+        <PlaygroundEtapa3
+          baseURL={baseURL}
+          onChangeBaseURL={setBaseURL}
+        />
       )}
 
       {abaAtiva === "Playground Etapa 4" && <PlaygroundEtapa4 baseURL={baseURL} />}
 
       {abaAtiva === "Plano em Etapas" && (
-        <div role="tabpanel" aria-label="Plano em Etapas" className="kubb-etapas">
+        <div
+          role="tabpanel"
+          aria-label="Plano em Etapas"
+          className="kubb-etapas"
+        >
           {ETAPAS_PLANO.map((item) => (
             <article
               key={item.etapa}
@@ -1443,9 +1617,7 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
                   <h2>{item.titulo}</h2>
                   <span className="kubb-versao">{item.libs.join(" · ")}</span>
                 </div>
-                <span
-                  className={`kubb-badge ${item.etapa <= 4 ? "" : "kubb-badge--pendente"}`}
-                >
+                <span className={`kubb-badge ${item.etapa <= 4 ? "" : "kubb-badge--pendente"}`}>
                   {item.status}
                 </span>
               </div>
@@ -1462,5 +1634,5 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
         </div>
       )}
     </section>
-  );
+  )
 }

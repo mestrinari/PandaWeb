@@ -8,16 +8,27 @@ window.readyCount = 0
 window.renderCount = 0
 window.errors = []
 window.mount = (props, layout = {}) => {
-  const instance = (key) => h(Partitura, {
-    key,
-    onReady: () => window.readyCount++,
-    onRender: () => window.renderCount++,
-    onError: (error) => window.errors.push(error.message),
-    ...props,
-  })
-  root.render(h(React.StrictMode, null, h("div", {
-    id: "fixture",
-    style: { width: layout.width || "700px", display: layout.hidden ? "none" : "block" },
-  }, layout.multiple ? [instance("a"), instance("b")] : [instance("a")])))
+  const instance = (key) =>
+    h(Partitura, {
+      key,
+      onReady: () => window.readyCount++,
+      onRender: () => window.renderCount++,
+      onError: (error) => window.errors.push(error.message),
+      ...props,
+    })
+  root.render(
+    h(
+      React.StrictMode,
+      null,
+      h(
+        "div",
+        {
+          id: "fixture",
+          style: { width: layout.width || "700px", display: layout.hidden ? "none" : "block" },
+        },
+        layout.multiple ? [instance("a"), instance("b")] : [instance("a")],
+      ),
+    ),
+  )
 }
 window.unmountScores = () => root.render(null)

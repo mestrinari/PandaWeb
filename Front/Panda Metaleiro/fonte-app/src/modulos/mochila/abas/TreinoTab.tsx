@@ -1,18 +1,23 @@
-import { Suspense, lazy, useState } from "react";
-import AfinadorMochila from "./AfinadorMochila";
-import MetronomoMochila, { type PresetTreinoMochila } from "./MetronomoMochila";
+import { Suspense, lazy, useState } from "react"
 
-const AfinadorEstudio = lazy(() => import("../../../componentes/afinador/Afinador.tsx"));
-const MetronomoEstudio = lazy(() => import("../../../componentes/Metronomo.tsx"));
+import AfinadorMochila from "./AfinadorMochila"
+import MetronomoMochila, { type PresetTreinoMochila } from "./MetronomoMochila"
+
+const AfinadorEstudio = lazy(() => import("../../../componentes/afinador/Afinador.tsx"))
+const MetronomoEstudio = lazy(() => import("../../../componentes/Metronomo.tsx"))
 
 export default function TreinoTab({ preset }: { preset?: PresetTreinoMochila | null }) {
-  const [modoAfinador, setModoAfinador] = useState<"compacto" | "estudio">("compacto");
-  const [modoMetronomo, setModoMetronomo] = useState<"compacto" | "estudio">("compacto");
+  const [modoAfinador, setModoAfinador] = useState<"compacto" | "estudio">("compacto")
+  const [modoMetronomo, setModoMetronomo] = useState<"compacto" | "estudio">("compacto")
 
   return (
     <div className="mochila-grid-2">
       <div className="mochila-coluna-ferramenta">
-        <div className="mochila-modo-bar" role="group" aria-label="Modo do afinador">
+        <div
+          className="mochila-modo-bar"
+          role="group"
+          aria-label="Modo do afinador"
+        >
           <button
             type="button"
             aria-pressed={modoAfinador === "compacto"}
@@ -47,7 +52,11 @@ export default function TreinoTab({ preset }: { preset?: PresetTreinoMochila | n
       </div>
 
       <div className="mochila-coluna-ferramenta">
-        <div className="mochila-modo-bar" role="group" aria-label="Modo do metrônomo">
+        <div
+          className="mochila-modo-bar"
+          role="group"
+          aria-label="Modo do metrônomo"
+        >
           <button
             type="button"
             aria-pressed={modoMetronomo === "compacto"}
@@ -81,5 +90,5 @@ export default function TreinoTab({ preset }: { preset?: PresetTreinoMochila | n
         )}
       </div>
     </div>
-  );
+  )
 }

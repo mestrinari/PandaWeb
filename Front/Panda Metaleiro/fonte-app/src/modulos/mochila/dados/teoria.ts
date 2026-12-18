@@ -11,7 +11,7 @@ export const NOTAS = [
   "La",
   "La♯",
   "Si",
-] as const;
+] as const
 
 export const NOTAS_PARA_CIFRA: Record<string, string> = {
   Do: "C",
@@ -26,7 +26,7 @@ export const NOTAS_PARA_CIFRA: Record<string, string> = {
   La: "A",
   "La♯": "A#",
   Si: "B",
-};
+}
 
 export const ENARMONICOS: Record<string, number> = {
   Dó: 0,
@@ -36,7 +36,7 @@ export const ENARMONICOS: Record<string, number> = {
   Sol: 7,
   Lá: 9,
   Si: 11,
-};
+}
 
 export const ESCALAS = {
   Maior: [0, 2, 4, 5, 7, 9, 11],
@@ -44,7 +44,7 @@ export const ESCALAS = {
   "Pentatônica maior": [0, 2, 4, 7, 9],
   "Pentatônica menor": [0, 3, 5, 7, 10],
   "Menor harmônica": [0, 2, 3, 5, 7, 8, 11],
-} as const;
+} as const
 
 export const ACORDES = {
   Maior: [0, 4, 7],
@@ -52,7 +52,7 @@ export const ACORDES = {
   "Dominante (7)": [0, 4, 7, 10],
   "Maior com sétima (maj7)": [0, 4, 7, 11],
   Diminuto: [0, 3, 6],
-} as const;
+} as const
 
 export const INTERVALOS = [
   "Uníssono",
@@ -68,12 +68,12 @@ export const INTERVALOS = [
   "Sétima menor",
   "Sétima maior",
   "Oitava justa",
-] as const;
+] as const
 
-export type NomeEscala = keyof typeof ESCALAS;
-export type NomeAcorde = keyof typeof ACORDES;
+export type NomeEscala = keyof typeof ESCALAS
+export type NomeAcorde = keyof typeof ACORDES
 
-const DIATONICAS = Object.keys(ENARMONICOS);
+const DIATONICAS = Object.keys(ENARMONICOS)
 
 const GRAUS_ESCALA: Record<NomeEscala, readonly number[]> = {
   Maior: [0, 1, 2, 3, 4, 5, 6],
@@ -81,61 +81,61 @@ const GRAUS_ESCALA: Record<NomeEscala, readonly number[]> = {
   "Pentatônica maior": [0, 1, 2, 4, 5],
   "Pentatônica menor": [0, 2, 3, 4, 6],
   "Menor harmônica": [0, 1, 2, 3, 4, 5, 6],
-};
+}
 
-const GRAUS_INTERVALO = [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6, 7] as const;
+const GRAUS_INTERVALO = [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6, 7] as const
 
 export function spell(root: string, offset: number, degree: number): string {
-  const note = DIATONICAS[(DIATONICAS.indexOf(root.replace("♯", "")) + degree) % 7];
-  const rootIndex = (NOTAS as readonly string[]).indexOf(root);
-  const delta = ((rootIndex + offset - ENARMONICOS[note] + 18) % 12) - 6;
-  return note + (delta > 0 ? "♯".repeat(delta) : "♭".repeat(-delta));
+  const note = DIATONICAS[(DIATONICAS.indexOf(root.replace("♯", "")) + degree) % 7]
+  const rootIndex = (NOTAS as readonly string[]).indexOf(root)
+  const delta = ((rootIndex + offset - ENARMONICOS[note] + 18) % 12) - 6
+  return note + (delta > 0 ? "♯".repeat(delta) : "♭".repeat(-delta))
 }
 
 export function construirEscala(root: string, scale: NomeEscala): string[] {
-  const graus = GRAUS_ESCALA[scale];
-  return ESCALAS[scale].map((n, j) => spell(root, n, graus[j]));
+  const graus = GRAUS_ESCALA[scale]
+  return ESCALAS[scale].map((n, j) => spell(root, n, graus[j]))
 }
 
 export function construirAcorde(root: string, chord: NomeAcorde): string[] {
-  return ACORDES[chord].map((n, j) => spell(root, n, j * 2));
+  return ACORDES[chord].map((n, j) => spell(root, n, j * 2))
 }
 
 export function construirIntervalo(
   root: string,
   interval: string,
 ): { notas: string[]; semitons: number } {
-  const i = Math.max(0, (INTERVALOS as readonly string[]).indexOf(interval));
+  const i = Math.max(0, (INTERVALOS as readonly string[]).indexOf(interval))
   return {
     notas: [root, spell(root, i, GRAUS_INTERVALO[i])],
     semitons: i,
-  };
+  }
 }
 
 export function notaParaSemitom(nota: string): number {
-  const base = nota.replace(/[♯♭#b]/g, "");
-  const baseSemitom = ENARMONICOS[base] ?? 0;
-  let deslocamento = 0;
+  const base = nota.replace(/[♯♭#b]/g, "")
+  const baseSemitom = ENARMONICOS[base] ?? 0
+  let deslocamento = 0
   for (const ch of nota) {
-    if (ch === "♯" || ch === "#") deslocamento += 1;
-    else if (ch === "♭" || ch === "b") deslocamento -= 1;
+    if (ch === "♯" || ch === "#") deslocamento += 1
+    else if (ch === "♭" || ch === "b") deslocamento -= 1
   }
-  return (((baseSemitom + deslocamento) % 12) + 12) % 12;
+  return (((baseSemitom + deslocamento) % 12) + 12) % 12
 }
 
 export function frequenciaPorMidi(midi: number, referenciaLa = 440): number {
-  return Number((referenciaLa * 2 ** ((midi - 69) / 12)).toFixed(2));
+  return Number((referenciaLa * 2 ** ((midi - 69) / 12)).toFixed(2))
 }
 
 export function sequenciaParaFrequencias(notas: string[], oitavaBase = 4): number[] {
-  let midiAnterior = -1;
+  let midiAnterior = -1
   return notas.map((nota) => {
-    const semitom = notaParaSemitom(nota);
-    let midi = (oitavaBase + 1) * 12 + semitom;
-    while (midi <= midiAnterior) midi += 12;
-    midiAnterior = midi;
-    return frequenciaPorMidi(midi);
-  });
+    const semitom = notaParaSemitom(nota)
+    let midi = (oitavaBase + 1) * 12 + semitom
+    while (midi <= midiAnterior) midi += 12
+    midiAnterior = midi
+    return frequenciaPorMidi(midi)
+  })
 }
 
 export async function tocarSequenciaWebAudio(
@@ -143,44 +143,44 @@ export async function tocarSequenciaWebAudio(
   modo: "sequencial" | "simultaneo",
 ): Promise<void> {
   if (typeof window === "undefined" || typeof window.AudioContext === "undefined") {
-    return;
+    return
   }
-  const freqs = sequenciaParaFrequencias(notas, 4);
-  if (freqs.length === 0) return;
+  const freqs = sequenciaParaFrequencias(notas, 4)
+  if (freqs.length === 0) return
 
-  const ctx = new window.AudioContext();
+  const ctx = new window.AudioContext()
   try {
-    await ctx.resume();
-    const inicio = ctx.currentTime + 0.02;
-    const duracaoNota = modo === "sequencial" ? 0.34 : 0.85;
-    const passo = modo === "sequencial" ? 0.28 : 0;
-    const ganhoBase = modo === "sequencial" ? 0.16 : 0.11;
+    await ctx.resume()
+    const inicio = ctx.currentTime + 0.02
+    const duracaoNota = modo === "sequencial" ? 0.34 : 0.85
+    const passo = modo === "sequencial" ? 0.28 : 0
+    const ganhoBase = modo === "sequencial" ? 0.16 : 0.11
 
     freqs.forEach((freq, idx) => {
-      const t0 = inicio + idx * passo;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, t0);
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.exponentialRampToValueAtTime(ganhoBase, t0 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duracaoNota);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(t0);
-      osc.stop(t0 + duracaoNota + 0.02);
+      const t0 = inicio + idx * passo
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = "triangle"
+      osc.frequency.setValueAtTime(freq, t0)
+      gain.gain.setValueAtTime(0.0001, t0)
+      gain.gain.exponentialRampToValueAtTime(ganhoBase, t0 + 0.02)
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duracaoNota)
+      osc.connect(gain).connect(ctx.destination)
+      osc.start(t0)
+      osc.stop(t0 + duracaoNota + 0.02)
       osc.onended = () => {
-        osc.disconnect();
-        gain.disconnect();
-      };
-    });
+        osc.disconnect()
+        gain.disconnect()
+      }
+    })
 
-    const duracaoTotalMs = (freqs.length * passo + duracaoNota + 0.15) * 1000;
+    const duracaoTotalMs = (freqs.length * passo + duracaoNota + 0.15) * 1000
     await new Promise<void>((resolve) => {
       window.setTimeout(() => {
-        void ctx.close().finally(resolve);
-      }, duracaoTotalMs);
-    });
+        void ctx.close().finally(resolve)
+      }, duracaoTotalMs)
+    })
   } catch {
-    await ctx.close().catch(() => undefined);
+    await ctx.close().catch(() => undefined)
   }
 }

@@ -1,14 +1,14 @@
-import { baixarPdfTexto } from "../../../compartilhado/pdf";
-import PainelMochila from "../PainelMochila";
-import { ANOTACAO_INICIAL, esquemaAnotacaoMochila } from "../persistencia/esquemas";
-import { usePersistenciaMochila } from "../persistencia/usePersistenciaMochila";
+import { baixarPdfTexto } from "../../../compartilhado/pdf"
+import PainelMochila from "../PainelMochila"
+import { ANOTACAO_INICIAL, esquemaAnotacaoMochila } from "../persistencia/esquemas"
+import { usePersistenciaMochila } from "../persistencia/usePersistenciaMochila"
 
 export default function AnotacaoTab() {
   const {
     valor: anotacao,
     atualizar: atualizarAnotacao,
     statusTexto,
-  } = usePersistenciaMochila("mochila/anotacao", esquemaAnotacaoMochila, ANOTACAO_INICIAL);
+  } = usePersistenciaMochila("mochila/anotacao", esquemaAnotacaoMochila, ANOTACAO_INICIAL)
 
   return (
     <PainelMochila
@@ -16,7 +16,10 @@ export default function AnotacaoTab() {
       detail="Guarde ideias de riffs, dúvidas ou o que funcionou no último ensaio."
       icon="file"
     >
-      <label className="mochila-label" style={{ marginBottom: 16 }}>
+      <label
+        className="mochila-label"
+        style={{ marginBottom: 16 }}
+      >
         Título
         <input
           className="mochila-input"
@@ -34,8 +37,14 @@ export default function AnotacaoTab() {
           onChange={(e) => atualizarAnotacao((ant) => ({ ...ant, texto: e.target.value }))}
         />
       </label>
-      <div className="mochila-row-wrap" style={{ justifyContent: "space-between" }}>
-        <p className="mochila-nota-rodape" style={{ marginTop: 0 }}>
+      <div
+        className="mochila-row-wrap"
+        style={{ justifyContent: "space-between" }}
+      >
+        <p
+          className="mochila-nota-rodape"
+          style={{ marginTop: 0 }}
+        >
           {statusTexto}
         </p>
         <button
@@ -54,5 +63,5 @@ export default function AnotacaoTab() {
         </button>
       </div>
     </PainelMochila>
-  );
+  )
 }

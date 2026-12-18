@@ -1,15 +1,22 @@
-import { useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"
+
+import { useQueryClient } from "@tanstack/react-query"
+
 import {
   _hashes as validonceHashes,
   notaTranscritaSchema as validonceNotaTranscritaSchema,
-} from "../../api/kubb-validonce/validonce.gen";
-import { Icon } from "../../compartilhado/ui";
-import { LIBS_KUBB, SPEC_INFO } from "./catalogo-kubb";
-import { CONTAGEM_POR_DOMINIO, DOMINIOS_ENDPOINT, type DominioEndpoint } from "./rotas-openapi";
+} from "../../api/kubb-validonce/validonce.gen"
+import { Icon } from "../../compartilhado/ui"
+import { LIBS_KUBB, SPEC_INFO } from "./catalogo-kubb"
 import {
+  type EndpointInventario,
   INVENTARIO_ENDPOINTS,
   INVENTARIO_SCHEMAS,
+  type ModoExecucaoEndpoint,
+  type ResultadoBateria,
+  type ResultadoExecucaoLib,
+  type ResultadoValidacaoSchema,
+  type SchemaInventario,
   executarViaFetch,
   executarViaKy,
   executarViaMcp,
@@ -24,111 +31,106 @@ import {
   testarTodosSchemasZod,
   validarRespostaEndpoint,
   valoresIniciaisEndpoint,
-  type EndpointInventario,
-  type ModoExecucaoEndpoint,
-  type ResultadoBateria,
-  type ResultadoExecucaoLib,
-  type ResultadoValidacaoSchema,
-  type SchemaInventario,
-} from "./inventario-kubb";
-import { iniciarMswNavegador, pararMswNavegador } from "./msw-browser";
+} from "./inventario-kubb"
+import { iniciarMswNavegador, pararMswNavegador } from "./msw-browser"
+import { CONTAGEM_POR_DOMINIO, DOMINIOS_ENDPOINT, type DominioEndpoint } from "./rotas-openapi"
 
-type VisaoPlaygroundFinal = "endpoints" | "schemas" | "libs";
+type VisaoPlaygroundFinal = "endpoints" | "schemas" | "libs"
 
 interface ItemHistorico {
-  id: string;
-  horario: string;
-  endpoint: string;
-  lib: string;
-  modo: ModoExecucaoEndpoint | "local";
-  statusCodigo: number | null;
-  ok: boolean;
-  resumo: string;
-  duracaoMs: number;
-  meta?: string;
-  corpo: string;
-  expandido: boolean;
+  id: string
+  horario: string
+  endpoint: string
+  lib: string
+  modo: ModoExecucaoEndpoint | "local"
+  statusCodigo: number | null
+  ok: boolean
+  resumo: string
+  duracaoMs: number
+  meta?: string
+  corpo: string
+  expandido: boolean
 }
 
 export default function PlaygroundFinal({
   baseURL,
   onChangeBaseURL,
 }: {
-  baseURL: string;
-  onChangeBaseURL: (url: string) => void;
+  baseURL: string
+  onChangeBaseURL: (url: string) => void
 }) {
-  const queryClient = useQueryClient();
-  const [visao, setVisao] = useState<VisaoPlaygroundFinal>("endpoints");
-  const [modo, setModo] = useState<ModoExecucaoEndpoint>("simulado");
-  const [mswAtivo, setMswAtivo] = useState(false);
-  const [msgMsw, setMsgMsw] = useState<string | null>(null);
+  const queryClient = useQueryClient()
+  const [visao, setVisao] = useState<VisaoPlaygroundFinal>("endpoints")
+  const [modo, setModo] = useState<ModoExecucaoEndpoint>("simulado")
+  const [mswAtivo, setMswAtivo] = useState(false)
+  const [msgMsw, setMsgMsw] = useState<string | null>(null)
 
   // Estado da visão Endpoints
-  const [buscaEndpoint, setBuscaEndpoint] = useState("");
-  const [filtroDominio, setFiltroDominio] = useState<"todos" | DominioEndpoint>("todos");
-  const [endpointId, setEndpointId] = useState<string>(INVENTARIO_ENDPOINTS[0].id);
+  const [buscaEndpoint, setBuscaEndpoint] = useState("")
+  const [filtroDominio, setFiltroDominio] = useState<"todos" | DominioEndpoint>("todos")
+  const [endpointId, setEndpointId] = useState<string>(INVENTARIO_ENDPOINTS[0].id)
   const [valoresPorEndpoint, setValoresPorEndpoint] = useState<
     Record<string, Record<string, string>>
-  >({});
-  const [arquivoWav, setArquivoWav] = useState<File | null>(null);
-  const [executandoEndpoint, setExecutandoEndpoint] = useState(false);
-  const [resultadoAtual, setResultadoAtual] = useState<ResultadoExecucaoLib | null>(null);
-  const [respostaAtualAberta, setRespostaAtualAberta] = useState(true);
+  >({})
+  const [arquivoWav, setArquivoWav] = useState<File | null>(null)
+  const [executandoEndpoint, setExecutandoEndpoint] = useState(false)
+  const [resultadoAtual, setResultadoAtual] = useState<ResultadoExecucaoLib | null>(null)
+  const [respostaAtualAberta, setRespostaAtualAberta] = useState(true)
   const [resultadosBateriaEndpoint, setResultadosBateriaEndpoint] = useState<
     ResultadoExecucaoLib[]
-  >([]);
-  const [historico, setHistorico] = useState<ItemHistorico[]>([]);
+  >([])
+  const [historico, setHistorico] = useState<ItemHistorico[]>([])
 
   // Estado da visão Schemas
-  const [buscaSchema, setBuscaSchema] = useState("");
-  const [schemaNome, setSchemaNome] = useState<string>(INVENTARIO_SCHEMAS[0].nome);
+  const [buscaSchema, setBuscaSchema] = useState("")
+  const [schemaNome, setSchemaNome] = useState<string>(INVENTARIO_SCHEMAS[0].nome)
   const [jsonSchemaTexto, setJsonSchemaTexto] = useState<string>(() => {
-    const inicial = INVENTARIO_SCHEMAS[0].gerarMock();
-    return inicial === undefined ? "null" : JSON.stringify(inicial, null, 2);
-  });
-  const [blobAtual, setBlobAtual] = useState<Blob | null>(null);
-  const [validacaoSchema, setValidacaoSchema] = useState<ResultadoValidacaoSchema | null>(null);
+    const inicial = INVENTARIO_SCHEMAS[0].gerarMock()
+    return inicial === undefined ? "null" : JSON.stringify(inicial, null, 2)
+  })
+  const [blobAtual, setBlobAtual] = useState<Blob | null>(null)
+  const [validacaoSchema, setValidacaoSchema] = useState<ResultadoValidacaoSchema | null>(null)
 
   // Estado da visão 12 Libs em Ação
-  const [executandoLib, setExecutandoLib] = useState<string | null>(null);
-  const [resultadosPorLib, setResultadosPorLib] = useState<Record<string, ResultadoBateria>>({});
-  const [amostraFakerResumo, setAmostraFakerResumo] = useState<string | null>(null);
-  const [resumoValidonceLib, setResumoValidonceLib] = useState<string | null>(null);
-  const [mostrarPreviaRedoc, setMostrarPreviaRedoc] = useState(false);
+  const [executandoLib, setExecutandoLib] = useState<string | null>(null)
+  const [resultadosPorLib, setResultadosPorLib] = useState<Record<string, ResultadoBateria>>({})
+  const [amostraFakerResumo, setAmostraFakerResumo] = useState<string | null>(null)
+  const [resumoValidonceLib, setResumoValidonceLib] = useState<string | null>(null)
+  const [mostrarPreviaRedoc, setMostrarPreviaRedoc] = useState(false)
 
   const endpointAtual = useMemo<EndpointInventario>(
     () => INVENTARIO_ENDPOINTS.find((ep) => ep.id === endpointId) ?? INVENTARIO_ENDPOINTS[0],
     [endpointId],
-  );
+  )
 
   const valoresAtuais = useMemo(
     () => valoresPorEndpoint[endpointAtual.id] ?? valoresIniciaisEndpoint(endpointAtual),
     [endpointAtual, valoresPorEndpoint],
-  );
+  )
 
   const endpointsFiltrados = useMemo(() => {
-    const termo = buscaEndpoint.trim().toLowerCase();
+    const termo = buscaEndpoint.trim().toLowerCase()
     return INVENTARIO_ENDPOINTS.filter((ep) => {
-      if (filtroDominio !== "todos" && ep.dominio !== filtroDominio) return false;
-      if (!termo) return true;
+      if (filtroDominio !== "todos" && ep.dominio !== filtroDominio) return false
+      if (!termo) return true
       return (
         ep.caminho.toLowerCase().includes(termo) ||
         ep.resumo.toLowerCase().includes(termo) ||
         ep.id.toLowerCase().includes(termo)
-      );
-    });
-  }, [buscaEndpoint, filtroDominio]);
+      )
+    })
+  }, [buscaEndpoint, filtroDominio])
 
   const schemaAtual = useMemo<SchemaInventario>(
     () => INVENTARIO_SCHEMAS.find((s) => s.nome === schemaNome) ?? INVENTARIO_SCHEMAS[0],
     [schemaNome],
-  );
+  )
 
   const schemasFiltrados = useMemo(() => {
-    const termo = buscaSchema.trim().toLowerCase();
-    if (!termo) return INVENTARIO_SCHEMAS;
-    return INVENTARIO_SCHEMAS.filter((s) => s.nome.toLowerCase().includes(termo));
-  }, [buscaSchema]);
+    const termo = buscaSchema.trim().toLowerCase()
+    if (!termo) return INVENTARIO_SCHEMAS
+    return INVENTARIO_SCHEMAS.filter((s) => s.nome.toLowerCase().includes(termo))
+  }, [buscaSchema])
 
   function atualizarCampoParametro(nome: string, valor: string) {
     setValoresPorEndpoint((prev) => ({
@@ -137,7 +139,7 @@ export default function PlaygroundFinal({
         ...(prev[endpointAtual.id] ?? valoresIniciaisEndpoint(endpointAtual)),
         [nome]: valor,
       },
-    }));
+    }))
   }
 
   function registrarHistorico(res: ResultadoExecucaoLib) {
@@ -154,57 +156,57 @@ export default function PlaygroundFinal({
       meta: res.meta,
       corpo: res.corpo,
       expandido: true,
-    };
-    setHistorico((prev) => [item, ...prev].slice(0, 50));
+    }
+    setHistorico((prev) => [item, ...prev].slice(0, 50))
   }
 
   function alternarItemHistorico(id: string) {
     setHistorico((prev) =>
       prev.map((item) => (item.id === id ? { ...item, expandido: !item.expandido } : item)),
-    );
+    )
   }
 
   function alternarTodosHistorico(expandido: boolean) {
-    setHistorico((prev) => prev.map((item) => ({ ...item, expandido })));
+    setHistorico((prev) => prev.map((item) => ({ ...item, expandido })))
   }
 
   function excluirItemHistorico(id: string) {
-    setHistorico((prev) => prev.filter((item) => item.id !== id));
+    setHistorico((prev) => prev.filter((item) => item.id !== id))
   }
 
   function limparHistorico() {
-    setHistorico([]);
-    setResultadosBateriaEndpoint([]);
+    setHistorico([])
+    setResultadosBateriaEndpoint([])
   }
 
   async function alternarMswNavegador() {
     if (mswAtivo) {
-      const res = pararMswNavegador();
-      setMswAtivo(false);
-      setMsgMsw(res.mensagem);
-      return;
+      const res = pararMswNavegador()
+      setMswAtivo(false)
+      setMsgMsw(res.mensagem)
+      return
     }
-    const res = await iniciarMswNavegador(baseURL);
-    setMswAtivo(res.ok);
-    setMsgMsw(res.mensagem);
+    const res = await iniciarMswNavegador(baseURL)
+    setMswAtivo(res.ok)
+    setMsgMsw(res.mensagem)
   }
 
   async function rodarAcaoEndpoint(
     executor: () => Promise<ResultadoExecucaoLib> | ResultadoExecucaoLib,
   ) {
-    setExecutandoEndpoint(true);
+    setExecutandoEndpoint(true)
     try {
-      const res = await executor();
-      setResultadoAtual(res);
-      setRespostaAtualAberta(true);
-      registrarHistorico(res);
+      const res = await executor()
+      setResultadoAtual(res)
+      setRespostaAtualAberta(true)
+      registrarHistorico(res)
     } finally {
-      setExecutandoEndpoint(false);
+      setExecutandoEndpoint(false)
     }
   }
 
   async function rodarTodasAsLibsNoEndpoint() {
-    setExecutandoEndpoint(true);
+    setExecutandoEndpoint(true)
     try {
       const execs = [
         await executarViaFetch(endpointAtual, valoresAtuais, { baseURL, modo, arquivoWav }),
@@ -217,115 +219,126 @@ export default function PlaygroundFinal({
         await executarViaMsw(endpointAtual),
         await executarViaMcp(endpointAtual, valoresAtuais, { baseURL, modo, arquivoWav }),
         validarRespostaEndpoint(endpointAtual),
-      ];
-      setResultadosBateriaEndpoint(execs);
+      ]
+      setResultadosBateriaEndpoint(execs)
       if (execs[0]) {
-        setResultadoAtual(execs[0]);
-        setRespostaAtualAberta(true);
+        setResultadoAtual(execs[0])
+        setRespostaAtualAberta(true)
       }
       for (const r of execs) {
-        registrarHistorico(r);
+        registrarHistorico(r)
       }
     } finally {
-      setExecutandoEndpoint(false);
+      setExecutandoEndpoint(false)
     }
   }
 
   function selecionarSchema(item: SchemaInventario) {
-    setSchemaNome(item.nome);
-    const mock = item.gerarMock();
+    setSchemaNome(item.nome)
+    const mock = item.gerarMock()
     if (mock instanceof Blob) {
-      setBlobAtual(mock);
+      setBlobAtual(mock)
       setJsonSchemaTexto(
-        JSON.stringify({ tipo: "Blob", size: mock.size, mimeType: mock.type || "octet-stream" }, null, 2),
-      );
+        JSON.stringify(
+          { tipo: "Blob", size: mock.size, mimeType: mock.type || "octet-stream" },
+          null,
+          2,
+        ),
+      )
     } else {
-      setBlobAtual(null);
-      setJsonSchemaTexto(mock === undefined ? "null" : JSON.stringify(mock, null, 2));
+      setBlobAtual(null)
+      setJsonSchemaTexto(mock === undefined ? "null" : JSON.stringify(mock, null, 2))
     }
-    setValidacaoSchema(null);
+    setValidacaoSchema(null)
   }
 
   function gerarNovoMockSchema() {
-    selecionarSchema(schemaAtual);
+    selecionarSchema(schemaAtual)
   }
 
-  function obterValorParaValidarSchema(): { ok: true; valor: unknown } | { ok: false; erro: string } {
+  function obterValorParaValidarSchema():
+    { ok: true; valor: unknown } | { ok: false; erro: string } {
     if (schemaAtual.isBinary) {
-      return { ok: true, valor: blobAtual ?? schemaAtual.gerarMock() };
+      return { ok: true, valor: blobAtual ?? schemaAtual.gerarMock() }
     }
     try {
-      const parsed = JSON.parse(jsonSchemaTexto);
-      return { ok: true, valor: parsed === null && schemaAtual.nome === "JsonElement" ? undefined : parsed };
+      const parsed = JSON.parse(jsonSchemaTexto)
+      return {
+        ok: true,
+        valor: parsed === null && schemaAtual.nome === "JsonElement" ? undefined : parsed,
+      }
     } catch (erro) {
       return {
         ok: false,
         erro: erro instanceof Error ? erro.message : "JSON inválido.",
-      };
+      }
     }
   }
 
   function validarSchemaCom(motor: "zod" | "valibot" | "ambos") {
-    const entrada = obterValorParaValidarSchema();
+    const entrada = obterValorParaValidarSchema()
     if (!entrada.ok) {
       setValidacaoSchema({
         ok: false,
         mensagem: "JSON inválido",
         detalhes: entrada.erro,
-      });
-      return;
+      })
+      return
     }
 
     if (motor === "zod") {
-      setValidacaoSchema(schemaAtual.validarZod(entrada.valor));
-      return;
+      setValidacaoSchema(schemaAtual.validarZod(entrada.valor))
+      return
     }
     if (motor === "valibot") {
-      setValidacaoSchema(schemaAtual.validarValibot(entrada.valor));
-      return;
+      setValidacaoSchema(schemaAtual.validarValibot(entrada.valor))
+      return
     }
 
-    const rZod = schemaAtual.validarZod(entrada.valor);
-    const rValibot = schemaAtual.validarValibot(entrada.valor);
+    const rZod = schemaAtual.validarZod(entrada.valor)
+    const rValibot = schemaAtual.validarValibot(entrada.valor)
     setValidacaoSchema({
       ok: rZod.ok && rValibot.ok,
       mensagem: `Zod: ${rZod.ok ? "OK" : "Falhou"} · Valibot: ${rValibot.ok ? "OK" : "Falhou"}`,
       detalhes: `[Zod v4]\n${rZod.detalhes ?? rZod.mensagem}\n\n[Valibot v1]\n${rValibot.detalhes ?? rValibot.mensagem}`,
-    });
+    })
   }
 
   function testarValidonceNoSchema(valido: boolean) {
-    if (!schemaAtual.validarValidonce) return;
+    if (!schemaAtual.validarValidonce) return
     const payload = valido
       ? { notaOriginal: "C4", midi: 60, oitava: 4, inicio: 0.5, fim: 1.5 }
-      : { notaOriginal: "C4", midi: 60, oitava: 4, inicio: 2.5, fim: 1.0 };
-    setJsonSchemaTexto(JSON.stringify(payload, null, 2));
-    setValidacaoSchema(schemaAtual.validarValidonce(payload));
+      : { notaOriginal: "C4", midi: 60, oitava: 4, inicio: 2.5, fim: 1.0 }
+    setJsonSchemaTexto(JSON.stringify(payload, null, 2))
+    setValidacaoSchema(schemaAtual.validarValidonce(payload))
   }
 
   async function executarBateriaLib(
     nomeLib: string,
     fn: () => Promise<ResultadoBateria> | ResultadoBateria,
   ) {
-    setExecutandoLib(nomeLib);
+    setExecutandoLib(nomeLib)
     try {
-      const res = await fn();
-      setResultadosPorLib((prev) => ({ ...prev, [nomeLib]: res }));
+      const res = await fn()
+      setResultadosPorLib((prev) => ({ ...prev, [nomeLib]: res }))
     } finally {
-      setExecutandoLib(null);
+      setExecutandoLib(null)
     }
   }
 
   function gerarAmostraFaker27() {
-    const t0 = performance.now();
+    const t0 = performance.now()
     const amostra = INVENTARIO_SCHEMAS.map((s) => ({
       schema: s.nome,
       tipo: s.isBinary ? "Blob" : typeof s.gerarMock(),
-    }));
-    const ms = (performance.now() - t0).toFixed(2);
+    }))
+    const ms = (performance.now() - t0).toFixed(2)
     setAmostraFakerResumo(
-      `${INVENTARIO_SCHEMAS.length}/${INVENTARIO_SCHEMAS.length} mocks gerados em ${ms}ms (${amostra.map((a) => a.schema).slice(0, 6).join(", ")}...)`,
-    );
+      `${INVENTARIO_SCHEMAS.length}/${INVENTARIO_SCHEMAS.length} mocks gerados em ${ms}ms (${amostra
+        .map((a) => a.schema)
+        .slice(0, 6)
+        .join(", ")}...)`,
+    )
   }
 
   function testarValidonceNaMatriz() {
@@ -335,23 +348,30 @@ export default function PlaygroundFinal({
       oitava: 4,
       inicio: 0.5,
       fim: 1.5,
-    });
+    })
     const invalida = validonceNotaTranscritaSchema.safeParse({
       notaOriginal: "C4",
       midi: 60,
       oitava: 4,
       inicio: 3.0,
       fim: 1.0,
-    });
+    })
     setResumoValidonceLib(
       `Regra inicio <= fim: válida=${ok.success ? "OK" : "Falhou"} · inválida=${!invalida.success ? "Rejeitada" : "Passou"} · hash=${validonceHashes.NotaTranscrita.slice(0, 22)}...`,
-    );
+    )
   }
 
   return (
-    <div role="tabpanel" aria-label="Playground Final" className="kubb-final">
+    <div
+      role="tabpanel"
+      aria-label="Playground Final"
+      className="kubb-final"
+    >
       <div className="kubb-barra-global">
-        <label className="kubb-campo" style={{ minWidth: 230, flex: "1 1 230px" }}>
+        <label
+          className="kubb-campo"
+          style={{ minWidth: 230, flex: "1 1 230px" }}
+        >
           <span>Base URL da API</span>
           <input
             type="url"
@@ -361,7 +381,10 @@ export default function PlaygroundFinal({
           />
         </label>
 
-        <label className="kubb-campo" style={{ minWidth: 210 }}>
+        <label
+          className="kubb-campo"
+          style={{ minWidth: 210 }}
+        >
           <span>Modo de execução</span>
           <select
             aria-label="Modo de execução global"
@@ -374,13 +397,19 @@ export default function PlaygroundFinal({
           </select>
         </label>
 
-        <div className="kubb-acoes-linha" style={{ alignSelf: "flex-end" }}>
+        <div
+          className="kubb-acoes-linha"
+          style={{ alignSelf: "flex-end" }}
+        >
           <button
             type="button"
             className="kubb-btn"
             onClick={() => void alternarMswNavegador()}
           >
-            <Icon name={mswAtivo ? "stop" : "activity"} size={15} />
+            <Icon
+              name={mswAtivo ? "stop" : "activity"}
+              size={15}
+            />
             {mswAtivo ? "Parar MSW" : "Ativar MSW no navegador"}
           </button>
           <a
@@ -389,7 +418,10 @@ export default function PlaygroundFinal({
             rel="noreferrer"
             className="kubb-btn"
           >
-            <Icon name="eye" size={15} />
+            <Icon
+              name="eye"
+              size={15}
+            />
             Redoc HTML
           </a>
         </div>
@@ -399,7 +431,11 @@ export default function PlaygroundFinal({
         <span className={`kubb-badge ${mswAtivo ? "" : "kubb-badge--pendente"}`}>{msgMsw}</span>
       )}
 
-      <div className="kubb-filtros" role="tablist" aria-label="Visões do Playground Final">
+      <div
+        className="kubb-filtros"
+        role="tablist"
+        aria-label="Visões do Playground Final"
+      >
         <button
           type="button"
           role="tab"
@@ -431,7 +467,10 @@ export default function PlaygroundFinal({
 
       {visao === "endpoints" && (
         <div className="kubb-split">
-          <aside className="kubb-card kubb-lista-lateral" aria-label="Inventário de Endpoints">
+          <aside
+            className="kubb-card kubb-lista-lateral"
+            aria-label="Inventário de Endpoints"
+          >
             <input
               type="search"
               className="kubb-input"
@@ -447,21 +486,26 @@ export default function PlaygroundFinal({
                   className={`kubb-btn ${filtroDominio === dom ? "kubb-btn--primario" : ""}`}
                   onClick={() => setFiltroDominio(dom)}
                 >
-                  {dom === "todos" ? `Todos (${INVENTARIO_ENDPOINTS.length})` : `${dom} (${CONTAGEM_POR_DOMINIO[dom]})`}
+                  {dom === "todos"
+                    ? `Todos (${INVENTARIO_ENDPOINTS.length})`
+                    : `${dom} (${CONTAGEM_POR_DOMINIO[dom]})`}
                 </button>
               ))}
             </div>
 
-            <div className="kubb-lista-scroll" style={{ maxHeight: 540 }}>
+            <div
+              className="kubb-lista-scroll"
+              style={{ maxHeight: 540 }}
+            >
               {endpointsFiltrados.map((ep) => (
                 <button
                   key={ep.id}
                   type="button"
                   className={`kubb-item-btn ${ep.id === endpointAtual.id ? "kubb-item-btn--ativo" : ""}`}
                   onClick={() => {
-                    setEndpointId(ep.id);
-                    setResultadoAtual(null);
-                    setResultadosBateriaEndpoint([]);
+                    setEndpointId(ep.id)
+                    setResultadoAtual(null)
+                    setResultadosBateriaEndpoint([])
                   }}
                 >
                   <span className="kubb-item-btn-topo">
@@ -478,7 +522,10 @@ export default function PlaygroundFinal({
             </div>
           </aside>
 
-          <section className="kubb-card" aria-label="Detalhes e execução do endpoint">
+          <section
+            className="kubb-card"
+            aria-label="Detalhes e execução do endpoint"
+          >
             <div className="kubb-card-topo">
               <div>
                 <h2>
@@ -503,7 +550,10 @@ export default function PlaygroundFinal({
             {endpointAtual.parametros.length > 0 ? (
               <div className="kubb-form-grid">
                 {endpointAtual.parametros.map((param) => (
-                  <label key={`${endpointAtual.id}-${param.nome}`} className="kubb-campo">
+                  <label
+                    key={`${endpointAtual.id}-${param.nome}`}
+                    className="kubb-campo"
+                  >
                     <span>
                       {param.nome} ({param.local}
                       {param.obrigatorio ? ", obrigatório" : ""})
@@ -514,7 +564,7 @@ export default function PlaygroundFinal({
                         accept=".wav,audio/wav"
                         className="kubb-input"
                         onChange={(evento) => {
-                          setArquivoWav(evento.target.files?.[0] ?? null);
+                          setArquivoWav(evento.target.files?.[0] ?? null)
                         }}
                       />
                     ) : param.tipo === "json" ? (
@@ -523,14 +573,18 @@ export default function PlaygroundFinal({
                         className="kubb-textarea"
                         style={{ minHeight: 110 }}
                         value={valoresAtuais[param.nome] ?? ""}
-                        onChange={(evento) => atualizarCampoParametro(param.nome, evento.target.value)}
+                        onChange={(evento) =>
+                          atualizarCampoParametro(param.nome, evento.target.value)
+                        }
                       />
                     ) : param.tipo === "boolean" ? (
                       <select
                         aria-label={`Parâmetro ${param.nome}`}
                         className="kubb-select"
                         value={valoresAtuais[param.nome] ?? ""}
-                        onChange={(evento) => atualizarCampoParametro(param.nome, evento.target.value)}
+                        onChange={(evento) =>
+                          atualizarCampoParametro(param.nome, evento.target.value)
+                        }
                       >
                         <option value="">(omitir)</option>
                         <option value="true">true</option>
@@ -542,7 +596,9 @@ export default function PlaygroundFinal({
                         type={param.tipo === "number" ? "number" : "text"}
                         className="kubb-input"
                         value={valoresAtuais[param.nome] ?? ""}
-                        onChange={(evento) => atualizarCampoParametro(param.nome, evento.target.value)}
+                        onChange={(evento) =>
+                          atualizarCampoParametro(param.nome, evento.target.value)
+                        }
                       />
                     )}
                   </label>
@@ -561,7 +617,10 @@ export default function PlaygroundFinal({
                 disabled={executandoEndpoint}
                 onClick={() => void rodarTodasAsLibsNoEndpoint()}
               >
-                <Icon name="spark" size={15} />
+                <Icon
+                  name="spark"
+                  size={15}
+                />
                 Rodar todas as libs neste endpoint
               </button>
               <button
@@ -635,7 +694,10 @@ export default function PlaygroundFinal({
             </div>
 
             {resultadoAtual && (
-              <article className="kubb-card kubb-resposta-card" aria-label="Resposta atual">
+              <article
+                className="kubb-card kubb-resposta-card"
+                aria-label="Resposta atual"
+              >
                 <div className="kubb-card-topo">
                   <div className="kubb-acoes-linha">
                     <span className={`kubb-badge ${resultadoAtual.ok ? "" : "kubb-badge--erro"}`}>
@@ -654,9 +716,7 @@ export default function PlaygroundFinal({
                     {respostaAtualAberta ? "Recolher" : "Expandir"}
                   </button>
                 </div>
-                {respostaAtualAberta && (
-                  <pre className="kubb-pre">{resultadoAtual.corpo}</pre>
-                )}
+                {respostaAtualAberta && <pre className="kubb-pre">{resultadoAtual.corpo}</pre>}
               </article>
             )}
 
@@ -664,7 +724,10 @@ export default function PlaygroundFinal({
               <div className="kubb-tabela-bateria">
                 <strong>Comparativo das libs em {endpointAtual.caminho}</strong>
                 {resultadosBateriaEndpoint.map((item) => (
-                  <div key={item.lib} className="kubb-item-spec">
+                  <div
+                    key={item.lib}
+                    className="kubb-item-spec"
+                  >
                     <span>
                       <strong>{item.lib}</strong> — {item.resumo}
                     </span>
@@ -677,7 +740,10 @@ export default function PlaygroundFinal({
             )}
 
             {historico.length > 0 && (
-              <div className="kubb-tabela-bateria" aria-label="Histórico de respostas">
+              <div
+                className="kubb-tabela-bateria"
+                aria-label="Histórico de respostas"
+              >
                 <div className="kubb-historico-cabecalho">
                   <strong>Histórico de respostas ({historico.length})</strong>
                   <div className="kubb-acoes-linha">
@@ -695,8 +761,15 @@ export default function PlaygroundFinal({
                     >
                       Recolher todas
                     </button>
-                    <button type="button" className="kubb-btn" onClick={limparHistorico}>
-                      <Icon name="trash" size={14} />
+                    <button
+                      type="button"
+                      className="kubb-btn"
+                      onClick={limparHistorico}
+                    >
+                      <Icon
+                        name="trash"
+                        size={14}
+                      />
                       Limpar lista
                     </button>
                   </div>
@@ -704,7 +777,10 @@ export default function PlaygroundFinal({
 
                 <div className="kubb-historico-lista">
                   {historico.map((h) => (
-                    <article key={h.id} className="kubb-card kubb-resposta-card">
+                    <article
+                      key={h.id}
+                      className="kubb-card kubb-resposta-card"
+                    >
                       <div className="kubb-card-topo">
                         <div>
                           <div className="kubb-acoes-linha">
@@ -731,7 +807,10 @@ export default function PlaygroundFinal({
                             aria-label={`Excluir resposta de ${h.lib} em ${h.endpoint}`}
                             onClick={() => excluirItemHistorico(h.id)}
                           >
-                            <Icon name="trash" size={14} />
+                            <Icon
+                              name="trash"
+                              size={14}
+                            />
                             Excluir
                           </button>
                         </div>
@@ -754,7 +833,10 @@ export default function PlaygroundFinal({
 
       {visao === "schemas" && (
         <div className="kubb-split">
-          <aside className="kubb-card kubb-lista-lateral" aria-label="Inventário de Schemas">
+          <aside
+            className="kubb-card kubb-lista-lateral"
+            aria-label="Inventário de Schemas"
+          >
             <input
               type="search"
               className="kubb-input"
@@ -762,7 +844,10 @@ export default function PlaygroundFinal({
               value={buscaSchema}
               onChange={(evento) => setBuscaSchema(evento.target.value)}
             />
-            <div className="kubb-lista-scroll" style={{ maxHeight: 540 }}>
+            <div
+              className="kubb-lista-scroll"
+              style={{ maxHeight: 540 }}
+            >
               {schemasFiltrados.map((item) => (
                 <button
                   key={item.nome}
@@ -773,15 +858,16 @@ export default function PlaygroundFinal({
                   <span className="kubb-item-btn-topo">
                     <strong>{item.nome}</strong>
                   </span>
-                  <small>
-                    TS · Faker · Zod · Valibot{item.temValidonce ? " · Validonce" : ""}
-                  </small>
+                  <small>TS · Faker · Zod · Valibot{item.temValidonce ? " · Validonce" : ""}</small>
                 </button>
               ))}
             </div>
           </aside>
 
-          <section className="kubb-card" aria-label="Detalhes e validação do schema">
+          <section
+            className="kubb-card"
+            aria-label="Detalhes e validação do schema"
+          >
             <div className="kubb-card-topo">
               <div>
                 <h2>{schemaAtual.nome}</h2>
@@ -799,8 +885,15 @@ export default function PlaygroundFinal({
             </div>
 
             <div className="kubb-acoes-linha">
-              <button type="button" className="kubb-btn" onClick={gerarNovoMockSchema}>
-                <Icon name="refresh" size={15} />
+              <button
+                type="button"
+                className="kubb-btn"
+                onClick={gerarNovoMockSchema}
+              >
+                <Icon
+                  name="refresh"
+                  size={15}
+                />
                 Gerar Mock Faker
               </button>
               <button
@@ -808,10 +901,17 @@ export default function PlaygroundFinal({
                 className="kubb-btn kubb-btn--primario"
                 onClick={() => validarSchemaCom("ambos")}
               >
-                <Icon name="check" size={15} />
+                <Icon
+                  name="check"
+                  size={15}
+                />
                 Comparar Zod vs Valibot
               </button>
-              <button type="button" className="kubb-btn" onClick={() => validarSchemaCom("zod")}>
+              <button
+                type="button"
+                className="kubb-btn"
+                onClick={() => validarSchemaCom("zod")}
+              >
                 Validar Zod v4
               </button>
               <button
@@ -857,7 +957,10 @@ export default function PlaygroundFinal({
                   {validacaoSchema.mensagem}
                 </span>
                 {validacaoSchema.detalhes && (
-                  <pre className="kubb-pre" style={{ marginTop: 8 }}>
+                  <pre
+                    className="kubb-pre"
+                    style={{ marginTop: 8 }}
+                  >
                     {validacaoSchema.detalhes}
                   </pre>
                 )}
@@ -868,12 +971,18 @@ export default function PlaygroundFinal({
       )}
 
       {visao === "libs" && (
-        <div className="kubb-grid" aria-label="12 Libs Kubb em Ação">
+        <div
+          className="kubb-grid"
+          aria-label="12 Libs Kubb em Ação"
+        >
           {LIBS_KUBB.map((lib) => {
-            const resultado = resultadosPorLib[lib.nome];
-            const rodando = executandoLib === lib.nome;
+            const resultado = resultadosPorLib[lib.nome]
+            const rodando = executandoLib === lib.nome
             return (
-              <article key={lib.nome} className="kubb-card kubb-card--ativa">
+              <article
+                key={lib.nome}
+                className="kubb-card kubb-card--ativa"
+              >
                 <div className="kubb-card-topo">
                   <div>
                     <h2>{lib.nome}</h2>
@@ -917,7 +1026,8 @@ export default function PlaygroundFinal({
                       className="kubb-btn kubb-btn--primario"
                       onClick={() => setVisao("schemas")}
                     >
-                      Inspecionar {INVENTARIO_SCHEMAS.length} DTOs + {INVENTARIO_ENDPOINTS.length} rotas
+                      Inspecionar {INVENTARIO_SCHEMAS.length} DTOs + {INVENTARIO_ENDPOINTS.length}{" "}
+                      rotas
                     </button>
                   )}
                   {lib.nome === "@kubb/plugin-zod" && (
@@ -1075,10 +1185,10 @@ export default function PlaygroundFinal({
                   />
                 )}
               </article>
-            );
+            )
           })}
         </div>
       )}
     </div>
-  );
+  )
 }

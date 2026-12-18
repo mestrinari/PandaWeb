@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
-import { useMaestroConfigStore } from "../../../api/maestro/useMaestroSessao";
-import { detectarFrequenciaAutocorrelacao } from "../../../componentes/afinador/afinador.ts";
-import { useAfinadorMaestro } from "../../../componentes/afinador/useAfinadorMaestro";
-import PainelMochila from "../PainelMochila";
+import { useEffect, useState } from "react"
+
+import { useMaestroConfigStore } from "../../../api/maestro/useMaestroSessao"
+import { detectarFrequenciaAutocorrelacao } from "../../../componentes/afinador/afinador.ts"
+import { useAfinadorMaestro } from "../../../componentes/afinador/useAfinadorMaestro"
+import PainelMochila from "../PainelMochila"
 
 const CORDAS = [
   ["E2", 82.41],
@@ -11,72 +12,72 @@ const CORDAS = [
   ["G3", 196],
   ["B3", 246.94],
   ["E4", 329.63],
-] as const;
+] as const
 
 export default function AfinadorMochila() {
-  const [target, setTarget] = useState("Auto");
-  const [listening, setListening] = useState(false);
-  const [hz, setHz] = useState<number | null>(null);
-  const [confianca, setConfianca] = useState<number>(0);
-  const [error, setError] = useState("");
-  const [modoMaestro, setModoMaestro] = useState(false);
-  const [modoSimulado, setModoSimulado] = useState(true);
-  const [hzManual, setHzManual] = useState("261.63");
-  const referenciaHz = useMaestroConfigStore((s) => s.referenciaHz);
+  const [target, setTarget] = useState("Auto")
+  const [listening, setListening] = useState(false)
+  const [hz, setHz] = useState<number | null>(null)
+  const [confianca, setConfianca] = useState<number>(0)
+  const [error, setError] = useState("")
+  const [modoMaestro, setModoMaestro] = useState(false)
+  const [modoSimulado, setModoSimulado] = useState(true)
+  const [hzManual, setHzManual] = useState("261.63")
+  const referenciaHz = useMaestroConfigStore((s) => s.referenciaHz)
 
   const maestro = useAfinadorMaestro({
     ativo: modoMaestro && listening,
     hzDetectado: hz,
     referenciaHz,
     modoSimulado,
-  });
+  })
 
   useEffect(() => {
-    if (!listening) return;
-    let disposed = false;
-    let stream: MediaStream | undefined;
-    let context: AudioContext | undefined;
-    let timer = 0;
+    if (!listening) return
+    let disposed = false
+    let stream: MediaStream | undefined
+    let context: AudioContext | undefined
+    let timer = 0
 
     async function start() {
       try {
         stream = await navigator.mediaDevices.getUserMedia({
           audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-        });
+        })
         if (disposed) {
-          stream.getTracks().forEach((t) => t.stop());
-          return;
+          stream.getTracks().forEach((t) => t.stop())
+          return
         }
-        context = new AudioContext();
-        await context.resume();
-        if (disposed) return;
-        const node = context.createAnalyser();
-        node.fftSize = 4096;
-        const samples = new Float32Array(node.fftSize);
-        context.createMediaStreamSource(stream).connect(node);
-        const sampleRate = context.sampleRate;
+        context = new AudioContext()
+        await context.resume()
+        if (disposed) return
+        const node = context.createAnalyser()
+        node.fftSize = 4096
+        const samples = new Float32Array(node.fftSize)
+        context.createMediaStreamSource(stream).connect(node)
+        const sampleRate = context.sampleRate
         timer = window.setInterval(() => {
-          node.getFloatTimeDomainData(samples);
-          const leitura = detectarFrequenciaAutocorrelacao(samples, sampleRate, 65, 375, 0.012);
-          setHz(leitura?.frequencia ?? null);
-          setConfianca(leitura?.confianca ?? 0);
-        }, 130);
+          node.getFloatTimeDomainData(samples)
+          const leitura = detectarFrequenciaAutocorrelacao(samples, sampleRate, 65, 375, 0.012)
+          setHz(leitura?.frequencia ?? null)
+          setConfianca(leitura?.confianca ?? 0)
+        }, 130)
       } catch {
         if (!disposed) {
-          setError("Microfone indisponível. Confira a permissão e tente novamente.");
-          setListening(false);
+          setError("Microfone indisponível. Confira a permissão e tente novamente.")
+          setListening(false)
         }
       }
     }
 
-    void start();
+    void start()
     return () => {
-      disposed = true;
-      clearInterval(timer);
-      stream?.getTracks().forEach((t) => t.stop());
-      if (context) void context.close();
-    };
-  }, [listening]);
+      disposed = true
+      clearInterval(timer)
+      stream?.getTracks().forEach((t) => t.stop())
+      if (context) void context.close()
+    }
+  }, [listening])
 
   const closest =
     CORDAS.find((s) => s[0] === target) ??
@@ -84,11 +85,15 @@ export default function AfinadorMochila() {
       ? CORDAS.reduce((a, b) =>
           Math.abs(Math.log(hz / a[1])) < Math.abs(Math.log(hz / b[1])) ? a : b,
         )
-      : null);
-  const cents = hz && closest ? Math.round(1200 * Math.log2(hz / closest[1])) : null;
+      : null)
+  const cents = hz && closest ? Math.round(1200 * Math.log2(hz / closest[1])) : null
 
   return (
-    <PainelMochila title="Afinador" detail="Afinação padrão do violão · E A D G B E" icon="tuner">
+    <PainelMochila
+      title="Afinador"
+      detail="Afinação padrão do violão · E A D G B E"
+      icon="tuner"
+    >
       <div className="mochila-tuner-box">
         <span className="mochila-eyebrow">
           {listening ? "Microfone solicitado" : "Afinador em espera"}
@@ -114,16 +119,15 @@ export default function AfinadorMochila() {
         </div>
         {cents !== null && (
           <p className="mochila-sub">
-            {Math.abs(cents) <= 5
-              ? "Afinado!"
-              : cents < 0
-                ? "Aperte a corda"
-                : "Afrouxe a corda"}
+            {Math.abs(cents) <= 5 ? "Afinado!" : cents < 0 ? "Aperte a corda" : "Afrouxe a corda"}
           </p>
         )}
       </div>
 
-      <div className="mochila-row-wrap" aria-label="Corda alvo">
+      <div
+        className="mochila-row-wrap"
+        aria-label="Corda alvo"
+      >
         {["Auto", ...CORDAS.map((x) => x[0])].map((s) => (
           <button
             key={s}
@@ -143,21 +147,29 @@ export default function AfinadorMochila() {
         type="button"
         className="mochila-btn mochila-btn--primario mochila-btn--full"
         onClick={() => {
-          setError("");
-          setHz(null);
-          setConfianca(0);
-          setListening(!listening);
+          setError("")
+          setHz(null)
+          setConfianca(0)
+          setListening(!listening)
         }}
       >
         {listening ? "Desligar microfone" : "Ativar microfone"}
       </button>
       {error && (
-        <p role="alert" className="mochila-alerta">
+        <p
+          role="alert"
+          className="mochila-alerta"
+        >
           {error}
         </p>
       )}
 
-      <div className="mochila-modo-bar" style={{ marginTop: 14 }} role="group" aria-label="Modo do afinador Mochila">
+      <div
+        className="mochila-modo-bar"
+        style={{ marginTop: 14 }}
+        role="group"
+        aria-label="Modo do afinador Mochila"
+      >
         <button
           type="button"
           aria-pressed={!modoMaestro}
@@ -177,8 +189,15 @@ export default function AfinadorMochila() {
       </div>
 
       {modoMaestro && (
-        <section className="mochila-kubb-box" style={{ marginTop: 12 }} aria-label="Painel Maestro N15">
-          <div className="mochila-row-wrap" style={{ marginTop: 0, justifyContent: "space-between" }}>
+        <section
+          className="mochila-kubb-box"
+          style={{ marginTop: 12 }}
+          aria-label="Painel Maestro N15"
+        >
+          <div
+            className="mochila-row-wrap"
+            style={{ marginTop: 0, justifyContent: "space-between" }}
+          >
             <span className="mochila-eyebrow">N15 · Afinador Maestro (A4 = {referenciaHz} Hz)</span>
             <button
               type="button"
@@ -193,11 +212,14 @@ export default function AfinadorMochila() {
             className="mochila-row-wrap"
             style={{ alignItems: "flex-end" }}
             onSubmit={(e) => {
-              e.preventDefault();
-              void maestro.consultarFrequenciaManual(Number(hzManual));
+              e.preventDefault()
+              void maestro.consultarFrequenciaManual(Number(hzManual))
             }}
           >
-            <label className="mochila-label" style={{ width: 130 }}>
+            <label
+              className="mochila-label"
+              style={{ width: 130 }}
+            >
               Frequência (Hz)
               <input
                 type="number"
@@ -208,7 +230,10 @@ export default function AfinadorMochila() {
                 onChange={(e) => setHzManual(e.target.value)}
               />
             </label>
-            <button type="submit" className="mochila-btn mochila-btn--compacto">
+            <button
+              type="submit"
+              className="mochila-btn mochila-btn--compacto"
+            >
               Identificar (N15)
             </button>
             {maestro.leituraMaestro && (
@@ -223,14 +248,20 @@ export default function AfinadorMochila() {
           </form>
 
           {maestro.erroMaestro && (
-            <p role="alert" className="mochila-alerta">
+            <p
+              role="alert"
+              className="mochila-alerta"
+            >
               {maestro.erroMaestro.message}
             </p>
           )}
 
           {maestro.leituraMaestro && (
             <div style={{ marginTop: 10 }}>
-              <p className="mochila-sub" style={{ marginTop: 0 }}>
+              <p
+                className="mochila-sub"
+                style={{ marginTop: 0 }}
+              >
                 <strong>
                   {maestro.leituraMaestro.notaPrincipal.cifra}
                   {maestro.leituraMaestro.notaPrincipal.oitava}
@@ -242,23 +273,26 @@ export default function AfinadorMochila() {
               {maestro.leituraMaestro.enarmonias.length > 0 && (
                 <p className="mochila-sub">
                   Enarmonias:{" "}
-                  {maestro.leituraMaestro.enarmonias
-                    .map((e) => `${e.cifra}${e.oitava}`)
-                    .join(", ")}
+                  {maestro.leituraMaestro.enarmonias.map((e) => `${e.cifra}${e.oitava}`).join(", ")}
                 </p>
               )}
             </div>
           )}
 
           {maestro.vizinhas && (
-            <p className="mochila-sub" style={{ marginTop: 8 }}>
+            <p
+              className="mochila-sub"
+              style={{ marginTop: 8 }}
+            >
               Vizinhas (N12):{" "}
               {[
                 ...maestro.vizinhas.abaixo.map(
-                  (v) => `${v.notaPrincipal.cifra}${v.notaPrincipal.oitava} (−${v.distanciaSemitons})`,
+                  (v) =>
+                    `${v.notaPrincipal.cifra}${v.notaPrincipal.oitava} (−${v.distanciaSemitons})`,
                 ),
                 ...maestro.vizinhas.acima.map(
-                  (v) => `${v.notaPrincipal.cifra}${v.notaPrincipal.oitava} (+${v.distanciaSemitons})`,
+                  (v) =>
+                    `${v.notaPrincipal.cifra}${v.notaPrincipal.oitava} (+${v.distanciaSemitons})`,
                 ),
               ].join(" · ")}
             </p>
@@ -266,5 +300,5 @@ export default function AfinadorMochila() {
         </section>
       )}
     </PainelMochila>
-  );
+  )
 }

@@ -1,13 +1,13 @@
-﻿import {RepetitionInstructionReader} from "./MusicSymbolModules/RepetitionInstructionReader";
-import {RepetitionCalculator} from "./MusicSymbolModules/RepetitionCalculator";
+﻿import { RepetitionCalculator } from "./MusicSymbolModules/RepetitionCalculator"
+import { RepetitionInstructionReader } from "./MusicSymbolModules/RepetitionInstructionReader"
 
 export class MusicSymbolModuleFactory {
   public static createRepetitionInstructionReader(): RepetitionInstructionReader {
-    return new RepetitionInstructionReader();
+    return new RepetitionInstructionReader()
   }
 
   public static createRepetitionCalculator(): RepetitionCalculator {
-    return new RepetitionCalculator();
+    return new RepetitionCalculator()
   }
 
   /*

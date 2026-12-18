@@ -1,7 +1,7 @@
-import type { EventStreamOptions, RequestConfig } from './core'
-import type { RequestBody } from './serializers'
-import { baseContentType, jsonReplacer } from './serializers'
-import { ValidationError } from './standardSchema'
+import type { EventStreamOptions, RequestConfig } from "./core"
+import type { RequestBody } from "./serializers"
+import { baseContentType, jsonReplacer } from "./serializers"
+import { ValidationError } from "./standardSchema"
 
 /**
  * What a media type handler gets next to the body.
@@ -13,7 +13,7 @@ export type MediaTypeContext = {
    */
   status?: number | undefined
   signal?: AbortSignal | undefined
-  config: Omit<RequestConfig, 'client' | 'transport'> & EventStreamOptions
+  config: Omit<RequestConfig, "client" | "transport"> & EventStreamOptions
   /**
    * Where a stream records the last event ID it read, for `StreamResult.lastEventId`.
    */
@@ -23,7 +23,12 @@ export type MediaTypeContext = {
    * nothing when the server says to stop. It rejects with `error` when no retry is left. Pass `delivered` when the stream
    * yielded an item since it was opened.
    */
-  reopen?: ((failure: { error: unknown; delivered: boolean }) => Promise<ReadableStream<Uint8Array> | undefined>) | undefined
+  reopen?:
+    | ((failure: {
+        error: unknown
+        delivered: boolean
+      }) => Promise<ReadableStream<Uint8Array> | undefined>)
+    | undefined
 }
 
 /**
@@ -57,9 +62,11 @@ export function resolveMediaType({
   use?: keyof MediaType
 }): MediaType | undefined {
   const base = baseContentType(contentType)
-  const [type, subtype = ''] = base?.split('/') ?? []
-  const suffix = subtype.includes('+') ? subtype.slice(subtype.lastIndexOf('+')) : undefined
-  const keys = base ? [base, suffix ? `${type}/*${suffix}` : undefined, `${type}/*`, '*/*'] : ['*/*']
+  const [type, subtype = ""] = base?.split("/") ?? []
+  const suffix = subtype.includes("+") ? subtype.slice(subtype.lastIndexOf("+")) : undefined
+  const keys = base
+    ? [base, suffix ? `${type}/*${suffix}` : undefined, `${type}/*`, "*/*"]
+    : ["*/*"]
   for (const key of keys) {
     const mediaType = key ? mediaTypes[key] : undefined
     if (mediaType && (!use || mediaType[use])) return mediaType
@@ -72,7 +79,7 @@ export function resolveMediaType({
  */
 export function isEncodedBody(body: unknown): body is RequestBody {
   return (
-    typeof body === 'string' ||
+    typeof body === "string" ||
     body instanceof Blob ||
     body instanceof ArrayBuffer ||
     ArrayBuffer.isView(body) ||
@@ -87,7 +94,9 @@ function encodeOrJson(body: unknown, { contentType }: MediaTypeContext): Request
   // XML, YAML, and CSV are never JSON, so a value for one must not go out as JSON under its label.
   const mediaType = baseContentType(contentType)
   if (mediaType && /[/+](xml|yaml|x-yaml|csv)$/.test(mediaType)) {
-    throw new TypeError(`Cannot encode the body as ${mediaType}, register mediaTypes['${mediaType}'].encode or pass the encoded body as a string.`)
+    throw new TypeError(
+      `Cannot encode the body as ${mediaType}, register mediaTypes['${mediaType}'].encode or pass the encoded body as a string.`,
+    )
   }
   return JSON.stringify(body, jsonReplacer)
 }
@@ -99,13 +108,18 @@ export function parseJson(text: string, contentType: string | undefined): unknow
   try {
     return JSON.parse(text)
   } catch (error) {
-    throw new ValidationError({ message: `Invalid JSON in a ${baseContentType(contentType)} body`, issues: [{ message: String(error) }], cause: error })
+    throw new ValidationError({
+      message: `Invalid JSON in a ${baseContentType(contentType)} body`,
+      issues: [{ message: String(error) }],
+      cause: error,
+    })
   }
 }
 
 const json: MediaType = {
   // A string is JSON-encoded too, so it arrives as a JSON string.
-  encode: (body) => (isEncodedBody(body) && typeof body !== 'string' ? body : JSON.stringify(body, jsonReplacer)),
+  encode: (body) =>
+    isEncodedBody(body) && typeof body !== "string" ? body : JSON.stringify(body, jsonReplacer),
   decode: async (response, { contentType }) => {
     const text = await response.text()
     return text ? parseJson(text, contentType) : undefined
@@ -140,14 +154,14 @@ const catchAll: MediaType = {
  * The media types every client knows: JSON, text, binary, and a catch-all that sends JSON and reads JSON or text.
  */
 export const defaultMediaTypes: MediaTypes = {
-  'application/json': json,
-  'application/*+json': json,
-  'text/json': json,
-  'text/*': text,
-  'application/octet-stream': binary,
-  'application/pdf': binary,
-  'image/*': binary,
-  'audio/*': binary,
-  'video/*': binary,
-  '*/*': catchAll,
+  "application/json": json,
+  "application/*+json": json,
+  "text/json": json,
+  "text/*": text,
+  "application/octet-stream": binary,
+  "application/pdf": binary,
+  "image/*": binary,
+  "audio/*": binary,
+  "video/*": binary,
+  "*/*": catchAll,
 }

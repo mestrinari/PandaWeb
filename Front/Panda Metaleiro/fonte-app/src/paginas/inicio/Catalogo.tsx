@@ -1,5 +1,7 @@
-import styled from "styled-components";
-import { abasPet, abasTutor } from "./catalogo-dados";
+import styled from "styled-components"
+
+import { abasPet, abasTutor } from "./catalogo-dados"
+
 const Area = styled.section`
   position: relative;
   z-index: 4;
@@ -26,12 +28,17 @@ const Area = styled.section`
       grid-template-columns: 1fr;
     }
   }
-`;
+`
 export default function Catalogo() {
   return (
     <Area aria-labelledby="catalogo-fluxos">
       <h2 id="catalogo-fluxos">Catálogo de fluxos</h2>
-      <p>Captura, reprodução e afinador locais. {import.meta.env.MODE === "transcricao" ? "Transcrição pelo serviço local." : "Editor de transcrição local."}</p>
+      <p>
+        Captura, reprodução e afinador locais.{" "}
+        {import.meta.env.MODE === "transcricao"
+          ? "Transcrição pelo serviço local."
+          : "Editor de transcrição local."}
+      </p>
       <div>
         <section>
           <h3>Pet AI</h3>
@@ -59,5 +66,5 @@ export default function Catalogo() {
         </section>
       </div>
     </Area>
-  );
+  )
 }

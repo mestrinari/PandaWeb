@@ -1,135 +1,136 @@
 /// <reference types="vite/client" />
-import type { ServerContext } from "@modelcontextprotocol/server";
-import type { QueryClient } from "@tanstack/react-query";
-import * as v from "valibot";
-import { z } from "zod";
-import { createFetch } from "../../api/kubb/.kubb/client";
-import * as kubbClients from "../../api/kubb/clients";
-import * as kubbHooks from "../../api/kubb/hooks";
-import * as kubbMocks from "../../api/kubb/mocks";
-import * as kubbMsw from "../../api/kubb/msw";
-import * as kubbZod from "../../api/kubb/zod";
-import { createKy } from "../../api/kubb-ky/.kubb/client";
-import * as kubbKyClients from "../../api/kubb-ky/clients";
-import * as kubbValibot from "../../api/kubb-ky/valibot";
-import {
-  client as mcpClient,
-  defaultTransport as defaultMcpTransport,
-} from "../../api/kubb-mcp/.kubb/client";
-import { getApiHarmoniaV1StatusHandler as mcpGetApiHarmoniaV1Status } from "../../api/kubb-mcp/mcp/getApiHarmoniaV1Status";
-import { getApiV1NotasHandler as mcpGetApiV1Notas } from "../../api/kubb-mcp/mcp/getApiV1Notas";
-import { getApiV1NotasClassesSonorasHandler as mcpGetApiV1NotasClassesSonoras } from "../../api/kubb-mcp/mcp/getApiV1NotasClassesSonoras";
-import { getApiV1NotasCompararHandler as mcpGetApiV1NotasComparar } from "../../api/kubb-mcp/mcp/getApiV1NotasComparar";
-import { getApiV1NotasEnarmonicasHandler as mcpGetApiV1NotasEnarmonicas } from "../../api/kubb-mcp/mcp/getApiV1NotasEnarmonicas";
-import { getApiV1NotasIdHandler as mcpGetApiV1NotasId } from "../../api/kubb-mcp/mcp/getApiV1NotasId";
-import { getApiV1NotasIdDeslocamentoHandler as mcpGetApiV1NotasIdDeslocamento } from "../../api/kubb-mcp/mcp/getApiV1NotasIdDeslocamento";
-import { getApiV1NotasIdEnarmoniasHandler as mcpGetApiV1NotasIdEnarmonias } from "../../api/kubb-mcp/mcp/getApiV1NotasIdEnarmonias";
-import { getApiV1NotasIdFrequenciaHandler as mcpGetApiV1NotasIdFrequencia } from "../../api/kubb-mcp/mcp/getApiV1NotasIdFrequencia";
-import { getApiV1NotasIdOutrasOitavasHandler as mcpGetApiV1NotasIdOutrasOitavas } from "../../api/kubb-mcp/mcp/getApiV1NotasIdOutrasOitavas";
-import { getApiV1NotasIdVizinhasHandler as mcpGetApiV1NotasIdVizinhas } from "../../api/kubb-mcp/mcp/getApiV1NotasIdVizinhas";
-import { getApiV1NotasMidiMidiHandler as mcpGetApiV1NotasMidiMidi } from "../../api/kubb-mcp/mcp/getApiV1NotasMidiMidi";
-import { getApiV1NotasMidiMidiPrincipalHandler as mcpGetApiV1NotasMidiMidiPrincipal } from "../../api/kubb-mcp/mcp/getApiV1NotasMidiMidiPrincipal";
-import { getApiV1NotasOitavaOitavaHandler as mcpGetApiV1NotasOitavaOitava } from "../../api/kubb-mcp/mcp/getApiV1NotasOitavaOitava";
-import { getApiV1NotasOitavasHandler as mcpGetApiV1NotasOitavas } from "../../api/kubb-mcp/mcp/getApiV1NotasOitavas";
-import { getApiV1NotasPorCifraHandler as mcpGetApiV1NotasPorCifra } from "../../api/kubb-mcp/mcp/getApiV1NotasPorCifra";
-import { getApiV1NotasPorFrequenciaHandler as mcpGetApiV1NotasPorFrequencia } from "../../api/kubb-mcp/mcp/getApiV1NotasPorFrequencia";
-import { getApiV1NotasPorNomeHandler as mcpGetApiV1NotasPorNome } from "../../api/kubb-mcp/mcp/getApiV1NotasPorNome";
-import { getApiV1NotasPrincipaisHandler as mcpGetApiV1NotasPrincipais } from "../../api/kubb-mcp/mcp/getApiV1NotasPrincipais";
-import { postApiHarmoniaV1AnalisesHandler as mcpPostApiHarmoniaV1Analises } from "../../api/kubb-mcp/mcp/postApiHarmoniaV1Analises";
-import { postApiV1NotasLoteHandler as mcpPostApiV1NotasLote } from "../../api/kubb-mcp/mcp/postApiV1NotasLote";
-import { notaTranscritaSchema as validonceNotaTranscritaSchema } from "../../api/kubb-validonce/validonce.gen";
-import { NOMES_SCHEMAS_OPENAPI, ROTAS_OPENAPI, type DominioEndpoint } from "./rotas-openapi";
+import type { ServerContext } from "@modelcontextprotocol/server"
+import type { QueryClient } from "@tanstack/react-query"
+import * as v from "valibot"
+import { z } from "zod"
 
-export type ModoExecucaoEndpoint = "simulado" | "real";
+import { createKy } from "../../api/kubb-ky/.kubb/client"
+import * as kubbKyClients from "../../api/kubb-ky/clients"
+import * as kubbValibot from "../../api/kubb-ky/valibot"
+import {
+  defaultTransport as defaultMcpTransport,
+  client as mcpClient,
+} from "../../api/kubb-mcp/.kubb/client"
+import { getApiHarmoniaV1StatusHandler as mcpGetApiHarmoniaV1Status } from "../../api/kubb-mcp/mcp/getApiHarmoniaV1Status"
+import { getApiV1NotasHandler as mcpGetApiV1Notas } from "../../api/kubb-mcp/mcp/getApiV1Notas"
+import { getApiV1NotasClassesSonorasHandler as mcpGetApiV1NotasClassesSonoras } from "../../api/kubb-mcp/mcp/getApiV1NotasClassesSonoras"
+import { getApiV1NotasCompararHandler as mcpGetApiV1NotasComparar } from "../../api/kubb-mcp/mcp/getApiV1NotasComparar"
+import { getApiV1NotasEnarmonicasHandler as mcpGetApiV1NotasEnarmonicas } from "../../api/kubb-mcp/mcp/getApiV1NotasEnarmonicas"
+import { getApiV1NotasIdHandler as mcpGetApiV1NotasId } from "../../api/kubb-mcp/mcp/getApiV1NotasId"
+import { getApiV1NotasIdDeslocamentoHandler as mcpGetApiV1NotasIdDeslocamento } from "../../api/kubb-mcp/mcp/getApiV1NotasIdDeslocamento"
+import { getApiV1NotasIdEnarmoniasHandler as mcpGetApiV1NotasIdEnarmonias } from "../../api/kubb-mcp/mcp/getApiV1NotasIdEnarmonias"
+import { getApiV1NotasIdFrequenciaHandler as mcpGetApiV1NotasIdFrequencia } from "../../api/kubb-mcp/mcp/getApiV1NotasIdFrequencia"
+import { getApiV1NotasIdOutrasOitavasHandler as mcpGetApiV1NotasIdOutrasOitavas } from "../../api/kubb-mcp/mcp/getApiV1NotasIdOutrasOitavas"
+import { getApiV1NotasIdVizinhasHandler as mcpGetApiV1NotasIdVizinhas } from "../../api/kubb-mcp/mcp/getApiV1NotasIdVizinhas"
+import { getApiV1NotasMidiMidiHandler as mcpGetApiV1NotasMidiMidi } from "../../api/kubb-mcp/mcp/getApiV1NotasMidiMidi"
+import { getApiV1NotasMidiMidiPrincipalHandler as mcpGetApiV1NotasMidiMidiPrincipal } from "../../api/kubb-mcp/mcp/getApiV1NotasMidiMidiPrincipal"
+import { getApiV1NotasOitavaOitavaHandler as mcpGetApiV1NotasOitavaOitava } from "../../api/kubb-mcp/mcp/getApiV1NotasOitavaOitava"
+import { getApiV1NotasOitavasHandler as mcpGetApiV1NotasOitavas } from "../../api/kubb-mcp/mcp/getApiV1NotasOitavas"
+import { getApiV1NotasPorCifraHandler as mcpGetApiV1NotasPorCifra } from "../../api/kubb-mcp/mcp/getApiV1NotasPorCifra"
+import { getApiV1NotasPorFrequenciaHandler as mcpGetApiV1NotasPorFrequencia } from "../../api/kubb-mcp/mcp/getApiV1NotasPorFrequencia"
+import { getApiV1NotasPorNomeHandler as mcpGetApiV1NotasPorNome } from "../../api/kubb-mcp/mcp/getApiV1NotasPorNome"
+import { getApiV1NotasPrincipaisHandler as mcpGetApiV1NotasPrincipais } from "../../api/kubb-mcp/mcp/getApiV1NotasPrincipais"
+import { postApiHarmoniaV1AnalisesHandler as mcpPostApiHarmoniaV1Analises } from "../../api/kubb-mcp/mcp/postApiHarmoniaV1Analises"
+import { postApiV1NotasLoteHandler as mcpPostApiV1NotasLote } from "../../api/kubb-mcp/mcp/postApiV1NotasLote"
+import { notaTranscritaSchema as validonceNotaTranscritaSchema } from "../../api/kubb-validonce/validonce.gen"
+import { createFetch } from "../../api/kubb/.kubb/client"
+import * as kubbClients from "../../api/kubb/clients"
+import * as kubbHooks from "../../api/kubb/hooks"
+import * as kubbMocks from "../../api/kubb/mocks"
+import * as kubbMsw from "../../api/kubb/msw"
+import * as kubbZod from "../../api/kubb/zod"
+import { type DominioEndpoint, NOMES_SCHEMAS_OPENAPI, ROTAS_OPENAPI } from "./rotas-openapi"
+
+export type ModoExecucaoEndpoint = "simulado" | "real"
 
 export interface ParametroEndpointSpec {
-  nome: string;
-  local: "path" | "query" | "body";
-  tipo: "string" | "number" | "boolean" | "json" | "file";
-  obrigatorio?: boolean;
-  valorPadrao: string;
-  descricao?: string;
+  nome: string
+  local: "path" | "query" | "body"
+  tipo: "string" | "number" | "boolean" | "json" | "file"
+  obrigatorio?: boolean
+  valorPadrao: string
+  descricao?: string
 }
 
 export interface EndpointInventario {
-  id: keyof typeof kubbClients;
-  metodo: "GET" | "POST";
-  caminho: string;
-  dominio: DominioEndpoint;
-  resumo: string;
-  semParametros?: boolean;
-  parametros: readonly ParametroEndpointSpec[];
+  id: keyof typeof kubbClients
+  metodo: "GET" | "POST"
+  caminho: string
+  dominio: DominioEndpoint
+  resumo: string
+  semParametros?: boolean
+  parametros: readonly ParametroEndpointSpec[]
   exports: {
-    ts: string;
-    fetch: string;
-    ky: string;
-    reactQuery: string;
-    msw: string;
-    faker: string;
-    zod: string;
-    valibot: string;
-    mcp: string;
-  };
-  gerarRespostaMock200: () => unknown;
+    ts: string
+    fetch: string
+    ky: string
+    reactQuery: string
+    msw: string
+    faker: string
+    zod: string
+    valibot: string
+    mcp: string
+  }
+  gerarRespostaMock200: () => unknown
 }
 
 export interface ResultadoValidacaoSchema {
-  ok: boolean;
-  mensagem: string;
-  detalhes?: string;
+  ok: boolean
+  mensagem: string
+  detalhes?: string
 }
 
 export interface SchemaInventario {
-  nome: string;
-  chaveZod: string;
-  chaveValibot: string;
-  chaveFaker: string;
-  isBinary?: boolean;
-  temValidonce?: boolean;
-  gerarMock: () => unknown;
-  validarZod: (valor: unknown) => ResultadoValidacaoSchema;
-  validarValibot: (valor: unknown) => ResultadoValidacaoSchema;
-  validarValidonce?: (valor: unknown) => ResultadoValidacaoSchema;
+  nome: string
+  chaveZod: string
+  chaveValibot: string
+  chaveFaker: string
+  isBinary?: boolean
+  temValidonce?: boolean
+  gerarMock: () => unknown
+  validarZod: (valor: unknown) => ResultadoValidacaoSchema
+  validarValibot: (valor: unknown) => ResultadoValidacaoSchema
+  validarValidonce?: (valor: unknown) => ResultadoValidacaoSchema
 }
 
 export interface ResultadoExecucaoLib {
-  lib: string;
-  ok: boolean;
-  modo: ModoExecucaoEndpoint | "local";
-  statusCodigo: number | null;
-  resumo: string;
-  duracaoMs: number;
-  meta?: string;
-  corpo: string;
+  lib: string
+  ok: boolean
+  modo: ModoExecucaoEndpoint | "local"
+  statusCodigo: number | null
+  resumo: string
+  duracaoMs: number
+  meta?: string
+  corpo: string
 }
 
 export interface ResultadoBateria {
-  lib: string;
-  total: number;
-  aprovados: number;
-  falhas: number;
-  duracaoMs: number;
+  lib: string
+  total: number
+  aprovados: number
+  falhas: number
+  duracaoMs: number
   detalhes: Array<{
-    item: string;
-    ok: boolean;
-    mensagem: string;
-  }>;
+    item: string
+    ok: boolean
+    mensagem: string
+  }>
 }
 
 function jsonSeguro(valor: unknown, replacer?: null, espaco?: number): string {
-  return JSON.stringify(valor, (_chave, v) => (typeof v === "bigint" ? v.toString() : v), espaco);
+  return JSON.stringify(valor, (_chave, v) => (typeof v === "bigint" ? v.toString() : v), espaco)
 }
 
-const REGEX_NUMERO_DOTNET = /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/;
+const REGEX_NUMERO_DOTNET = /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/
 
 function valorNumericoSeguroPorChave(chave: string): number {
-  const k = chave.toLowerCase();
-  if (k.includes("midi")) return 60;
-  if (k.includes("oitava")) return 4;
-  if (k.includes("hz") || k.includes("frequencia")) return 440;
-  if (k.includes("classesonora") || k.includes("semitons") || k.includes("distancia")) return 0;
-  if (k.includes("inicio")) return 0.5;
-  if (k.includes("fim")) return 1.5;
+  const k = chave.toLowerCase()
+  if (k.includes("midi")) return 60
+  if (k.includes("oitava")) return 4
+  if (k.includes("hz") || k.includes("frequencia")) return 440
+  if (k.includes("classesonora") || k.includes("semitons") || k.includes("distancia")) return 0
+  if (k.includes("inicio")) return 0.5
+  if (k.includes("fim")) return 1.5
   if (
     k === "id" ||
     k.includes("idsolicitado") ||
@@ -138,19 +139,19 @@ function valorNumericoSeguroPorChave(chave: string): number {
     k.includes("total") ||
     k.includes("indice")
   ) {
-    return 1;
+    return 1
   }
-  return 0;
+  return 0
 }
 
 function clampPorChave(chave: string, num: number): number {
-  const k = chave.toLowerCase();
-  if (k.includes("midi")) return Math.max(0, Math.min(127, Math.trunc(num)));
-  if (k.includes("oitava")) return Math.max(0, Math.min(8, Math.trunc(num)));
+  const k = chave.toLowerCase()
+  if (k.includes("midi")) return Math.max(0, Math.min(127, Math.trunc(num)))
+  if (k.includes("oitava")) return Math.max(0, Math.min(8, Math.trunc(num)))
   if (k.includes("classesonora") || k.includes("semitons") || k.includes("distancia")) {
-    return Math.max(0, Math.min(11, Math.trunc(num)));
+    return Math.max(0, Math.min(11, Math.trunc(num)))
   }
-  if (k === "status") return 400;
+  if (k === "status") return 400
   if (
     k === "id" ||
     k.includes("idsolicitado") ||
@@ -159,10 +160,10 @@ function clampPorChave(chave: string, num: number): number {
     k.includes("total") ||
     k.includes("indice")
   ) {
-    return Math.max(0, Math.min(999, Math.trunc(num)));
+    return Math.max(0, Math.min(999, Math.trunc(num)))
   }
-  if (!Number.isFinite(num)) return 0;
-  return num;
+  if (!Number.isFinite(num)) return 0
+  return num
 }
 
 /**
@@ -170,17 +171,17 @@ function clampPorChave(chave: string, num: number): number {
  * corrigindo strings geradas por `fromRegExp` e mantendo inteiros dentro dos limites do Zod/Valibot.
  */
 export function normalizarPayloadDotNet(valor: unknown, chave = ""): unknown {
-  if (valor === undefined || valor === null) return valor;
-  if (typeof valor === "bigint") return String(valor);
-  if (typeof Blob !== "undefined" && valor instanceof Blob) return valor;
+  if (valor === undefined || valor === null) return valor
+  if (typeof valor === "bigint") return String(valor)
+  if (typeof Blob !== "undefined" && valor instanceof Blob) return valor
   if (Array.isArray(valor)) {
-    return valor.map((item) => normalizarPayloadDotNet(item, chave));
+    return valor.map((item) => normalizarPayloadDotNet(item, chave))
   }
   if (typeof valor === "number") {
-    return clampPorChave(chave, valor);
+    return clampPorChave(chave, valor)
   }
   if (typeof valor === "string") {
-    const k = chave.toLowerCase();
+    const k = chave.toLowerCase()
     const pareceCampoNumerico =
       k.includes("midi") ||
       k.includes("oitava") ||
@@ -199,73 +200,73 @@ export function normalizarPayloadDotNet(valor: unknown, chave = ""): unknown {
       k.includes("fim") ||
       k === "status" ||
       k.includes("cents") ||
-      k.includes("desvio");
+      k.includes("desvio")
 
     if (pareceCampoNumerico && !REGEX_NUMERO_DOTNET.test(valor)) {
-      return valorNumericoSeguroPorChave(chave);
+      return valorNumericoSeguroPorChave(chave)
     }
     if (valor.includes("(?:") || valor.includes("[0-9]")) {
-      return valorNumericoSeguroPorChave(chave);
+      return valorNumericoSeguroPorChave(chave)
     }
-    return valor;
+    return valor
   }
   if (typeof valor === "object") {
-    const entrada = valor as Record<string, unknown>;
-    const saida: Record<string, unknown> = {};
+    const entrada = valor as Record<string, unknown>
+    const saida: Record<string, unknown> = {}
     for (const [prop, val] of Object.entries(entrada)) {
       saida[prop] =
-        val === undefined && prop === "bruto" ? null : normalizarPayloadDotNet(val, prop);
+        val === undefined && prop === "bruto" ? null : normalizarPayloadDotNet(val, prop)
     }
-    return saida;
+    return saida
   }
-  return valor;
+  return valor
 }
 
 function criarWavSintetico(): File {
-  const buffer = new ArrayBuffer(44);
-  const view = new DataView(buffer);
+  const buffer = new ArrayBuffer(44)
+  const view = new DataView(buffer)
   const escrever = (offset: number, texto: string) => {
     for (let i = 0; i < texto.length; i += 1) {
-      view.setUint8(offset + i, texto.charCodeAt(i));
+      view.setUint8(offset + i, texto.charCodeAt(i))
     }
-  };
-  escrever(0, "RIFF");
-  view.setUint32(4, 36, true);
-  escrever(8, "WAVE");
-  escrever(12, "fmt ");
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, 1, true);
-  view.setUint32(24, 44100, true);
-  view.setUint32(28, 88200, true);
-  view.setUint16(32, 2, true);
-  view.setUint16(34, 16, true);
-  escrever(36, "data");
-  view.setUint32(40, 0, true);
-  return new File([buffer], "amostra-kubb.wav", { type: "audio/wav" });
+  }
+  escrever(0, "RIFF")
+  view.setUint32(4, 36, true)
+  escrever(8, "WAVE")
+  escrever(12, "fmt ")
+  view.setUint32(16, 16, true)
+  view.setUint16(20, 1, true)
+  view.setUint16(22, 1, true)
+  view.setUint32(24, 44100, true)
+  view.setUint32(28, 88200, true)
+  view.setUint16(32, 2, true)
+  view.setUint16(34, 16, true)
+  escrever(36, "data")
+  view.setUint32(40, 0, true)
+  return new File([buffer], "amostra-kubb.wav", { type: "audio/wav" })
 }
 
 function pascalParaCamel(nome: string): string {
-  return nome.charAt(0).toLowerCase() + nome.slice(1);
+  return nome.charAt(0).toLowerCase() + nome.slice(1)
 }
 
-const NOMES_SCHEMAS = NOMES_SCHEMAS_OPENAPI;
+const NOMES_SCHEMAS = NOMES_SCHEMAS_OPENAPI
 
 export const INVENTARIO_SCHEMAS: readonly SchemaInventario[] = NOMES_SCHEMAS.map((nome) => {
-  const chaveSchema = `${pascalParaCamel(nome)}Schema`;
-  const chaveFaker = `create${nome}`;
+  const chaveSchema = `${pascalParaCamel(nome)}Schema`
+  const chaveFaker = `create${nome}`
 
-  const schemaZod = (kubbZod as Record<string, z.ZodTypeAny>)[chaveSchema];
-  const schemaValibot = (kubbValibot as Record<string, v.BaseSchema<unknown, unknown, v.BaseIssue<unknown>>>)[
-    chaveSchema
-  ];
-  const fabricaFaker = (kubbMocks as Record<string, () => unknown>)[chaveFaker];
+  const schemaZod = (kubbZod as Record<string, z.ZodTypeAny>)[chaveSchema]
+  const schemaValibot = (
+    kubbValibot as Record<string, v.BaseSchema<unknown, unknown, v.BaseIssue<unknown>>>
+  )[chaveSchema]
+  const fabricaFaker = (kubbMocks as Record<string, () => unknown>)[chaveFaker]
 
   const validarZod = (valor: unknown): ResultadoValidacaoSchema => {
     if (!schemaZod) {
-      return { ok: false, mensagem: `Schema ${chaveSchema} não encontrado no Zod.` };
+      return { ok: false, mensagem: `Schema ${chaveSchema} não encontrado no Zod.` }
     }
-    const res = schemaZod.safeParse(valor);
+    const res = schemaZod.safeParse(valor)
     if (res.success) {
       return {
         ok: true,
@@ -274,7 +275,7 @@ export const INVENTARIO_SCHEMAS: readonly SchemaInventario[] = NOMES_SCHEMAS.map
           valor instanceof Blob
             ? `Blob (${valor.size} bytes, ${valor.type || "binário"})`
             : jsonSeguro(res.data, null, 2),
-      };
+      }
     }
     return {
       ok: false,
@@ -282,14 +283,14 @@ export const INVENTARIO_SCHEMAS: readonly SchemaInventario[] = NOMES_SCHEMAS.map
       detalhes: res.error.issues
         .map((issue) => `${issue.path.join(".") || "(raiz)"}: ${issue.message}`)
         .join("\n"),
-    };
-  };
+    }
+  }
 
   const validarValibot = (valor: unknown): ResultadoValidacaoSchema => {
     if (!schemaValibot) {
-      return { ok: false, mensagem: `Schema ${chaveSchema} não encontrado no Valibot.` };
+      return { ok: false, mensagem: `Schema ${chaveSchema} não encontrado no Valibot.` }
     }
-    const res = v.safeParse(schemaValibot, valor);
+    const res = v.safeParse(schemaValibot, valor)
     if (res.success) {
       return {
         ok: true,
@@ -298,16 +299,19 @@ export const INVENTARIO_SCHEMAS: readonly SchemaInventario[] = NOMES_SCHEMAS.map
           valor instanceof Blob
             ? `Blob (${valor.size} bytes, ${valor.type || "binário"})`
             : jsonSeguro(res.output, null, 2),
-      };
+      }
     }
     return {
       ok: false,
       mensagem: `Falha Valibot (${res.issues.length} ocorrência(s))`,
       detalhes: res.issues
-        .map((issue) => `${issue.path?.map((p) => String(p.key)).join(".") || "(raiz)"}: ${issue.message}`)
+        .map(
+          (issue) =>
+            `${issue.path?.map((p) => String(p.key)).join(".") || "(raiz)"}: ${issue.message}`,
+        )
         .join("\n"),
-    };
-  };
+    }
+  }
 
   const item: SchemaInventario = {
     nome,
@@ -317,22 +321,22 @@ export const INVENTARIO_SCHEMAS: readonly SchemaInventario[] = NOMES_SCHEMAS.map
     isBinary: nome === "IFormFile",
     temValidonce: nome === "NotaTranscrita",
     gerarMock: () => {
-      if (!fabricaFaker) return undefined;
-      return normalizarPayloadDotNet(fabricaFaker(), nome);
+      if (!fabricaFaker) return undefined
+      return normalizarPayloadDotNet(fabricaFaker(), nome)
     },
     validarZod,
     validarValibot,
-  };
+  }
 
   if (nome === "NotaTranscrita") {
     item.validarValidonce = (valor: unknown): ResultadoValidacaoSchema => {
-      const res = validonceNotaTranscritaSchema.safeParse(valor);
+      const res = validonceNotaTranscritaSchema.safeParse(valor)
       if (res.success) {
         return {
           ok: true,
           mensagem: "Válido com regra x-validonce (inicio <= fim)",
           detalhes: jsonSeguro(res.data, null, 2),
-        };
+        }
       }
       return {
         ok: false,
@@ -340,20 +344,20 @@ export const INVENTARIO_SCHEMAS: readonly SchemaInventario[] = NOMES_SCHEMAS.map
         detalhes: res.error.issues
           .map((issue) => `${issue.path.join(".") || "(raiz)"}: ${issue.message}`)
           .join("\n"),
-      };
-    };
+      }
+    }
   }
 
-  return item;
-});
+  return item
+})
 
 function criarSpecEndpoint(
   config: Omit<EndpointInventario, "exports" | "gerarRespostaMock200">,
 ): EndpointInventario {
-  const base = String(config.id);
-  const pascal = base.charAt(0).toUpperCase() + base.slice(1);
-  const jsonMockKey = `create${pascal}Status200Json`;
-  const respMockKey = `create${pascal}Response`;
+  const base = String(config.id)
+  const pascal = base.charAt(0).toUpperCase() + base.slice(1)
+  const jsonMockKey = `create${pascal}Status200Json`
+  const respMockKey = `create${pascal}Response`
 
   return {
     ...config,
@@ -369,12 +373,12 @@ function criarSpecEndpoint(
       mcp: `${base}Handler`,
     },
     gerarRespostaMock200: () => {
-      const fnJson = (kubbMocks as Record<string, () => unknown>)[jsonMockKey];
-      const fnResp = (kubbMocks as Record<string, () => unknown>)[respMockKey];
-      const bruto = fnJson ? fnJson() : fnResp ? fnResp() : {};
-      return normalizarPayloadDotNet(bruto, base);
+      const fnJson = (kubbMocks as Record<string, () => unknown>)[jsonMockKey]
+      const fnResp = (kubbMocks as Record<string, () => unknown>)[respMockKey]
+      const bruto = fnJson ? fnJson() : fnResp ? fnResp() : {}
+      return normalizarPayloadDotNet(bruto, base)
     },
-  };
+  }
 }
 
 const ENDPOINTS_MANUAIS: readonly EndpointInventario[] = [
@@ -629,9 +633,9 @@ const ENDPOINTS_MANUAIS: readonly EndpointInventario[] = [
       },
     ],
   }),
-];
+]
 
-const MAPA_ENDPOINTS_MANUAIS = new Map(ENDPOINTS_MANUAIS.map((ep) => [String(ep.id), ep]));
+const MAPA_ENDPOINTS_MANUAIS = new Map(ENDPOINTS_MANUAIS.map((ep) => [String(ep.id), ep]))
 
 export const INVENTARIO_ENDPOINTS: readonly EndpointInventario[] = ROTAS_OPENAPI.map(
   (rota) =>
@@ -645,7 +649,7 @@ export const INVENTARIO_ENDPOINTS: readonly EndpointInventario[] = ROTAS_OPENAPI
       semParametros: rota.semParametros,
       parametros: rota.parametros,
     }),
-);
+)
 
 const HANDLERS_MCP_GLOB = Object.fromEntries(
   Object.entries(
@@ -654,11 +658,11 @@ const HANDLERS_MCP_GLOB = Object.fromEntries(
       { eager: true },
     ),
   ).flatMap(([arquivo, modulo]) => {
-    const id = arquivo.split("/").pop()!.replace(/\.ts$/, "");
-    const handler = modulo[`${id}Handler`];
-    return handler ? [[id, handler] as const] : [];
+    const id = arquivo.split("/").pop()!.replace(/\.ts$/, "")
+    const handler = modulo[`${id}Handler`]
+    return handler ? [[id, handler] as const] : []
   }),
-) as Record<string, (...args: any[]) => Promise<unknown>>;
+) as Record<string, (...args: any[]) => Promise<unknown>>
 
 const HANDLERS_MCP: Record<string, (...args: any[]) => Promise<unknown>> = {
   ...HANDLERS_MCP_GLOB,
@@ -683,14 +687,14 @@ const HANDLERS_MCP: Record<string, (...args: any[]) => Promise<unknown>> = {
   getApiV1NotasOitavas: mcpGetApiV1NotasOitavas,
   getApiV1NotasComparar: mcpGetApiV1NotasComparar,
   postApiV1NotasLote: mcpPostApiV1NotasLote,
-};
+}
 
 export function valoresIniciaisEndpoint(endpoint: EndpointInventario): Record<string, string> {
-  const mapa: Record<string, string> = {};
+  const mapa: Record<string, string> = {}
   for (const param of endpoint.parametros) {
-    mapa[param.nome] = param.valorPadrao;
+    mapa[param.nome] = param.valorPadrao
   }
-  return mapa;
+  return mapa
 }
 
 export function montarOpcoesEndpoint(
@@ -698,63 +702,67 @@ export function montarOpcoesEndpoint(
   valores: Record<string, string>,
   arquivoWav?: File | null,
 ): { path?: Record<string, unknown>; query?: Record<string, unknown>; body?: unknown } {
-  const pathObj: Record<string, unknown> = {};
-  const queryObj: Record<string, unknown> = {};
-  let bodyVal: unknown = undefined;
+  const pathObj: Record<string, unknown> = {}
+  const queryObj: Record<string, unknown> = {}
+  let bodyVal: unknown = undefined
 
   for (const param of endpoint.parametros) {
-    const bruto = (valores[param.nome] ?? param.valorPadrao).trim();
+    const bruto = (valores[param.nome] ?? param.valorPadrao).trim()
 
     if (param.local === "body") {
       if (param.tipo === "file") {
-        bodyVal = { audio: arquivoWav ?? criarWavSintetico() };
+        bodyVal = { audio: arquivoWav ?? criarWavSintetico() }
       } else if (param.tipo === "json") {
-        bodyVal = bruto ? JSON.parse(bruto) : null;
+        bodyVal = bruto ? JSON.parse(bruto) : null
       } else {
-        bodyVal = bruto;
+        bodyVal = bruto
       }
-      continue;
+      continue
     }
 
-    if (!bruto && !param.obrigatorio) continue;
+    if (!bruto && !param.obrigatorio) continue
 
-    let convertido: unknown = bruto;
+    let convertido: unknown = bruto
     if (param.tipo === "number") {
-      const n = Number(bruto);
-      convertido = Number.isFinite(n) ? n : 0;
+      const n = Number(bruto)
+      convertido = Number.isFinite(n) ? n : 0
     } else if (param.tipo === "boolean") {
-      if (bruto === "true") convertido = true;
-      else if (bruto === "false") convertido = false;
-      else continue;
+      if (bruto === "true") convertido = true
+      else if (bruto === "false") convertido = false
+      else continue
     }
 
     if (param.local === "path") {
-      pathObj[param.nome] = convertido;
+      pathObj[param.nome] = convertido
     } else if (param.local === "query") {
-      queryObj[param.nome] = convertido;
+      queryObj[param.nome] = convertido
     }
   }
 
-  const resultado: { path?: Record<string, unknown>; query?: Record<string, unknown>; body?: unknown } = {};
-  if (Object.keys(pathObj).length > 0) resultado.path = pathObj;
-  if (Object.keys(queryObj).length > 0) resultado.query = queryObj;
-  if (bodyVal !== undefined) resultado.body = bodyVal;
-  return resultado;
+  const resultado: {
+    path?: Record<string, unknown>
+    query?: Record<string, unknown>
+    body?: unknown
+  } = {}
+  if (Object.keys(pathObj).length > 0) resultado.path = pathObj
+  if (Object.keys(queryObj).length > 0) resultado.query = queryObj
+  if (bodyVal !== undefined) resultado.body = bodyVal
+  return resultado
 }
 
 function criarTransportSimulado(endpoint: EndpointInventario) {
-  const payload = endpoint.gerarRespostaMock200();
+  const payload = endpoint.gerarRespostaMock200()
   return async (req: { url: string; method: string }) => {
     const webResponse = new Response(jsonSeguro(payload), {
       status: 200,
       headers: { "Content-Type": "application/json" },
-    });
+    })
     return {
       webResponse,
       request: new Request(req.url, { method: req.method }),
       response: webResponse,
-    };
-  };
+    }
+  }
 }
 
 export async function executarViaFetch(
@@ -762,16 +770,16 @@ export async function executarViaFetch(
   valores: Record<string, string>,
   opcoesExec: { baseURL: string; modo: ModoExecucaoEndpoint; arquivoWav?: File | null },
 ): Promise<ResultadoExecucaoLib> {
-  const inicio = performance.now();
+  const inicio = performance.now()
   try {
     const cliente =
       opcoesExec.modo === "simulado"
         ? createFetch({ baseURL: opcoesExec.baseURL, transport: criarTransportSimulado(endpoint) })
-        : createFetch({ baseURL: opcoesExec.baseURL });
+        : createFetch({ baseURL: opcoesExec.baseURL })
 
-    const fn = (kubbClients as Record<string, (opts: any) => Promise<any>>)[endpoint.id];
-    const params = montarOpcoesEndpoint(endpoint, valores, opcoesExec.arquivoWav);
-    const res = await fn({ ...params, client: cliente });
+    const fn = (kubbClients as Record<string, (opts: any) => Promise<any>>)[endpoint.id]
+    const params = montarOpcoesEndpoint(endpoint, valores, opcoesExec.arquivoWav)
+    const res = await fn({ ...params, client: cliente })
     return {
       lib: "@kubb/plugin-fetch",
       ok: true,
@@ -780,7 +788,7 @@ export async function executarViaFetch(
       resumo: `HTTP ${res.response?.status ?? 200} via Fetch + Zod`,
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
       corpo: jsonSeguro(res.data, null, 2),
-    };
+    }
   } catch (erro) {
     return {
       lib: "@kubb/plugin-fetch",
@@ -790,7 +798,7 @@ export async function executarViaFetch(
       resumo: "Erro ao executar Fetch + Zod",
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
       corpo: erro instanceof Error ? erro.message : String(erro),
-    };
+    }
   }
 }
 
@@ -799,16 +807,16 @@ export async function executarViaKy(
   valores: Record<string, string>,
   opcoesExec: { baseURL: string; modo: ModoExecucaoEndpoint; arquivoWav?: File | null },
 ): Promise<ResultadoExecucaoLib> {
-  const inicio = performance.now();
+  const inicio = performance.now()
   try {
     const cliente =
       opcoesExec.modo === "simulado"
         ? createKy({ baseURL: opcoesExec.baseURL, transport: criarTransportSimulado(endpoint) })
-        : createKy({ baseURL: opcoesExec.baseURL });
+        : createKy({ baseURL: opcoesExec.baseURL })
 
-    const fn = (kubbKyClients as Record<string, (opts: any) => Promise<any>>)[endpoint.id];
-    const params = montarOpcoesEndpoint(endpoint, valores, opcoesExec.arquivoWav);
-    const res = await fn({ ...params, client: cliente });
+    const fn = (kubbKyClients as Record<string, (opts: any) => Promise<any>>)[endpoint.id]
+    const params = montarOpcoesEndpoint(endpoint, valores, opcoesExec.arquivoWav)
+    const res = await fn({ ...params, client: cliente })
     return {
       lib: "@kubb/plugin-ky",
       ok: true,
@@ -817,7 +825,7 @@ export async function executarViaKy(
       resumo: `HTTP ${res.response?.status ?? 200} via Ky + Valibot`,
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
       corpo: jsonSeguro(res.data, null, 2),
-    };
+    }
   } catch (erro) {
     return {
       lib: "@kubb/plugin-ky",
@@ -827,7 +835,7 @@ export async function executarViaKy(
       resumo: "Erro ao executar Ky + Valibot",
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
       corpo: erro instanceof Error ? erro.message : String(erro),
-    };
+    }
   }
 }
 
@@ -837,22 +845,22 @@ export async function executarViaReactQuery(
   queryClient: QueryClient,
   opcoesExec: { baseURL: string; modo: ModoExecucaoEndpoint; arquivoWav?: File | null },
 ): Promise<ResultadoExecucaoLib> {
-  const inicio = performance.now();
+  const inicio = performance.now()
   try {
     const cliente =
       opcoesExec.modo === "simulado"
         ? createFetch({ baseURL: opcoesExec.baseURL, transport: criarTransportSimulado(endpoint) })
-        : createFetch({ baseURL: opcoesExec.baseURL });
-    const params = montarOpcoesEndpoint(endpoint, valores, opcoesExec.arquivoWav);
+        : createFetch({ baseURL: opcoesExec.baseURL })
+    const params = montarOpcoesEndpoint(endpoint, valores, opcoesExec.arquivoWav)
 
     if (endpoint.metodo === "GET") {
       const queryOptionsFn = (kubbHooks as Record<string, (...args: any[]) => any>)[
         `${endpoint.id}QueryOptions`
-      ];
+      ]
       const qOpts = endpoint.semParametros
         ? queryOptionsFn({ client: cliente })
-        : queryOptionsFn(params, { client: cliente });
-      const data = await queryClient.fetchQuery({ ...qOpts, staleTime: 0 });
+        : queryOptionsFn(params, { client: cliente })
+      const data = await queryClient.fetchQuery({ ...qOpts, staleTime: 0 })
       return {
         lib: "@kubb/plugin-react-query",
         ok: true,
@@ -862,14 +870,14 @@ export async function executarViaReactQuery(
         duracaoMs: Number((performance.now() - inicio).toFixed(2)),
         meta: `queryKey: ${jsonSeguro(qOpts.queryKey)}`,
         corpo: jsonSeguro(data, null, 2),
-      };
+      }
     }
 
     const mutationOptionsFn = (kubbHooks as Record<string, (cfg?: any) => any>)[
       `${endpoint.id}MutationOptions`
-    ];
-    const mOpts = mutationOptionsFn({ client: cliente });
-    const data = await mOpts.mutationFn(params);
+    ]
+    const mOpts = mutationOptionsFn({ client: cliente })
+    const data = await mOpts.mutationFn(params)
     return {
       lib: "@kubb/plugin-react-query",
       ok: true,
@@ -879,7 +887,7 @@ export async function executarViaReactQuery(
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
       meta: `mutationKey: ${jsonSeguro(mOpts.mutationKey)}`,
       corpo: jsonSeguro(data, null, 2),
-    };
+    }
   } catch (erro) {
     return {
       lib: "@kubb/plugin-react-query",
@@ -889,19 +897,19 @@ export async function executarViaReactQuery(
       resumo: "Erro ao executar TanStack Query",
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
       corpo: erro instanceof Error ? erro.message : String(erro),
-    };
+    }
   }
 }
 
 export async function executarViaMsw(endpoint: EndpointInventario): Promise<ResultadoExecucaoLib> {
-  const inicio = performance.now();
+  const inicio = performance.now()
   try {
     const fnResp = (kubbMsw as unknown as Record<string, (data?: unknown) => Response>)[
       `${endpoint.id}HandlerResponse200`
-    ];
-    const payload = endpoint.gerarRespostaMock200();
-    const resp = fnResp(payload);
-    const texto = await resp.text();
+    ]
+    const payload = endpoint.gerarRespostaMock200()
+    const resp = fnResp(payload)
+    const texto = await resp.text()
     return {
       lib: "@kubb/plugin-msw",
       ok: true,
@@ -911,7 +919,7 @@ export async function executarViaMsw(endpoint: EndpointInventario): Promise<Resu
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
       meta: `Content-Type: ${resp.headers.get("Content-Type") ?? "application/json"}`,
       corpo: jsonSeguro(JSON.parse(texto), null, 2),
-    };
+    }
   } catch (erro) {
     return {
       lib: "@kubb/plugin-msw",
@@ -921,7 +929,7 @@ export async function executarViaMsw(endpoint: EndpointInventario): Promise<Resu
       resumo: "Erro no helper MSW",
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
       corpo: erro instanceof Error ? erro.message : String(erro),
-    };
+    }
   }
 }
 
@@ -930,30 +938,28 @@ export async function executarViaMcp(
   valores: Record<string, string>,
   opcoesExec: { baseURL: string; modo: ModoExecucaoEndpoint; arquivoWav?: File | null },
 ): Promise<ResultadoExecucaoLib> {
-  const inicio = performance.now();
-  const controller = new AbortController();
-  const ctx = { mcpReq: { signal: controller.signal } } as ServerContext;
+  const inicio = performance.now()
+  const controller = new AbortController()
+  const ctx = { mcpReq: { signal: controller.signal } } as ServerContext
 
   // Os handlers MCP gerados fazem JSON.stringify do corpo validado; campos int64 (bigint) do
   // contrato .NET exigem um toJSON temporário para serem serializáveis durante a execução.
-  const protoBigInt = BigInt.prototype as unknown as { toJSON?: () => string };
-  const toJsonOriginal = protoBigInt.toJSON;
+  const protoBigInt = BigInt.prototype as unknown as { toJSON?: () => string }
+  const toJsonOriginal = protoBigInt.toJSON
   protoBigInt.toJSON = function toJSON(this: bigint) {
-    return this.toString();
-  };
+    return this.toString()
+  }
 
   try {
     mcpClient.setConfig(
       opcoesExec.modo === "simulado"
         ? { baseURL: opcoesExec.baseURL, transport: criarTransportSimulado(endpoint) as any }
         : { baseURL: opcoesExec.baseURL, transport: defaultMcpTransport },
-    );
+    )
 
-    const handler = HANDLERS_MCP[endpoint.id];
-    const params = montarOpcoesEndpoint(endpoint, valores, opcoesExec.arquivoWav);
-    const resultado = endpoint.semParametros
-      ? await handler(ctx)
-      : await handler(params, ctx);
+    const handler = HANDLERS_MCP[endpoint.id]
+    const params = montarOpcoesEndpoint(endpoint, valores, opcoesExec.arquivoWav)
+    const resultado = endpoint.semParametros ? await handler(ctx) : await handler(params, ctx)
 
     return {
       lib: "@kubb/plugin-mcp",
@@ -963,7 +969,7 @@ export async function executarViaMcp(
       resumo: "CallToolResult OK",
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
       corpo: jsonSeguro(resultado, null, 2),
-    };
+    }
   } catch (erro) {
     return {
       lib: "@kubb/plugin-mcp",
@@ -973,28 +979,28 @@ export async function executarViaMcp(
       resumo: "Erro ao executar tool MCP",
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
       corpo: erro instanceof Error ? erro.message : String(erro),
-    };
+    }
   } finally {
-    if (toJsonOriginal) protoBigInt.toJSON = toJsonOriginal;
-    else delete protoBigInt.toJSON;
+    if (toJsonOriginal) protoBigInt.toJSON = toJsonOriginal
+    else delete protoBigInt.toJSON
     mcpClient.setConfig({
       baseURL: opcoesExec.baseURL,
       transport: defaultMcpTransport,
-    });
+    })
   }
 }
 
 export function validarRespostaEndpoint(endpoint: EndpointInventario): ResultadoExecucaoLib {
-  const inicio = performance.now();
-  const payload = endpoint.gerarRespostaMock200();
-  const zodSchema = (kubbZod as Record<string, z.ZodTypeAny>)[`${endpoint.id}ResponseSchema`];
+  const inicio = performance.now()
+  const payload = endpoint.gerarRespostaMock200()
+  const zodSchema = (kubbZod as Record<string, z.ZodTypeAny>)[`${endpoint.id}ResponseSchema`]
   const valibotSchema = (
     kubbValibot as Record<string, v.BaseSchema<unknown, unknown, v.BaseIssue<unknown>>>
-  )[`${endpoint.id}ResponseSchema`];
+  )[`${endpoint.id}ResponseSchema`]
 
-  const resZod = zodSchema ? zodSchema.safeParse(payload) : { success: false };
-  const resValibot = valibotSchema ? v.safeParse(valibotSchema, payload) : { success: false };
-  const ok = Boolean(resZod.success && resValibot.success);
+  const resZod = zodSchema ? zodSchema.safeParse(payload) : { success: false }
+  const resValibot = valibotSchema ? v.safeParse(valibotSchema, payload) : { success: false }
+  const ok = Boolean(resZod.success && resValibot.success)
 
   return {
     lib: "Faker + Zod + Valibot",
@@ -1004,16 +1010,16 @@ export function validarRespostaEndpoint(endpoint: EndpointInventario): Resultado
     resumo: `Zod v4: ${resZod.success ? "OK" : "Falhou"} · Valibot: ${resValibot.success ? "OK" : "Falhou"}`,
     duracaoMs: Number((performance.now() - inicio).toFixed(2)),
     corpo: jsonSeguro(payload, null, 2),
-  };
+  }
 }
 
 export function testarTodosSchemasZod(): ResultadoBateria {
-  const inicio = performance.now();
+  const inicio = performance.now()
   const detalhes = INVENTARIO_SCHEMAS.map((item) => {
-    const res = item.validarZod(item.gerarMock());
-    return { item: item.nome, ok: res.ok, mensagem: res.mensagem };
-  });
-  const aprovados = detalhes.filter((d) => d.ok).length;
+    const res = item.validarZod(item.gerarMock())
+    return { item: item.nome, ok: res.ok, mensagem: res.mensagem }
+  })
+  const aprovados = detalhes.filter((d) => d.ok).length
   return {
     lib: "@kubb/plugin-zod",
     total: detalhes.length,
@@ -1021,16 +1027,16 @@ export function testarTodosSchemasZod(): ResultadoBateria {
     falhas: detalhes.length - aprovados,
     duracaoMs: Number((performance.now() - inicio).toFixed(2)),
     detalhes,
-  };
+  }
 }
 
 export function testarTodosSchemasValibot(): ResultadoBateria {
-  const inicio = performance.now();
+  const inicio = performance.now()
   const detalhes = INVENTARIO_SCHEMAS.map((item) => {
-    const res = item.validarValibot(item.gerarMock());
-    return { item: item.nome, ok: res.ok, mensagem: res.mensagem };
-  });
-  const aprovados = detalhes.filter((d) => d.ok).length;
+    const res = item.validarValibot(item.gerarMock())
+    return { item: item.nome, ok: res.ok, mensagem: res.mensagem }
+  })
+  const aprovados = detalhes.filter((d) => d.ok).length
   return {
     lib: "@kubb/plugin-valibot",
     total: detalhes.length,
@@ -1038,24 +1044,26 @@ export function testarTodosSchemasValibot(): ResultadoBateria {
     falhas: detalhes.length - aprovados,
     duracaoMs: Number((performance.now() - inicio).toFixed(2)),
     detalhes,
-  };
+  }
 }
 
-export async function testarTodosEndpointsFetch(baseURL = "https://localhost:7174"): Promise<ResultadoBateria> {
-  const inicio = performance.now();
-  const detalhes: ResultadoBateria["detalhes"] = [];
+export async function testarTodosEndpointsFetch(
+  baseURL = "https://localhost:7174",
+): Promise<ResultadoBateria> {
+  const inicio = performance.now()
+  const detalhes: ResultadoBateria["detalhes"] = []
   for (const ep of INVENTARIO_ENDPOINTS) {
     const res = await executarViaFetch(ep, valoresIniciaisEndpoint(ep), {
       baseURL,
       modo: "simulado",
-    });
+    })
     detalhes.push({
       item: `${ep.metodo} ${ep.caminho}`,
       ok: res.ok,
       mensagem: res.ok ? res.resumo : `${res.resumo}: ${res.corpo}`,
-    });
+    })
   }
-  const aprovados = detalhes.filter((d) => d.ok).length;
+  const aprovados = detalhes.filter((d) => d.ok).length
   return {
     lib: "@kubb/plugin-fetch",
     total: detalhes.length,
@@ -1063,24 +1071,26 @@ export async function testarTodosEndpointsFetch(baseURL = "https://localhost:717
     falhas: detalhes.length - aprovados,
     duracaoMs: Number((performance.now() - inicio).toFixed(2)),
     detalhes,
-  };
+  }
 }
 
-export async function testarTodosEndpointsKy(baseURL = "https://localhost:7174"): Promise<ResultadoBateria> {
-  const inicio = performance.now();
-  const detalhes: ResultadoBateria["detalhes"] = [];
+export async function testarTodosEndpointsKy(
+  baseURL = "https://localhost:7174",
+): Promise<ResultadoBateria> {
+  const inicio = performance.now()
+  const detalhes: ResultadoBateria["detalhes"] = []
   for (const ep of INVENTARIO_ENDPOINTS) {
     const res = await executarViaKy(ep, valoresIniciaisEndpoint(ep), {
       baseURL,
       modo: "simulado",
-    });
+    })
     detalhes.push({
       item: `${ep.metodo} ${ep.caminho}`,
       ok: res.ok,
       mensagem: res.ok ? res.resumo : `${res.resumo}: ${res.corpo}`,
-    });
+    })
   }
-  const aprovados = detalhes.filter((d) => d.ok).length;
+  const aprovados = detalhes.filter((d) => d.ok).length
   return {
     lib: "@kubb/plugin-ky",
     total: detalhes.length,
@@ -1088,27 +1098,27 @@ export async function testarTodosEndpointsKy(baseURL = "https://localhost:7174")
     falhas: detalhes.length - aprovados,
     duracaoMs: Number((performance.now() - inicio).toFixed(2)),
     detalhes,
-  };
+  }
 }
 
 export async function testarTodosEndpointsReactQuery(
   queryClient: QueryClient,
   baseURL = "https://localhost:7174",
 ): Promise<ResultadoBateria> {
-  const inicio = performance.now();
-  const detalhes: ResultadoBateria["detalhes"] = [];
+  const inicio = performance.now()
+  const detalhes: ResultadoBateria["detalhes"] = []
   for (const ep of INVENTARIO_ENDPOINTS) {
     const res = await executarViaReactQuery(ep, valoresIniciaisEndpoint(ep), queryClient, {
       baseURL,
       modo: "simulado",
-    });
+    })
     detalhes.push({
       item: `${ep.metodo} ${ep.caminho}`,
       ok: res.ok,
       mensagem: res.ok ? res.resumo : `${res.resumo}: ${res.corpo}`,
-    });
+    })
   }
-  const aprovados = detalhes.filter((d) => d.ok).length;
+  const aprovados = detalhes.filter((d) => d.ok).length
   return {
     lib: "@kubb/plugin-react-query",
     total: detalhes.length,
@@ -1116,21 +1126,21 @@ export async function testarTodosEndpointsReactQuery(
     falhas: detalhes.length - aprovados,
     duracaoMs: Number((performance.now() - inicio).toFixed(2)),
     detalhes,
-  };
+  }
 }
 
 export async function testarTodosEndpointsMsw(): Promise<ResultadoBateria> {
-  const inicio = performance.now();
-  const detalhes: ResultadoBateria["detalhes"] = [];
+  const inicio = performance.now()
+  const detalhes: ResultadoBateria["detalhes"] = []
   for (const ep of INVENTARIO_ENDPOINTS) {
-    const res = await executarViaMsw(ep);
+    const res = await executarViaMsw(ep)
     detalhes.push({
       item: `${ep.metodo} ${ep.caminho}`,
       ok: res.ok,
       mensagem: res.ok ? res.resumo : `${res.resumo}: ${res.corpo}`,
-    });
+    })
   }
-  const aprovados = detalhes.filter((d) => d.ok).length;
+  const aprovados = detalhes.filter((d) => d.ok).length
   return {
     lib: "@kubb/plugin-msw",
     total: detalhes.length,
@@ -1138,24 +1148,26 @@ export async function testarTodosEndpointsMsw(): Promise<ResultadoBateria> {
     falhas: detalhes.length - aprovados,
     duracaoMs: Number((performance.now() - inicio).toFixed(2)),
     detalhes,
-  };
+  }
 }
 
-export async function testarTodosEndpointsMcp(baseURL = "https://localhost:7174"): Promise<ResultadoBateria> {
-  const inicio = performance.now();
-  const detalhes: ResultadoBateria["detalhes"] = [];
+export async function testarTodosEndpointsMcp(
+  baseURL = "https://localhost:7174",
+): Promise<ResultadoBateria> {
+  const inicio = performance.now()
+  const detalhes: ResultadoBateria["detalhes"] = []
   for (const ep of INVENTARIO_ENDPOINTS) {
     const res = await executarViaMcp(ep, valoresIniciaisEndpoint(ep), {
       baseURL,
       modo: "simulado",
-    });
+    })
     detalhes.push({
       item: `${ep.metodo} ${ep.caminho}`,
       ok: res.ok,
       mensagem: res.ok ? res.resumo : `${res.resumo}: ${res.corpo}`,
-    });
+    })
   }
-  const aprovados = detalhes.filter((d) => d.ok).length;
+  const aprovados = detalhes.filter((d) => d.ok).length
   return {
     lib: "@kubb/plugin-mcp",
     total: detalhes.length,
@@ -1163,5 +1175,5 @@ export async function testarTodosEndpointsMcp(baseURL = "https://localhost:7174"
     falhas: detalhes.length - aprovados,
     duracaoMs: Number((performance.now() - inicio).toFixed(2)),
     detalhes,
-  };
+  }
 }

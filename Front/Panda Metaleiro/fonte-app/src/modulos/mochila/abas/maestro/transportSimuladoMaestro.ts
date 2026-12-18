@@ -1,23 +1,23 @@
-import type { Transport } from "../../../../api/kubb/.kubb/client";
-import type { ApiErroDto } from "../../../../api/kubb/types/ApiErroDto";
-import type { ElementoEscalaDto } from "../../../../api/kubb/types/ElementoEscalaDto";
-import type { EscalaComparacaoDto } from "../../../../api/kubb/types/EscalaComparacaoDto";
-import type { EscalaMaterializadaDto } from "../../../../api/kubb/types/EscalaMaterializadaDto";
-import type { InicializacaoTeoriaDto } from "../../../../api/kubb/types/InicializacaoTeoriaDto";
-import type { IntervaloAplicacaoDto } from "../../../../api/kubb/types/IntervaloAplicacaoDto";
-import type { IntervaloComparacaoDto } from "../../../../api/kubb/types/IntervaloComparacaoDto";
-import type { IntervaloDto } from "../../../../api/kubb/types/IntervaloDto";
-import type { IntervaloTransformacaoDto } from "../../../../api/kubb/types/IntervaloTransformacaoDto";
-import type { NotaDto } from "../../../../api/kubb/types/NotaDto";
-import type { NotaPorFrequenciaDto } from "../../../../api/kubb/types/NotaPorFrequenciaDto";
-import type { NotasVizinhasDto } from "../../../../api/kubb/types/NotasVizinhasDto";
-import type { PertencimentoDto } from "../../../../api/kubb/types/PertencimentoDto";
-import type { RespostaListaNotasDto } from "../../../../api/kubb/types/RespostaListaNotasDto";
-import type { RespostaLoteIntervalosDto } from "../../../../api/kubb/types/RespostaLoteIntervalosDto";
-import type { ResumoTeoriaDto } from "../../../../api/kubb/types/ResumoTeoriaDto";
-import type { TeclaDto } from "../../../../api/kubb/types/TeclaDto";
-import type { TecladoDto } from "../../../../api/kubb/types/TecladoDto";
-import { normalizarReferenciaMaestro } from "../../../../api/maestro/cliente";
+import type { Transport } from "../../../../api/kubb/.kubb/client"
+import type { ApiErroDto } from "../../../../api/kubb/types/ApiErroDto"
+import type { ElementoEscalaDto } from "../../../../api/kubb/types/ElementoEscalaDto"
+import type { EscalaComparacaoDto } from "../../../../api/kubb/types/EscalaComparacaoDto"
+import type { EscalaMaterializadaDto } from "../../../../api/kubb/types/EscalaMaterializadaDto"
+import type { InicializacaoTeoriaDto } from "../../../../api/kubb/types/InicializacaoTeoriaDto"
+import type { IntervaloAplicacaoDto } from "../../../../api/kubb/types/IntervaloAplicacaoDto"
+import type { IntervaloComparacaoDto } from "../../../../api/kubb/types/IntervaloComparacaoDto"
+import type { IntervaloDto } from "../../../../api/kubb/types/IntervaloDto"
+import type { IntervaloTransformacaoDto } from "../../../../api/kubb/types/IntervaloTransformacaoDto"
+import type { NotaDto } from "../../../../api/kubb/types/NotaDto"
+import type { NotaPorFrequenciaDto } from "../../../../api/kubb/types/NotaPorFrequenciaDto"
+import type { NotasVizinhasDto } from "../../../../api/kubb/types/NotasVizinhasDto"
+import type { PertencimentoDto } from "../../../../api/kubb/types/PertencimentoDto"
+import type { RespostaListaNotasDto } from "../../../../api/kubb/types/RespostaListaNotasDto"
+import type { RespostaLoteIntervalosDto } from "../../../../api/kubb/types/RespostaLoteIntervalosDto"
+import type { ResumoTeoriaDto } from "../../../../api/kubb/types/ResumoTeoriaDto"
+import type { TeclaDto } from "../../../../api/kubb/types/TeclaDto"
+import type { TecladoDto } from "../../../../api/kubb/types/TecladoDto"
+import { normalizarReferenciaMaestro } from "../../../../api/maestro/cliente"
 
 const CLASSES_PRINCIPAIS = [
   { cifra: "C", nome: "DO", preta: false },
@@ -32,9 +32,12 @@ const CLASSES_PRINCIPAIS = [
   { cifra: "A", nome: "LA", preta: false },
   { cifra: "Bb", nome: "SIb", preta: true },
   { cifra: "B", nome: "SI", preta: false },
-] as const;
+] as const
 
-const ENARMONIAS_EXTRA: Record<number, Array<{ id: number; cifra: string; nome: string; oitava: number }>> = {
+const ENARMONIAS_EXTRA: Record<
+  number,
+  Array<{ id: number; cifra: string; nome: string; oitava: number }>
+> = {
   59: [{ id: 159, cifra: "Cb", nome: "DOb", oitava: 4 }],
   60: [{ id: 160, cifra: "B#", nome: "SI#", oitava: 3 }],
   61: [{ id: 161, cifra: "Db", nome: "REb", oitava: 4 }],
@@ -43,15 +46,15 @@ const ENARMONIAS_EXTRA: Record<number, Array<{ id: number; cifra: string; nome: 
   66: [{ id: 166, cifra: "Gb", nome: "SOLb", oitava: 4 }],
   71: [{ id: 171, cifra: "Cb", nome: "DOb", oitava: 5 }],
   72: [{ id: 172, cifra: "B#", nome: "SI#", oitava: 4 }],
-};
+}
 
 interface DefinicaoEscalaSimulada {
-  escalaId: number;
-  formaId: number;
-  nome: string;
-  direcaoId: number | null;
-  semitons: number[];
-  formulaTextual: string;
+  escalaId: number
+  formaId: number
+  nome: string
+  direcaoId: number | null
+  semitons: number[]
+  formulaTextual: string
 }
 
 const ESCALAS_SIMULADAS: DefinicaoEscalaSimulada[] = [
@@ -87,16 +90,16 @@ const ESCALAS_SIMULADAS: DefinicaoEscalaSimulada[] = [
     semitons: [0, 2, 3, 5, 7, 8, 10],
     formulaTextual: "1J 2M 3m 4J 5J 6m 7m",
   },
-];
+]
 
 function calcularHz(midi: number, referenciaHz: number): number {
-  return referenciaHz * 2 ** ((midi - 69) / 12);
+  return referenciaHz * 2 ** ((midi - 69) / 12)
 }
 
 function criarNotaPorMidi(midi: number, referenciaHz: number): NotaDto {
-  const classe = ((midi % 12) + 12) % 12;
-  const oitava = Math.floor(midi / 12) - 1;
-  const info = CLASSES_PRINCIPAIS[classe];
+  const classe = ((midi % 12) + 12) % 12
+  const oitava = Math.floor(midi / 12) - 1
+  const info = CLASSES_PRINCIPAIS[classe]
   return {
     id: midi,
     nome: info.nome,
@@ -104,13 +107,13 @@ function criarNotaPorMidi(midi: number, referenciaHz: number): NotaDto {
     midi,
     hz: calcularHz(midi, referenciaHz),
     oitava,
-  };
+  }
 }
 
 function resolverNotaPorId(id: number, referenciaHz: number): NotaDto | null {
   for (const [midiStr, lista] of Object.entries(ENARMONIAS_EXTRA)) {
-    const midi = Number(midiStr);
-    const achado = lista.find((e) => e.id === id);
+    const midi = Number(midiStr)
+    const achado = lista.find((e) => e.id === id)
     if (achado) {
       return {
         id: achado.id,
@@ -119,13 +122,13 @@ function resolverNotaPorId(id: number, referenciaHz: number): NotaDto | null {
         midi,
         hz: calcularHz(midi, referenciaHz),
         oitava: achado.oitava,
-      };
+      }
     }
   }
   if (id >= 0 && id <= 127) {
-    return criarNotaPorMidi(id, referenciaHz);
+    return criarNotaPorMidi(id, referenciaHz)
   }
-  return null;
+  return null
 }
 
 const INTERVALOS_SIMULADOS: IntervaloDto[] = [
@@ -138,19 +141,19 @@ const INTERVALOS_SIMULADOS: IntervaloDto[] = [
   { id: 9, nome: "Quinta justa", simbolo: "5J", semitons: 7, grau: 5 },
   { id: 13, nome: "Oitava justa", simbolo: "8J", semitons: 12, grau: 8 },
   { id: 15, nome: "Nona maior", simbolo: "9M", semitons: 14, grau: 9 },
-];
+]
 
 function lerCorpoJson(request: { body?: unknown }): Record<string, unknown> {
-  if (!request.body) return {};
+  if (!request.body) return {}
   if (typeof request.body === "string") {
     try {
-      return JSON.parse(request.body) as Record<string, unknown>;
+      return JSON.parse(request.body) as Record<string, unknown>
     } catch {
-      return {};
+      return {}
     }
   }
-  if (typeof request.body === "object") return request.body as Record<string, unknown>;
-  return {};
+  if (typeof request.body === "object") return request.body as Record<string, unknown>
+  return {}
 }
 
 function compararParSimulado(
@@ -158,21 +161,24 @@ function compararParSimulado(
   notaFinalId: number,
   referenciaHz: number,
 ): IntervaloComparacaoDto | null {
-  const notaInicial = resolverNotaPorId(notaInicialId, referenciaHz);
-  const notaFinal = resolverNotaPorId(notaFinalId, referenciaHz);
-  if (!notaInicial || !notaFinal) return null;
+  const notaInicial = resolverNotaPorId(notaInicialId, referenciaHz)
+  const notaFinal = resolverNotaPorId(notaFinalId, referenciaHz)
+  if (!notaInicial || !notaFinal) return null
 
-  const diferencaMidi = Number(notaFinal.midi) - Number(notaInicial.midi);
-  const semitons = Math.abs(diferencaMidi);
-  const simples = semitons % 12;
+  const diferencaMidi = Number(notaFinal.midi) - Number(notaInicial.midi)
+  const semitons = Math.abs(diferencaMidi)
+  const simples = semitons % 12
   const direcao =
     diferencaMidi === 0
       ? null
-      : { direcaoId: diferencaMidi > 0 ? 1 : 2, nomeDirecao: diferencaMidi > 0 ? "Ascendente" : "Descendente" };
+      : {
+          direcaoId: diferencaMidi > 0 ? 1 : 2,
+          nomeDirecao: diferencaMidi > 0 ? "Ascendente" : "Descendente",
+        }
   const extensao =
     semitons > 12
       ? { extensaoId: 2, nomeExtensao: "Composto", quantidade: 1 }
-      : { extensaoId: 1, nomeExtensao: "Simples", quantidade: 0 };
+      : { extensaoId: 1, nomeExtensao: "Simples", quantidade: 0 }
 
   // Caso clássico não catalogado: Eb4 (63) -> E4 (64) (grau 1, semitons 1)
   if (notaInicialId === 63 && notaFinalId === 64) {
@@ -188,7 +194,7 @@ function compararParSimulado(
       intervalo: null,
       candidatosSonoros: INTERVALOS_SIMULADOS.filter((i) => Number(i.semitons) === 1),
       referenciaHz,
-    };
+    }
   }
 
   // Caso grafia não suportada: B#3 (160) -> Cb4 (159)
@@ -205,13 +211,13 @@ function compararParSimulado(
       intervalo: null,
       candidatosSonoros: [],
       referenciaHz,
-    };
+    }
   }
 
   const achado =
     INTERVALOS_SIMULADOS.find((i) => Number(i.semitons) === semitons) ??
     INTERVALOS_SIMULADOS.find((i) => Number(i.semitons) === simples) ??
-    null;
+    null
 
   return {
     notaInicial,
@@ -225,26 +231,26 @@ function compararParSimulado(
     intervalo: achado,
     candidatosSonoros: achado ? [achado] : [],
     referenciaHz,
-  };
+  }
 }
 
 function respostaJson(requestUrl: string, method: string, status: number, payload: unknown) {
-  const nativeRequest = new Request(requestUrl, { method });
+  const nativeRequest = new Request(requestUrl, { method })
   const response = new Response(JSON.stringify(payload), {
     status,
     headers: { "Content-Type": "application/json" },
-  });
-  return { webResponse: response, request: nativeRequest, response };
+  })
+  return { webResponse: response, request: nativeRequest, response }
 }
 
 export function criarTransportSimuladoMaestro(): Transport {
   return async (request) => {
-    const url = new URL(request.url);
-    const path = url.pathname;
-    const refParam = Number(url.searchParams.get("referenciaHz") ?? 440);
-    const referenciaHz = normalizarReferenciaMaestro(refParam);
+    const url = new URL(request.url)
+    const path = url.pathname
+    const refParam = Number(url.searchParams.get("referenciaHz") ?? 440)
+    const referenciaHz = normalizarReferenciaMaestro(refParam)
 
-const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 };
+    const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
 
     if (path.endsWith("/teoria-musical/resumo")) {
       const payload: ResumoTeoriaDto = {
@@ -264,8 +270,8 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           cardinalidades: [CARDINALIDADE_HEPTATONICA],
           classificacoes: [],
         },
-      };
-      return respostaJson(request.url, request.method, 200, payload);
+      }
+      return respostaJson(request.url, request.method, 200, payload)
     }
 
     if (path.endsWith("/teoria-musical/inicializacao")) {
@@ -330,20 +336,26 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           classificacoes: [],
         },
         afinacao: { padraoHz: 440, minimaHz: 420, maximaHz: 460 },
-      };
-      return respostaJson(request.url, request.method, 200, payload);
+      }
+      return respostaJson(request.url, request.method, 200, payload)
     }
 
     if (path.endsWith("/teoria-musical/teclado")) {
-      const midiInicial = Math.max(0, Math.min(127, Number(url.searchParams.get("midiInicial") ?? 60)));
-      const midiFinal = Math.max(midiInicial, Math.min(127, Number(url.searchParams.get("midiFinal") ?? 72)));
-      const incluirEnarmonias = url.searchParams.get("incluirEnarmonias") !== "false";
+      const midiInicial = Math.max(
+        0,
+        Math.min(127, Number(url.searchParams.get("midiInicial") ?? 60)),
+      )
+      const midiFinal = Math.max(
+        midiInicial,
+        Math.min(127, Number(url.searchParams.get("midiFinal") ?? 72)),
+      )
+      const incluirEnarmonias = url.searchParams.get("incluirEnarmonias") !== "false"
 
-      const teclas: TeclaDto[] = [];
+      const teclas: TeclaDto[] = []
       for (let midi = midiInicial; midi <= midiFinal; midi += 1) {
-        const classe = midi % 12;
-        const info = CLASSES_PRINCIPAIS[classe];
-        const principal = criarNotaPorMidi(midi, referenciaHz);
+        const classe = midi % 12
+        const info = CLASSES_PRINCIPAIS[classe]
+        const principal = criarNotaPorMidi(midi, referenciaHz)
         const extras = incluirEnarmonias
           ? (ENARMONIAS_EXTRA[midi] ?? []).map((e) => ({
               id: e.id,
@@ -353,7 +365,7 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
               hz: calcularHz(midi, referenciaHz),
               oitava: e.oitava,
             }))
-          : null;
+          : null
 
         teclas.push({
           midi,
@@ -361,7 +373,7 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           notaPrincipal: principal,
           enarmonias: extras,
           tipo: info.preta ? "preta" : "branca",
-        });
+        })
       }
 
       const payload: TecladoDto = {
@@ -369,29 +381,29 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
         midiFinal,
         referenciaHz,
         teclas,
-      };
-      return respostaJson(request.url, request.method, 200, payload);
+      }
+      return respostaJson(request.url, request.method, 200, payload)
     }
 
     if (path.endsWith("/notas/por-cifra") || path.endsWith("/notas/por-nome")) {
-      const cifraParam = url.searchParams.get("cifra") ?? url.searchParams.get("nome") ?? "C";
+      const cifraParam = url.searchParams.get("cifra") ?? url.searchParams.get("nome") ?? "C"
       const encontradoIdx = CLASSES_PRINCIPAIS.findIndex(
         (c) =>
           c.cifra.toUpperCase() === cifraParam.toUpperCase() ||
           c.nome.toUpperCase() === cifraParam.toUpperCase(),
-      );
-      const classe = encontradoIdx >= 0 ? encontradoIdx : 0;
-      const oitavas = [3, 4, 5];
+      )
+      const classe = encontradoIdx >= 0 ? encontradoIdx : 0
+      const oitavas = [3, 4, 5]
       const itens: NotaDto[] = oitavas.map((oitava) =>
         criarNotaPorMidi((oitava + 1) * 12 + classe, referenciaHz),
-      );
-      const payload: RespostaListaNotasDto = { itens, referenciaHz };
-      return respostaJson(request.url, request.method, 200, payload);
+      )
+      const payload: RespostaListaNotasDto = { itens, referenciaHz }
+      return respostaJson(request.url, request.method, 200, payload)
     }
 
     // N15: Identificar nota temperada mais próxima de uma frequência
     if (path.endsWith("/notas/por-frequencia")) {
-      const hzInformado = Number(url.searchParams.get("hz"));
+      const hzInformado = Number(url.searchParams.get("hz"))
       if (!Number.isFinite(hzInformado) || hzInformado <= 0) {
         return respostaJson(request.url, request.method, 400, {
           status: 400,
@@ -399,17 +411,17 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           mensagem: "A frequência (hz) deve ser positiva e finita.",
           detalhes: { hz: ["Deve ser > 0"] },
           correlacaoId: "sim-400-hz",
-        });
+        })
       }
 
-      const midiReal = 69 + 12 * Math.log2(hzInformado / referenciaHz);
-      const piso = Math.floor(midiReal);
-      const fracao = midiReal - piso;
+      const midiReal = 69 + 12 * Math.log2(hzInformado / referenciaHz)
+      const piso = Math.floor(midiReal)
+      const fracao = midiReal - piso
       // Desempate do meio semitom escolhendo a altura superior (tolerância 1e-12)
-      const midiEscolhido = fracao >= 0.5 - 1e-12 ? Math.ceil(midiReal) : piso;
-      const midiMaisProximo = Math.max(0, Math.min(127, midiEscolhido));
+      const midiEscolhido = fracao >= 0.5 - 1e-12 ? Math.ceil(midiReal) : piso
+      const midiMaisProximo = Math.max(0, Math.min(127, midiEscolhido))
 
-      const notaPrincipal = criarNotaPorMidi(midiMaisProximo, referenciaHz);
+      const notaPrincipal = criarNotaPorMidi(midiMaisProximo, referenciaHz)
       const enarmonias = (ENARMONIAS_EXTRA[midiMaisProximo] ?? []).map((e) => ({
         id: e.id,
         nome: e.nome,
@@ -417,10 +429,10 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
         midi: midiMaisProximo,
         hz: calcularHz(midiMaisProximo, referenciaHz),
         oitava: e.oitava,
-      }));
-      const hzDaNota = Number(notaPrincipal.hz);
-      const desvioHz = hzInformado - hzDaNota;
-      const desvioCents = 1200 * Math.log2(hzInformado / hzDaNota);
+      }))
+      const hzDaNota = Number(notaPrincipal.hz)
+      const desvioHz = hzInformado - hzDaNota
+      const desvioCents = 1200 * Math.log2(hzInformado / hzDaNota)
 
       const payload: NotaPorFrequenciaDto = {
         hzInformado,
@@ -432,16 +444,16 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
         hzDaNota,
         desvioHz,
         desvioCents,
-      };
-      return respostaJson(request.url, request.method, 200, payload);
+      }
+      return respostaJson(request.url, request.method, 200, payload)
     }
 
     // N12: Alturas vizinhas abaixo e acima por distância MIDI
-    const matchVizinhas = path.match(/\/notas\/(\d+)\/vizinhas$/);
+    const matchVizinhas = path.match(/\/notas\/(\d+)\/vizinhas$/)
     if (matchVizinhas) {
-      const id = Number(matchVizinhas[1]);
-      const quantidade = Math.max(1, Math.min(127, Number(url.searchParams.get("quantidade") ?? 2)));
-      const notaBase = resolverNotaPorId(id, referenciaHz);
+      const id = Number(matchVizinhas[1])
+      const quantidade = Math.max(1, Math.min(127, Number(url.searchParams.get("quantidade") ?? 2)))
+      const notaBase = resolverNotaPorId(id, referenciaHz)
       if (!notaBase) {
         return respostaJson(request.url, request.method, 404, {
           status: 404,
@@ -449,21 +461,31 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           mensagem: "Nota base não encontrada.",
           detalhes: null,
           correlacaoId: "sim-404-viz",
-        });
+        })
       }
 
-      const midiBase = Number(notaBase.midi);
-      const abaixo = [];
+      const midiBase = Number(notaBase.midi)
+      const abaixo = []
       for (let d = 1; d <= quantidade && midiBase - d >= 0; d += 1) {
-        const m = midiBase - d;
-        const principal = criarNotaPorMidi(m, referenciaHz);
-        abaixo.push({ midi: m, distanciaSemitons: d, notaPrincipal: principal, representacoes: [principal] });
+        const m = midiBase - d
+        const principal = criarNotaPorMidi(m, referenciaHz)
+        abaixo.push({
+          midi: m,
+          distanciaSemitons: d,
+          notaPrincipal: principal,
+          representacoes: [principal],
+        })
       }
-      const acima = [];
+      const acima = []
       for (let d = 1; d <= quantidade && midiBase + d <= 127; d += 1) {
-        const m = midiBase + d;
-        const principal = criarNotaPorMidi(m, referenciaHz);
-        acima.push({ midi: m, distanciaSemitons: d, notaPrincipal: principal, representacoes: [principal] });
+        const m = midiBase + d
+        const principal = criarNotaPorMidi(m, referenciaHz)
+        acima.push({
+          midi: m,
+          distanciaSemitons: d,
+          notaPrincipal: principal,
+          representacoes: [principal],
+        })
       }
 
       const payload: NotasVizinhasDto = {
@@ -474,19 +496,19 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
         abaixo,
         acima,
         referenciaHz,
-      };
-      return respostaJson(request.url, request.method, 200, payload);
+      }
+      return respostaJson(request.url, request.method, 200, payload)
     }
 
-    const matchEscala = path.match(/\/escalas\/formas\/(\d+)\/gerar$/);
+    const matchEscala = path.match(/\/escalas\/formas\/(\d+)\/gerar$/)
     if (matchEscala) {
-      const formaId = Number(matchEscala[1]);
-      const tonicaId = Number(url.searchParams.get("tonicaId") ?? 60);
-      const direcaoParam = url.searchParams.get("direcaoId");
-      const incluirFechamento = url.searchParams.get("incluirFechamento") !== "false";
+      const formaId = Number(matchEscala[1])
+      const tonicaId = Number(url.searchParams.get("tonicaId") ?? 60)
+      const direcaoParam = url.searchParams.get("direcaoId")
+      const incluirFechamento = url.searchParams.get("incluirFechamento") !== "false"
 
-      const def = ESCALAS_SIMULADAS.find((e) => e.formaId === formaId) ?? ESCALAS_SIMULADAS[0];
-      const tonica = resolverNotaPorId(tonicaId, referenciaHz);
+      const def = ESCALAS_SIMULADAS.find((e) => e.formaId === formaId) ?? ESCALAS_SIMULADAS[0]
+      const tonica = resolverNotaPorId(tonicaId, referenciaHz)
 
       if (!tonica) {
         const err404: ApiErroDto = {
@@ -495,8 +517,8 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           mensagem: `Tônica ID ${tonicaId} não encontrada.`,
           detalhes: null,
           correlacaoId: "sim-404",
-        };
-        return respostaJson(request.url, request.method, 404, err404);
+        }
+        return respostaJson(request.url, request.method, 404, err404)
       }
 
       if (tonica.id === 160 && formaId === 1) {
@@ -506,19 +528,19 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           mensagem: `A escala Maior a partir de ${tonica.cifra}${tonica.oitava} exige acidente triplo no 7º grau.`,
           detalhes: { ordem: ["7"] },
           correlacaoId: "sim-422",
-        };
-        return respostaJson(request.url, request.method, 422, err422);
+        }
+        return respostaJson(request.url, request.method, 422, err422)
       }
 
-      const direcaoId = direcaoParam !== null ? Number(direcaoParam) : (def.direcaoId ?? 1);
-      const descendente = direcaoId === 2;
-      const semitonsBase = def.semitons;
+      const direcaoId = direcaoParam !== null ? Number(direcaoParam) : (def.direcaoId ?? 1)
+      const descendente = direcaoId === 2
+      const semitonsBase = def.semitons
 
-      const elementos: ElementoEscalaDto[] = [];
+      const elementos: ElementoEscalaDto[] = []
       if (!descendente) {
         semitonsBase.forEach((s, idx) => {
-          const midiNota = Number(tonica.midi) + s;
-          const nota = idx === 0 ? tonica : criarNotaPorMidi(midiNota, referenciaHz);
+          const midiNota = Number(tonica.midi) + s
+          const nota = idx === 0 ? tonica : criarNotaPorMidi(midiNota, referenciaHz)
           elementos.push({
             ordem: idx + 1,
             ordemEstrutura: idx + 1,
@@ -528,10 +550,10 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
             semitonsDaTonica: s,
             semitonsDaNotaAnterior: idx === 0 ? null : s - semitonsBase[idx - 1],
             isFechamento: false,
-          });
-        });
+          })
+        })
         if (incluirFechamento) {
-          const notaFech = criarNotaPorMidi(Number(tonica.midi) + 12, referenciaHz);
+          const notaFech = criarNotaPorMidi(Number(tonica.midi) + 12, referenciaHz)
           elementos.push({
             ordem: elementos.length + 1,
             ordemEstrutura: null,
@@ -541,7 +563,7 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
             semitonsDaTonica: 12,
             semitonsDaNotaAnterior: 12 - semitonsBase[semitonsBase.length - 1],
             isFechamento: true,
-          });
+          })
         }
       } else {
         // Na descida, a tônica selecionada é a 1ª nota executada (sem subir 1 oitava automaticamente).
@@ -554,12 +576,12 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           semitonsDaTonica: 0,
           semitonsDaNotaAnterior: null,
           isFechamento: false,
-        });
-        let midiAnterior = Number(tonica.midi);
+        })
+        let midiAnterior = Number(tonica.midi)
         for (let idx = semitonsBase.length - 1; idx >= 1; idx -= 1) {
-          const desloc = semitonsBase[idx] - 12;
-          const midiNota = Number(tonica.midi) + desloc;
-          const nota = criarNotaPorMidi(midiNota, referenciaHz);
+          const desloc = semitonsBase[idx] - 12
+          const midiNota = Number(tonica.midi) + desloc
+          const nota = criarNotaPorMidi(midiNota, referenciaHz)
           elementos.push({
             ordem: elementos.length + 1,
             ordemEstrutura: idx + 1,
@@ -569,11 +591,11 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
             semitonsDaTonica: desloc,
             semitonsDaNotaAnterior: Math.abs(midiAnterior - midiNota),
             isFechamento: false,
-          });
-          midiAnterior = midiNota;
+          })
+          midiAnterior = midiNota
         }
         if (incluirFechamento) {
-          const notaFech = criarNotaPorMidi(Number(tonica.midi) - 12, referenciaHz);
+          const notaFech = criarNotaPorMidi(Number(tonica.midi) - 12, referenciaHz)
           elementos.push({
             ordem: elementos.length + 1,
             ordemEstrutura: null,
@@ -583,7 +605,7 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
             semitonsDaTonica: -12,
             semitonsDaNotaAnterior: Math.abs(midiAnterior - Number(notaFech.midi)),
             isFechamento: true,
-          });
+          })
         }
       }
 
@@ -612,19 +634,19 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
         },
         incluirFechamento,
         notas: elementos,
-      };
-      return respostaJson(request.url, request.method, 200, payload);
+      }
+      return respostaJson(request.url, request.method, 200, payload)
     }
 
     // I11: Aplicar intervalo preservando escrita
-    const matchAplicar = path.match(/\/intervalos\/(\d+)\/aplicar$/);
+    const matchAplicar = path.match(/\/intervalos\/(\d+)\/aplicar$/)
     if (matchAplicar) {
-      const id = Number(matchAplicar[1]);
-      const notaId = Number(url.searchParams.get("notaId") ?? 60);
-      const direcaoIdParam = url.searchParams.get("direcaoId");
-      const direcaoId = direcaoIdParam !== null ? Number(direcaoIdParam) : null;
-      const intervalo = INTERVALOS_SIMULADOS.find((i) => Number(i.id) === id);
-      const notaInicial = resolverNotaPorId(notaId, referenciaHz);
+      const id = Number(matchAplicar[1])
+      const notaId = Number(url.searchParams.get("notaId") ?? 60)
+      const direcaoIdParam = url.searchParams.get("direcaoId")
+      const direcaoId = direcaoIdParam !== null ? Number(direcaoIdParam) : null
+      const intervalo = INTERVALOS_SIMULADOS.find((i) => Number(i.id) === id)
+      const notaInicial = resolverNotaPorId(notaId, referenciaHz)
 
       if (!intervalo || !notaInicial) {
         return respostaJson(request.url, request.method, 404, {
@@ -633,7 +655,7 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           mensagem: "Intervalo ou nota inicial não encontrados.",
           detalhes: null,
           correlacaoId: "sim-404",
-        });
+        })
       }
 
       if (notaInicial.id === 160 && Number(intervalo.id) === 9) {
@@ -643,15 +665,22 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           mensagem: "A aplicação de 5J em B#3 exige acidente triplo.",
           detalhes: { nota: ["B#3"] },
           correlacaoId: "sim-422-int",
-        });
+        })
       }
 
-      const sinal = direcaoId === 2 ? -1 : 1;
-      const midiFinal = Number(notaInicial.midi) + sinal * Number(intervalo.semitons);
+      const sinal = direcaoId === 2 ? -1 : 1
+      const midiFinal = Number(notaInicial.midi) + sinal * Number(intervalo.semitons)
       const notaResultante =
         notaInicial.id === 66 && Number(intervalo.id) === 9 && sinal === 1
-          ? { id: 73, nome: "DO#", cifra: "C#", midi: 73, hz: calcularHz(73, referenciaHz), oitava: 5 }
-          : criarNotaPorMidi(Math.max(0, Math.min(127, midiFinal)), referenciaHz);
+          ? {
+              id: 73,
+              nome: "DO#",
+              cifra: "C#",
+              midi: 73,
+              hz: calcularHz(73, referenciaHz),
+              oitava: 5,
+            }
+          : criarNotaPorMidi(Math.max(0, Math.min(127, midiFinal)), referenciaHz)
 
       const payload: IntervaloAplicacaoDto = {
         notaInicial,
@@ -661,7 +690,10 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           direcao:
             Number(intervalo.semitons) === 0
               ? null
-              : { direcaoId: sinal === 1 ? 1 : 2, nomeDirecao: sinal === 1 ? "Ascendente" : "Descendente" },
+              : {
+                  direcaoId: sinal === 1 ? 1 : 2,
+                  nomeDirecao: sinal === 1 ? "Ascendente" : "Descendente",
+                },
           extensao:
             Number(intervalo.semitons) > 12
               ? { extensaoId: 2, nomeExtensao: "Composto", quantidade: 1 }
@@ -669,15 +701,15 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
         },
         direcaoSolicitada: direcaoId,
         referenciaHz,
-      };
-      return respostaJson(request.url, request.method, 200, payload);
+      }
+      return respostaJson(request.url, request.method, 200, payload)
     }
 
     // I10: Comparar duas notas
     if (path.endsWith("/intervalos/comparar")) {
-      const notaInicialId = Number(url.searchParams.get("notaInicialId") ?? 60);
-      const notaFinalId = Number(url.searchParams.get("notaFinalId") ?? 67);
-      const comparacao = compararParSimulado(notaInicialId, notaFinalId, referenciaHz);
+      const notaInicialId = Number(url.searchParams.get("notaInicialId") ?? 60)
+      const notaFinalId = Number(url.searchParams.get("notaFinalId") ?? 67)
+      const comparacao = compararParSimulado(notaInicialId, notaFinalId, referenciaHz)
       if (!comparacao) {
         return respostaJson(request.url, request.method, 404, {
           status: 404,
@@ -685,17 +717,17 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           mensagem: "Uma das notas não foi encontrada.",
           detalhes: null,
           correlacaoId: "sim-404",
-        });
+        })
       }
-      return respostaJson(request.url, request.method, 200, comparacao);
+      return respostaJson(request.url, request.method, 200, comparacao)
     }
 
     // I12 / I13 / I14: Transformações
-    const matchTransf = path.match(/\/intervalos\/(\d+)\/(inversao|reduzir|expandir)$/);
+    const matchTransf = path.match(/\/intervalos\/(\d+)\/(inversao|reduzir|expandir)$/)
     if (matchTransf) {
-      const id = Number(matchTransf[1]);
-      const op = matchTransf[2];
-      const original = INTERVALOS_SIMULADOS.find((i) => Number(i.id) === id);
+      const id = Number(matchTransf[1])
+      const op = matchTransf[2]
+      const original = INTERVALOS_SIMULADOS.find((i) => Number(i.id) === id)
       if (!original) {
         return respostaJson(request.url, request.method, 404, {
           status: 404,
@@ -703,13 +735,13 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           mensagem: "Intervalo não encontrado.",
           detalhes: null,
           correlacaoId: "sim-404",
-        });
+        })
       }
 
       if (op === "inversao") {
-        const semInv = (12 - (Number(original.semitons) % 12)) % 12;
-        const grauInv = 9 - Number(original.grau);
-        const res = INTERVALOS_SIMULADOS.find((i) => Number(i.semitons) === semInv) ?? null;
+        const semInv = (12 - (Number(original.semitons) % 12)) % 12
+        const grauInv = 9 - Number(original.grau)
+        const res = INTERVALOS_SIMULADOS.find((i) => Number(i.semitons) === semInv) ?? null
         const payload: IntervaloTransformacaoDto = {
           intervaloOriginal: original,
           operacao: "inversao",
@@ -720,14 +752,14 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           estado: res ? "catalogado" : "naoCatalogado",
           intervaloResultado: res,
           extensaoResultado: { extensaoId: 1, nomeExtensao: "Simples", quantidade: 0 },
-        };
-        return respostaJson(request.url, request.method, 200, payload);
+        }
+        return respostaJson(request.url, request.method, 200, payload)
       }
 
       if (op === "reduzir") {
-        const semRed = Number(original.semitons) % 12;
-        const oitavasRetiradas = Math.floor(Number(original.semitons) / 12);
-        const res = INTERVALOS_SIMULADOS.find((i) => Number(i.semitons) === semRed) ?? original;
+        const semRed = Number(original.semitons) % 12
+        const oitavasRetiradas = Math.floor(Number(original.semitons) / 12)
+        const res = INTERVALOS_SIMULADOS.find((i) => Number(i.semitons) === semRed) ?? original
         const payload: IntervaloTransformacaoDto = {
           intervaloOriginal: original,
           operacao: "reduzir",
@@ -738,17 +770,17 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           estado: "catalogado",
           intervaloResultado: res,
           extensaoResultado: { extensaoId: 1, nomeExtensao: "Simples", quantidade: 0 },
-        };
-        return respostaJson(request.url, request.method, 200, payload);
+        }
+        return respostaJson(request.url, request.method, 200, payload)
       }
 
-      const oitavasAdicionais = Math.max(0, Number(url.searchParams.get("oitavasAdicionais") ?? 1));
-      const semExp = Number(original.semitons) + oitavasAdicionais * 12;
-      const grauExp = Number(original.grau) + oitavasAdicionais * 7;
+      const oitavasAdicionais = Math.max(0, Number(url.searchParams.get("oitavasAdicionais") ?? 1))
+      const semExp = Number(original.semitons) + oitavasAdicionais * 12
+      const grauExp = Number(original.grau) + oitavasAdicionais * 7
       const res =
         oitavasAdicionais >= 2
           ? null
-          : INTERVALOS_SIMULADOS.find((i) => Number(i.semitons) === semExp) ?? null;
+          : (INTERVALOS_SIMULADOS.find((i) => Number(i.semitons) === semExp) ?? null)
       const payload: IntervaloTransformacaoDto = {
         intervaloOriginal: original,
         operacao: "expandir",
@@ -762,18 +794,18 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           semExp > 12
             ? { extensaoId: 2, nomeExtensao: "Composto", quantidade: 1 }
             : { extensaoId: 1, nomeExtensao: "Simples", quantidade: 0 },
-      };
-      return respostaJson(request.url, request.method, 200, payload);
+      }
+      return respostaJson(request.url, request.method, 200, payload)
     }
 
     // I15: Comparar lote de intervalos
     if (path.endsWith("/intervalos/comparar-lote")) {
-      const body = lerCorpoJson(request);
-      const pares = Array.isArray(body.pares) ? body.pares : [];
-      const refLote = normalizarReferenciaMaestro(Number(body.referenciaHz ?? 440));
+      const body = lerCorpoJson(request)
+      const pares = Array.isArray(body.pares) ? body.pares : []
+      const refLote = normalizarReferenciaMaestro(Number(body.referenciaHz ?? 440))
       const itens = pares.map((par: any) => {
-        const ini = par?.notaInicialId ?? null;
-        const fim = par?.notaFinalId ?? null;
+        const ini = par?.notaInicialId ?? null
+        const fim = par?.notaFinalId ?? null
         if (ini === null || fim === null) {
           return {
             notaInicialId: ini,
@@ -782,9 +814,9 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
             codigo: "PARAMETRO_INVALIDO",
             mensagem: "Par incompleto.",
             resultado: null,
-          };
+          }
         }
-        const comp = compararParSimulado(Number(ini), Number(fim), refLote);
+        const comp = compararParSimulado(Number(ini), Number(fim), refLote)
         if (!comp) {
           return {
             notaInicialId: Number(ini),
@@ -793,7 +825,7 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
             codigo: "RECURSO_NAO_ENCONTRADO",
             mensagem: "Nota não encontrada para o par.",
             resultado: null,
-          };
+          }
         }
         return {
           notaInicialId: Number(ini),
@@ -802,21 +834,21 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           codigo: "OK",
           mensagem: null,
           resultado: comp,
-        };
-      });
-      const payload: RespostaLoteIntervalosDto = { itens, referenciaHz: refLote };
-      return respostaJson(request.url, request.method, 200, payload);
+        }
+      })
+      const payload: RespostaLoteIntervalosDto = { itens, referenciaHz: refLote }
+      return respostaJson(request.url, request.method, 200, payload)
     }
 
     // E13: Pertencimento sonoro e escrito (referencia fixa 440 Hz)
-    const matchPertence = path.match(/\/escalas\/formas\/(\d+)\/pertence$/);
+    const matchPertence = path.match(/\/escalas\/formas\/(\d+)\/pertence$/)
     if (matchPertence) {
-      const formaId = Number(matchPertence[1]);
-      const tonicaId = Number(url.searchParams.get("tonicaId") ?? 60);
-      const notaId = Number(url.searchParams.get("notaId") ?? 67);
-      const def = ESCALAS_SIMULADAS.find((e) => e.formaId === formaId) ?? ESCALAS_SIMULADAS[0];
-      const tonica = resolverNotaPorId(tonicaId, 440);
-      const notaConsultada = resolverNotaPorId(notaId, 440);
+      const formaId = Number(matchPertence[1])
+      const tonicaId = Number(url.searchParams.get("tonicaId") ?? 60)
+      const notaId = Number(url.searchParams.get("notaId") ?? 67)
+      const def = ESCALAS_SIMULADAS.find((e) => e.formaId === formaId) ?? ESCALAS_SIMULADAS[0]
+      const tonica = resolverNotaPorId(tonicaId, 440)
+      const notaConsultada = resolverNotaPorId(notaId, 440)
       if (!tonica || !notaConsultada) {
         return respostaJson(request.url, request.method, 404, {
           status: 404,
@@ -824,24 +856,24 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           mensagem: "Tônica ou nota consultada não encontradas.",
           detalhes: null,
           correlacaoId: "sim-404",
-        });
+        })
       }
 
-      const classeRelativa = (((Number(notaConsultada.midi) - Number(tonica.midi)) % 12) + 12) % 12;
-      const pertenceSonoramente = def.semitons.includes(classeRelativa);
+      const classeRelativa = (((Number(notaConsultada.midi) - Number(tonica.midi)) % 12) + 12) % 12
+      const pertenceSonoramente = def.semitons.includes(classeRelativa)
 
-      let pertenceNaEscrita: boolean | null = pertenceSonoramente;
-      let estado = pertenceSonoramente ? "pertenceNaEscrita" : "naoPertence";
-      let grafiaEsperada: string | null = pertenceSonoramente ? notaConsultada.cifra : null;
+      let pertenceNaEscrita: boolean | null = pertenceSonoramente
+      let estado = pertenceSonoramente ? "pertenceNaEscrita" : "naoPertence"
+      let grafiaEsperada: string | null = pertenceSonoramente ? notaConsultada.cifra : null
 
       if (notaId === 160) {
-        pertenceNaEscrita = false;
-        estado = "enarmoniaSonora";
-        grafiaEsperada = "C";
+        pertenceNaEscrita = false
+        estado = "enarmoniaSonora"
+        grafiaEsperada = "C"
       } else if (notaId === 165) {
-        pertenceNaEscrita = null;
-        estado = "grafiaNaoRepresentavel";
-        grafiaEsperada = null;
+        pertenceNaEscrita = null
+        estado = "grafiaNaoRepresentavel"
+        grafiaEsperada = null
       }
 
       const payload: PertencimentoDto = {
@@ -855,36 +887,38 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
         grafiaEsperada,
         estado,
         referenciaHz: 440,
-      };
-      return respostaJson(request.url, request.method, 200, payload);
+      }
+      return respostaJson(request.url, request.method, 200, payload)
     }
 
     // E16: Comparar escalas
     if (path.endsWith("/escalas/comparar")) {
-      const body = lerCorpoJson(request);
-      const formaAId = Number(body.formaAId ?? 1);
-      const formaBId = Number(body.formaBId ?? 2);
-      const tonicaAId = body.tonicaAId !== undefined && body.tonicaAId !== null ? Number(body.tonicaAId) : null;
-      const tonicaBId = body.tonicaBId !== undefined && body.tonicaBId !== null ? Number(body.tonicaBId) : null;
+      const body = lerCorpoJson(request)
+      const formaAId = Number(body.formaAId ?? 1)
+      const formaBId = Number(body.formaBId ?? 2)
+      const tonicaAId =
+        body.tonicaAId !== undefined && body.tonicaAId !== null ? Number(body.tonicaAId) : null
+      const tonicaBId =
+        body.tonicaBId !== undefined && body.tonicaBId !== null ? Number(body.tonicaBId) : null
 
-      const defA = ESCALAS_SIMULADAS.find((e) => e.formaId === formaAId) ?? ESCALAS_SIMULADAS[0];
-      const defB = ESCALAS_SIMULADAS.find((e) => e.formaId === formaBId) ?? ESCALAS_SIMULADAS[1];
+      const defA = ESCALAS_SIMULADAS.find((e) => e.formaId === formaAId) ?? ESCALAS_SIMULADAS[0]
+      const defB = ESCALAS_SIMULADAS.find((e) => e.formaId === formaBId) ?? ESCALAS_SIMULADAS[1]
 
-      const setB = new Set(defB.semitons);
-      const semitonsEmComum = defA.semitons.filter((s) => setB.has(s));
-      const exclusivosA = defA.semitons.filter((s) => !setB.has(s));
-      const exclusivosB = defB.semitons.filter((s) => !defA.semitons.includes(s));
+      const setB = new Set(defB.semitons)
+      const semitonsEmComum = defA.semitons.filter((s) => setB.has(s))
+      const exclusivosA = defA.semitons.filter((s) => !setB.has(s))
+      const exclusivosB = defB.semitons.filter((s) => !defA.semitons.includes(s))
 
-      const tonicaA = tonicaAId !== null ? resolverNotaPorId(tonicaAId, 440) : null;
-      const tonicaB = tonicaBId !== null ? resolverNotaPorId(tonicaBId, 440) : null;
+      const tonicaA = tonicaAId !== null ? resolverNotaPorId(tonicaAId, 440) : null
+      const tonicaB = tonicaBId !== null ? resolverNotaPorId(tonicaBId, 440) : null
 
-      let comparacaoAbsoluta: EscalaComparacaoDto["comparacaoAbsoluta"] = null;
+      let comparacaoAbsoluta: EscalaComparacaoDto["comparacaoAbsoluta"] = null
       if (tonicaA && tonicaB) {
-        const classesA = defA.semitons.map((s) => (Number(tonicaA.midi) + s) % 12);
-        const classesB = defB.semitons.map((s) => (Number(tonicaB.midi) + s) % 12);
-        const classesEmComum = classesA.filter((c) => classesB.includes(c));
-        const excAbsA = classesA.filter((c) => !classesB.includes(c));
-        const excAbsB = classesB.filter((c) => !classesA.includes(c));
+        const classesA = defA.semitons.map((s) => (Number(tonicaA.midi) + s) % 12)
+        const classesB = defB.semitons.map((s) => (Number(tonicaB.midi) + s) % 12)
+        const classesEmComum = classesA.filter((c) => classesB.includes(c))
+        const excAbsA = classesA.filter((c) => !classesB.includes(c))
+        const excAbsB = classesB.filter((c) => !classesA.includes(c))
         comparacaoAbsoluta = {
           classesEmComum,
           exclusivosA: excAbsA,
@@ -893,13 +927,23 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
           totalExclusivosA: excAbsA.length,
           totalExclusivosB: excAbsB.length,
           mesmasClassesSonoras: excAbsA.length === 0 && excAbsB.length === 0,
-        };
+        }
       }
 
       const payload: EscalaComparacaoDto = {
         modo: tonicaA && tonicaB ? "classesSonoras" : "estrutural",
-        formaA: { id: defA.formaId, escalaId: defA.escalaId, nomeEscala: defA.nome, direcaoId: defA.direcaoId },
-        formaB: { id: defB.formaId, escalaId: defB.escalaId, nomeEscala: defB.nome, direcaoId: defB.direcaoId },
+        formaA: {
+          id: defA.formaId,
+          escalaId: defA.escalaId,
+          nomeEscala: defA.nome,
+          direcaoId: defA.direcaoId,
+        },
+        formaB: {
+          id: defB.formaId,
+          escalaId: defB.escalaId,
+          nomeEscala: defB.nome,
+          direcaoId: defB.direcaoId,
+        },
         cardinalidadeA: defA.semitons.length,
         cardinalidadeB: defB.semitons.length,
         mesmaEstruturaCromatica:
@@ -915,8 +959,8 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
         tonicaB,
         comparacaoAbsoluta,
         referenciaHz: 440,
-      };
-      return respostaJson(request.url, request.method, 200, payload);
+      }
+      return respostaJson(request.url, request.method, 200, payload)
     }
 
     return respostaJson(request.url, request.method, 404, {
@@ -925,6 +969,6 @@ const CARDINALIDADE_HEPTATONICA = { id: 7, nome: "heptatônica", quantidade: 7 }
       mensagem: `Rota simulada não mapeada: ${path}`,
       detalhes: null,
       correlacaoId: "sim-404",
-    });
-  };
+    })
+  }
 }

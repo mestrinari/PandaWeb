@@ -4,14 +4,24 @@ export type HeadersInit = Array<[string, HeaderValue]> | Record<string, HeaderVa
 /**
  * A body `fetch` accepts, read from `RequestInit` so a project without the `dom` lib still has it.
  */
-export type RequestBody = NonNullable<RequestInit['body']>
+export type RequestBody = NonNullable<RequestInit["body"]>
 
-export type HttpMethod = 'GET' | 'PUT' | 'PATCH' | 'POST' | 'DELETE' | 'OPTIONS' | 'HEAD' | 'QUERY' | 'TRACE' | (string & {})
+export type HttpMethod =
+  | "GET"
+  | "PUT"
+  | "PATCH"
+  | "POST"
+  | "DELETE"
+  | "OPTIONS"
+  | "HEAD"
+  | "QUERY"
+  | "TRACE"
+  | (string & {})
 
 /**
  * The OpenAPI query style. `form` is the default.
  */
-export type QueryStyle = 'form' | 'spaceDelimited' | 'pipeDelimited' | 'deepObject'
+export type QueryStyle = "form" | "spaceDelimited" | "pipeDelimited" | "deepObject"
 
 export type SerializationStyle<TStyle = string> = {
   style?: TStyle
@@ -29,18 +39,22 @@ export type ParamContentType = {
 /**
  * `querystring` marks an OpenAPI 3.2 `in: querystring` parameter, sent as the whole query string.
  */
-export type QueryParamStyle = SerializationStyle<QueryStyle> & ParamContentType & { querystring?: boolean }
+export type QueryParamStyle = SerializationStyle<QueryStyle> &
+  ParamContentType & { querystring?: boolean }
 
 /**
  * Turns the query object into a search string, following each parameter's OpenAPI style when given.
  */
-export type QuerySerializer = (params: Record<string, unknown>, options?: Record<string, QueryParamStyle>) => string
+export type QuerySerializer = (
+  params: Record<string, unknown>,
+  options?: Record<string, QueryParamStyle>,
+) => string
 
 /**
  * `cookie` is the OpenAPI 3.2 style that sends values as they are, without percent-encoding (RFC 6265). `form` is the default.
  */
 export type CookieParamStyle = ParamContentType & {
-  style?: 'form' | 'cookie'
+  style?: "form" | "cookie"
   explode?: boolean
 }
 
@@ -58,24 +72,34 @@ export type BodyEncoding = SerializationStyle<QueryStyle> & {
 /**
  * The OpenAPI path style. `simple` is the default.
  */
-export type PathStyle = 'simple' | 'label' | 'matrix'
+export type PathStyle = "simple" | "label" | "matrix"
 
 export type PathParamStyle = SerializationStyle<PathStyle>
 
 /**
  * Joins the cookie parameters of a call into a `Cookie` header value.
  */
-export type CookieSerializer = (cookies: Record<string, unknown>, styles?: Record<string, CookieParamStyle>) => string
+export type CookieSerializer = (
+  cookies: Record<string, unknown>,
+  styles?: Record<string, CookieParamStyle>,
+) => string
 
 /**
  * Serializes the header parameters of a call that are arrays or objects.
  */
-export type HeaderSerializer = (headers: HeadersInit | undefined, styles?: Record<string, HeaderParamStyle>) => HeadersInit | undefined
+export type HeaderSerializer = (
+  headers: HeadersInit | undefined,
+  styles?: Record<string, HeaderParamStyle>,
+) => HeadersInit | undefined
 
 /**
  * Turns one path parameter into its URL segment.
  */
-export type PathSerializer = (args: { name: string; value: unknown; options?: PathParamStyle | undefined }) => string
+export type PathSerializer = (args: {
+  name: string
+  value: unknown
+  options?: PathParamStyle | undefined
+}) => string
 
 /**
  * Parameter serializers, set per client or per call. `.kubb/client.ts` registers the ones the spec needs. Bodies are
@@ -109,9 +133,11 @@ export type Styles = {
  * Sends a `bigint` as a JSON number, and throws past the safe-integer range instead of losing precision.
  */
 export function jsonReplacer(_key: string, value: unknown): unknown {
-  if (typeof value !== 'bigint') return value
+  if (typeof value !== "bigint") return value
   if (value > Number.MAX_SAFE_INTEGER || value < Number.MIN_SAFE_INTEGER)
-    throw new TypeError(`Cannot serialize ${value}n as JSON without losing precision, register a media type to send it another way.`)
+    throw new TypeError(
+      `Cannot serialize ${value}n as JSON without losing precision, register a media type to send it another way.`,
+    )
   return Number(value)
 }
 
@@ -120,18 +146,26 @@ export function jsonReplacer(_key: string, value: unknown): unknown {
  */
 export function baseContentType(value: string | null | undefined): string | undefined {
   if (!value) return undefined
-  return value.split(';')[0]!.trim().toLowerCase() || undefined
+  return value.split(";")[0]!.trim().toLowerCase() || undefined
 }
 
 /**
  * Whether a media type is JSON, such as `application/json` or `application/problem+json`.
  */
 export function isJsonMediaType(contentType: string | null | undefined): boolean {
-  const type = baseContentType(contentType) ?? ''
-  return type.endsWith('/json') || type.endsWith('+json')
+  const type = baseContentType(contentType) ?? ""
+  return type.endsWith("/json") || type.endsWith("+json")
 }
 
-function appendQueryValue({ search, key, value }: { search: URLSearchParams; key: string; value: unknown }): void {
+function appendQueryValue({
+  search,
+  key,
+  value,
+}: {
+  search: URLSearchParams
+  key: string
+  value: unknown
+}): void {
   if (value === undefined || value === null) return
   if (Array.isArray(value)) {
     for (const item of value) appendQueryValue({ search, key, value: item })
@@ -163,7 +197,9 @@ export function encodeComponent(value: unknown): string {
 
 // A `Date` is a unit, not an object to expand.
 export function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value) && !(value instanceof Date)
+  return (
+    typeof value === "object" && value !== null && !Array.isArray(value) && !(value instanceof Date)
+  )
 }
 
 /**

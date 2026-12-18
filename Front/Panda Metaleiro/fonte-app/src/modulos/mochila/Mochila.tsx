@@ -1,17 +1,18 @@
-import ContaEstudo from "./integracao/ContaEstudo";
-import { useState } from "react";
-import { Abas, Icon, useFocoDoModulo, type Aba } from "../../compartilhado/ui";
-import ForestArt from "./ForestArt";
-import AnotacaoTab from "./abas/AnotacaoTab";
-import ExerciciosTab from "./abas/ExerciciosTab";
-import type { PresetTreinoMochila } from "./abas/MetronomoMochila";
-import PlanoEstudoTab from "./abas/PlanoEstudoTab";
-import TeoriaTab from "./abas/TeoriaTab";
-import TreinoTab from "./abas/TreinoTab";
-import type { ExercicioMochila } from "./dados/exercicios";
-import { PLANO_ESTUDO_INICIAL, esquemaPlanoEstudoMochila } from "./persistencia/esquemas";
-import { usePersistenciaMochila } from "./persistencia/usePersistenciaMochila";
-import "./mochila.css";
+import { useState } from "react"
+
+import { type Aba, Abas, Icon, useFocoDoModulo } from "../../compartilhado/ui"
+import ForestArt from "./ForestArt"
+import AnotacaoTab from "./abas/AnotacaoTab"
+import ExerciciosTab from "./abas/ExerciciosTab"
+import type { PresetTreinoMochila } from "./abas/MetronomoMochila"
+import PlanoEstudoTab from "./abas/PlanoEstudoTab"
+import TeoriaTab from "./abas/TeoriaTab"
+import TreinoTab from "./abas/TreinoTab"
+import type { ExercicioMochila } from "./dados/exercicios"
+import ContaEstudo from "./integracao/ContaEstudo"
+import "./mochila.css"
+import { PLANO_ESTUDO_INICIAL, esquemaPlanoEstudoMochila } from "./persistencia/esquemas"
+import { usePersistenciaMochila } from "./persistencia/usePersistenciaMochila"
 
 const ABAS_MOCHILA: readonly Aba[] = [
   { nome: "Conta", icon: "file", meta: "Perfil pessoal" },
@@ -22,19 +23,19 @@ const ABAS_MOCHILA: readonly Aba[] = [
   { nome: "Livro de teoria", icon: "notes", meta: "Escalas, acordes e intervalos" },
   { nome: "Exercícios", icon: "lab", meta: "Fichas e PDF" },
   { nome: "Plano de estudo", icon: "list", meta: "Checklist de treino" },
-];
+]
 
 export default function Mochila({ onClose }: { onClose: () => void }) {
-  const focoRef = useFocoDoModulo();
-  const [abaAtiva, setAbaAtiva] = useState<string>("Treino");
-  const [treinoPreset, setTreinoPreset] = useState<PresetTreinoMochila | null>(null);
-  const [avisoAcao, setAvisoAcao] = useState("");
+  const focoRef = useFocoDoModulo()
+  const [abaAtiva, setAbaAtiva] = useState<string>("Treino")
+  const [treinoPreset, setTreinoPreset] = useState<PresetTreinoMochila | null>(null)
+  const [avisoAcao, setAvisoAcao] = useState("")
 
   const {
     valor: plano,
     atualizar: atualizarPlano,
     statusTexto: statusPlano,
-  } = usePersistenciaMochila("mochila/plano", esquemaPlanoEstudoMochila, PLANO_ESTUDO_INICIAL);
+  } = usePersistenciaMochila("mochila/plano", esquemaPlanoEstudoMochila, PLANO_ESTUDO_INICIAL)
 
   function handleEnviarParaTreino(ex: ExercicioMochila) {
     setTreinoPreset({
@@ -42,26 +43,37 @@ export default function Mochila({ onClose }: { onClose: () => void }) {
       compasso: ex.compassoSugerido,
       origem: ex.title,
       seq: Date.now(),
-    });
-    setAvisoAcao(`Metrônomo ajustado para ${ex.bpmSugerido} BPM (${ex.title}).`);
-    setAbaAtiva("Treino");
+    })
+    setAvisoAcao(`Metrônomo ajustado para ${ex.bpmSugerido} BPM (${ex.title}).`)
+    setAbaAtiva("Treino")
   }
 
   function handleAdicionarAoPlano(ex: ExercicioMochila) {
-    const label = `${ex.title} · ${ex.time} (${ex.bpmSugerido} BPM)`;
+    const label = `${ex.title} · ${ex.time} (${ex.bpmSugerido} BPM)`
     atualizarPlano((old) => ({
       itens: [...old.itens, { id: Date.now(), name: label, done: false }],
-    }));
-    setAvisoAcao(`"${ex.title}" adicionado ao Plano de estudo.`);
+    }))
+    setAvisoAcao(`"${ex.title}" adicionado ao Plano de estudo.`)
   }
 
   return (
-    <main ref={focoRef} className="mochila-shell" aria-label="Mochila" tabIndex={-1}>
+    <main
+      ref={focoRef}
+      className="mochila-shell"
+      aria-label="Mochila"
+      tabIndex={-1}
+    >
       <header className="mochila-header">
         <div className="mochila-header-inner">
           <div className="mochila-brand">
-            <div className="mochila-brand-icon" aria-hidden>
-              <Icon name="folder" size={22} />
+            <div
+              className="mochila-brand-icon"
+              aria-hidden
+            >
+              <Icon
+                name="folder"
+                size={22}
+              />
             </div>
             <div>
               <strong>Mochila</strong>
@@ -97,19 +109,25 @@ export default function Mochila({ onClose }: { onClose: () => void }) {
           classe="mochila-abas"
           ativa={abaAtiva}
           mudar={(aba) => {
-            setAvisoAcao("");
-            setAbaAtiva(aba);
+            setAvisoAcao("")
+            setAbaAtiva(aba)
           }}
           itens={ABAS_MOCHILA}
         />
 
         {avisoAcao && (
-          <p role="status" className="mochila-aviso-banner">
+          <p
+            role="status"
+            className="mochila-aviso-banner"
+          >
             {avisoAcao}
           </p>
         )}
 
-        <section role="tabpanel" aria-label={abaAtiva}>
+        <section
+          role="tabpanel"
+          aria-label={abaAtiva}
+        >
           {abaAtiva === "Conta" && <ContaEstudo />}
           {abaAtiva === "Prática diária" && <ContaEstudo modo="pratica" />}
           {abaAtiva === "Histórico" && <ContaEstudo modo="historico" />}
@@ -119,7 +137,11 @@ export default function Mochila({ onClose }: { onClose: () => void }) {
           {abaAtiva === "Exercícios" && (
             <ExerciciosTab
               onEnviarParaTreino={handleEnviarParaTreino}
-              onEnviarBpm={(bpm,titulo) => { setTreinoPreset({bpm,origem:titulo,seq:Date.now()}); setAvisoAcao(`Metrônomo ajustado para ${bpm} BPM (${titulo}).`); setAbaAtiva("Treino"); }}
+              onEnviarBpm={(bpm, titulo) => {
+                setTreinoPreset({ bpm, origem: titulo, seq: Date.now() })
+                setAvisoAcao(`Metrônomo ajustado para ${bpm} BPM (${titulo}).`)
+                setAbaAtiva("Treino")
+              }}
               onAdicionarAoPlano={handleAdicionarAoPlano}
             />
           )}
@@ -133,5 +155,5 @@ export default function Mochila({ onClose }: { onClose: () => void }) {
         </section>
       </div>
     </main>
-  );
+  )
 }

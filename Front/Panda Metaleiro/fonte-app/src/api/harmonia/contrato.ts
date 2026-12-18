@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod"
 
 export const EstadoAnaliseSchema = z.union([
   z.literal("pendente"),
@@ -6,12 +6,12 @@ export const EstadoAnaliseSchema = z.union([
   z.literal("concluido"),
   z.literal("erro"),
   z.string(),
-]);
+])
 
 export const ReferenciaAnaliseSchema = z.object({
   tonalidade: z.string(),
   versao: z.number().int().nonnegative(),
-});
+})
 
 export const NotaTranscritaSchema = z.object({
   notaOriginal: z.string().min(1),
@@ -19,7 +19,7 @@ export const NotaTranscritaSchema = z.object({
   oitava: z.number().int().min(-1).max(10),
   inicio: z.number().nonnegative(),
   fim: z.number().nonnegative(),
-});
+})
 
 export const SegmentoChordinoSchema = z.object({
   inicio: z.number().nonnegative(),
@@ -30,9 +30,9 @@ export const SegmentoChordinoSchema = z.object({
     .nullable()
     .optional()
     .transform((v) => v ?? []),
-});
+})
 
-export const SegmentoAcordeSchema = SegmentoChordinoSchema;
+export const SegmentoAcordeSchema = SegmentoChordinoSchema
 
 export const BlocoChordinoSchema = z.object({
   estado: EstadoAnaliseSchema,
@@ -43,9 +43,9 @@ export const BlocoChordinoSchema = z.object({
     .transform((v) => v ?? []),
   bruto: z.unknown().nullable().optional(),
   erro: z.string().nullable().optional(),
-});
+})
 
-export const BlocoBtcSchema = BlocoChordinoSchema;
+export const BlocoBtcSchema = BlocoChordinoSchema
 
 export const BlocoBasicPitchSchema = z.object({
   estado: EstadoAnaliseSchema,
@@ -56,12 +56,12 @@ export const BlocoBasicPitchSchema = z.object({
     .transform((v) => v ?? []),
   bruto: z.unknown().nullable().optional(),
   erro: z.string().nullable().optional(),
-});
+})
 
 export const ComparacaoAnaliseSchema = z
   .union([z.string(), z.record(z.string(), z.unknown()), z.array(z.unknown())])
   .nullable()
-  .optional();
+  .optional()
 
 export const AnaliseMusicalResponseSchema = z.object({
   analiseId: z.string().uuid(),
@@ -71,14 +71,14 @@ export const AnaliseMusicalResponseSchema = z.object({
   btc: BlocoBtcSchema.nullable().optional(),
   basicPitch: BlocoBasicPitchSchema.nullable().optional(),
   comparacao: ComparacaoAnaliseSchema,
-});
+})
 
-export type EstadoAnalise = z.infer<typeof EstadoAnaliseSchema>;
-export type ReferenciaAnalise = z.infer<typeof ReferenciaAnaliseSchema>;
-export type NotaTranscrita = z.infer<typeof NotaTranscritaSchema>;
-export type SegmentoChordino = z.infer<typeof SegmentoChordinoSchema>;
-export type BlocoChordino = z.infer<typeof BlocoChordinoSchema>;
-export type BlocoBtc = z.infer<typeof BlocoBtcSchema>;
-export type BlocoBasicPitch = z.infer<typeof BlocoBasicPitchSchema>;
-export type ComparacaoAnalise = z.infer<typeof ComparacaoAnaliseSchema>;
-export type AnaliseMusicalResponse = z.infer<typeof AnaliseMusicalResponseSchema>;
+export type EstadoAnalise = z.infer<typeof EstadoAnaliseSchema>
+export type ReferenciaAnalise = z.infer<typeof ReferenciaAnaliseSchema>
+export type NotaTranscrita = z.infer<typeof NotaTranscritaSchema>
+export type SegmentoChordino = z.infer<typeof SegmentoChordinoSchema>
+export type BlocoChordino = z.infer<typeof BlocoChordinoSchema>
+export type BlocoBtc = z.infer<typeof BlocoBtcSchema>
+export type BlocoBasicPitch = z.infer<typeof BlocoBasicPitchSchema>
+export type ComparacaoAnalise = z.infer<typeof ComparacaoAnaliseSchema>
+export type AnaliseMusicalResponse = z.infer<typeof AnaliseMusicalResponseSchema>

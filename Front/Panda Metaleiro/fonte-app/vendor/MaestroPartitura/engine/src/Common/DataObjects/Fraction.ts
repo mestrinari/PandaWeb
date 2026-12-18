@@ -5,11 +5,11 @@
  * A class representing mathematical fractions, which have a numerator and a denominator.
  */
 export class Fraction {
-  private static maximumAllowedNumber: number = 46340; // sqrt(int.Max) --> signed int with 4 bytes (2^31)
-  private numerator: number = 0;
-  private denominator: number = 1;
-  private wholeValue: number = 0;
-  private realValue: number;
+  private static maximumAllowedNumber: number = 46340 // sqrt(int.Max) --> signed int with 4 bytes (2^31)
+  private numerator: number = 0
+  private denominator: number = 1
+  private wholeValue: number = 0
+  private realValue: number
 
   /**
    * Returns the maximum of two fractions (does not clone)
@@ -19,14 +19,18 @@ export class Fraction {
    */
   public static max(f1: Fraction, f2: Fraction): Fraction {
     if (f1.RealValue > f2.RealValue) {
-      return f1;
+      return f1
     } else {
-      return f2;
+      return f2
     }
   }
 
   public static Equal(f1: Fraction, f2: Fraction): boolean {
-    return f1.wholeValue === f2.wholeValue && f1.Denominator === f2.Denominator && f1.Numerator === f2.Numerator;
+    return (
+      f1.wholeValue === f2.wholeValue &&
+      f1.Denominator === f2.Denominator &&
+      f1.Numerator === f2.Numerator
+    )
   }
 
   /**
@@ -35,25 +39,28 @@ export class Fraction {
    * @returns {Fraction}
    */
   public static createFromFraction(fraction: Fraction): Fraction {
-    return new Fraction(fraction.numerator, fraction.denominator, fraction.wholeValue, false);
+    return new Fraction(fraction.numerator, fraction.denominator, fraction.wholeValue, false)
   }
 
   public static plus(f1: Fraction, f2: Fraction): Fraction {
-    const sum: Fraction = f1.clone();
-    sum.Add(f2);
-    return sum;
+    const sum: Fraction = f1.clone()
+    sum.Add(f2)
+    return sum
   }
 
   public static minus(f1: Fraction, f2: Fraction): Fraction {
-    const sum: Fraction = f1.clone();
-    sum.Sub(f2);
-    return sum;
+    const sum: Fraction = f1.clone()
+    sum.Sub(f2)
+    return sum
   }
 
-    public static multiply (f1: Fraction, f2: Fraction): Fraction {
-        return new Fraction ( (f1.wholeValue * f1.denominator + f1.numerator) * (f2.wholeValue * f2.denominator + f2.numerator),
-                              f1.denominator * f2.denominator);
-    }
+  public static multiply(f1: Fraction, f2: Fraction): Fraction {
+    return new Fraction(
+      (f1.wholeValue * f1.denominator + f1.numerator) *
+        (f2.wholeValue * f2.denominator + f2.numerator),
+      f1.denominator * f2.denominator,
+    )
+  }
 
   /**
    * Greatest common divisor of two non-negative numbers (called by simplify() with the absolute
@@ -64,11 +71,11 @@ export class Fraction {
    */
   private static greatestCommonDenominator(a: number, b: number): number {
     if (a === 0) {
-      return b;
+      return b
     }
 
     if (b === 1) {
-      return 1;
+      return 1
     }
 
     if (Number.isInteger(a) && Number.isInteger(b)) {
@@ -77,11 +84,11 @@ export class Fraction {
       // but in O(log) steps instead of O(a / b): gcd(1, 256) takes 2 remainder steps vs 255 subtractions.
       // simplify() runs on every Fraction construction, so this is a hot path while reading a score.
       while (b !== 0) {
-        const remainder: number = a % b;
-        a = b;
-        b = remainder;
+        const remainder: number = a % b
+        a = b
+        b = remainder
       }
-      return a; // >= 1: a starts >= 1 and the loop ends with a = gcd
+      return a // >= 1: a starts >= 1 and the loop ends with a = gcd
     }
 
     // Non-integer inputs (rare, e.g. a = 2.666666666666667 from tuplet arithmetic, see #1478, or Infinity from a
@@ -90,17 +97,18 @@ export class Fraction {
     //   steps, 9 s for a = 1.5, b = 4e9 (an <offset> of 1.5 with <divisions> 1000000000), and never ended for
     //   a = Infinity (Infinity % b is NaN, which ends the loop: NaN >= 1 is false). Shorter runs keep subtracting,
     //   whose rounding the results depend on (gcd(2.666666666666667, 48) is 3, by remainders 1).
-    while (Math.abs(b) >= 1 && Math.abs(a) >= 1) { // accounts for floating point inaccuracies. smallest GCD is 1.
+    while (Math.abs(b) >= 1 && Math.abs(a) >= 1) {
+      // accounts for floating point inaccuracies. smallest GCD is 1.
       // if we don't check a > 1e-8, we infinite loop for e.g. a = 2.666666666666667, b = 4. See #1478 (rare)
       if (a > b) {
-        a = a > b * 1000 ? a % b || b : a - b; // (a -= b while a > b ends at b, not 0, for a multiple of b)
+        a = a > b * 1000 ? a % b || b : a - b // (a -= b while a > b ends at b, not 0, for a multiple of b)
       } else {
-        b = b > a * 1000 ? b % a : b - a;
+        b = b > a * 1000 ? b % a : b - a
       }
     }
 
-    const result: number = Math.round(a); // prevent returning 4.000001 or something, though it doesn't happen for our samples
-    return Math.max(result, 1);
+    const result: number = Math.round(a) // prevent returning 4.000001 or something, though it doesn't happen for our samples
+    return Math.max(result, 1)
     // return 1 instead of 0, which causes NaNs e.g. in GraphicalMusicSheet.GetInterpolatedIndexInVerticalContainers()
     //   (though this case is rare anyways -> complex rhythms, see osmd #1511)
   }
@@ -113,65 +121,70 @@ export class Fraction {
    * @param simplify - If simplify is true, then the fraction is simplified
    * to make both the numerator and denominator coprime, and less than maximumAllowedNumber.
    */
-  constructor(numerator: number = 0, denominator: number = 1, wholeValue: number = 0, simplify: boolean = true) {
-    this.numerator = numerator;
-    this.denominator = denominator;
-    this.wholeValue = wholeValue;
+  constructor(
+    numerator: number = 0,
+    denominator: number = 1,
+    wholeValue: number = 0,
+    simplify: boolean = true,
+  ) {
+    this.numerator = numerator
+    this.denominator = denominator
+    this.wholeValue = wholeValue
 
     if (simplify) {
-      this.simplify();
+      this.simplify()
     }
-    this.setRealValue();
+    this.setRealValue()
   }
 
   public toString(): string {
-    let result: string = this.numerator + "/" + this.denominator;
+    let result: string = this.numerator + "/" + this.denominator
     if (this.wholeValue !== 0) {
-      result = this.wholeValue + " " + result;
+      result = this.wholeValue + " " + result
     }
 
-    return result;
+    return result
   }
 
   public clone(): Fraction {
-    return new Fraction(this.numerator, this.denominator, this.wholeValue, false);
+    return new Fraction(this.numerator, this.denominator, this.wholeValue, false)
   }
 
   public get Numerator(): number {
-    return this.numerator;
+    return this.numerator
   }
 
   public set Numerator(value: number) {
     if (this.numerator !== value) {
-      this.numerator = value;
-      this.simplify();
-      this.setRealValue();
+      this.numerator = value
+      this.simplify()
+      this.setRealValue()
     }
   }
 
   public get Denominator(): number {
-    return this.denominator;
+    return this.denominator
   }
 
   public set Denominator(value: number) {
     if (this.denominator !== value) {
-      this.denominator = value;
+      this.denominator = value
       // don't simplify in case of a GraceNote (need it in order to set the right symbol)
       if (this.numerator !== 0) {
-        this.simplify();
+        this.simplify()
       }
-      this.setRealValue();
+      this.setRealValue()
     }
   }
 
   public get WholeValue(): number {
-    return this.wholeValue;
+    return this.wholeValue
   }
 
   public set WholeValue(value: number) {
     if (this.wholeValue !== value) {
-      this.wholeValue = value;
-      this.setRealValue();
+      this.wholeValue = value
+      this.setRealValue()
     }
   }
 
@@ -180,34 +193,34 @@ export class Fraction {
    * with the denominator and added to the existing numerator.
    */
   public GetExpandedNumerator(): number {
-    return this.wholeValue * this.denominator + this.numerator;
+    return this.wholeValue * this.denominator + this.numerator
   }
 
   public calculateNumberOfNeededDots(): number {
-    let num: number = 1;
-    let product: number = 2;
-    const expandedNumerator: number = this.GetExpandedNumerator();
+    let num: number = 1
+    let product: number = 2
+    const expandedNumerator: number = this.GetExpandedNumerator()
     while (product < expandedNumerator) {
-      num++;
-      product = Math.pow(2, num);
+      num++
+      product = Math.pow(2, num)
     }
-    return Math.min(3, num - 1);
+    return Math.min(3, num - 1)
   }
 
   public IsNegative(): boolean {
-    return this.realValue < 0;
+    return this.realValue < 0
   }
 
   public get RealValue(): number {
-    return this.realValue;
+    return this.realValue
   }
 
   public expand(expansionValue: number): void {
-    this.numerator *= expansionValue;
-    this.denominator *= expansionValue;
+    this.numerator *= expansionValue
+    this.denominator *= expansionValue
     if (this.wholeValue !== 0) {
-      this.numerator += this.wholeValue * this.denominator;
-      this.wholeValue = 0;
+      this.numerator += this.wholeValue * this.denominator
+      this.wholeValue = 0
     }
   }
 
@@ -225,13 +238,14 @@ export class Fraction {
   public Add(fraction: Fraction): Fraction {
     // normally should check if denominator or fraction.denominator is 0 but in our case
     // a zero denominator doesn't make sense
-    this.numerator = (this.wholeValue * this.denominator + this.numerator) * fraction.denominator +
-      (fraction.wholeValue * fraction.denominator + fraction.numerator) * this.denominator;
-    this.denominator = this.denominator * fraction.denominator;
-    this.wholeValue = 0;
-    this.simplify();
-    this.setRealValue();
-    return this;
+    this.numerator =
+      (this.wholeValue * this.denominator + this.numerator) * fraction.denominator +
+      (fraction.wholeValue * fraction.denominator + fraction.numerator) * this.denominator
+    this.denominator = this.denominator * fraction.denominator
+    this.wholeValue = 0
+    this.simplify()
+    this.setRealValue()
+    return this
   }
 
   /**
@@ -243,13 +257,14 @@ export class Fraction {
   public Sub(fraction: Fraction): Fraction {
     // normally should check if denominator or fraction.denominator is 0 but in our case
     // a zero denominator doesn't make sense
-    this.numerator = (this.wholeValue * this.denominator + this.numerator) * fraction.denominator -
-      (fraction.wholeValue * fraction.denominator + fraction.numerator) * this.denominator;
-    this.denominator = this.denominator * fraction.denominator;
-    this.wholeValue = 0;
-    this.simplify();
-    this.setRealValue();
-    return this;
+    this.numerator =
+      (this.wholeValue * this.denominator + this.numerator) * fraction.denominator -
+      (fraction.wholeValue * fraction.denominator + fraction.numerator) * this.denominator
+    this.denominator = this.denominator * fraction.denominator
+    this.wholeValue = 0
+    this.simplify()
+    this.setRealValue()
+    return this
   }
   /**
    * Brute Force quanization by searching incremental with the numerator until the denominator is
@@ -258,53 +273,61 @@ export class Fraction {
    */
   public Quantize(maxAllowedDenominator: number): Fraction {
     if (this.denominator <= maxAllowedDenominator) {
-      return this;
+      return this
     }
 
-    const upTestFraction: Fraction = new Fraction(this.numerator + 1, this.denominator, this.wholeValue);
+    const upTestFraction: Fraction = new Fraction(
+      this.numerator + 1,
+      this.denominator,
+      this.wholeValue,
+    )
 
     while (upTestFraction.Denominator > maxAllowedDenominator) {
-      upTestFraction.Numerator++;
+      upTestFraction.Numerator++
     }
 
     if (this.numerator > this.denominator) {
-      const downTestFraction: Fraction = new Fraction(this.numerator - 1, this.denominator, this.wholeValue);
+      const downTestFraction: Fraction = new Fraction(
+        this.numerator - 1,
+        this.denominator,
+        this.wholeValue,
+      )
 
       while (downTestFraction.Denominator > maxAllowedDenominator) {
-        downTestFraction.Numerator--;
+        downTestFraction.Numerator--
       }
 
       if (downTestFraction.Denominator < upTestFraction.Denominator) {
-        return downTestFraction;
+        return downTestFraction
       }
     }
-    return upTestFraction;
+    return upTestFraction
   }
 
   public Equals(obj: Fraction): boolean {
-    return this.realValue === obj?.realValue;
+    return this.realValue === obj?.realValue
   }
 
   public CompareTo(obj: Fraction): number {
-    const diff: number = this.realValue - obj.realValue;
+    const diff: number = this.realValue - obj.realValue
     // Return the sign of diff
-    return diff ? diff < 0 ? -1 : 1 : 0;
+    return diff ? (diff < 0 ? -1 : 1) : 0
   }
 
   public lt(frac: Fraction): boolean {
-    return this.realValue < frac.realValue;
+    return this.realValue < frac.realValue
   }
 
   public lte(frac: Fraction): boolean {
-    return this.realValue <= frac.realValue;
+    return this.realValue <= frac.realValue
   }
 
   public gt(frac: Fraction): boolean {
-    return !this.lte(frac);
+    return !this.lte(frac)
   }
 
   public gte(frac: Fraction): boolean {
-    return !this.lt(frac);
+    return !this.lt(frac)
   }
 
   //public Equals(f: Fraction): boolean {
@@ -316,56 +339,59 @@ export class Fraction {
   //}
 
   private setRealValue(): void {
-    this.realValue = this.wholeValue + this.numerator / this.denominator;
+    this.realValue = this.wholeValue + this.numerator / this.denominator
   }
 
   private simplify(): void {
     // don't simplify in case of a GraceNote (need it in order to set the right symbol)
     if (this.numerator === 0) {
-      this.denominator = 1;
-      return;
+      this.denominator = 1
+      return
     }
 
     // normally should check if denominator or fraction.denominator is 0 but in our case a zero denominator
     // doesn't make sense. Could probably be optimized
-    const i: number = Fraction.greatestCommonDenominator(Math.abs(this.numerator), Math.abs(this.denominator));
+    const i: number = Fraction.greatestCommonDenominator(
+      Math.abs(this.numerator),
+      Math.abs(this.denominator),
+    )
 
-    this.numerator /= i;
-    this.denominator /= i;
+    this.numerator /= i
+    this.denominator /= i
 
-    const whole: number = Math.floor(this.numerator / this.denominator);
+    const whole: number = Math.floor(this.numerator / this.denominator)
     if (whole !== 0) {
-      this.wholeValue += whole;
-      this.numerator -= whole * this.denominator;
+      this.wholeValue += whole
+      this.numerator -= whole * this.denominator
       if (this.numerator === 0) {
-        this.denominator = 1;
+        this.denominator = 1
       }
     }
     if (this.denominator > Fraction.maximumAllowedNumber) {
-      const factor: number = this.denominator / Fraction.maximumAllowedNumber;
-      this.numerator = Math.round(this.numerator / factor);
-      this.denominator = Math.round(this.denominator / factor);
+      const factor: number = this.denominator / Fraction.maximumAllowedNumber
+      this.numerator = Math.round(this.numerator / factor)
+      this.denominator = Math.round(this.denominator / factor)
     }
     if (this.numerator > Fraction.maximumAllowedNumber) {
-      const factor: number = this.numerator / Fraction.maximumAllowedNumber;
-      this.numerator = Math.round(this.numerator / factor);
-      this.denominator = Math.round(this.denominator / factor);
+      const factor: number = this.numerator / Fraction.maximumAllowedNumber
+      this.numerator = Math.round(this.numerator / factor)
+      this.denominator = Math.round(this.denominator / factor)
     }
   }
 
-  public static FloatInaccuracyTolerance: number = 0.0001; // inaccuracy allowed when comparing Fraction.RealValues, because of floating point inaccuracy
+  public static FloatInaccuracyTolerance: number = 0.0001 // inaccuracy allowed when comparing Fraction.RealValues, because of floating point inaccuracy
 
-  public isOnBeat(timeSignature: Fraction): boolean { // use sourceMeasure.ActiveTimeSignature as timeSignature
-      const beatDistance: number = this.distanceFromBeat(timeSignature);
-      return Math.abs(beatDistance) < Fraction.FloatInaccuracyTolerance;
+  public isOnBeat(timeSignature: Fraction): boolean {
+    // use sourceMeasure.ActiveTimeSignature as timeSignature
+    const beatDistance: number = this.distanceFromBeat(timeSignature)
+    return Math.abs(beatDistance) < Fraction.FloatInaccuracyTolerance
   }
 
   public distanceFromBeat(timeSignature: Fraction): number {
-      const beatStep: Fraction = new Fraction(1, timeSignature.Denominator);
-      const distanceFromBeat: number = this.RealValue % beatStep.RealValue; // take modulo the beat value, e.g. 1/8 in a 3/8 time signature
-      return distanceFromBeat;
+    const beatStep: Fraction = new Fraction(1, timeSignature.Denominator)
+    const distanceFromBeat: number = this.RealValue % beatStep.RealValue // take modulo the beat value, e.g. 1/8 in a 3/8 time signature
+    return distanceFromBeat
   }
-
 
   //private static equals(f1: Fraction, f2: Fraction): boolean {
   //    return f1.numerator * f2.denominator === f2.numerator * f1.denominator;

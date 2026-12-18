@@ -1,24 +1,27 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import { fileURLToPath, URL } from "node:url";
-import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import react from "@vitejs/plugin-react"
+import { createHash } from "node:crypto"
+import { readFile, writeFile } from "node:fs/promises"
+import { resolve } from "node:path"
+import { URL, fileURLToPath } from "node:url"
+import { defineConfig } from "vite"
 
 export default defineConfig({
-  plugins: [react(), {
-    name: "versao-interface-anotacoes",
-    async writeBundle(options) {
-      const dir = options.dir || "dist";
-      for (const pagina of ["anotacoes-offline", "estudos-offline"]) {
-      const html = await readFile(resolve(dir, pagina + "/index.html"), "utf8");
-      const versao = createHash("sha256").update(html).digest("hex").slice(0, 16);
-      const workerPath = resolve(dir, pagina + "/sw.js");
-      const worker = await readFile(workerPath, "utf8");
-      await writeFile(workerPath, worker.replaceAll("__VERSAO_BUILD__", versao));
-      }
+  plugins: [
+    react(),
+    {
+      name: "versao-interface-anotacoes",
+      async writeBundle(options) {
+        const dir = options.dir || "dist"
+        for (const pagina of ["anotacoes-offline", "estudos-offline"]) {
+          const html = await readFile(resolve(dir, pagina + "/index.html"), "utf8")
+          const versao = createHash("sha256").update(html).digest("hex").slice(0, 16)
+          const workerPath = resolve(dir, pagina + "/sw.js")
+          const worker = await readFile(workerPath, "utf8")
+          await writeFile(workerPath, worker.replaceAll("__VERSAO_BUILD__", versao))
+        }
+      },
     },
-  }],
+  ],
   build: {
     manifest: true,
     rolldownOptions: {
@@ -76,4 +79,4 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
-});
+})

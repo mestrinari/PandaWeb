@@ -1,1 +1,1 @@
-export * from "./OpenSheetMusicDisplay";
+export * from "./OpenSheetMusicDisplay"

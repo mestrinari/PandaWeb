@@ -1,14 +1,15 @@
-import { useState } from "react";
-import { baixarPdfTexto } from "../../../compartilhado/pdf";
-import PainelMochila from "../PainelMochila";
-import type { PlanoEstudoMochila } from "../persistencia/esquemas";
+import { useState } from "react"
+
+import { baixarPdfTexto } from "../../../compartilhado/pdf"
+import PainelMochila from "../PainelMochila"
+import type { PlanoEstudoMochila } from "../persistencia/esquemas"
 
 export interface PlanoEstudoTabProps {
-  plano: PlanoEstudoMochila;
+  plano: PlanoEstudoMochila
   atualizarPlano: (
     valor: PlanoEstudoMochila | ((atual: PlanoEstudoMochila) => PlanoEstudoMochila),
-  ) => void;
-  statusTexto: string;
+  ) => void
+  statusTexto: string
 }
 
 export default function PlanoEstudoTab({
@@ -16,9 +17,9 @@ export default function PlanoEstudoTab({
   atualizarPlano,
   statusTexto,
 }: PlanoEstudoTabProps) {
-  const items = plano.itens;
-  const [draft, setDraft] = useState("");
-  const done = items.filter((x) => x.done).length;
+  const items = plano.itens
+  const [draft, setDraft] = useState("")
+  const done = items.filter((x) => x.done).length
 
   return (
     <PainelMochila
@@ -27,7 +28,10 @@ export default function PlanoEstudoTab({
       icon="list"
     >
       <div className="mochila-progress-box">
-        <label className="mochila-label" htmlFor="study-progress">
+        <label
+          className="mochila-label"
+          htmlFor="study-progress"
+        >
           {done} de {items.length} atividades concluídas
         </label>
         <progress
@@ -40,16 +44,17 @@ export default function PlanoEstudoTab({
 
       <ul className="mochila-plan-list">
         {items.map((item) => (
-          <li key={item.id} className="mochila-plan-item">
+          <li
+            key={item.id}
+            className="mochila-plan-item"
+          >
             <label className="mochila-plan-label">
               <input
                 type="checkbox"
                 checked={item.done}
                 onChange={() =>
                   atualizarPlano((old) => ({
-                    itens: old.itens.map((x) =>
-                      x.id === item.id ? { ...x, done: !x.done } : x,
-                    ),
+                    itens: old.itens.map((x) => (x.id === item.id ? { ...x, done: !x.done } : x)),
                   }))
                 }
               />
@@ -75,15 +80,18 @@ export default function PlanoEstudoTab({
         className="mochila-row-wrap"
         style={{ alignItems: "flex-end" }}
         onSubmit={(e) => {
-          e.preventDefault();
-          if (!draft.trim()) return;
+          e.preventDefault()
+          if (!draft.trim()) return
           atualizarPlano((old) => ({
             itens: [...old.itens, { id: Date.now(), name: draft.trim(), done: false }],
-          }));
-          setDraft("");
+          }))
+          setDraft("")
         }}
       >
-        <label className="mochila-label" style={{ minWidth: 180, flex: 1 }}>
+        <label
+          className="mochila-label"
+          style={{ minWidth: 180, flex: 1 }}
+        >
           Nova atividade
           <input
             className="mochila-input"
@@ -102,8 +110,14 @@ export default function PlanoEstudoTab({
         </button>
       </form>
 
-      <div className="mochila-row-wrap" style={{ justifyContent: "space-between" }}>
-        <p className="mochila-nota-rodape" style={{ marginTop: 0 }}>
+      <div
+        className="mochila-row-wrap"
+        style={{ justifyContent: "space-between" }}
+      >
+        <p
+          className="mochila-nota-rodape"
+          style={{ marginTop: 0 }}
+        >
           {statusTexto}
         </p>
         <button
@@ -122,5 +136,5 @@ export default function PlanoEstudoTab({
         </button>
       </div>
     </PainelMochila>
-  );
+  )
 }

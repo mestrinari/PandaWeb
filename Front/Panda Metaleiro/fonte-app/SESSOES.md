@@ -35,7 +35,6 @@ No marco da etapa 6, a suíte geral tinha 183 testes, 177 aprovados, seis falhas
 
 Backend: `Documentacao/UsuarioEstudo/Integracao-Etapa-6.md` contém contratos e limites completos; `Validacao/UsuarioEstudo/Resultado-Etapa-6.md` contém matriz dos dez critérios, testes e preservação do banco. Evidências locais: `evidencias/sessoes-etapa6`.
 
-
 ## Atualização da etapa 7
 
 A fila persistente, os rascunhos e o modo de reinício offline foram entregues na etapa 7. As descrições anteriores de envio somente em memória representam o marco desta etapa. Consulte [SINCRONIZACAO.md](SINCRONIZACAO.md) para uso, retenção, conflitos e limites atuais. Etapa 8 não iniciada.

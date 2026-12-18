@@ -29,6 +29,7 @@ Artefatos Kubb gerados: `src/api/kubb/` (**68 clients**, **132 schemas Zod**, **
 ## Etapas de Execução
 
 ### Etapa 1 — Fundação do Cliente Maestro, Bootstrap (`T03`) e Chunking
+
 - **Arquivos:**
   - `src/api/maestro/erros.ts`: `MaestroError` (`status`, `codigo`, `detalhes`, `correlacaoId`) e diferenciação de `400`, `404`, `422`, `500`, `AbortError` e erro de rede/proxy sem JSON.
   - `src/api/maestro/cliente.ts`: wrapper sobre `createFetch` do Kubb com `baseURL` configurável (padrão `http://localhost:5187`, persistida em `localStorage`), sanitização de query (`URLSearchParams`, preservando `0`/`false`, omitindo `null`/`undefined` e bloqueando `acidente=""`), checagem `Number.isFinite` e `AbortController` por chave.
@@ -38,6 +39,7 @@ Artefatos Kubb gerados: `src/api/kubb/` (**68 clients**, **132 schemas Zod**, **
 - **Verificação:** `testes/maestro-etapa1.test.ts`, `tsc --noEmit` e `vite build`.
 
 ### Etapa 2 — Mochila: Livro de Teoria conectado ao Maestro (`N03`/`N04`, `T04`, `E01–E12`)
+
 - **Arquivos:** evoluir `src/modulos/mochila/abas/TeoriaTab.tsx` (mantendo fallback simulado/offline).
 - **Entregas:**
   - Corrigir `N04` → `N03 /notas/por-cifra` (para `"C#"`, `"Db"`) e formato `"DO#"` em `N04`.
@@ -47,6 +49,7 @@ Artefatos Kubb gerados: `src/api/kubb/` (**68 clients**, **132 schemas Zod**, **
 - **Verificação:** `testes/maestro-etapa2.test.tsx`, `tsc --noEmit` e `vite build`.
 
 ### Etapa 3 — Mochila: Intervalos (`I01–I15`) + Pertencimento e Comparação (`E13–E16`)
+
 - **Arquivos:** subpainéis em `src/modulos/mochila/abas/maestro/`.
 - **Entregas:**
   - Aplicar (`I11`) e Comparar (`I10`) intervalos preservando grafia, tratando `2d` e os 3 estados (`catalogado`, `naoCatalogado`, `grafiaNaoSuportada`).
@@ -56,6 +59,7 @@ Artefatos Kubb gerados: `src/api/kubb/` (**68 clients**, **132 schemas Zod**, **
 - **Verificação:** `testes/maestro-etapa3.test.tsx`, `tsc --noEmit` e `vite build`.
 
 ### Etapa 4 — Partitura dinâmica com OSMD (`src/modulos/OSMD/`)
+
 - **Arquivos:** `src/modulos/OSMD/maestroParaMusicXml.ts` + integração com `MaestroPartitura` (ver estudo dedicado para escolha entre pacote `.tgz` em `vendor/` vs fontes mínimos).
 - **Entregas:**
   - Conversor puro de `NotaDto`, `EscalaMaterializadaDto` (`E11`/`E12`) e `IntervaloAplicacaoDto`/`IntervaloComparacaoDto` (`I10`/`I11`) para MusicXML 4.0 válido preservando `<step>`, `<alter>` (`-2..+2`), `<accidental>` e `<octave>` exatos.
@@ -63,6 +67,7 @@ Artefatos Kubb gerados: `src/api/kubb/` (**68 clients**, **132 schemas Zod**, **
 - **Verificação:** `testes/osmd-maestro.test.ts`, `tsc --noEmit` e `vite build`.
 
 ### Etapa 5 — Afinador conectado ao Maestro (`N15`, `N10`, `N12`)
+
 - **Arquivos:** `src/componentes/afinador/Afinador.tsx` e `src/modulos/mochila/abas/AfinadorMochila.tsx`.
 - **Entregas:**
   - Toggle entre modo offline (autocorrelação local) e modo precisão Maestro (`N15 /notas/por-frequencia`) com `hz` positivo/finito, `referenciaHz` (`420–460`), throttle (~250 ms) e `AbortController`.
@@ -70,6 +75,7 @@ Artefatos Kubb gerados: `src/api/kubb/` (**68 clients**, **132 schemas Zod**, **
 - **Verificação:** `testes/afinador-maestro.test.tsx` e `tsc --noEmit`.
 
 ### Etapa 6 — Kubb Lab e Playground Final com todas as 67 rotas
+
 - **Arquivos:** `src/modulos/kubb/catalogo-kubb.ts`, `src/modulos/kubb/inventario-kubb.ts`, `src/modulos/kubb/PlaygroundFinal.tsx`.
 - **Entregas:**
   - Atualizar catálogo e inventário das 21 rotas antigas para as **67 rotas** atuais (Catálogos, Escalas, Intervalos, Notas, Teoria Musical e Harmonia), com payloads prontos para os 3 POSTs do Maestro (`N19`, `I15`, `E16`) e filtro por domínio no Playground Final.

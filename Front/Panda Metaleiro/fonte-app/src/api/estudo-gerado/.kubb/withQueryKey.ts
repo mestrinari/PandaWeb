@@ -3,7 +3,7 @@ export function withQueryKey<T extends object, K>(query: T, queryKey: K): T & { 
   const result = { queryKey }
 
   for (const key of Object.keys(query)) {
-    if (key === 'queryKey') continue
+    if (key === "queryKey") continue
     Object.defineProperty(result, key, {
       enumerable: true,
       configurable: true,
