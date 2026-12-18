@@ -1,0 +1,71 @@
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import App from "../src/App";
+import KubbLab from "../src/modulos/kubb/KubbLab";
+
+afterEach(() => {
+  cleanup();
+});
+
+describe("Laboratório Kubb", () => {
+  it("abre o Laboratório Kubb pela Home e retorna o foco para #abrir-kubb ao fechar", async () => {
+    render(<App />);
+
+    const botaoAbrir = screen.getByRole("button", { name: /laboratório kubb/i });
+    expect(botaoAbrir.id).toBe("abrir-kubb");
+    fireEvent.click(botaoAbrir);
+
+    const titulo = await screen.findByRole("heading", { name: /laboratório kubb/i });
+    expect(titulo).toBeTruthy();
+
+    const botaoFechar = screen.getByRole("button", { name: /fechar laboratório kubb/i });
+    fireEvent.click(botaoFechar);
+
+    await waitFor(() => {
+      expect(screen.queryByRole("heading", { name: /laboratório kubb/i })).toBeNull();
+    });
+    expect(document.activeElement?.id).toBe("abrir-kubb");
+  });
+
+  it("exibe todas as 12 libs com filtros na aba Status das Libs", () => {
+    render(<KubbLab onClose={() => {}} />);
+
+    expect(screen.getByText("@kubb/plugin-ts")).toBeTruthy();
+    expect(screen.getByText("@kubb/plugin-mcp")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /ativas na etapa 1 \(5\)/i }));
+    expect(screen.getByText("@kubb/plugin-zod")).toBeTruthy();
+    expect(screen.queryByText("@kubb/plugin-mcp")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /aguardando validação \(7\)/i }));
+    expect(screen.getByText("@kubb/plugin-react-query")).toBeTruthy();
+    expect(screen.queryByText("@kubb/plugin-zod")).toBeNull();
+  });
+
+  it("valida mock Faker com Zod v4 e simula GET /status no Playground Etapa 1", async () => {
+    render(<KubbLab onClose={() => {}} />);
+
+    fireEvent.click(screen.getByRole("tab", { name: /playground etapa 1/i }));
+
+    fireEvent.click(screen.getByRole("button", { name: /validar com zod v4/i }));
+    expect(screen.getByText(/válido segundo StatusHarmoniaSchema/i)).toBeTruthy();
+
+    const textarea = screen.getByLabelText(/payload json para validação zod/i);
+    fireEvent.change(textarea, { target: { value: "{}" } });
+    fireEvent.click(screen.getByRole("button", { name: /validar com zod v4/i }));
+    expect(screen.getByText(/falha na validação zod/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /simular get \/status/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/http 200 \(transport simulado \+ validação zod\)/i)).toBeTruthy();
+    });
+  });
+
+  it("exibe as 4 etapas planejadas na aba Plano em Etapas", () => {
+    render(<KubbLab onClose={() => {}} />);
+
+    fireEvent.click(screen.getByRole("tab", { name: /plano em etapas/i }));
+    expect(screen.getByText(/etapa 1 — essenciais \+ zod \+ faker \+ fetch/i)).toBeTruthy();
+    expect(screen.getByText(/etapa 4 — redoc \+ mcp/i)).toBeTruthy();
+  });
+});

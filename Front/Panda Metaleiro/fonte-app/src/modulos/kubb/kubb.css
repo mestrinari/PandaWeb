@@ -1,0 +1,298 @@
+.kubb-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px clamp(16px, 3vw, 34px) 32px;
+  background: var(--fundo, #f7f4ec);
+  color: var(--tinta, #1b221c);
+  outline: none;
+}
+
+.kubb-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--papel, #fffdf7);
+  border: 1px solid var(--borda, rgba(27, 34, 28, 0.12));
+  box-shadow: 0 10px 26px rgba(27, 34, 28, 0.05);
+}
+
+.kubb-topo-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kubb-icone-topo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(58, 125, 68, 0.14);
+  color: var(--bambu, #3a7d44);
+}
+
+.kubb-topo-titulo h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.kubb-topo-titulo p {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: var(--tinta-2, #525d54);
+}
+
+.kubb-topo-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kubb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(58, 125, 68, 0.14);
+  color: var(--bambu, #2f6938);
+}
+
+.kubb-badge--pendente {
+  background: rgba(180, 118, 22, 0.14);
+  color: #8a5609;
+}
+
+.kubb-badge--erro {
+  background: rgba(190, 48, 48, 0.14);
+  color: #9e2424;
+}
+
+.kubb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--borda, rgba(27, 34, 28, 0.14));
+  background: var(--papel, #fffdf7);
+  color: var(--tinta, #1b221c);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.kubb-btn:hover:not(:disabled) {
+  border-color: var(--bambu, #3a7d44);
+  transform: translateY(-1px);
+}
+
+.kubb-btn--primario {
+  background: var(--bambu, #3a7d44);
+  border-color: var(--bambu, #3a7d44);
+  color: #ffffff;
+}
+
+.kubb-btn--primario:hover:not(:disabled) {
+  background: #2f6938;
+}
+
+.kubb-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.kubb-abas .lista-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kubb-abas .lista-abas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--borda, rgba(27, 34, 28, 0.12));
+  background: var(--papel, #fffdf7);
+  color: var(--tinta-2, #525d54);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.kubb-abas .lista-abas button[aria-selected="true"] {
+  background: var(--bambu, #3a7d44);
+  border-color: var(--bambu, #3a7d44);
+  color: #ffffff;
+}
+
+.kubb-abas .lista-abas button .meta {
+  font-size: 0.74rem;
+  opacity: 0.85;
+}
+
+.kubb-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.kubb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.kubb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--papel, #fffdf7);
+  border: 1px solid var(--borda, rgba(27, 34, 28, 0.12));
+}
+
+.kubb-card--ativa {
+  border-color: rgba(58, 125, 68, 0.35);
+}
+
+.kubb-card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.kubb-card-topo h2,
+.kubb-card-topo h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.kubb-versao {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: var(--tinta-2, #525d54);
+}
+
+.kubb-detalhes {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.kubb-detalhes div {
+  display: grid;
+  gap: 2px;
+}
+
+.kubb-detalhes dt {
+  font-weight: 700;
+  color: var(--tinta-2, #525d54);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.kubb-detalhes dd {
+  margin: 0;
+  color: var(--tinta, #1b221c);
+}
+
+.kubb-playground {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.kubb-campo {
+  display: grid;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+
+.kubb-input,
+.kubb-select,
+.kubb-textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--borda, rgba(27, 34, 28, 0.16));
+  background: #ffffff;
+  color: var(--tinta, #1b221c);
+  font-size: 0.85rem;
+}
+
+.kubb-textarea {
+  min-height: 190px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  resize: vertical;
+}
+
+.kubb-lista-scroll {
+  max-height: 250px;
+  overflow: auto;
+  display: grid;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.kubb-item-spec {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(27, 34, 28, 0.04);
+  font-size: 0.8rem;
+}
+
+.kubb-item-spec code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+}
+
+.kubb-pre {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #172019;
+  color: #e4f2e6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  max-height: 210px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.kubb-acoes-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kubb-etapas {
+  display: grid;
+  gap: 14px;
+}

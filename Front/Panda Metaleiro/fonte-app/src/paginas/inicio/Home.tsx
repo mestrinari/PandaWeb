@@ -1,4 +1,4 @@
-import { AudioLines, Plus } from "lucide-react";
+import { AudioLines, FlaskConical } from "lucide-react";
 import pandaMetal from "../../assets/panda-metal.png";
 import Catalogo from "./Catalogo";
 import "./home.css";
@@ -16,7 +16,11 @@ function BambooSprig({ side = "left" }: { side?: "left" | "right" }) {
   );
 }
 
-export default function Home({ openModule }: { openModule: (module: "pet" | "tutor") => void }) {
+export default function Home({
+  openModule,
+}: {
+  openModule: (module: "pet" | "tutor" | "kubb") => void;
+}) {
   return (
     <main className="forest-home">
       <div className="mist mist-one" />
@@ -41,7 +45,7 @@ export default function Home({ openModule }: { openModule: (module: "pet" | "tut
           <span className="leaf-mark">⌁</span>
           <div>
             <strong>Tudo tranquilo na floresta</strong>
-            <small>2 módulos prontos para o próximo riff</small>
+            <small>3 módulos prontos para o próximo riff</small>
           </div>
         </div>
       </header>
@@ -102,14 +106,19 @@ export default function Home({ openModule }: { openModule: (module: "pet" | "tut
               </span>
               <span className="module-status new">NOVO BROTO</span>
             </button>
-            <button className="module-card placeholder-module" disabled>
+            <button
+              id="abrir-kubb"
+              type="button"
+              className="module-card"
+              onClick={() => openModule("kubb")}
+            >
               <span className="module-illustration bamboo-plus">
-                <Plus aria-hidden size={24} />
+                <FlaskConical aria-hidden size={24} />
               </span>
               <span className="module-copy">
-                <small>ESPAÇO PARA CRESCER</small>
-                <strong>Próxima utilidade</strong>
-                <em>Um novo broto vai aparecer por aqui.</em>
+                <small>CONTRATO OPENAPI · ETAPA 1</small>
+                <strong>Laboratório Kubb</strong>
+                <em>Status das 12 libs, mocks Faker, Zod e Fetch.</em>
               </span>
             </button>
           </div>

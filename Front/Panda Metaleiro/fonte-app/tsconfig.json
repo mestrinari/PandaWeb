@@ -30,6 +30,7 @@
   "include": [
     "src",
     "vite.config.ts",
+    "kubb.config.ts",
     "testes",
     "vitest.config.ts"
   ]
