@@ -6,7 +6,7 @@ A aba Anotações integra a PandaApi com login Google, autosave, rascunhos offli
 
 A aba Exercícios também integra a PandaApi: fichas oficiais/pessoais, materiais seguros, cópia, edição e PDF. Consulte [o guia da etapa 4](EXERCICIOS.md).
 
-A aba Plano de estudo integra definições de planos, atividades e regras semanais, com prévia de calendário sem criar sessões. Consulte [o guia da etapa 5](PLANOS.md). A etapa 6 acrescenta execuções, checklist, medições e histórico: [guia de uso e validação](SESSOES.md). Dez critérios aprovados; etapa 7 não iniciada. Oito critérios da etapa 5 aprovados. A suíte geral mantém as mesmas seis falhas anteriores.
+A aba Plano de estudo integra definições de planos, atividades e regras semanais, com prévia de calendário sem criar sessões. Consulte [o guia da etapa 5](PLANOS.md). A etapa 6 acrescenta execuções, checklist, medições e histórico: [guia de uso e validação](SESSOES.md). Dez critérios da etapa 6 aprovados. A etapa 7 entrega fila durável, rascunhos, cache segregado e retomada offline: [guia de sincronização](SINCRONIZACAO.md). Oito critérios aprovados; etapa 8 não iniciada. A suíte geral atual mantém três falhas preexistentes na Mochila; detalhes no guia de sincronização.
 
 ## Reprodução
 

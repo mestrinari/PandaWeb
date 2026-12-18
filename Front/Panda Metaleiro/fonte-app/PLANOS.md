@@ -16,7 +16,7 @@ Slots usam segunda=1 a domingo=7. Horário vazio é livre, diferente de meia-noi
 
 A prévia expande as regras do plano selecionado por até 92 dias, respeitando vigência e estado. Não envia escrita, não cria sessões futuras e não ajusta horários de verão silenciosamente. Não é calendário global de execuções/histórico.
 
-No 412, o formulário permanece; a releitura do servidor é explícita. Em resposta perdida, usar **Reenviar mesma operação** para preservar chave/corpo/versão. Esse envio é mantido em memória; fila persistente offline de planos é etapa posterior. Rascunhos de anotações mantêm a garantia offline existente. Sem Firebase configurado, o checklist local legado permanece, sem importação automática.
+No 412, o formulário permanece; a releitura do servidor é explícita. Em resposta perdida, usar **Reenviar mesma operação** para preservar chave/corpo/versão. A etapa 7 agora persiste esse envio e os rascunhos; consulte [SINCRONIZACAO.md](SINCRONIZACAO.md) para a retomada offline e os limites atuais. Rascunhos de anotações mantêm a garantia offline existente. Sem Firebase configurado, o checklist local legado permanece, sem importação automática.
 
 ## Verificar
 
@@ -30,3 +30,8 @@ O primeiro comando valida tipos/build, nove testes de planos + 14 de regressão 
 Suíte geral: 169/175, com as mesmas seis falhas anteriores de Kubb/navegação/teoria. Não está totalmente verde. Backend: 23 testes novos, 81 de regressão, 4.819 verificações teóricas e Firebase real aprovados. Banco original preservado.
 
 Contrato completo e critérios: `D:\Laboratorio\02-Desenvolvimento\Backend\PandaApi\Documentacao\UsuarioEstudo\Integracao-Etapa-5.md` e `Validacao\UsuarioEstudo\Resultado-Etapa-5.md` no mesmo backend.
+
+
+## Atualização da etapa 7
+
+A fila persistente, os rascunhos e o modo de reinício offline foram entregues na etapa 7. As descrições anteriores de envio somente em memória representam o marco desta etapa. Consulte [SINCRONIZACAO.md](SINCRONIZACAO.md) para uso, retenção, conflitos e limites atuais. Etapa 8 não iniciada.

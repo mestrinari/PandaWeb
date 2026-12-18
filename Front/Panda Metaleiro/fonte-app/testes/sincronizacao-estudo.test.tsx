@@ -44,6 +44,7 @@ test("dois processadores simultaneos confirmam uma entrada e apenas uma mutacao"
 });
 test("412 guarda texto versao e remoto sem atualizar precondicao silenciosamente", async () => {
   const e = command(); remoto({ status: 412 }); const r = await enviar(e); expect(r.status).toBe(412); const op = (await operacoesConta(auth))[0]; expect(op.estado).toBe("conflito"); expect(op.envio.corpo).toEqual(e.corpo); expect(op.congelado?.versao).toBe(e.versao); expect(op.remoto).toBeTruthy(); await sincronizarConta(auth, sinal()); expect(fetch).toHaveBeenCalledTimes(2);
+  const pid = crypto.randomUUID(); const novo: EnvioDuravel = { metodo: "POST", rota: "planos-estudo/" + pid + "/sessoes", chave: crypto.randomUUID(), corpo: { publicId: crypto.randomUUID(), dataReferencia: "2026-12-18", versaoPlanoEsperada: "AAAAAAAAAAE=" } }; const server = remoto({ status: 412 }); await enviar(novo); expect(server.chamadas.some(c => c.init.method === "GET" && c.rota.endsWith("planos-estudo/" + pid))).toBe(true);
 });
 test("bloqueio de agregado nao impede outro e preserva sequencia", async () => {
   const a = command(); const b = { ...command(), rota: a.rota }; const c = command(); online(false); for (const e of [a, b, c]) await expect(enviar(e)).rejects.toThrow(); online(true); const r = remoto({ status: 412 }); await sincronizarConta(auth, sinal()); expect(r.chamadas.filter(c => c.init.method !== "GET").map(c => (c.init.headers as any)["Idempotency-Key"])).toEqual([a.chave, c.chave]);

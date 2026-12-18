@@ -1,6 +1,6 @@
 # Execuções e histórico — etapa 6
 
-A aba Plano de estudo usa a mesma conta Google e API das etapas anteriores. A etapa 6 entrega sessões, checklist independente por execução, medições reais e histórico. Dez critérios de aceite aprovados; etapa 7 não iniciada.
+A aba Plano de estudo usa a mesma conta Google e API das etapas anteriores. A etapa 6 entrega sessões, checklist independente por execução, medições reais e histórico. Dez critérios da etapa 6 aprovados. A etapa 7 já foi entregue em [SINCRONIZACAO.md](SINCRONIZACAO.md); etapa 8 não iniciada.
 
 ## Usar
 
@@ -20,7 +20,7 @@ Escritas usam Idempotency-Key UUID; prática usa If-Match da sessão, materializ
 
 Em perda de resposta, **Reenviar mesma operação de execução** mantém chave/corpo/versão. Em 412, os campos ficam preservados: reler a execução e decidir a alteração novamente. O painel não sobrescreve automaticamente uma versão concorrente. Logout desmonta o painel e cancela pedidos.
 
-A intenção pendente permanece somente em memória. Fechar/recarregar a tela pode perdê-la: fila persistente e reconciliação offline de sessões serão etapa 7. A garantia offline das anotações continua no próprio módulo. Integração local, sem publicação.
+A etapa 7 passou a persistir intenções e rascunhos e oferece preparação para reinício offline; consulte [SINCRONIZACAO.md](SINCRONIZACAO.md) para reconciliação, retenção e limites. A garantia offline das anotações continua no próprio módulo. Integração local, sem publicação.
 
 ## Validar
 
@@ -31,6 +31,11 @@ node node_modules/vitest/vitest.mjs run --maxWorkers=1 --reporter=json --outputF
 
 O primeiro comando valida tipos/build, 31 testes direcionados e Chrome: sessões 11, planos 9, exercícios 10, anotações 12. Chrome usa HTTP sintético e componentes reais em build temporário, sem credenciais reais ou fixtures no build de produção. As provas com Firebase e SQL reais estão no backend.
 
-Suíte geral: 183 testes, 177 aprovados, seis falhas anteriores idênticas ao baseline final da etapa 5 (inventário Kubb, navegação da Mochila e teoria/consulta). Não se declara a suíte geral totalmente verde. Auditoria de produção sem vulnerabilidades reportadas; aviso anterior de chunk grande permanece.
+No marco da etapa 6, a suíte geral tinha 183 testes, 177 aprovados, seis falhas anteriores idênticas ao baseline final da etapa 5 (inventário Kubb, navegação da Mochila e teoria/consulta). Não se declara a suíte geral totalmente verde. Auditoria de produção sem vulnerabilidades reportadas; aviso anterior de chunk grande permanece.
 
 Backend: `Documentacao/UsuarioEstudo/Integracao-Etapa-6.md` contém contratos e limites completos; `Validacao/UsuarioEstudo/Resultado-Etapa-6.md` contém matriz dos dez critérios, testes e preservação do banco. Evidências locais: `evidencias/sessoes-etapa6`.
+
+
+## Atualização da etapa 7
+
+A fila persistente, os rascunhos e o modo de reinício offline foram entregues na etapa 7. As descrições anteriores de envio somente em memória representam o marco desta etapa. Consulte [SINCRONIZACAO.md](SINCRONIZACAO.md) para uso, retenção, conflitos e limites atuais. Etapa 8 não iniciada.

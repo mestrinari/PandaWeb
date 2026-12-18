@@ -52,7 +52,7 @@ async function executar(s: SessaoAnotacoes, signal: AbortSignal, op: OperacaoLoc
     }
     const status = r.status; op.estado = status === 401 ? "autenticacao" : status === 403 ? "negada" : status === 409 || status === 412 ? "conflito" : status === 429 || status >= 500 ? "aguardando" : "dados";
     op.erro = "HTTP " + status + ". A intenção e o rascunho foram preservados.";
-    if (op.estado === "conflito") { try { const a = await consultar(s, signal, op.agregado); if (a.ok) op.remoto = await a.json(); } catch { /* comparacao pode ser refeita explicitamente */ } }
+    if (op.estado === "conflito") { try { const alvo = /^planos-estudo\/[^/]+\/sessoes$/.test(e.rota) ? e.rota.split("/").slice(0, 2).join("/") : op.agregado; const a = await consultar(s, signal, alvo); if (a.ok) op.remoto = await a.json(); } catch { /* comparacao pode ser refeita explicitamente */ } }
     const retry = r.headers.get("Retry-After"); const seconds = retry && /^\d+$/.test(retry) ? Number(retry) * 1000 : retry ? Math.max(0, Date.parse(retry) - Date.now()) : 0;
     op.retryDepois = Date.now() + (Number.isFinite(seconds) ? seconds : 0);
     op.proxima = Date.now() + Math.max(Number.isFinite(seconds) ? seconds : 0, Math.min(60000, 1000 * 2 ** Math.min(op.tentativas, 6)) * (0.75 + Math.random() * 0.5)); await salvar(op); alterou(); return r;

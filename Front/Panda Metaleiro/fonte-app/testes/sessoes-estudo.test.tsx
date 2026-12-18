@@ -35,7 +35,7 @@ function ambiente({ perder = false, conflito = false } = {}) {
   }));
   return { plan, s, envios, leituras, ops };
 }
-async function materializar() { const u = userEvent.setup(); await u.click(await screen.findByRole("button", { name: "Materializar ou recuperar checklist" })); await screen.findByRole("region", { name: "Checklist da execução" }); return u; }
+async function materializar() { const u = userEvent.setup(); await u.click(await screen.findByRole("button", { name: "Materializar ou recuperar checklist" })); await screen.findByRole("region", { name: "Checklist da execução" }); await waitFor(() => expect(screen.getByRole("button", { name: "Iniciar execução" })).toBeEnabled()); return u; }
 
 test("abrir historico e calendario nao materializa nem inicia sessao", async () => {
   const a = ambiente(); render(<ExecucoesEstudo sessao={auth} plano={a.plan} />); await waitFor(() => expect(a.leituras.length).toBeGreaterThanOrEqual(2)); expect(a.envios).toEqual([]);
@@ -64,4 +64,9 @@ test("duplo clique durante leitura do plano nao cria duas intencoes manuais", as
   const a = ambiente(); const original = globalThis.fetch; let liberar!: () => void; const gate = new Promise<void>(resolve => { liberar = resolve; }); let planos = 0;
   vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => { if (new URL(url).pathname.includes("/planos-estudo/") && init.method === "GET") { planos++; await gate; } return original(url, init); }));
   render(<ExecucoesEstudo sessao={auth} plano={a.plan} />); const button = screen.getByRole("button", { name: "Materializar ou recuperar checklist" }); fireEvent.click(button); fireEvent.click(button); await waitFor(() => expect(planos).toBe(1)); liberar(); await screen.findByRole("region", { name: "Checklist da execução" }); expect(a.envios).toHaveLength(1);
+});
+
+test("confirmacao de outra execucao nao muda a selecao nem apaga medidas locais", async () => {
+  const a = ambiente(); render(<ExecucoesEstudo sessao={auth} plano={a.plan} />); const u = await materializar(); await u.click(screen.getByRole("button", { name: "Registrar medidas desta atividade" })); await u.type(screen.getByLabelText("Observação da prática"), "Rascunho da sessao selecionada"); const outra = crypto.randomUUID(); const antes = a.leituras.filter(x => x.includes(outra)).length;
+  window.dispatchEvent(new CustomEvent("maestro-confirmada", { detail: { particao: JSON.stringify([auth.projeto, auth.ambiente, auth.uid]), confirmacao: { recursoPublicId: outra }, rota: "sessoes-estudo/" + outra } })); await waitFor(() => expect(screen.getByLabelText("Observação da prática")).toHaveValue("Rascunho da sessao selecionada")); expect(a.leituras.filter(x => x.includes(outra))).toHaveLength(antes);
 });
