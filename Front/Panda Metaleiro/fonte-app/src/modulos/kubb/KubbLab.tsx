@@ -1,3 +1,4 @@
+import type { ServerContext } from "@modelcontextprotocol/server";
 import { useMemo, useState } from "react";
 import * as v from "valibot";
 import { createFetch } from "../../api/kubb/.kubb/client";
@@ -17,6 +18,11 @@ import { statusHarmoniaSchema } from "../../api/kubb/zod/statusHarmoniaSchema";
 import { createKy } from "../../api/kubb-ky/.kubb/client";
 import { getApiHarmoniaV1Status as getApiHarmoniaV1StatusKy } from "../../api/kubb-ky/clients/getApiHarmoniaV1Status";
 import { statusHarmoniaSchema as valibotStatusHarmoniaSchema } from "../../api/kubb-ky/valibot/statusHarmoniaSchema";
+import {
+  client as mcpClient,
+  defaultTransport as defaultMcpTransport,
+} from "../../api/kubb-mcp/.kubb/client";
+import { getApiHarmoniaV1StatusHandler as getApiHarmoniaV1StatusMcpHandler } from "../../api/kubb-mcp/mcp/getApiHarmoniaV1Status";
 import { notaTranscritaSchema as validonceNotaTranscritaSchema } from "../../api/kubb-validonce/validonce.gen";
 import { Abas, Icon, useFocoDoModulo, type Aba } from "../../compartilhado/ui";
 import {
@@ -33,6 +39,7 @@ const ABAS_KUBB: readonly Aba[] = [
   { nome: "Playground Etapa 1", icon: "lab", meta: "TS · Faker · Zod · Fetch" },
   { nome: "Playground Etapa 2", icon: "activity", meta: "React Query · MSW" },
   { nome: "Playground Etapa 3", icon: "spark", meta: "Ky · Valibot · Validonce" },
+  { nome: "Playground Etapa 4", icon: "xml", meta: "Redoc · MCP" },
   { nome: "Plano em Etapas", icon: "list", meta: "4 etapas" },
 ];
 
@@ -95,13 +102,14 @@ const ETAPAS_PLANO = [
   {
     etapa: 4,
     titulo: "Etapa 4 — Redoc + MCP",
-    status: "Aguardando validação",
+    status: "Aplicada",
     libs: ["@kubb/plugin-redoc", "@kubb/plugin-mcp"],
     resumo:
-      "Geração de documentação estática Redoc e ferramentas MCP baseadas no contrato v1.json.",
+      "Documentação HTML estática Redoc em public/redoc-api.html e 21 ferramentas MCP + servidor stdio gerados em src/api/kubb-mcp/.",
     criterios: [
-      "Instalar peer dependency @modelcontextprotocol/server@^2.0.0 antes de ativar.",
-      "Exportar documentação HTML e tools MCP validadas.",
+      "@modelcontextprotocol/server@2.6.0 instalado e alvo kubb-mcp compilando sem erros.",
+      "Documentação Redoc servida em /redoc-api.html e embutida no Playground Etapa 4.",
+      "Handler MCP validado com contrato CallToolResult.",
     ],
   },
 ] as const;
@@ -670,6 +678,186 @@ function PlaygroundEtapa3({
   );
 }
 
+function PlaygroundEtapa4({ baseURL }: { baseURL: string }) {
+  const [mostrarPreviaRedoc, setMostrarPreviaRedoc] = useState(false);
+  const [filtroToolsMcp, setFiltroToolsMcp] = useState("");
+  const [executandoMcp, setExecutandoMcp] = useState(false);
+  const [resultadoMcp, setResultadoMcp] = useState<{
+    ok: boolean;
+    resumo: string;
+    corpo: string;
+  } | null>(null);
+
+  const toolsFiltradas = useMemo(() => {
+    const termo = filtroToolsMcp.trim().toLowerCase();
+    if (!termo) return ENDPOINTS_RECONHECIDOS;
+    return ENDPOINTS_RECONHECIDOS.filter(
+      (ep) =>
+        ep.caminho.toLowerCase().includes(termo) ||
+        ep.clientExport.toLowerCase().includes(termo),
+    );
+  }, [filtroToolsMcp]);
+
+  async function executarHandlerMcpStatus() {
+    setExecutandoMcp(true);
+    const payload = createStatusHarmonia({
+      referencia: createResumoReferenciaHarmonica({ versao: 1 }),
+    });
+    const controller = new AbortController();
+    try {
+      mcpClient.setConfig({
+        baseURL,
+        transport: async (req) => {
+          const webResponse = new Response(JSON.stringify(payload), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          });
+          return {
+            webResponse,
+            request: new Request(req.url, { method: req.method }),
+            response: webResponse,
+          };
+        },
+      });
+      const res = await getApiHarmoniaV1StatusMcpHandler({
+        mcpReq: { signal: controller.signal },
+      } as ServerContext);
+
+      const primeiroBloco = res.content[0];
+      setResultadoMcp({
+        ok: true,
+        resumo: `CallToolResult OK · content[0].type = "${primeiroBloco?.type ?? "text"}"`,
+        corpo: JSON.stringify(res, null, 2),
+      });
+    } catch (erro) {
+      setResultadoMcp({
+        ok: false,
+        resumo: "Erro ao executar handler MCP",
+        corpo: erro instanceof Error ? erro.message : String(erro),
+      });
+    } finally {
+      mcpClient.setConfig({
+        baseURL,
+        transport: defaultMcpTransport,
+      });
+      setExecutandoMcp(false);
+    }
+  }
+
+  return (
+    <div role="tabpanel" aria-label="Playground Etapa 4" className="kubb-playground">
+      <section className="kubb-card">
+        <div className="kubb-card-topo">
+          <div>
+            <h2>1. Documentação Redoc</h2>
+            <span className="kubb-versao">@kubb/plugin-redoc</span>
+          </div>
+          <span className="kubb-badge">public/redoc-api.html</span>
+        </div>
+
+        <p style={{ margin: 0, fontSize: "0.84rem", color: "var(--tinta-2, #525d54)" }}>
+          Referência HTML estática gerada a partir de <code>v1.json</code> e servida em{" "}
+          <code>/redoc-api.html</code> (preservando <code>mockServiceWorker.js</code>).
+        </p>
+
+        <div className="kubb-acoes-linha">
+          <a
+            href="/redoc-api.html"
+            target="_blank"
+            rel="noreferrer"
+            className="kubb-btn kubb-btn--primario"
+          >
+            <Icon name="eye" size={15} />
+            Abrir Redoc em nova aba
+          </a>
+          <button
+            type="button"
+            className="kubb-btn"
+            onClick={() => setMostrarPreviaRedoc((atual) => !atual)}
+          >
+            <Icon name="xml" size={15} />
+            {mostrarPreviaRedoc ? "Ocultar prévia Redoc" : "Mostrar prévia Redoc"}
+          </button>
+        </div>
+
+        {mostrarPreviaRedoc && (
+          <iframe
+            title="Documentação Redoc da API"
+            src="/redoc-api.html"
+            style={{
+              width: "100%",
+              height: 420,
+              border: "1px solid var(--borda, rgba(27,34,28,0.14))",
+              borderRadius: 12,
+              background: "#ffffff",
+            }}
+          />
+        )}
+      </section>
+
+      <section className="kubb-card">
+        <div className="kubb-card-topo">
+          <div>
+            <h2>2. Ferramentas MCP</h2>
+            <span className="kubb-versao">@kubb/plugin-mcp + @modelcontextprotocol/server@2.6.0</span>
+          </div>
+          <span className="kubb-badge">21 handlers · server.ts</span>
+        </div>
+
+        <p style={{ margin: 0, fontSize: "0.84rem", color: "var(--tinta-2, #525d54)" }}>
+          Artefatos gerados em <code>src/api/kubb-mcp/mcp/</code>: 21 handlers tipados,{" "}
+          <code>server.ts</code>, <code>start.ts</code> (stdio) e <code>.mcp.json</code>.
+        </p>
+
+        <div className="kubb-acoes-linha">
+          <button
+            type="button"
+            className="kubb-btn kubb-btn--primario"
+            disabled={executandoMcp}
+            onClick={() => void executarHandlerMcpStatus()}
+          >
+            <Icon name="play" size={15} />
+            Executar handler MCP (GET /status)
+          </button>
+        </div>
+
+        {resultadoMcp && (
+          <div>
+            <span className={`kubb-badge ${resultadoMcp.ok ? "" : "kubb-badge--erro"}`}>
+              {resultadoMcp.resumo}
+            </span>
+            <pre className="kubb-pre" style={{ marginTop: 8 }}>
+              {resultadoMcp.corpo}
+            </pre>
+          </div>
+        )}
+
+        <label className="kubb-campo">
+          <span>Ferramentas MCP geradas ({toolsFiltradas.length})</span>
+          <input
+            type="search"
+            className="kubb-input"
+            placeholder="Filtrar ferramentas MCP..."
+            value={filtroToolsMcp}
+            onChange={(evento) => setFiltroToolsMcp(evento.target.value)}
+          />
+        </label>
+
+        <div className="kubb-lista-scroll" aria-label="Ferramentas MCP geradas">
+          {toolsFiltradas.map((ep) => (
+            <div key={ep.clientExport} className="kubb-item-spec">
+              <span>
+                <strong>{ep.metodo}</strong> <code>{ep.caminho}</code>
+              </span>
+              <code>{ep.clientExport}Handler</code>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export default function KubbLab({ onClose }: { onClose: () => void }) {
   const focoRef = useFocoDoModulo();
   const [abaAtiva, setAbaAtiva] = useState<string>("Status das Libs");
@@ -839,7 +1027,7 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="kubb-topo-acoes">
-          <span className="kubb-badge">Etapas 1–3 ativas (10/12 libs)</span>
+          <span className="kubb-badge">Etapas 1–4 ativas (12/12 libs)</span>
           <button
             type="button"
             className="kubb-btn"
@@ -876,14 +1064,14 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
               className={`kubb-btn ${filtroLibs === "ativas" ? "kubb-btn--primario" : ""}`}
               onClick={() => setFiltroLibs("ativas")}
             >
-              Ativas nas Etapas 1–3 (10)
+              Ativas nas Etapas 1–4 (12)
             </button>
             <button
               type="button"
               className={`kubb-btn ${filtroLibs === "aguardando" ? "kubb-btn--primario" : ""}`}
               onClick={() => setFiltroLibs("aguardando")}
             >
-              Aguardando validação (2)
+              Aguardando validação (0)
             </button>
           </div>
 
@@ -1101,12 +1289,14 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
         <PlaygroundEtapa3 baseURL={baseURL} onChangeBaseURL={setBaseURL} />
       )}
 
+      {abaAtiva === "Playground Etapa 4" && <PlaygroundEtapa4 baseURL={baseURL} />}
+
       {abaAtiva === "Plano em Etapas" && (
         <div role="tabpanel" aria-label="Plano em Etapas" className="kubb-etapas">
           {ETAPAS_PLANO.map((item) => (
             <article
               key={item.etapa}
-              className={`kubb-card ${item.etapa <= 3 ? "kubb-card--ativa" : ""}`}
+              className={`kubb-card ${item.etapa <= 4 ? "kubb-card--ativa" : ""}`}
             >
               <div className="kubb-card-topo">
                 <div>
@@ -1114,7 +1304,7 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
                   <span className="kubb-versao">{item.libs.join(" · ")}</span>
                 </div>
                 <span
-                  className={`kubb-badge ${item.etapa <= 3 ? "" : "kubb-badge--pendente"}`}
+                  className={`kubb-badge ${item.etapa <= 4 ? "" : "kubb-badge--pendente"}`}
                 >
                   {item.status}
                 </span>

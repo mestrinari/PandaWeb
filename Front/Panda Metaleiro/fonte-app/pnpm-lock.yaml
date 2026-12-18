@@ -71,7 +71,7 @@ importers:
         version: 0.9.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15(valibot@1.6.0(typescript@5.9.3)))(@kubb/plugin-zod@5.14.2(zod@4.6.7))(ky@2.3.0)(typescript@5.9.3)
       '@kubb/plugin-mcp':
         specifier: ^5.9.13
-        version: 5.9.13(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(typescript@5.9.3)(zod@4.6.7)
+        version: 5.9.13(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@modelcontextprotocol/server@2.6.0)(typescript@5.9.3)(zod@4.6.7)
       '@kubb/plugin-msw':
         specifier: ^6.4.6
         version: 6.4.6(@faker-js/faker@10.6.0)(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(msw@3.0.11(@types/node@22.19.17)(typescript@5.9.3)(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)))(typescript@5.9.3)
@@ -90,6 +90,9 @@ importers:
       '@kubb/plugin-zod':
         specifier: ^5.14.2
         version: 5.14.2(zod@4.6.7)
+      '@modelcontextprotocol/server':
+        specifier: ^2.6.0
+        version: 2.6.0
       '@testing-library/dom':
         specifier: 10.4.2
         version: 10.4.2
@@ -140,7 +143,7 @@ importers:
         version: 8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)
       vitest:
         specifier: 5.1.2
-        version: 5.1.2(@types/node@22.19.17)(jsdom@31.3.0)(msw@3.0.11(@types/node@22.19.17)(typescript@5.9.3)(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.19.17)(jsdom@31.3.0)(msw@3.0.11(@types/node@22.19.17)(typescript@5.9.3)(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1))
 
 packages:
 
@@ -503,6 +506,14 @@ packages:
     resolution: {integrity: sha512-Vej3A6wybuw+mqlovaLaxNXv7VG2IruT/2rn60GuLyfGtWAguWj/OISaARJERCAoUNn42+M5GKm9F890cXD4PA==}
     engines: {node: '>=22.22'}
 
+  '@modelcontextprotocol/core@2.6.0':
+    resolution: {integrity: sha512-FQ6rdYfD52Nn+wQCUYi+QpHNvFfiBobEcWyUYsWCo4gbmwHoaDwaTTjRQccRW7d4MtfQgdG1JlNlkGh5OzR5bA==}
+    engines: {node: '>=20'}
+
+  '@modelcontextprotocol/server@2.6.0':
+    resolution: {integrity: sha512-pNAHpwuJ7EhB70XxG3EQOiRSe7/LMA70OaHzK38xnoUaSl/tVxTlqE2OR3fHDcwJsPyS6wNqLMlT4pvWiG7iFg==}
+    engines: {node: '>=20'}
+
   '@msw/url@0.1.3':
     resolution: {integrity: sha512-IvN0kCVRFtr12gBS3Nk8PRqjWjE/80ydze2DNQ0Z74ZjnMDWibVoaYFqGv9vR2LoiUfcVgEVaBWLFyp15M5YJg==}
 
@@ -599,6 +610,10 @@ packages:
 
   '@open-draft/until@3.0.1':
     resolution: {integrity: sha512-s7/9ELP4aP9YZtW7RJaa0Xf3RISaRH9+EFN18FtykJYRHGNrl8f9ymvoNXzjhrjmftFvkQudtuDU9RYhk0xs3A==}
+
+  '@opentelemetry/api@1.9.1':
+    resolution: {integrity: sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q==}
+    engines: {node: '>=8.0.0'}
 
   '@oxc-project/types@0.139.0':
     resolution: {integrity: sha512-r9gHphtCs+1M7J0pw6Sn/hh/Wpa/iQrOOkrNAlVLF/gHq+/CJmHIWKKUUhdWjcD6CIa8idarspCsASiXCXvFUw==}
@@ -2181,7 +2196,7 @@ snapshots:
       - '@yuku-toolchain/wasm'
       - typescript
 
-  '@kubb/plugin-mcp@5.9.13(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(typescript@5.9.3)(zod@4.6.7)':
+  '@kubb/plugin-mcp@5.9.13(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@modelcontextprotocol/server@2.6.0)(typescript@5.9.3)(zod@4.6.7)':
     dependencies:
       '@kubb/ast': 5.41.7
       '@kubb/kit': 5.41.7
@@ -2189,6 +2204,7 @@ snapshots:
       '@kubb/plugin-zod': 5.14.2(zod@4.6.7)
       '@kubb/renderer-jsx': 5.41.7(@kubb/ast@5.41.7)
     optionalDependencies:
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@kubb/parser-ts'
@@ -2275,6 +2291,16 @@ snapshots:
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
 
+  '@modelcontextprotocol/core@2.6.0':
+    dependencies:
+      zod: 4.6.7
+
+  '@modelcontextprotocol/server@2.6.0':
+    dependencies:
+      '@modelcontextprotocol/core': 2.6.0
+      '@opentelemetry/api': 1.9.1
+      zod: 4.6.7
+
   '@msw/url@0.1.3': {}
 
   '@mswjs/interceptors@0.45.15':
@@ -2347,6 +2373,8 @@ snapshots:
     optional: true
 
   '@open-draft/until@3.0.1': {}
+
+  '@opentelemetry/api@1.9.1': {}
 
   '@oxc-project/types@0.139.0': {}
 
@@ -3252,7 +3280,7 @@ snapshots:
       jiti: 2.7.0
       yaml: 2.9.1
 
-  vitest@5.1.2(@types/node@22.19.17)(jsdom@31.3.0)(msw@3.0.11(@types/node@22.19.17)(typescript@5.9.3)(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)):
+  vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.19.17)(jsdom@31.3.0)(msw@3.0.11(@types/node@22.19.17)(typescript@5.9.3)(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.1.2(msw@3.0.11(@types/node@22.19.17)(typescript@5.9.3)(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1))
@@ -3269,6 +3297,7 @@ snapshots:
       vite: 8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
+      '@opentelemetry/api': 1.9.1
       '@types/node': 22.19.17
       jsdom: 31.3.0
     transitivePeerDependencies:

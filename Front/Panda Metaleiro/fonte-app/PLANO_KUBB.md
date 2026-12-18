@@ -2,7 +2,7 @@
 
 Plano de adoção, configuração e validação das **12 bibliotecas Kubb** instaladas em `fonte-app`, utilizando o contrato OpenAPI `3.1.1` em `fonte-app/v1.json` (**21 paths** e **27 schemas**).
 
-> **Regra de execução:** As **Etapas 1, 2 e 3** estão configuradas e ativas no momento (**325 arquivos gerados** em 3 alvos: `src/api/kubb/`, `src/api/kubb-ky/` e `src/api/kubb-validonce/`). A **Etapa 4** permanece documentada abaixo aguardando validação explícita antes de instalar peer dependencies ou alterar `kubb.config.ts`.
+> **Status geral:** **Todas as 4 etapas (12/12 bibliotecas Kubb)** estão configuradas, aplicadas e validadas (**463 arquivos gerados** nos 5 alvos: `src/api/kubb/`, `src/api/kubb-ky/`, `src/api/kubb-validonce/`, `public/redoc-api.html` e `src/api/kubb-mcp/`).
 
 ---
 
@@ -33,8 +33,8 @@ O backend `.NET` emite propriedades inteiras/numéricas como `type: ["integer", 
 | 3 | `@kubb/plugin-ky` | `0.9.0` | `ky@^2.0.0` (`2.3.0` instalado) | **Aplicada** |
 | 3 | `@kubb/plugin-valibot` | `0.4.15` | `valibot@^1.2.0` (`1.6.0` instalado) | **Aplicada** |
 | 3 | `kubb-plugin-validonce` | `0.7.1` | `validonce@0.7.0`, `zod@4.6.7` (ok) | **Aplicada** |
-| 4 | `@kubb/plugin-redoc` | `5.2.21` | — | Aguardando validação |
-| 4 | `@kubb/plugin-mcp` | `5.9.13` | `@modelcontextprotocol/server@^2.0.0` (**ausente**) | Aguardando validação |
+| 4 | `@kubb/plugin-redoc` | `5.2.21` | — | **Aplicada** |
+| 4 | `@kubb/plugin-mcp` | `5.9.13` | `@modelcontextprotocol/server@^2.0.0` (`2.6.0` instalado) | **Aplicada** |
 
 ---
 
@@ -85,12 +85,13 @@ O backend `.NET` emite propriedades inteiras/numéricas como `type: ["integer", 
 
 ---
 
-## Etapa 4 — Redoc + MCP *(Aguardando validação)*
+## Etapa 4 — Redoc + MCP *(Aplicada)*
 
 - **Objetivo:** Gerar documentação HTML estática da API com `@kubb/plugin-redoc` e expor ferramentas MCP a partir do `v1.json` com `@kubb/plugin-mcp`.
-- **Pré-requisitos:**
-  - Instalar `@modelcontextprotocol/server@^2.0.0` (quando validado para uso em servidor/CLI auxiliar).
-  - Configurar `pluginRedoc` e `pluginMcp` em `kubb.config.ts`.
+- **Artefatos gerados:**
+  - **Alvo 4 (`public/redoc-api.html`):** página Redoc standalone servida em `/redoc-api.html` (gerada com `clean: false` para preservar `public/mockServiceWorker.js`).
+  - **Alvo 5 (`src/api/kubb-mcp/`):** 137 arquivos com `pluginTs`, `pluginZod`, `pluginFetch` e `pluginMcp` (21 handlers MCP, `server.ts`, `start.ts` e `.mcp.json`).
 - **Critérios de aceite:**
-  - [ ] Documentação Redoc gerada e acessível para consulta offline.
-  - [ ] Ferramentas MCP geradas e validadas contra os endpoints de Harmonia e Notas.
+  - [x] `@modelcontextprotocol/server@2.6.0` instalado em `devDependencies`.
+  - [x] Documentação Redoc gerada em `public/redoc-api.html` (e copiada para `dist/redoc-api.html` no build) e integrada ao Playground Etapa 4.
+  - [x] Handler MCP testado e validado com contrato `CallToolResult` no Playground Etapa 4 e em `testes/kubb-etapa4.test.tsx`.

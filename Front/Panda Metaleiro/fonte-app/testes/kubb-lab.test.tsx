@@ -45,19 +45,19 @@ describe("Laboratório Kubb", () => {
     expect(screen.getByText("@kubb/plugin-ts")).toBeTruthy();
     expect(screen.getByText("@kubb/plugin-mcp")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: /ativas nas etapas 1–3 \(10\)/i }));
+    fireEvent.click(screen.getByRole("button", { name: /ativas nas etapas 1–4 \(12\)/i }));
     expect(screen.getByText("@kubb/plugin-zod")).toBeTruthy();
     expect(screen.getByText("@kubb/plugin-react-query")).toBeTruthy();
     expect(screen.getByText("@kubb/plugin-msw")).toBeTruthy();
     expect(screen.getByText("@kubb/plugin-ky")).toBeTruthy();
     expect(screen.getByText("@kubb/plugin-valibot")).toBeTruthy();
     expect(screen.getByText("kubb-plugin-validonce")).toBeTruthy();
-    expect(screen.queryByText("@kubb/plugin-mcp")).toBeNull();
-
-    fireEvent.click(screen.getByRole("button", { name: /aguardando validação \(2\)/i }));
     expect(screen.getByText("@kubb/plugin-redoc")).toBeTruthy();
     expect(screen.getByText("@kubb/plugin-mcp")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /aguardando validação \(0\)/i }));
     expect(screen.queryByText("@kubb/plugin-zod")).toBeNull();
+    expect(screen.queryByText("@kubb/plugin-mcp")).toBeNull();
   });
 
   it("valida mock Faker com Zod v4 e simula GET /status no Playground Etapa 1", async () => {
@@ -110,6 +110,23 @@ describe("Laboratório Kubb", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /testar nota inválida/i }));
     expect(screen.getByText(/rejeitado pela regra x-validonce/i)).toBeTruthy();
+  });
+
+  it("executa handler MCP e exibe prévia Redoc na aba Playground Etapa 4", async () => {
+    renderKubbLab();
+
+    fireEvent.click(screen.getByRole("tab", { name: /playground etapa 4/i }));
+
+    const linkRedoc = screen.getByRole("link", { name: /abrir redoc em nova aba/i });
+    expect(linkRedoc.getAttribute("href")).toBe("/redoc-api.html");
+
+    fireEvent.click(screen.getByRole("button", { name: /mostrar prévia redoc/i }));
+    expect(screen.getByTitle(/documentação redoc da api/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /executar handler mcp \(get \/status\)/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/calltoolresult ok/i)).toBeTruthy();
+    });
   });
 
   it("exibe as 4 etapas planejadas na aba Plano em Etapas", () => {
