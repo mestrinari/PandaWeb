@@ -12,7 +12,8 @@
     "test": "vitest run",
     "build:transcricao": "vite build --mode transcricao",
     "build:local": "vite build --mode gateway",
-    "kubb:generate": "kubb generate"
+    "kubb:generate": "kubb generate",
+    "kubb:estudo": "kubb generate --config kubb.estudo.config.ts --no-lockfile"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.21",
