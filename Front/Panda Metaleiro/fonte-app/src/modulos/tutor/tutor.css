@@ -2206,3 +2206,239 @@ input[type="range"] {
   white-space: pre-wrap;
   word-break: break-word;
 }
+.harmonia-api-config {
+  padding: 8px 10px;
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  flex-wrap: wrap;
+  border: 1px solid #bac395;
+  border-radius: 12px;
+  background: rgba(255, 253, 239, 0.75);
+}
+.harmonia-api-config .t-field {
+  flex: 1;
+  min-width: 260px;
+}
+.harmonia-api-status {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 600;
+}
+.harmonia-api-status.ok {
+  color: #3d6332;
+  background: #e5efd2;
+  border: 1px solid #b8cda0;
+}
+.harmonia-api-status.erro {
+  color: #8f3128;
+  background: #f8e2df;
+  border: 1px solid #d9a7a1;
+}
+.harmonia-api-resumo {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.harmonia-api-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.harmonia-api-tabs button {
+  padding: 6px 11px;
+  color: #4f6242;
+  background: #f8f6e2;
+  border: 1px solid #b9c394;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.harmonia-api-tabs button.active {
+  color: #ffffff;
+  background: #66844e;
+  border-color: #4c6c3b;
+}
+.harmonia-api-texto {
+  margin: 0;
+  padding: 12px;
+  color: #2c3828;
+  background: #fffef4;
+  border: 1px solid #b8c294;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.onda-ritmica-barra {
+  margin-bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.onda-ritmica-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: #46523f;
+  font-size: 9px;
+  font-weight: 600;
+}
+.onda-ritmica-legenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.onda-ritmica-amostra {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  border-radius: 2px;
+}
+.onda-ritmica-amostra.forte {
+  background: #c92a2a;
+}
+.onda-ritmica-amostra.fraco {
+  background: #181818;
+}
+.onda-ritmica-scroll {
+  overflow-x: auto;
+  padding: 6px;
+  background: #f8f6e2;
+  border: 1px solid #b9c394;
+  border-radius: 10px;
+}
+.onda-ritmica-svg {
+  display: block;
+  height: 136px;
+  cursor: pointer;
+}
+.onda-ritmica-tempo {
+  font-variant-numeric: tabular-nums;
+  color: #46523f;
+  font-size: 9px;
+  font-weight: 700;
+}
+.utilidades-controles,
+.utilidades-marcacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 10px;
+}
+.utilidades-marcacao {
+  margin-top: 8px;
+  padding-top: 8px;
+  align-items: center;
+  border-top: 1px solid #d5dbb8;
+}
+.utilidades-tempo {
+  font-variant-numeric: tabular-nums;
+  color: #3f4e37;
+  font-size: 10px;
+  font-weight: 700;
+}
+.utilidades-resumo-regiao {
+  margin-left: auto;
+  color: #5e6b54;
+  font-size: 9px;
+  font-weight: 600;
+}
+.utilidades-vazio {
+  color: #5e6b54;
+  font-size: 10px;
+}
+.utilidades-cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+.utilidade-card {
+  position: relative;
+  flex: 1 1 380px;
+  min-width: 280px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #b8c293;
+  border-radius: 14px;
+  background: rgba(255, 253, 237, 0.85);
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(58, 74, 38, 0.08);
+}
+.utilidade-card-header {
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #e9edd2;
+  border-bottom: 1px solid #c6cea5;
+}
+.utilidade-card.recolhido .utilidade-card-header {
+  border-bottom: 0;
+}
+.utilidade-card-header h3 {
+  margin: 0;
+  color: #31442b;
+  font-size: 12px;
+}
+.utilidade-card-header p {
+  margin: 2px 0 0;
+  color: #6b785e;
+  font-size: 8px;
+}
+.utilidade-card-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.utilidade-tamanho-grupo {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid #b8c293;
+  border-radius: 7px;
+  background: #f8f6e2;
+  gap: 2px;
+}
+.utilidade-tamanho-grupo button {
+  padding: 3px 6px;
+  color: #5e6b54;
+  border-radius: 5px;
+  font-size: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.utilidade-tamanho-grupo button.ativo {
+  color: #ffffff;
+  background: #66844e;
+}
+.utilidade-card-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px;
+}
+.utilidade-resize-handle {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  border-right: 2px solid #7d9b5e;
+  border-bottom: 2px solid #7d9b5e;
+  border-radius: 0 0 3px 0;
+  opacity: 0.75;
+}
+.utilidade-resize-handle:hover {
+  opacity: 1;
+}

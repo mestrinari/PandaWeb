@@ -16,4 +16,6 @@ export const abasTutor = [
   { nome: "Tutor Panda", icon: "panda", meta: "Ollama + Piper" },
   { nome: "Laboratório IA & Fusão", icon: "lab", meta: "Runs e fusão" },
   { nome: "Stems (Demucs)", icon: "stems", meta: "Demucs e mixagem" },
+  { nome: "Utilidades", icon: "settings", meta: "Take, metrônomo e afinador" },
+  { nome: "Maestro v2", icon: "activity", meta: "Metrônomo e afinador v2" },
 ] satisfies Aba[];

@@ -102,6 +102,8 @@ export const ritmoResultadoSchema = z.object({
   totalDownbeats: z.number().int().nonnegative(),
   totalOnsets: z.number().int().nonnegative(),
   duracao: z.number(),
+  beats: z.array(z.number().nonnegative()).optional().default([]),
+  downbeats: z.array(z.number().nonnegative()).optional().default([]),
   trechos: z.array(z.object({
     rotulo: z.string(),
     inicio: z.number(),

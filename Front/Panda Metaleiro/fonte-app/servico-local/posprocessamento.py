@@ -328,5 +328,7 @@ def consolidar_ritmo(
         "totalDownbeats": len(downbeats),
         "totalOnsets": len(onsets),
         "duracao": round(duracao, 3),
+        "beats": [round(t, 4) for t in beats],
+        "downbeats": [round(t, 4) for t in downbeats],
         "trechos": trechos,
     }

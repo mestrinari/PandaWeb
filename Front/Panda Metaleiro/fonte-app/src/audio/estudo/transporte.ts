@@ -6,7 +6,7 @@ import { iniciarCliques } from "./metronomo";
 type Fase = "parado" | "pausado" | "preparando" | "contagem" | "tocando";
 type Estado = { fase: Fase; mensagem: string; ativo: Ajuste | null };
 type Fonte = {
-  contexto: AudioContext; no: AudioBufferSourceNode; ajuste: Ajuste;
+  contexto: AudioContext; no: AudioBufferSourceNode; ganho: GainNode | null; ajuste: Ajuste;
   inicio: number; frame: number; fator: number; limparCliques(): void;
 };
 export const criarNo = (ctx: BaseAudioContext, original: AudioBuffer, preparado: AudioBuffer | null, ajuste: Ajuste) => {
@@ -24,12 +24,19 @@ export class TransporteEstudo {
   private readonly ouvintes = new Set<() => void>();
   private fonte: Fonte | null = null;
   private operacao: AbortController | null = null;
-  private readonly retiradas = new Set<AudioBufferSourceNode>();
+  private readonly retiradas = new Set<{ no: AudioBufferSourceNode; ganho: GainNode | null }>();
   private timer?: ReturnType<typeof setTimeout>;
   private cursor = 0;
   private cache: { chave: string; buffer: AudioBuffer } | null = null;
+  private readonly desassinarAudio: () => void;
 
-  constructor(private audio: SessaoAudio, private take: Take) {}
+  constructor(private audio: SessaoAudio, private take: Take) {
+    this.desassinarAudio = this.audio.assinar(() => {
+      if (this.fonte?.ganho) {
+        this.fonte.ganho.gain.value = this.audio.estadoAtual().volume;
+      }
+    });
+  }
   ler = () => this.estado;
   assinar = (fn: () => void) => { this.ouvintes.add(fn); return () => { this.ouvintes.delete(fn); }; };
   private emitir(p: Partial<Estado>) {
@@ -43,10 +50,11 @@ export class TransporteEstudo {
 
   private limparFonte() {
     clearTimeout(this.timer);
-    for (const no of this.retiradas) {
-      no.onended = null;
-      try { no.stop(); } catch { /* A fonte já terminou. */ }
-      no.disconnect();
+    for (const item of this.retiradas) {
+      item.no.onended = null;
+      try { item.no.stop(); } catch { /* A fonte já terminou. */ }
+      item.no.disconnect();
+      item.ganho?.disconnect();
     }
     this.retiradas.clear();
     const atual = this.fonte;
@@ -55,6 +63,7 @@ export class TransporteEstudo {
     atual.no.onended = null;
     try { atual.no.stop(); } catch { /* A fonte já terminou. */ }
     atual.no.disconnect();
+    atual.ganho?.disconnect();
     atual.limparCliques();
   }
 
@@ -75,7 +84,7 @@ export class TransporteEstudo {
     this.interromper();
     this.emitir({ fase: "pausado", mensagem: "" });
   };
-  destruir = () => { this.parar(); this.cache = null; };
+  destruir = () => { this.desassinarAudio(); this.parar(); this.cache = null; };
 
   async tocar(dados: Ajuste, destino?: number) {
     this.operacao?.abort();
@@ -112,9 +121,16 @@ export class TransporteEstudo {
       const offset = preparado ? (frame - inicio) / fator / this.take.taxa : frame / this.take.taxa;
       const final = ajuste.repetir ? Infinity : partida + (fim - frame) / this.take.taxa / fator;
       const no = criarNo(contexto, buffer, preparado, ajuste);
-      no.connect(contexto.destination);
+      const ganho = typeof contexto.createGain === "function" ? contexto.createGain() : null;
+      if (ganho) {
+        ganho.gain.value = this.audio.estadoAtual().volume;
+        no.connect(ganho);
+        ganho.connect(contexto.destination);
+      } else {
+        no.connect(contexto.destination);
+      }
       const anterior = this.fonte;
-      const fonte = { contexto, no, ajuste, inicio: partida, frame, fator, limparCliques: () => {} };
+      const fonte = { contexto, no, ganho, ajuste, inicio: partida, frame, fator, limparCliques: () => {} };
       try {
         no.start(partida, offset);
         if (Number.isFinite(final)) no.stop(final);
@@ -122,15 +138,20 @@ export class TransporteEstudo {
       } catch (erro) {
         try { no.stop(); } catch { /* A fonte ainda não iniciou. */ }
         no.disconnect();
+        ganho?.disconnect();
         throw erro;
       }
       clearTimeout(this.timer);
       if (anterior) {
         anterior.limparCliques();
-        const noAnterior = anterior.no;
-        this.retiradas.add(noAnterior);
-        noAnterior.onended = () => { this.retiradas.delete(noAnterior); noAnterior.disconnect(); };
-        noAnterior.stop(partida);
+        const itemAnterior = { no: anterior.no, ganho: anterior.ganho };
+        this.retiradas.add(itemAnterior);
+        itemAnterior.no.onended = () => {
+          this.retiradas.delete(itemAnterior);
+          itemAnterior.no.disconnect();
+          itemAnterior.ganho?.disconnect();
+        };
+        itemAnterior.no.stop(partida);
       }
       this.fonte = fonte;
       this.cursor = frame;

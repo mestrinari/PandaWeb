@@ -18,6 +18,7 @@ import type { PresetEstudo, SugestaoEstudo } from "../../audio/estudo/preset";
 import { TransporteAudio } from "../../audio/visualizacao/Controles";
 import { criarClienteMusica } from "../../api/musica/http";
 import { jobMusicaTerminal } from "../../api/musica/contrato";
+import type { TransporteEstudo } from "../../audio/estudo/transporte";
 import { useAnaliseMusical } from "./useAnaliseMusical";
 
 const PainelEstudo = lazy(() => import("../../audio/estudo/PainelEstudo"));
@@ -29,6 +30,8 @@ const XmlTab = lazy(() => import("./abas/XmlTab"));
 const PandaTutorTab = lazy(() => import("./abas/PandaTutorTab"));
 const LabTab = lazy(() => import("./abas/LabTab"));
 const StemsTab = lazy(() => import("./abas/StemsTab"));
+const UtilitiesTab = lazy(() => import("./abas/UtilitiesTab"));
+const MaestroV2Tab = lazy(() => import("./abas/MaestroV2Tab"));
 const RagModal = lazy(() => import("./RagModal"));
 const MixerModal = lazy(() => import("./MixerModal"));
 const TakeEditorModal = lazy(() => import("./TakeEditorModal"));
@@ -50,6 +53,7 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
   const [tab, setTab] = useState("Afinador");
   const [ajusteEstudo, definirAjuste] = useState<{ takeId: number; valor: PresetEstudo } | null>(null);
   const [sugestaoEstudo, sugerirEstudo] = useState<SugestaoEstudo | null>(null);
+  const [transporteEstudo, setTransporteEstudo] = useState<TransporteEstudo | null>(null);
   const emEstudo = tab === "Ritmo" || tab === "Estrutura";
   const [visitouEstudo, visitarEstudo] = useState(false);
   const audio = useSessaoAudio();
@@ -178,16 +182,17 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
                 )}
               </div>
             </div>
-            {take && !emEstudo && <div className="tutor-audio-transporte"><TransporteAudio sessao={audio} /></div>}
+            {take && !emEstudo && tab !== "Utilidades" && <div className="tutor-audio-transporte"><TransporteAudio sessao={audio} /></div>}
             <Suspense fallback={emEstudo ? <p role="status">Carregando transporte de estudo…</p> : null}>
               {take && (emEstudo || visitouEstudo) && <PainelEstudo key={take.id} audio={audio} take={take} exibir={emEstudo}
-                sugestao={sugestaoEstudo} confirmar={valor => definirAjuste({ takeId: take.id, valor })} />}
+                sugestao={sugestaoEstudo} confirmar={valor => definirAjuste({ takeId: take.id, valor })}
+                aoMudarTransporte={setTransporteEstudo} />}
             </Suspense>
             <Suspense fallback={<p role="status">Carregando aba…</p>}>
               {tab === "Afinador" && <TunerTab sessao={audio} dispositivo={dispositivo} analise={analise} />}
               {tab === "Acordes & Harmonia" && <HarmonyTab audio={audio} take={take} analise={analise} />}
               {tab === "Ritmo" && <RhythmTab nomeSessao={sessao.nome} revisaoSessao={sessao.revisao} temTake={!!take}
-                take={take} analise={analise}
+                take={take} audio={audio} transporteEstudo={transporteEstudo} analise={analise}
                 ajusteEstudo={take && ajusteEstudo?.takeId === take.id ? ajusteEstudo.valor : undefined}
                 sugerirEstudo={sugerirEstudo} />}
               {tab === "Estrutura" && <StructureTab audio={audio} take={take} analise={analise} sugerirEstudo={sugerirEstudo} />}
@@ -207,6 +212,8 @@ function ConteudoTutor({ onClose }: { onClose: () => void }) {
                   }}
                 />
               )}
+              {tab === "Utilidades" && <UtilitiesTab audio={audio} take={take} />}
+              {tab === "Maestro v2" && <MaestroV2Tab />}
             </Suspense>
           </section>
         </div>

@@ -3,15 +3,19 @@ import { createStore, useStore } from "zustand";
 import { useForm, useWatch } from "react-hook-form";
 import { BotaoTutor as B, CampoTutor as F } from "../../compartilhado/ui";
 import type { SessaoAudio, Take } from "../sessao/SessaoAudio";
+import { useEstadoAudio } from "../sessao/useSessaoAudio";
 import { TransporteEstudo } from "./transporte";
 import { validarAjuste, type Ajuste, type Regiao } from "./regiao";
 import { adaptarPreset, framesDoTake, identificar, type PresetEstudo, type SugestaoEstudo } from "./preset";
 import "./painel.css";
+import Metronomo from "../../componentes/Metronomo.tsx";
+
 const Onda = lazy(() => import("./OndaEstudo"));
 
-export default function PainelEstudo({ audio, take, exibir, sugestao, confirmar }: {
+export default function PainelEstudo({ audio, take, exibir, sugestao, confirmar, aoMudarTransporte }: {
   audio: SessaoAudio; take: Take; exibir: boolean; sugestao: SugestaoEstudo | null;
   confirmar(valor: PresetEstudo): void;
+  aoMudarTransporte?: (transporte: TransporteEstudo | null) => void;
 }) {
   const frames = framesDoTake(take);
   const [transporte] = useState(() => new TransporteEstudo(audio, take));
@@ -25,6 +29,7 @@ export default function PainelEstudo({ audio, take, exibir, sugestao, confirmar 
   })));
   const ajuste = useStore(preferencias, s => s.ajuste);
   const zoom = useStore(preferencias, s => s.zoom);
+  const { volume } = useEstadoAudio(audio);
   const { register, handleSubmit, setValue, reset, control, getValues } = useForm({ defaultValues: ajuste });
   const [inicio, fim] = useWatch({ control, name: ["regiao.inicio", "regiao.fim"] });
   const [erro, setErro] = useState("");
@@ -32,6 +37,10 @@ export default function PainelEstudo({ audio, take, exibir, sugestao, confirmar 
   const [cursor, setCursor] = useState(0);
   const ligado = ["tocando", "contagem", "preparando"].includes(estado.fase);
   useEffect(() => transporte.destruir, [transporte]);
+  useEffect(() => {
+    aoMudarTransporte?.(transporte);
+    return () => aoMudarTransporte?.(null);
+  }, [aoMudarTransporte, transporte]);
   useEffect(() => { if (!exibir) transporte.pausar(); }, [exibir, transporte]);
   useEffect(() => {
     let raf = 0, ultima = -Infinity;
@@ -65,6 +74,7 @@ export default function PainelEstudo({ audio, take, exibir, sugestao, confirmar 
     ? { inicio, fim } : ajuste.regiao;
 
   return <section className="painel-estudo" aria-label="Transporte de estudo">
+
     <div className="estudo-cabecalho"><div><h2>Transporte de estudo</h2><p>{take.nome} · {take.taxa / 1000} kHz · {frames} frames</p></div>
       <B onClick={audio.descartar}>Descartar take</B></div>
     <Suspense fallback={<p>Preparando forma de onda…</p>}>
@@ -98,6 +108,18 @@ export default function PainelEstudo({ audio, take, exibir, sugestao, confirmar 
       <F label="Compasso do metrônomo"><select {...register("compasso")}><option>4/4</option><option>3/4</option><option>6/8</option></select></F>
       <F label="Contagem do estudo"><select {...register("contagem")}><option value="0">Desligada</option><option value="2">2 pulsos</option><option value="4">4 pulsos</option></select></F>
       <F label="Volume dos cliques"><input type="range" min={0} max={100} {...register("cliques", { valueAsNumber: true })} /></F>
+      <F label={`Volume do take (${Math.round(volume * 100)}%)`}>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          step={1}
+          aria-label="Volume do take"
+          aria-valuetext={`${Math.round(volume * 100)}%`}
+          value={Math.round(volume * 100)}
+          onChange={e => audio.definirVolume(e.currentTarget.valueAsNumber / 100)}
+        />
+      </F>
       <label><input type="checkbox" {...register("repetir")} /> Repetir região</label>
       <B onClick={handleSubmit(aplicar)}>Aplicar ajuste ao take</B>
     </div>
@@ -118,5 +140,8 @@ export default function PainelEstudo({ audio, take, exibir, sugestao, confirmar 
         if (!ligado) void transporte.tocar(dados);
       }}>Usar velocidade sem pitch lock</B>}
     {estado.fase === "contagem" && <p role="status">Contagem inicial…</p>}
+    <div className="estudo-metronomo">
+      <Metronomo />
+    </div>
   </section>;
 }

@@ -8,8 +8,10 @@ import { usePresets } from "../presets/usePresets";
 import { BotaoTutor as B, CampoTutor as F, Icon as G } from "../../../compartilhado/ui";
 import { jobMusicaTerminal } from "../../../api/musica/contrato";
 import type { PresetEstudo, SugestaoEstudo } from "../../../audio/estudo/preset";
-import type { Take } from "../../../audio/sessao/SessaoAudio";
+import type { SessaoAudio, Take } from "../../../audio/sessao/SessaoAudio";
+import type { TransporteEstudo } from "../../../audio/estudo/transporte";
 import type { useAnaliseMusical } from "../useAnaliseMusical";
+import OndaRitmicaCard from "../OndaRitmicaCard";
 import { Section, Waveform } from "../Paineis";
 const RenameModal = lazy(() => import("../RenameModal"));
 
@@ -17,9 +19,9 @@ function tempo(segundos: number) {
   return `${String(Math.floor(segundos / 60)).padStart(2, "0")}:${String(segundos % 60).padStart(2, "0")}`;
 }
 
-export default function RhythmTab({ nomeSessao, revisaoSessao, temTake, take, analise, ajusteEstudo, sugerirEstudo }: {
+export default function RhythmTab({ nomeSessao, revisaoSessao, temTake, take, audio, transporteEstudo, analise, ajusteEstudo, sugerirEstudo }: {
   nomeSessao: string; revisaoSessao: number; temTake: boolean;
-  take?: Take | null; analise?: ReturnType<typeof useAnaliseMusical>;
+  take?: Take | null; audio?: SessaoAudio; transporteEstudo?: TransporteEstudo | null; analise?: ReturnType<typeof useAnaliseMusical>;
   ajusteEstudo?: PresetEstudo; sugerirEstudo(valor: SugestaoEstudo): void;
 }) {
   const [modoRitmo, setModoRitmo] = useState<"direct" | "hpss">("direct");
@@ -192,6 +194,7 @@ export default function RhythmTab({ nomeSessao, revisaoSessao, temTake, take, an
           </div>
         </div>
       )}
+      {ritmo && take && <OndaRitmicaCard take={take} ritmo={ritmo} audio={audio} transporteEstudo={transporteEstudo} />}
       <div className="rhythm-layout">
         {!temTake && <Section
           title="Prévia ilustrativa de Ritmo"

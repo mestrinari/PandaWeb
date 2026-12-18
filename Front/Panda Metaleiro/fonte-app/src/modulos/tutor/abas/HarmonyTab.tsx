@@ -2,11 +2,38 @@ import { useEffect, useRef, useState } from "react";
 import { BotaoTutor as B, CampoTutor as F } from "../../../compartilhado/ui";
 import { jobMusicaTerminal } from "../../../api/musica/contrato";
 import type { AnaliseMusicalResponse } from "../../../api/harmonia/contrato";
-import { enviarAnaliseHarmonia } from "../../../api/harmonia/http";
+import {
+  ENDPOINT_HARMONIA_DIRETO,
+  enviarAnaliseHarmonia,
+  normalizarEndpointAnaliseHarmonia,
+  resolverEndpointAnaliseHarmonia,
+  testarConexaoHarmonia,
+  type ResultadoTesteConexao,
+} from "../../../api/harmonia/http";
 import type { SessaoAudio, Take } from "../../../audio/sessao/SessaoAudio";
 import type { useAnaliseMusical } from "../useAnaliseMusical";
 import HarmoniaApiModal from "../HarmoniaApiModal";
 import { Section } from "../Paineis";
+
+const CHAVE_URL_API = "panda.harmonia.apiUrl";
+
+function lerUrlSalva(): string {
+  try {
+    return localStorage.getItem(CHAVE_URL_API)?.trim() || "";
+  } catch {
+    return "";
+  }
+}
+
+function salvarUrl(valor: string) {
+  try {
+    const limpa = valor.trim();
+    if (limpa) localStorage.setItem(CHAVE_URL_API, limpa);
+    else localStorage.removeItem(CHAVE_URL_API);
+  } catch {
+    // localStorage indisponível no contexto atual.
+  }
+}
 
 function fmtIntervalo(inicio: number, fim: number) {
   const f = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -24,11 +51,22 @@ export default function HarmonyTab({
 }) {
   const [vocabulario, setVocabulario] = useState("auto");
   const [unificar, setUnificar] = useState(true);
+  const [urlApi, setUrlApi] = useState(() => lerUrlSalva() || resolverEndpointAnaliseHarmonia());
+  const [testandoConexao, setTestandoConexao] = useState(false);
+  const [statusConexao, setStatusConexao] = useState<ResultadoTesteConexao | null>(null);
   const [enviandoApi, setEnviandoApi] = useState(false);
   const [erroApi, setErroApi] = useState<string | null>(null);
   const [resultadoApi, setResultadoApi] = useState<AnaliseMusicalResponse | null>(null);
   const [modalApiAberto, setModalApiAberto] = useState(false);
   const abortApiRef = useRef<AbortController | null>(null);
+  const abortTesteRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => {
+      abortTesteRef.current?.abort();
+      abortTesteRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     abortApiRef.current?.abort();
@@ -51,8 +89,9 @@ export default function HarmonyTab({
     setEnviandoApi(true);
     setErroApi(null);
     try {
+      const endpoint = normalizarEndpointAnaliseHarmonia(urlApi);
       const wav = await audio.exportarParaAnaliseMusical(take.id, ctrl.signal);
-      const resposta = await enviarAnaliseHarmonia(wav, take.nome, ctrl.signal);
+      const resposta = await enviarAnaliseHarmonia(wav, take.nome, ctrl.signal, { endpoint });
       if (ctrl.signal.aborted) return;
       setResultadoApi(resposta);
       setModalApiAberto(true);
@@ -65,6 +104,25 @@ export default function HarmonyTab({
         abortApiRef.current = null;
       }
       setEnviandoApi(false);
+    }
+  }
+
+  async function testarConexao() {
+    abortTesteRef.current?.abort();
+    const ctrl = new AbortController();
+    abortTesteRef.current = ctrl;
+    setTestandoConexao(true);
+    setStatusConexao(null);
+    try {
+      const resultadoTeste = await testarConexaoHarmonia(urlApi, ctrl.signal);
+      if (!ctrl.signal.aborted) {
+        setStatusConexao(resultadoTeste);
+      }
+    } finally {
+      if (abortTesteRef.current === ctrl) {
+        abortTesteRef.current = null;
+      }
+      setTestandoConexao(false);
     }
   }
 
@@ -94,7 +152,7 @@ export default function HarmonyTab({
         </B>
         
         {rodando && <B onClick={() => void analise?.cancelar("chords")}>Cancelar</B>}
-        <B disabled={!audio || !take || enviandoApi} onClick={() => void enviarParaApi()}>
+        <B disabled={!audio || !take || enviandoApi || !urlApi.trim()} onClick={() => void enviarParaApi()}>
           {enviandoApi ? "Enviando para API…" : "Enviar para API"}
         </B>
         {enviandoApi && (
@@ -115,6 +173,34 @@ export default function HarmonyTab({
       </div>
       {erro && <p role="alert">{erro}</p>}
       {erroApi && <p role="alert">{erroApi}</p>}
+
+      <div className="harmonia-api-config">
+        <F label="URL da API de harmonia">
+          <input
+            type="url"
+            value={urlApi}
+            onChange={(e) => {
+              const valor = e.target.value;
+              setUrlApi(valor);
+              salvarUrl(valor);
+              setStatusConexao(null);
+              setErroApi(null);
+            }}
+            placeholder={ENDPOINT_HARMONIA_DIRETO}
+          />
+        </F>
+        <B disabled={testandoConexao || !urlApi.trim()} onClick={() => void testarConexao()}>
+          {testandoConexao ? "Testando…" : "Testar conexão"}
+        </B>
+        {statusConexao && (
+          <p
+            role={statusConexao.ok ? "status" : "alert"}
+            className={`harmonia-api-status ${statusConexao.ok ? "ok" : "erro"}`}
+          >
+            {statusConexao.mensagem}
+          </p>
+        )}
+      </div>
 
       <div className="summary-strip">
         <div>

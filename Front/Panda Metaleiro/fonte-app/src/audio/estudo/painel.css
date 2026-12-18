@@ -8,3 +8,4 @@
 .estudo-controles .t-field input[type="number"] { width: 8rem; max-width: 100%; }
 .onda-estudo { min-width: 0; min-height: 64px; margin-block: .65rem; }
 .estudo-tempo { font-variant-numeric: tabular-nums; }
+.estudo-metronomo { margin-top: .9rem; }

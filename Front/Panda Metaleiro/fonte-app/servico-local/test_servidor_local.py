@@ -101,6 +101,8 @@ class TestesUnitariosGateway(unittest.TestCase):
         self.assertEqual(res["bpm"], 120)
         self.assertEqual(res["compasso"], "4/4")
         self.assertEqual(len(res["trechos"]), 2)
+        self.assertEqual(res["beats"], [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0])
+        self.assertEqual(res["downbeats"], [0.5, 2.5])
 
     def test_consolidar_afinador(self):
         bruto = {
