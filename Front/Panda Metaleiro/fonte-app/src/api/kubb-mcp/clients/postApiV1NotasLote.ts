@@ -8,7 +8,7 @@ import type { ApiErroDto } from '../types/ApiErroDto'
 import type { RequisicaoLoteNotasDto } from '../types/RequisicaoLoteNotasDto'
 import type { RespostaLoteNotasDto } from '../types/RespostaLoteNotasDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { postApiV1NotasLoteResponseSchema, postApiV1NotasLoteStatus400Schema } from '../zod/postApiV1NotasLoteSchema'
+import { postApiV1NotasLoteResponseSchema, postApiV1NotasLoteStatus400Schema, postApiV1NotasLoteStatus500Schema } from '../zod/postApiV1NotasLoteSchema'
 
 type PostApiV1NotasLoteResponses = {
   '200': {
@@ -22,6 +22,16 @@ type PostApiV1NotasLoteResponses = {
     data: RespostaLoteNotasDto;
   };
   '400': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
+  '500': {
     contentType: 'text/plain';
     data: string;
   } | {
@@ -64,5 +74,5 @@ export function postApiV1NotasLote<ThrowOnError extends boolean = true>(options:
 }), ThrowOnError> = {}): Unwrappable<RequestResult<PostApiV1NotasLoteResponses, ThrowOnError>> {
   const { client: apiClient = client, contentType, ...config } = options
 
-  return withUnwrap<RequestResult<PostApiV1NotasLoteResponses, ThrowOnError>>(apiClient<PostApiV1NotasLoteResponses, ThrowOnError>({ method: 'POST', url: '/api/v1/notas/lote', contentType: { request: 'application/json', ...(typeof contentType === 'string' ? { request: contentType } : contentType) }, ...config, validator: { response: postApiV1NotasLoteResponseSchema, error: { 400: postApiV1NotasLoteStatus400Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<PostApiV1NotasLoteResponses, ThrowOnError>>(apiClient<PostApiV1NotasLoteResponses, ThrowOnError>({ method: 'POST', url: '/api/v1/notas/lote', contentType: { request: 'application/json', ...(typeof contentType === 'string' ? { request: contentType } : contentType) }, ...config, validator: { response: postApiV1NotasLoteResponseSchema, error: { 400: postApiV1NotasLoteStatus400Schema, 500: postApiV1NotasLoteStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

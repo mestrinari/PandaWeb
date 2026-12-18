@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
-import { motion, MotionConfig, useReducedMotion } from "framer-motion";
+import { motion, MotionConfig, useReducedMotion } from "motion/react";
 import styled from "styled-components";
 import { Icon } from "./ui";
 const Caixa = styled.dialog`

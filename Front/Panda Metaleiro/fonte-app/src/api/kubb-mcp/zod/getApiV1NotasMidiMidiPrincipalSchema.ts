@@ -63,11 +63,27 @@ export const getApiV1NotasMidiMidiPrincipalStatus404Schema = z.union([getApiV1No
 
 export type GetApiV1NotasMidiMidiPrincipalStatus404SchemaType = z.infer<typeof getApiV1NotasMidiMidiPrincipalStatus404Schema>
 
+export const getApiV1NotasMidiMidiPrincipalStatus500SchemaPlain = z.string()
+
+export type GetApiV1NotasMidiMidiPrincipalStatus500SchemaPlainType = z.infer<typeof getApiV1NotasMidiMidiPrincipalStatus500SchemaPlain>
+
+export const getApiV1NotasMidiMidiPrincipalStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasMidiMidiPrincipalStatus500SchemaJsonType = z.infer<typeof getApiV1NotasMidiMidiPrincipalStatus500SchemaJson>
+
+export const getApiV1NotasMidiMidiPrincipalStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasMidiMidiPrincipalStatus500SchemaJson2Type = z.infer<typeof getApiV1NotasMidiMidiPrincipalStatus500SchemaJson2>
+
+export const getApiV1NotasMidiMidiPrincipalStatus500Schema = z.union([getApiV1NotasMidiMidiPrincipalStatus500SchemaPlain, getApiV1NotasMidiMidiPrincipalStatus500SchemaJson, getApiV1NotasMidiMidiPrincipalStatus500SchemaJson2])
+
+export type GetApiV1NotasMidiMidiPrincipalStatus500SchemaType = z.infer<typeof getApiV1NotasMidiMidiPrincipalStatus500Schema>
+
 export const getApiV1NotasMidiMidiPrincipalResponseSchema = getApiV1NotasMidiMidiPrincipalStatus200Schema
 
 export type GetApiV1NotasMidiMidiPrincipalResponseSchemaType = z.infer<typeof getApiV1NotasMidiMidiPrincipalResponseSchema>
 
-export const getApiV1NotasMidiMidiPrincipalErrorSchema = z.union([getApiV1NotasMidiMidiPrincipalStatus400Schema, getApiV1NotasMidiMidiPrincipalStatus404Schema])
+export const getApiV1NotasMidiMidiPrincipalErrorSchema = z.union([getApiV1NotasMidiMidiPrincipalStatus400Schema, getApiV1NotasMidiMidiPrincipalStatus404Schema, getApiV1NotasMidiMidiPrincipalStatus500Schema])
 
 export type GetApiV1NotasMidiMidiPrincipalErrorSchemaType = z.infer<typeof getApiV1NotasMidiMidiPrincipalErrorSchema>
 
@@ -133,6 +149,20 @@ export const getApiV1NotasMidiMidiPrincipalResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: getApiV1NotasMidiMidiPrincipalStatus404SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: getApiV1NotasMidiMidiPrincipalStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: getApiV1NotasMidiMidiPrincipalStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: getApiV1NotasMidiMidiPrincipalStatus500SchemaJson2,
     }),
   ]),
 })

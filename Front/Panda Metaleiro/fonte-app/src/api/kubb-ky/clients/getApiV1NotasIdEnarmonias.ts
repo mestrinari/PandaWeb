@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { RespostaListaNotasDto } from '../types/RespostaListaNotasDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasIdEnarmoniasResponseSchema, getApiV1NotasIdEnarmoniasStatus400Schema, getApiV1NotasIdEnarmoniasStatus404Schema } from '../valibot/getApiV1NotasIdEnarmoniasSchema'
+import { getApiV1NotasIdEnarmoniasResponseSchema, getApiV1NotasIdEnarmoniasStatus400Schema, getApiV1NotasIdEnarmoniasStatus404Schema, getApiV1NotasIdEnarmoniasStatus500Schema } from '../valibot/getApiV1NotasIdEnarmoniasSchema'
 
 type GetApiV1NotasIdEnarmoniasResponses = {
   '200': {
@@ -40,6 +40,16 @@ type GetApiV1NotasIdEnarmoniasResponses = {
     contentType: 'text/json';
     data: ApiErroDto;
   };
+  '500': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
 }
 
 /**
@@ -58,5 +68,5 @@ export function getApiV1NotasIdEnarmonias<ThrowOnError extends boolean = true>(o
 }), ThrowOnError>): Unwrappable<RequestResult<GetApiV1NotasIdEnarmoniasResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasIdEnarmoniasResponses, ThrowOnError>>(apiClient<GetApiV1NotasIdEnarmoniasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/{id}/enarmonias', ...config, validator: { response: getApiV1NotasIdEnarmoniasResponseSchema, error: { 400: getApiV1NotasIdEnarmoniasStatus400Schema, 404: getApiV1NotasIdEnarmoniasStatus404Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasIdEnarmoniasResponses, ThrowOnError>>(apiClient<GetApiV1NotasIdEnarmoniasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/{id}/enarmonias', ...config, validator: { response: getApiV1NotasIdEnarmoniasResponseSchema, error: { 400: getApiV1NotasIdEnarmoniasStatus400Schema, 404: getApiV1NotasIdEnarmoniasStatus404Schema, 500: getApiV1NotasIdEnarmoniasStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

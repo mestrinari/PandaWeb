@@ -63,11 +63,27 @@ export const getApiV1NotasIdEnarmoniasStatus404Schema = z.union([getApiV1NotasId
 
 export type GetApiV1NotasIdEnarmoniasStatus404SchemaType = z.infer<typeof getApiV1NotasIdEnarmoniasStatus404Schema>
 
+export const getApiV1NotasIdEnarmoniasStatus500SchemaPlain = z.string()
+
+export type GetApiV1NotasIdEnarmoniasStatus500SchemaPlainType = z.infer<typeof getApiV1NotasIdEnarmoniasStatus500SchemaPlain>
+
+export const getApiV1NotasIdEnarmoniasStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasIdEnarmoniasStatus500SchemaJsonType = z.infer<typeof getApiV1NotasIdEnarmoniasStatus500SchemaJson>
+
+export const getApiV1NotasIdEnarmoniasStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasIdEnarmoniasStatus500SchemaJson2Type = z.infer<typeof getApiV1NotasIdEnarmoniasStatus500SchemaJson2>
+
+export const getApiV1NotasIdEnarmoniasStatus500Schema = z.union([getApiV1NotasIdEnarmoniasStatus500SchemaPlain, getApiV1NotasIdEnarmoniasStatus500SchemaJson, getApiV1NotasIdEnarmoniasStatus500SchemaJson2])
+
+export type GetApiV1NotasIdEnarmoniasStatus500SchemaType = z.infer<typeof getApiV1NotasIdEnarmoniasStatus500Schema>
+
 export const getApiV1NotasIdEnarmoniasResponseSchema = getApiV1NotasIdEnarmoniasStatus200Schema
 
 export type GetApiV1NotasIdEnarmoniasResponseSchemaType = z.infer<typeof getApiV1NotasIdEnarmoniasResponseSchema>
 
-export const getApiV1NotasIdEnarmoniasErrorSchema = z.union([getApiV1NotasIdEnarmoniasStatus400Schema, getApiV1NotasIdEnarmoniasStatus404Schema])
+export const getApiV1NotasIdEnarmoniasErrorSchema = z.union([getApiV1NotasIdEnarmoniasStatus400Schema, getApiV1NotasIdEnarmoniasStatus404Schema, getApiV1NotasIdEnarmoniasStatus500Schema])
 
 export type GetApiV1NotasIdEnarmoniasErrorSchemaType = z.infer<typeof getApiV1NotasIdEnarmoniasErrorSchema>
 
@@ -133,6 +149,20 @@ export const getApiV1NotasIdEnarmoniasResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: getApiV1NotasIdEnarmoniasStatus404SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: getApiV1NotasIdEnarmoniasStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: getApiV1NotasIdEnarmoniasStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: getApiV1NotasIdEnarmoniasStatus500SchemaJson2,
     }),
   ]),
 })

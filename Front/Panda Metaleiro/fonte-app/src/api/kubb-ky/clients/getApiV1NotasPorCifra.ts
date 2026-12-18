@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { RespostaListaNotasDto } from '../types/RespostaListaNotasDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasPorCifraResponseSchema, getApiV1NotasPorCifraStatus400Schema } from '../valibot/getApiV1NotasPorCifraSchema'
+import { getApiV1NotasPorCifraResponseSchema, getApiV1NotasPorCifraStatus400Schema, getApiV1NotasPorCifraStatus500Schema } from '../valibot/getApiV1NotasPorCifraSchema'
 
 type GetApiV1NotasPorCifraResponses = {
   '200': {
@@ -21,6 +21,16 @@ type GetApiV1NotasPorCifraResponses = {
     data: RespostaListaNotasDto;
   };
   '400': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
+  '500': {
     contentType: 'text/plain';
     data: string;
   } | {
@@ -48,5 +58,5 @@ export function getApiV1NotasPorCifra<ThrowOnError extends boolean = true>(optio
 }), ThrowOnError> = {}): Unwrappable<RequestResult<GetApiV1NotasPorCifraResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasPorCifraResponses, ThrowOnError>>(apiClient<GetApiV1NotasPorCifraResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/por-cifra', ...config, validator: { response: getApiV1NotasPorCifraResponseSchema, error: { 400: getApiV1NotasPorCifraStatus400Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasPorCifraResponses, ThrowOnError>>(apiClient<GetApiV1NotasPorCifraResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/por-cifra', ...config, validator: { response: getApiV1NotasPorCifraResponseSchema, error: { 400: getApiV1NotasPorCifraStatus400Schema, 500: getApiV1NotasPorCifraStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

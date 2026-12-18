@@ -15,6 +15,8 @@ type PostApiV1NotasLoteStatus200 = string | RespostaLoteNotasDto
 
 type PostApiV1NotasLoteStatus400 = string | ApiErroDto
 
+type PostApiV1NotasLoteStatus500 = string | ApiErroDto
+
 type PostApiV1NotasLoteBodyJson = null | RequisicaoLoteNotasDto
 
 type PostApiV1NotasLoteBodyJson2 = null | RequisicaoLoteNotasDto
@@ -77,6 +79,34 @@ export function createPostApiV1NotasLoteStatus400Json2(data?: Partial<ApiErroDto
  */
 export function createPostApiV1NotasLoteStatus400(data?: Partial<PostApiV1NotasLoteStatus400>): PostApiV1NotasLoteStatus400 {
   return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createPostApiV1NotasLoteStatus400Json(data as Partial<ApiErroDto>), () => createPostApiV1NotasLoteStatus400Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createPostApiV1NotasLoteStatus400Plain(), createPostApiV1NotasLoteStatus400Json(), createPostApiV1NotasLoteStatus400Json2()])) as PostApiV1NotasLoteStatus400
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createPostApiV1NotasLoteStatus500Plain(data?: string): string {
+  return data ?? faker.string.alpha()
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createPostApiV1NotasLoteStatus500Json(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createPostApiV1NotasLoteStatus500Json2(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createPostApiV1NotasLoteStatus500(data?: Partial<PostApiV1NotasLoteStatus500>): PostApiV1NotasLoteStatus500 {
+  return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createPostApiV1NotasLoteStatus500Json(data as Partial<ApiErroDto>), () => createPostApiV1NotasLoteStatus500Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createPostApiV1NotasLoteStatus500Plain(), createPostApiV1NotasLoteStatus500Json(), createPostApiV1NotasLoteStatus500Json2()])) as PostApiV1NotasLoteStatus500
 }
 
 export function createPostApiV1NotasLoteBodyJson(data?: Partial<PostApiV1NotasLoteBodyJson>): PostApiV1NotasLoteBodyJson {

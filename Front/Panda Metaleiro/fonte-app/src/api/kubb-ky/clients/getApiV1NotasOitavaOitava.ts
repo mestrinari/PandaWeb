@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { RespostaListaNotasDto } from '../types/RespostaListaNotasDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasOitavaOitavaResponseSchema, getApiV1NotasOitavaOitavaStatus400Schema } from '../valibot/getApiV1NotasOitavaOitavaSchema'
+import { getApiV1NotasOitavaOitavaResponseSchema, getApiV1NotasOitavaOitavaStatus400Schema, getApiV1NotasOitavaOitavaStatus500Schema } from '../valibot/getApiV1NotasOitavaOitavaSchema'
 
 type GetApiV1NotasOitavaOitavaResponses = {
   '200': {
@@ -21,6 +21,16 @@ type GetApiV1NotasOitavaOitavaResponses = {
     data: RespostaListaNotasDto;
   };
   '400': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
+  '500': {
     contentType: 'text/plain';
     data: string;
   } | {
@@ -48,5 +58,5 @@ export function getApiV1NotasOitavaOitava<ThrowOnError extends boolean = true>(o
 }), ThrowOnError>): Unwrappable<RequestResult<GetApiV1NotasOitavaOitavaResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasOitavaOitavaResponses, ThrowOnError>>(apiClient<GetApiV1NotasOitavaOitavaResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/oitava/{oitava}', ...config, validator: { response: getApiV1NotasOitavaOitavaResponseSchema, error: { 400: getApiV1NotasOitavaOitavaStatus400Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasOitavaOitavaResponses, ThrowOnError>>(apiClient<GetApiV1NotasOitavaOitavaResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/oitava/{oitava}', ...config, validator: { response: getApiV1NotasOitavaOitavaResponseSchema, error: { 400: getApiV1NotasOitavaOitavaStatus400Schema, 500: getApiV1NotasOitavaOitavaStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

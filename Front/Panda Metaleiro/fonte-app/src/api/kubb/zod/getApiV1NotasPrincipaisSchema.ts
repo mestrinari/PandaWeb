@@ -51,11 +51,27 @@ export const getApiV1NotasPrincipaisStatus400Schema = z.union([getApiV1NotasPrin
 
 export type GetApiV1NotasPrincipaisStatus400SchemaType = z.infer<typeof getApiV1NotasPrincipaisStatus400Schema>
 
+export const getApiV1NotasPrincipaisStatus500SchemaPlain = z.string()
+
+export type GetApiV1NotasPrincipaisStatus500SchemaPlainType = z.infer<typeof getApiV1NotasPrincipaisStatus500SchemaPlain>
+
+export const getApiV1NotasPrincipaisStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasPrincipaisStatus500SchemaJsonType = z.infer<typeof getApiV1NotasPrincipaisStatus500SchemaJson>
+
+export const getApiV1NotasPrincipaisStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasPrincipaisStatus500SchemaJson2Type = z.infer<typeof getApiV1NotasPrincipaisStatus500SchemaJson2>
+
+export const getApiV1NotasPrincipaisStatus500Schema = z.union([getApiV1NotasPrincipaisStatus500SchemaPlain, getApiV1NotasPrincipaisStatus500SchemaJson, getApiV1NotasPrincipaisStatus500SchemaJson2])
+
+export type GetApiV1NotasPrincipaisStatus500SchemaType = z.infer<typeof getApiV1NotasPrincipaisStatus500Schema>
+
 export const getApiV1NotasPrincipaisResponseSchema = getApiV1NotasPrincipaisStatus200Schema
 
 export type GetApiV1NotasPrincipaisResponseSchemaType = z.infer<typeof getApiV1NotasPrincipaisResponseSchema>
 
-export const getApiV1NotasPrincipaisErrorSchema = getApiV1NotasPrincipaisStatus400Schema
+export const getApiV1NotasPrincipaisErrorSchema = z.union([getApiV1NotasPrincipaisStatus400Schema, getApiV1NotasPrincipaisStatus500Schema])
 
 export type GetApiV1NotasPrincipaisErrorSchemaType = z.infer<typeof getApiV1NotasPrincipaisErrorSchema>
 
@@ -103,6 +119,20 @@ export const getApiV1NotasPrincipaisResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: getApiV1NotasPrincipaisStatus400SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: getApiV1NotasPrincipaisStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: getApiV1NotasPrincipaisStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: getApiV1NotasPrincipaisStatus500SchemaJson2,
     }),
   ]),
 })

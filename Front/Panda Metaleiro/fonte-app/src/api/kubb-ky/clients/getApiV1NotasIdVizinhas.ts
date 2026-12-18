@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { NotasVizinhasDto } from '../types/NotasVizinhasDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasIdVizinhasResponseSchema, getApiV1NotasIdVizinhasStatus400Schema, getApiV1NotasIdVizinhasStatus404Schema } from '../valibot/getApiV1NotasIdVizinhasSchema'
+import { getApiV1NotasIdVizinhasResponseSchema, getApiV1NotasIdVizinhasStatus400Schema, getApiV1NotasIdVizinhasStatus404Schema, getApiV1NotasIdVizinhasStatus500Schema } from '../valibot/getApiV1NotasIdVizinhasSchema'
 
 type GetApiV1NotasIdVizinhasResponses = {
   '200': {
@@ -40,6 +40,16 @@ type GetApiV1NotasIdVizinhasResponses = {
     contentType: 'text/json';
     data: ApiErroDto;
   };
+  '500': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
 }
 
 /**
@@ -59,5 +69,5 @@ export function getApiV1NotasIdVizinhas<ThrowOnError extends boolean = true>(opt
 }), ThrowOnError>): Unwrappable<RequestResult<GetApiV1NotasIdVizinhasResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasIdVizinhasResponses, ThrowOnError>>(apiClient<GetApiV1NotasIdVizinhasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/{id}/vizinhas', ...config, validator: { response: getApiV1NotasIdVizinhasResponseSchema, error: { 400: getApiV1NotasIdVizinhasStatus400Schema, 404: getApiV1NotasIdVizinhasStatus404Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasIdVizinhasResponses, ThrowOnError>>(apiClient<GetApiV1NotasIdVizinhasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/{id}/vizinhas', ...config, validator: { response: getApiV1NotasIdVizinhasResponseSchema, error: { 400: getApiV1NotasIdVizinhasStatus400Schema, 404: getApiV1NotasIdVizinhasStatus404Schema, 500: getApiV1NotasIdVizinhasStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

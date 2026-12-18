@@ -13,6 +13,8 @@ type GetApiV1NotasEnarmonicasStatus200 = string | RespostaListaNotasDto
 
 type GetApiV1NotasEnarmonicasStatus400 = string | ApiErroDto
 
+type GetApiV1NotasEnarmonicasStatus500 = string | ApiErroDto
+
 faker.seed([42])
 
 export function createGetApiV1NotasEnarmonicasQuery<TData extends Partial<({
@@ -85,6 +87,34 @@ export function createGetApiV1NotasEnarmonicasStatus400Json2(data?: Partial<ApiE
  */
 export function createGetApiV1NotasEnarmonicasStatus400(data?: Partial<GetApiV1NotasEnarmonicasStatus400>): GetApiV1NotasEnarmonicasStatus400 {
   return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasEnarmonicasStatus400Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasEnarmonicasStatus400Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasEnarmonicasStatus400Plain(), createGetApiV1NotasEnarmonicasStatus400Json(), createGetApiV1NotasEnarmonicasStatus400Json2()])) as GetApiV1NotasEnarmonicasStatus400
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasEnarmonicasStatus500Plain(data?: string): string {
+  return data ?? faker.string.alpha()
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasEnarmonicasStatus500Json(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasEnarmonicasStatus500Json2(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasEnarmonicasStatus500(data?: Partial<GetApiV1NotasEnarmonicasStatus500>): GetApiV1NotasEnarmonicasStatus500 {
+  return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasEnarmonicasStatus500Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasEnarmonicasStatus500Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasEnarmonicasStatus500Plain(), createGetApiV1NotasEnarmonicasStatus500Json(), createGetApiV1NotasEnarmonicasStatus500Json2()])) as GetApiV1NotasEnarmonicasStatus500
 }
 
 export function createGetApiV1NotasEnarmonicasResponse(data?: Partial<GetApiV1NotasEnarmonicasStatus200>): GetApiV1NotasEnarmonicasStatus200 {

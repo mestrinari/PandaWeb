@@ -14,16 +14,16 @@ export async function getApiV1NotasHandler({ query }: ({
   body?: never;
   path?: never;
   query?: ({
-  Nome?: string;
-  Cifra?: string;
-  Midi?: number | string;
-  MidiInicial?: number | string;
-  MidiFinal?: number | string;
-  Oitava?: number | string;
-  SomentePrincipais?: boolean;
-  SomenteNaturais?: boolean;
-  Acidente?: string;
-  ReferenciaHz?: number | string;
+  nome?: string;
+  cifra?: string;
+  midi?: number | string;
+  midiInicial?: number | string;
+  midiFinal?: number | string;
+  oitava?: number | string;
+  somentePrincipais?: boolean;
+  somenteNaturais?: boolean;
+  acidente?: string;
+  referenciaHz?: number | string;
 });
   headers?: never;
 }) = {}, ctx: ServerContext): Promise<CallToolResult> {

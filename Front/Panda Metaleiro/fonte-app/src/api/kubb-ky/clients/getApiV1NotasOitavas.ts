@@ -4,8 +4,9 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
+import type { ApiErroDto } from '../types/ApiErroDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasOitavasResponseSchema } from '../valibot/getApiV1NotasOitavasSchema'
+import { getApiV1NotasOitavasResponseSchema, getApiV1NotasOitavasStatus500Schema } from '../valibot/getApiV1NotasOitavasSchema'
 
 type GetApiV1NotasOitavasResponses = {
   '200': {
@@ -17,6 +18,16 @@ type GetApiV1NotasOitavasResponses = {
   } | {
     contentType: 'text/json';
     data: ((number | string)[]);
+  };
+  '500': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
   };
 }
 
@@ -32,5 +43,5 @@ export function getApiV1NotasOitavas<ThrowOnError extends boolean = true>(option
 }), ThrowOnError> = {}): Unwrappable<RequestResult<GetApiV1NotasOitavasResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasOitavasResponses, ThrowOnError>>(apiClient<GetApiV1NotasOitavasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/oitavas', ...config, validator: { response: getApiV1NotasOitavasResponseSchema, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasOitavasResponses, ThrowOnError>>(apiClient<GetApiV1NotasOitavasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/oitavas', ...config, validator: { response: getApiV1NotasOitavasResponseSchema, error: { 500: getApiV1NotasOitavasStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

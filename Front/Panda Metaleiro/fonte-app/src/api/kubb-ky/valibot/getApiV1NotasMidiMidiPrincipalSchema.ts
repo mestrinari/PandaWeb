@@ -63,11 +63,27 @@ export const getApiV1NotasMidiMidiPrincipalStatus404Schema = v.union([getApiV1No
 
 export type GetApiV1NotasMidiMidiPrincipalStatus404SchemaType = v.InferOutput<typeof getApiV1NotasMidiMidiPrincipalStatus404Schema>
 
+export const getApiV1NotasMidiMidiPrincipalStatus500SchemaPlain = v.string()
+
+export type GetApiV1NotasMidiMidiPrincipalStatus500SchemaPlainType = v.InferOutput<typeof getApiV1NotasMidiMidiPrincipalStatus500SchemaPlain>
+
+export const getApiV1NotasMidiMidiPrincipalStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasMidiMidiPrincipalStatus500SchemaJsonType = v.InferOutput<typeof getApiV1NotasMidiMidiPrincipalStatus500SchemaJson>
+
+export const getApiV1NotasMidiMidiPrincipalStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasMidiMidiPrincipalStatus500SchemaJson2Type = v.InferOutput<typeof getApiV1NotasMidiMidiPrincipalStatus500SchemaJson2>
+
+export const getApiV1NotasMidiMidiPrincipalStatus500Schema = v.union([getApiV1NotasMidiMidiPrincipalStatus500SchemaPlain, getApiV1NotasMidiMidiPrincipalStatus500SchemaJson, getApiV1NotasMidiMidiPrincipalStatus500SchemaJson2])
+
+export type GetApiV1NotasMidiMidiPrincipalStatus500SchemaType = v.InferOutput<typeof getApiV1NotasMidiMidiPrincipalStatus500Schema>
+
 export const getApiV1NotasMidiMidiPrincipalResponseSchema = getApiV1NotasMidiMidiPrincipalStatus200Schema
 
 export type GetApiV1NotasMidiMidiPrincipalResponseSchemaType = v.InferOutput<typeof getApiV1NotasMidiMidiPrincipalResponseSchema>
 
-export const getApiV1NotasMidiMidiPrincipalErrorSchema = v.union([getApiV1NotasMidiMidiPrincipalStatus400Schema, getApiV1NotasMidiMidiPrincipalStatus404Schema])
+export const getApiV1NotasMidiMidiPrincipalErrorSchema = v.union([getApiV1NotasMidiMidiPrincipalStatus400Schema, getApiV1NotasMidiMidiPrincipalStatus404Schema, getApiV1NotasMidiMidiPrincipalStatus500Schema])
 
 export type GetApiV1NotasMidiMidiPrincipalErrorSchemaType = v.InferOutput<typeof getApiV1NotasMidiMidiPrincipalErrorSchema>
 
@@ -133,6 +149,20 @@ export const getApiV1NotasMidiMidiPrincipalResponsesSchema = v.object({
     v.object({
       contentType: v.literal('text/json'),
       data: getApiV1NotasMidiMidiPrincipalStatus404SchemaJson2,
+    }),
+  ]),
+  '500': v.union([
+    v.object({
+      contentType: v.literal('text/plain'),
+      data: getApiV1NotasMidiMidiPrincipalStatus500SchemaPlain,
+    }),
+    v.object({
+      contentType: v.literal('application/json'),
+      data: getApiV1NotasMidiMidiPrincipalStatus500SchemaJson,
+    }),
+    v.object({
+      contentType: v.literal('text/json'),
+      data: getApiV1NotasMidiMidiPrincipalStatus500SchemaJson2,
     }),
   ]),
 })

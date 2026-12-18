@@ -40,11 +40,27 @@ export const postApiV1NotasLoteStatus400Schema = z.union([postApiV1NotasLoteStat
 
 export type PostApiV1NotasLoteStatus400SchemaType = z.infer<typeof postApiV1NotasLoteStatus400Schema>
 
+export const postApiV1NotasLoteStatus500SchemaPlain = z.string()
+
+export type PostApiV1NotasLoteStatus500SchemaPlainType = z.infer<typeof postApiV1NotasLoteStatus500SchemaPlain>
+
+export const postApiV1NotasLoteStatus500SchemaJson = apiErroDtoSchema
+
+export type PostApiV1NotasLoteStatus500SchemaJsonType = z.infer<typeof postApiV1NotasLoteStatus500SchemaJson>
+
+export const postApiV1NotasLoteStatus500SchemaJson2 = apiErroDtoSchema
+
+export type PostApiV1NotasLoteStatus500SchemaJson2Type = z.infer<typeof postApiV1NotasLoteStatus500SchemaJson2>
+
+export const postApiV1NotasLoteStatus500Schema = z.union([postApiV1NotasLoteStatus500SchemaPlain, postApiV1NotasLoteStatus500SchemaJson, postApiV1NotasLoteStatus500SchemaJson2])
+
+export type PostApiV1NotasLoteStatus500SchemaType = z.infer<typeof postApiV1NotasLoteStatus500Schema>
+
 export const postApiV1NotasLoteResponseSchema = postApiV1NotasLoteStatus200Schema
 
 export type PostApiV1NotasLoteResponseSchemaType = z.infer<typeof postApiV1NotasLoteResponseSchema>
 
-export const postApiV1NotasLoteErrorSchema = postApiV1NotasLoteStatus400Schema
+export const postApiV1NotasLoteErrorSchema = z.union([postApiV1NotasLoteStatus400Schema, postApiV1NotasLoteStatus500Schema])
 
 export type PostApiV1NotasLoteErrorSchemaType = z.infer<typeof postApiV1NotasLoteErrorSchema>
 
@@ -100,6 +116,20 @@ export const postApiV1NotasLoteResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: postApiV1NotasLoteStatus400SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: postApiV1NotasLoteStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: postApiV1NotasLoteStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: postApiV1NotasLoteStatus500SchemaJson2,
     }),
   ]),
 })

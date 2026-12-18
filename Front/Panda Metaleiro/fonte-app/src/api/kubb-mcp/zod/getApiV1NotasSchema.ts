@@ -79,25 +79,41 @@ export const getApiV1NotasStatus400Schema = z.union([getApiV1NotasStatus400Schem
 
 export type GetApiV1NotasStatus400SchemaType = z.infer<typeof getApiV1NotasStatus400Schema>
 
+export const getApiV1NotasStatus500SchemaPlain = z.string()
+
+export type GetApiV1NotasStatus500SchemaPlainType = z.infer<typeof getApiV1NotasStatus500SchemaPlain>
+
+export const getApiV1NotasStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasStatus500SchemaJsonType = z.infer<typeof getApiV1NotasStatus500SchemaJson>
+
+export const getApiV1NotasStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasStatus500SchemaJson2Type = z.infer<typeof getApiV1NotasStatus500SchemaJson2>
+
+export const getApiV1NotasStatus500Schema = z.union([getApiV1NotasStatus500SchemaPlain, getApiV1NotasStatus500SchemaJson, getApiV1NotasStatus500SchemaJson2])
+
+export type GetApiV1NotasStatus500SchemaType = z.infer<typeof getApiV1NotasStatus500Schema>
+
 export const getApiV1NotasResponseSchema = getApiV1NotasStatus200Schema
 
 export type GetApiV1NotasResponseSchemaType = z.infer<typeof getApiV1NotasResponseSchema>
 
-export const getApiV1NotasErrorSchema = getApiV1NotasStatus400Schema
+export const getApiV1NotasErrorSchema = z.union([getApiV1NotasStatus400Schema, getApiV1NotasStatus500Schema])
 
 export type GetApiV1NotasErrorSchemaType = z.infer<typeof getApiV1NotasErrorSchema>
 
 export const getApiV1NotasQuerySchema = z.object({
-  Nome: getApiV1NotasQueryNomeSchema,
-  Cifra: getApiV1NotasQueryCifraSchema,
-  Midi: getApiV1NotasQueryMidiSchema,
-  MidiInicial: getApiV1NotasQueryMidiInicialSchema,
-  MidiFinal: getApiV1NotasQueryMidiFinalSchema,
-  Oitava: getApiV1NotasQueryOitavaSchema,
-  SomentePrincipais: getApiV1NotasQuerySomentePrincipaisSchema,
-  SomenteNaturais: getApiV1NotasQuerySomenteNaturaisSchema,
-  Acidente: getApiV1NotasQueryAcidenteSchema,
-  ReferenciaHz: getApiV1NotasQueryReferenciaHzSchema,
+  nome: getApiV1NotasQueryNomeSchema,
+  cifra: getApiV1NotasQueryCifraSchema,
+  midi: getApiV1NotasQueryMidiSchema,
+  midiInicial: getApiV1NotasQueryMidiInicialSchema,
+  midiFinal: getApiV1NotasQueryMidiFinalSchema,
+  oitava: getApiV1NotasQueryOitavaSchema,
+  somentePrincipais: getApiV1NotasQuerySomentePrincipaisSchema,
+  somenteNaturais: getApiV1NotasQuerySomenteNaturaisSchema,
+  acidente: getApiV1NotasQueryAcidenteSchema,
+  referenciaHz: getApiV1NotasQueryReferenciaHzSchema,
 })
 
 export type GetApiV1NotasQuerySchemaType = z.infer<typeof getApiV1NotasQuerySchema>
@@ -138,6 +154,20 @@ export const getApiV1NotasResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: getApiV1NotasStatus400SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: getApiV1NotasStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: getApiV1NotasStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: getApiV1NotasStatus500SchemaJson2,
     }),
   ]),
 })

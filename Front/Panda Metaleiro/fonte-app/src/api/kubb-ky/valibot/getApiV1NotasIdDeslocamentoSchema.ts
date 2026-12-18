@@ -83,11 +83,27 @@ export const getApiV1NotasIdDeslocamentoStatus422Schema = v.union([getApiV1Notas
 
 export type GetApiV1NotasIdDeslocamentoStatus422SchemaType = v.InferOutput<typeof getApiV1NotasIdDeslocamentoStatus422Schema>
 
+export const getApiV1NotasIdDeslocamentoStatus500SchemaPlain = v.string()
+
+export type GetApiV1NotasIdDeslocamentoStatus500SchemaPlainType = v.InferOutput<typeof getApiV1NotasIdDeslocamentoStatus500SchemaPlain>
+
+export const getApiV1NotasIdDeslocamentoStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasIdDeslocamentoStatus500SchemaJsonType = v.InferOutput<typeof getApiV1NotasIdDeslocamentoStatus500SchemaJson>
+
+export const getApiV1NotasIdDeslocamentoStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasIdDeslocamentoStatus500SchemaJson2Type = v.InferOutput<typeof getApiV1NotasIdDeslocamentoStatus500SchemaJson2>
+
+export const getApiV1NotasIdDeslocamentoStatus500Schema = v.union([getApiV1NotasIdDeslocamentoStatus500SchemaPlain, getApiV1NotasIdDeslocamentoStatus500SchemaJson, getApiV1NotasIdDeslocamentoStatus500SchemaJson2])
+
+export type GetApiV1NotasIdDeslocamentoStatus500SchemaType = v.InferOutput<typeof getApiV1NotasIdDeslocamentoStatus500Schema>
+
 export const getApiV1NotasIdDeslocamentoResponseSchema = getApiV1NotasIdDeslocamentoStatus200Schema
 
 export type GetApiV1NotasIdDeslocamentoResponseSchemaType = v.InferOutput<typeof getApiV1NotasIdDeslocamentoResponseSchema>
 
-export const getApiV1NotasIdDeslocamentoErrorSchema = v.union([getApiV1NotasIdDeslocamentoStatus400Schema, getApiV1NotasIdDeslocamentoStatus404Schema, getApiV1NotasIdDeslocamentoStatus422Schema])
+export const getApiV1NotasIdDeslocamentoErrorSchema = v.union([getApiV1NotasIdDeslocamentoStatus400Schema, getApiV1NotasIdDeslocamentoStatus404Schema, getApiV1NotasIdDeslocamentoStatus422Schema, getApiV1NotasIdDeslocamentoStatus500Schema])
 
 export type GetApiV1NotasIdDeslocamentoErrorSchemaType = v.InferOutput<typeof getApiV1NotasIdDeslocamentoErrorSchema>
 
@@ -168,6 +184,20 @@ export const getApiV1NotasIdDeslocamentoResponsesSchema = v.object({
     v.object({
       contentType: v.literal('text/json'),
       data: getApiV1NotasIdDeslocamentoStatus422SchemaJson2,
+    }),
+  ]),
+  '500': v.union([
+    v.object({
+      contentType: v.literal('text/plain'),
+      data: getApiV1NotasIdDeslocamentoStatus500SchemaPlain,
+    }),
+    v.object({
+      contentType: v.literal('application/json'),
+      data: getApiV1NotasIdDeslocamentoStatus500SchemaJson,
+    }),
+    v.object({
+      contentType: v.literal('text/json'),
+      data: getApiV1NotasIdDeslocamentoStatus500SchemaJson2,
     }),
   ]),
 })

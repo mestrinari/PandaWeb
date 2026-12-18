@@ -15,6 +15,8 @@ type GetApiV1NotasCompararStatus400 = string | ApiErroDto
 
 type GetApiV1NotasCompararStatus404 = string | ApiErroDto
 
+type GetApiV1NotasCompararStatus500 = string | ApiErroDto
+
 faker.seed([42])
 
 export function createGetApiV1NotasCompararQuery<TData extends Partial<({
@@ -115,6 +117,34 @@ export function createGetApiV1NotasCompararStatus404Json2(data?: Partial<ApiErro
  */
 export function createGetApiV1NotasCompararStatus404(data?: Partial<GetApiV1NotasCompararStatus404>): GetApiV1NotasCompararStatus404 {
   return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasCompararStatus404Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasCompararStatus404Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasCompararStatus404Plain(), createGetApiV1NotasCompararStatus404Json(), createGetApiV1NotasCompararStatus404Json2()])) as GetApiV1NotasCompararStatus404
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasCompararStatus500Plain(data?: string): string {
+  return data ?? faker.string.alpha()
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasCompararStatus500Json(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasCompararStatus500Json2(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasCompararStatus500(data?: Partial<GetApiV1NotasCompararStatus500>): GetApiV1NotasCompararStatus500 {
+  return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasCompararStatus500Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasCompararStatus500Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasCompararStatus500Plain(), createGetApiV1NotasCompararStatus500Json(), createGetApiV1NotasCompararStatus500Json2()])) as GetApiV1NotasCompararStatus500
 }
 
 export function createGetApiV1NotasCompararResponse(data?: Partial<GetApiV1NotasCompararStatus200>): GetApiV1NotasCompararStatus200 {

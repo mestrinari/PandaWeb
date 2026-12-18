@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { FrequenciaDto } from '../types/FrequenciaDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasIdFrequenciaResponseSchema, getApiV1NotasIdFrequenciaStatus400Schema, getApiV1NotasIdFrequenciaStatus404Schema } from '../zod/getApiV1NotasIdFrequenciaSchema'
+import { getApiV1NotasIdFrequenciaResponseSchema, getApiV1NotasIdFrequenciaStatus400Schema, getApiV1NotasIdFrequenciaStatus404Schema, getApiV1NotasIdFrequenciaStatus500Schema } from '../zod/getApiV1NotasIdFrequenciaSchema'
 
 type GetApiV1NotasIdFrequenciaResponses = {
   '200': {
@@ -40,6 +40,16 @@ type GetApiV1NotasIdFrequenciaResponses = {
     contentType: 'text/json';
     data: ApiErroDto;
   };
+  '500': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
 }
 
 /**
@@ -58,5 +68,5 @@ export function getApiV1NotasIdFrequencia<ThrowOnError extends boolean = true>(o
 }), ThrowOnError>): Unwrappable<RequestResult<GetApiV1NotasIdFrequenciaResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasIdFrequenciaResponses, ThrowOnError>>(apiClient<GetApiV1NotasIdFrequenciaResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/{id}/frequencia', ...config, validator: { response: getApiV1NotasIdFrequenciaResponseSchema, error: { 400: getApiV1NotasIdFrequenciaStatus400Schema, 404: getApiV1NotasIdFrequenciaStatus404Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasIdFrequenciaResponses, ThrowOnError>>(apiClient<GetApiV1NotasIdFrequenciaResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/{id}/frequencia', ...config, validator: { response: getApiV1NotasIdFrequenciaResponseSchema, error: { 400: getApiV1NotasIdFrequenciaStatus400Schema, 404: getApiV1NotasIdFrequenciaStatus404Schema, 500: getApiV1NotasIdFrequenciaStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

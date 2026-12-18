@@ -63,11 +63,27 @@ export const getApiV1NotasIdFrequenciaStatus404Schema = v.union([getApiV1NotasId
 
 export type GetApiV1NotasIdFrequenciaStatus404SchemaType = v.InferOutput<typeof getApiV1NotasIdFrequenciaStatus404Schema>
 
+export const getApiV1NotasIdFrequenciaStatus500SchemaPlain = v.string()
+
+export type GetApiV1NotasIdFrequenciaStatus500SchemaPlainType = v.InferOutput<typeof getApiV1NotasIdFrequenciaStatus500SchemaPlain>
+
+export const getApiV1NotasIdFrequenciaStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasIdFrequenciaStatus500SchemaJsonType = v.InferOutput<typeof getApiV1NotasIdFrequenciaStatus500SchemaJson>
+
+export const getApiV1NotasIdFrequenciaStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasIdFrequenciaStatus500SchemaJson2Type = v.InferOutput<typeof getApiV1NotasIdFrequenciaStatus500SchemaJson2>
+
+export const getApiV1NotasIdFrequenciaStatus500Schema = v.union([getApiV1NotasIdFrequenciaStatus500SchemaPlain, getApiV1NotasIdFrequenciaStatus500SchemaJson, getApiV1NotasIdFrequenciaStatus500SchemaJson2])
+
+export type GetApiV1NotasIdFrequenciaStatus500SchemaType = v.InferOutput<typeof getApiV1NotasIdFrequenciaStatus500Schema>
+
 export const getApiV1NotasIdFrequenciaResponseSchema = getApiV1NotasIdFrequenciaStatus200Schema
 
 export type GetApiV1NotasIdFrequenciaResponseSchemaType = v.InferOutput<typeof getApiV1NotasIdFrequenciaResponseSchema>
 
-export const getApiV1NotasIdFrequenciaErrorSchema = v.union([getApiV1NotasIdFrequenciaStatus400Schema, getApiV1NotasIdFrequenciaStatus404Schema])
+export const getApiV1NotasIdFrequenciaErrorSchema = v.union([getApiV1NotasIdFrequenciaStatus400Schema, getApiV1NotasIdFrequenciaStatus404Schema, getApiV1NotasIdFrequenciaStatus500Schema])
 
 export type GetApiV1NotasIdFrequenciaErrorSchemaType = v.InferOutput<typeof getApiV1NotasIdFrequenciaErrorSchema>
 
@@ -133,6 +149,20 @@ export const getApiV1NotasIdFrequenciaResponsesSchema = v.object({
     v.object({
       contentType: v.literal('text/json'),
       data: getApiV1NotasIdFrequenciaStatus404SchemaJson2,
+    }),
+  ]),
+  '500': v.union([
+    v.object({
+      contentType: v.literal('text/plain'),
+      data: getApiV1NotasIdFrequenciaStatus500SchemaPlain,
+    }),
+    v.object({
+      contentType: v.literal('application/json'),
+      data: getApiV1NotasIdFrequenciaStatus500SchemaJson,
+    }),
+    v.object({
+      contentType: v.literal('text/json'),
+      data: getApiV1NotasIdFrequenciaStatus500SchemaJson2,
     }),
   ]),
 })

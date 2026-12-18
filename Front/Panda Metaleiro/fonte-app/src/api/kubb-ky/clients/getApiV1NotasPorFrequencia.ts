@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { NotaPorFrequenciaDto } from '../types/NotaPorFrequenciaDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasPorFrequenciaResponseSchema, getApiV1NotasPorFrequenciaStatus400Schema, getApiV1NotasPorFrequenciaStatus422Schema } from '../valibot/getApiV1NotasPorFrequenciaSchema'
+import { getApiV1NotasPorFrequenciaResponseSchema, getApiV1NotasPorFrequenciaStatus400Schema, getApiV1NotasPorFrequenciaStatus422Schema, getApiV1NotasPorFrequenciaStatus500Schema } from '../valibot/getApiV1NotasPorFrequenciaSchema'
 
 type GetApiV1NotasPorFrequenciaResponses = {
   '200': {
@@ -40,6 +40,16 @@ type GetApiV1NotasPorFrequenciaResponses = {
     contentType: 'text/json';
     data: ApiErroDto;
   };
+  '500': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
 }
 
 /**
@@ -57,5 +67,5 @@ export function getApiV1NotasPorFrequencia<ThrowOnError extends boolean = true>(
 }), ThrowOnError> = {}): Unwrappable<RequestResult<GetApiV1NotasPorFrequenciaResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasPorFrequenciaResponses, ThrowOnError>>(apiClient<GetApiV1NotasPorFrequenciaResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/por-frequencia', ...config, validator: { response: getApiV1NotasPorFrequenciaResponseSchema, error: { 400: getApiV1NotasPorFrequenciaStatus400Schema, 422: getApiV1NotasPorFrequenciaStatus422Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasPorFrequenciaResponses, ThrowOnError>>(apiClient<GetApiV1NotasPorFrequenciaResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/por-frequencia', ...config, validator: { response: getApiV1NotasPorFrequenciaResponseSchema, error: { 400: getApiV1NotasPorFrequenciaStatus400Schema, 422: getApiV1NotasPorFrequenciaStatus422Schema, 500: getApiV1NotasPorFrequenciaStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }
