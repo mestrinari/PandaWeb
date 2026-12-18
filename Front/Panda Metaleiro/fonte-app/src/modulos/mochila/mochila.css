@@ -536,6 +536,165 @@
   color: #526652;
 }
 
+.mochila-coluna-ferramenta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mochila-modo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mochila-chip-modo {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd3ba;
+  background: #f8faef;
+  color: #294334;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mochila-chip-modo:hover {
+  background: #e9efd9;
+}
+
+.mochila-chip-modo--ativo {
+  border-color: #284e3e;
+  background: #284e3e;
+  color: #fffbed;
+}
+
+.mochila-estudio-wrap {
+  padding: 14px;
+}
+
+.mochila-preset-badge,
+.mochila-aviso-banner {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #c9d6b3;
+  background: #e9f0da;
+  color: #234332;
+  font-size: 0.875rem;
+}
+
+.mochila-kubb-box {
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid #d5ddc5;
+  background: #f5f7ec;
+}
+
+.mochila-kubb-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.mochila-kubb-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #dce1cb;
+  background: #fffdf5;
+}
+
+.mochila-kubb-item strong {
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  color: #284e3e;
+}
+
+.mochila-kubb-item span {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.mochila-kubb-item small {
+  font-size: 0.78rem;
+  color: #526652;
+}
+
+.mochila-shell .t-modal {
+  width: min(38rem, calc(100% - 2rem));
+  border-radius: 22px;
+  border: 1px solid #afbfa3;
+  background: #fffdf5;
+  color: #233f31;
+  box-shadow: 0 24px 60px rgba(16, 40, 28, 0.35);
+}
+
+.mochila-shell .t-modal header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #e1e6d3;
+  background: #f6f7ec;
+}
+
+.mochila-shell .t-modal header > div {
+  flex: 1;
+}
+
+.mochila-shell .t-modal header h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.mochila-shell .t-modal header p {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: #526652;
+}
+
+.mochila-shell .t-modal header button {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid #cbd3ba;
+  background: #fffdf5;
+  color: #233f31;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.mochila-shell .t-modal .t-modal-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #284e3e;
+  color: #f5eccf;
+  flex-shrink: 0;
+}
+
+.mochila-shell .t-modal .t-modal-content {
+  padding: 20px 22px;
+}
+
+.mochila-shell .t-modal footer {
+  padding: 14px 22px 18px;
+  border-top: 1px solid #e1e6d3;
+  background: #fafaf2;
+}
+
 @media (max-width: 960px) {
   .mochila-hero {
     grid-template-columns: 1fr;
