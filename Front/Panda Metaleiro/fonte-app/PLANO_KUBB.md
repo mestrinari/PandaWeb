@@ -2,7 +2,7 @@
 
 Plano de adoção, configuração e validação das **12 bibliotecas Kubb** instaladas em `fonte-app`, utilizando o contrato OpenAPI `3.1.1` em `fonte-app/v1.json` (**21 paths** e **27 schemas**).
 
-> **Regra de execução:** Apenas a **Etapa 1** está configurada e ativa no momento. As **Etapas 2, 3 e 4** permanecem documentadas abaixo aguardando validação explícita antes de instalar peer dependencies ou alterar `kubb.config.ts`.
+> **Regra de execução:** As **Etapas 1 e 2** estão configuradas e ativas no momento (208 arquivos gerados em `src/api/kubb/`). As **Etapas 3 e 4** permanecem documentadas abaixo aguardando validação explícita antes de instalar peer dependencies ou alterar `kubb.config.ts`.
 
 ---
 
@@ -28,8 +28,8 @@ O backend `.NET` emite propriedades inteiras/numéricas como `type: ["integer", 
 | 1 | `@kubb/plugin-zod` | `5.14.2` | `zod` (`4.6.7` instalado) | **Aplicada** |
 | 1 | `@kubb/plugin-faker` | `5.6.15` | `@faker-js/faker` (`10.6.0` instalado) | **Aplicada** |
 | 1 | `@kubb/plugin-fetch` | `6.10.0` | — | **Aplicada** |
-| 2 | `@kubb/plugin-react-query` | `5.14.12` | `@tanstack/react-query@^5.82.0` (`5.108.7` ok) | Aguardando validação |
-| 2 | `@kubb/plugin-msw` | `6.4.6` | `msw@^3.0.0` (**ausente**) | Aguardando validação |
+| 2 | `@kubb/plugin-react-query` | `5.14.12` | `@tanstack/react-query@^5.82.0` (`5.108.7` ok) | **Aplicada** |
+| 2 | `@kubb/plugin-msw` | `6.4.6` | `msw@^3.0.0` (`3.0.11` instalado) | **Aplicada** |
 | 3 | `@kubb/plugin-ky` | `0.9.0` | `ky@^2.0.0` (**ausente**) | Aguardando validação |
 | 3 | `@kubb/plugin-valibot` | `0.4.15` | `valibot@^1.2.0` (**ausente**) | Aguardando validação |
 | 3 | `kubb-plugin-validonce` | `0.7.1` | `kubb>=5.23.0`, `zod^4.0.0` (ok) | Aguardando validação |
@@ -55,16 +55,18 @@ O backend `.NET` emite propriedades inteiras/numéricas como `type: ["integer", 
 
 ---
 
-## Etapa 2 — React Query + MSW *(Aguardando validação)*
+## Etapa 2 — React Query + MSW *(Aplicada)*
 
 - **Objetivo:** Gerar hooks `useQuery` / `useMutation` com `@kubb/plugin-react-query` e handlers HTTP simulados com `@kubb/plugin-msw` para testar fluxos completos sem depender do backend local ligado.
-- **Pré-requisitos:**
-  - Instalar `msw@^3.0.0` como `devDependency`.
-  - Configurar `pluginReactQuery` e `pluginMsw` em `kubb.config.ts` com saída em `./hooks` e `./msw`.
+- **Artefatos gerados e configurados:**
+  - `msw@^3.0.0` (`3.0.11`) instalado em `devDependencies` e `public/mockServiceWorker.js` inicializado.
+  - `src/api/kubb/hooks/` (22 arquivos de hooks, `queryOptions` e `queryKeys`).
+  - `src/api/kubb/msw/` (23 arquivos com 21 handlers HTTP, `createHandlers` e `handlers`).
+  - `src/modulos/kubb/msw-browser.ts` para ativação opcional do Service Worker no navegador.
 - **Critérios de aceite:**
-  - [ ] Hooks gerados funcionam com o `QueryClientProvider` já existente em `App.tsx`.
-  - [ ] Worker/server MSW intercepta `/api/harmonia/v1/status` e `/api/v1/notas` usando os mocks do Faker da Etapa 1.
-  - [ ] Playground da Etapa 2 adicionado ao Laboratório Kubb.
+  - [x] Hooks gerados funcionam com o `QueryClientProvider` já existente em `App.tsx`.
+  - [x] Worker/server MSW intercepta `/api/harmonia/v1/status` e `/api/v1/notas` usando os mocks do Faker da Etapa 1.
+  - [x] Playground da Etapa 2 adicionado ao Laboratório Kubb.
 
 ---
 

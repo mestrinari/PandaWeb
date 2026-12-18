@@ -1,7 +1,19 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "../src/App";
 import KubbLab from "../src/modulos/kubb/KubbLab";
+
+function renderKubbLab() {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <KubbLab onClose={() => {}} />
+    </QueryClientProvider>,
+  );
+}
 
 afterEach(() => {
   cleanup();
@@ -28,22 +40,24 @@ describe("Laboratório Kubb", () => {
   });
 
   it("exibe todas as 12 libs com filtros na aba Status das Libs", () => {
-    render(<KubbLab onClose={() => {}} />);
+    renderKubbLab();
 
     expect(screen.getByText("@kubb/plugin-ts")).toBeTruthy();
     expect(screen.getByText("@kubb/plugin-mcp")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: /ativas na etapa 1 \(5\)/i }));
+    fireEvent.click(screen.getByRole("button", { name: /ativas nas etapas 1–2 \(7\)/i }));
     expect(screen.getByText("@kubb/plugin-zod")).toBeTruthy();
+    expect(screen.getByText("@kubb/plugin-react-query")).toBeTruthy();
+    expect(screen.getByText("@kubb/plugin-msw")).toBeTruthy();
     expect(screen.queryByText("@kubb/plugin-mcp")).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: /aguardando validação \(7\)/i }));
-    expect(screen.getByText("@kubb/plugin-react-query")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /aguardando validação \(5\)/i }));
+    expect(screen.getByText("@kubb/plugin-ky")).toBeTruthy();
     expect(screen.queryByText("@kubb/plugin-zod")).toBeNull();
   });
 
   it("valida mock Faker com Zod v4 e simula GET /status no Playground Etapa 1", async () => {
-    render(<KubbLab onClose={() => {}} />);
+    renderKubbLab();
 
     fireEvent.click(screen.getByRole("tab", { name: /playground etapa 1/i }));
 
@@ -61,8 +75,24 @@ describe("Laboratório Kubb", () => {
     });
   });
 
+  it("executa useQuery e gera Response MSW na aba Playground Etapa 2", async () => {
+    renderKubbLab();
+
+    fireEvent.click(screen.getByRole("tab", { name: /playground etapa 2/i }));
+
+    fireEvent.click(screen.getByRole("button", { name: /executar usequery \(refetch\)/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/status: success/i)).toBeTruthy();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /gerar response msw \(200\)/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/http 200 · application\/json/i)).toBeTruthy();
+    });
+  });
+
   it("exibe as 4 etapas planejadas na aba Plano em Etapas", () => {
-    render(<KubbLab onClose={() => {}} />);
+    renderKubbLab();
 
     fireEvent.click(screen.getByRole("tab", { name: /plano em etapas/i }));
     expect(screen.getByText(/etapa 1 — essenciais \+ zod \+ faker \+ fetch/i)).toBeTruthy();

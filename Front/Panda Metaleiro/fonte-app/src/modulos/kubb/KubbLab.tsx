@@ -1,9 +1,16 @@
 import { useMemo, useState } from "react";
 import { createFetch } from "../../api/kubb/.kubb/client";
 import { getApiHarmoniaV1Status } from "../../api/kubb/clients/getApiHarmoniaV1Status";
+import * as kubbHooks from "../../api/kubb/hooks";
+import {
+  getApiHarmoniaV1StatusQueryKey,
+  useGetApiHarmoniaV1Status,
+} from "../../api/kubb/hooks/useGetApiHarmoniaV1Status";
 import { createResultadoAnalise } from "../../api/kubb/mocks/createResultadoAnalise";
 import { createResumoReferenciaHarmonica } from "../../api/kubb/mocks/createResumoReferenciaHarmonica";
 import { createStatusHarmonia } from "../../api/kubb/mocks/createStatusHarmonia";
+import { getApiHarmoniaV1StatusHandlerResponse200 } from "../../api/kubb/msw/getApiHarmoniaV1StatusHandler";
+import { handlers as mswHandlers } from "../../api/kubb/msw/handlers";
 import { resultadoAnaliseSchema } from "../../api/kubb/zod/resultadoAnaliseSchema";
 import { statusHarmoniaSchema } from "../../api/kubb/zod/statusHarmoniaSchema";
 import { Abas, Icon, useFocoDoModulo, type Aba } from "../../compartilhado/ui";
@@ -13,11 +20,13 @@ import {
   SCHEMAS_RECONHECIDOS,
   SPEC_INFO,
 } from "./catalogo-kubb";
+import { iniciarMswNavegador, pararMswNavegador } from "./msw-browser";
 import "./kubb.css";
 
 const ABAS_KUBB: readonly Aba[] = [
   { nome: "Status das Libs", icon: "layers", meta: `${LIBS_KUBB.length} libs` },
   { nome: "Playground Etapa 1", icon: "lab", meta: "TS · Faker · Zod · Fetch" },
+  { nome: "Playground Etapa 2", icon: "activity", meta: "React Query · MSW" },
   { nome: "Plano em Etapas", icon: "list", meta: "4 etapas" },
 ];
 
@@ -54,13 +63,14 @@ const ETAPAS_PLANO = [
   {
     etapa: 2,
     titulo: "Etapa 2 — React Query + MSW",
-    status: "Aguardando validação",
+    status: "Aplicada",
     libs: ["@kubb/plugin-react-query", "@kubb/plugin-msw"],
     resumo:
       "Hooks useQuery/useMutation integrados ao QueryClientProvider e handlers MSW para interceptar requisições.",
     criterios: [
-      "Instalar peer dependency msw@^3.0.0 antes de ativar.",
-      "Configurar pluginReactQuery e pluginMsw em kubb.config.ts.",
+      "msw@^3.0.0 instalado e Service Worker inicializado em public/mockServiceWorker.js.",
+      "pluginReactQuery e pluginMsw configurados em kubb.config.ts.",
+      "Playground Etapa 2 executando useGetApiHarmoniaV1Status e handlers MSW.",
     ],
   },
   {
@@ -100,6 +110,240 @@ function gerarMockDeterministico(modelo: ModeloPlayground): string {
     referencia: createResumoReferenciaHarmonica({ versao: 1 }),
   });
   return JSON.stringify(mock, null, 2);
+}
+
+function PlaygroundEtapa2({
+  baseURL,
+  onChangeBaseURL,
+}: {
+  baseURL: string;
+  onChangeBaseURL: (url: string) => void;
+}) {
+  const [modoRede, setModoRede] = useState<"simulado" | "rede">("simulado");
+  const [filtroHandlers, setFiltroHandlers] = useState("");
+  const [respostaMswPreview, setRespostaMswPreview] = useState<{
+    status: number;
+    contentType: string;
+    corpo: string;
+  } | null>(null);
+  const [mswAtivo, setMswAtivo] = useState(false);
+  const [statusMswMsg, setStatusMswMsg] = useState<string | null>(null);
+
+  const queryClientFetch = useMemo(() => {
+    if (modoRede === "rede") {
+      return createFetch({ baseURL });
+    }
+    return createFetch({
+      baseURL,
+      transport: async (req) => {
+        const payload = createStatusHarmonia({
+          referencia: createResumoReferenciaHarmonica({ versao: 1 }),
+        });
+        const webResponse = getApiHarmoniaV1StatusHandlerResponse200(payload);
+        return {
+          webResponse,
+          request: new Request(req.url, { method: req.method }),
+          response: webResponse,
+        };
+      },
+    });
+  }, [baseURL, modoRede]);
+
+  const queryStatus = useGetApiHarmoniaV1Status({
+    query: { enabled: false },
+    client: { client: queryClientFetch },
+  });
+
+  const queryKeyTexto = JSON.stringify(getApiHarmoniaV1StatusQueryKey());
+  const totalExportsHooks = Object.keys(kubbHooks).length;
+
+  const handlersFiltrados = useMemo(() => {
+    const termo = filtroHandlers.trim().toLowerCase();
+    if (!termo) return mswHandlers;
+    return mswHandlers.filter((handler) => {
+      const metodo = String(handler.info.method).toLowerCase();
+      const caminho = String(handler.info.path).toLowerCase();
+      return metodo.includes(termo) || caminho.includes(termo);
+    });
+  }, [filtroHandlers]);
+
+  async function gerarPreviewMsw() {
+    const payload = createStatusHarmonia({
+      referencia: createResumoReferenciaHarmonica({ versao: 1 }),
+    });
+    const resp = getApiHarmoniaV1StatusHandlerResponse200(payload);
+    const corpo = await resp.text();
+    setRespostaMswPreview({
+      status: resp.status,
+      contentType: resp.headers.get("Content-Type") ?? "application/json",
+      corpo,
+    });
+  }
+
+  async function alternarMswNavegador() {
+    if (mswAtivo) {
+      const res = pararMswNavegador();
+      setMswAtivo(false);
+      setStatusMswMsg(res.mensagem);
+      return;
+    }
+    const res = await iniciarMswNavegador(baseURL);
+    setMswAtivo(res.ok);
+    setStatusMswMsg(res.mensagem);
+  }
+
+  return (
+    <div role="tabpanel" aria-label="Playground Etapa 2" className="kubb-playground">
+      <section className="kubb-card">
+        <div className="kubb-card-topo">
+          <div>
+            <h2>1. Hook TanStack Query</h2>
+            <span className="kubb-versao">@kubb/plugin-react-query</span>
+          </div>
+          <span className="kubb-badge">{totalExportsHooks} exports em hooks/</span>
+        </div>
+
+        <dl className="kubb-detalhes">
+          <div>
+            <dt>Hook e QueryKey gerados</dt>
+            <dd>
+              <code>useGetApiHarmoniaV1Status</code> · <code>{queryKeyTexto}</code>
+            </dd>
+          </div>
+        </dl>
+
+        <label className="kubb-campo">
+          <span>Modo de transporte do hook</span>
+          <select
+            className="kubb-select"
+            value={modoRede}
+            onChange={(evento) => setModoRede(evento.target.value as "simulado" | "rede")}
+          >
+            <option value="simulado">Simulado (transport local com resposta MSW + Zod)</option>
+            <option value="rede">Rede (fetch real — interceptável pelo MSW no navegador)</option>
+          </select>
+        </label>
+
+        <label className="kubb-campo">
+          <span>Base URL</span>
+          <input
+            type="url"
+            className="kubb-input"
+            value={baseURL}
+            onChange={(evento) => onChangeBaseURL(evento.target.value)}
+          />
+        </label>
+
+        <div className="kubb-acoes-linha">
+          <button
+            type="button"
+            className="kubb-btn kubb-btn--primario"
+            disabled={queryStatus.isFetching}
+            onClick={() => {
+              void queryStatus.refetch();
+            }}
+          >
+            <Icon name="play" size={15} />
+            Executar useQuery (refetch)
+          </button>
+        </div>
+
+        <div className="kubb-acoes-linha">
+          <span
+            className={`kubb-badge ${
+              queryStatus.isError ? "kubb-badge--erro" : queryStatus.isSuccess ? "" : "kubb-badge--pendente"
+            }`}
+          >
+            status: {queryStatus.status} · fetchStatus: {queryStatus.fetchStatus}
+          </span>
+          {queryStatus.dataUpdatedAt > 0 && (
+            <span className="kubb-versao">
+              Atualizado às {new Date(queryStatus.dataUpdatedAt).toLocaleTimeString("pt-BR")}
+            </span>
+          )}
+        </div>
+
+        {queryStatus.isError && (
+          <pre className="kubb-pre">
+            {queryStatus.error instanceof Error
+              ? queryStatus.error.message
+              : String(queryStatus.error)}
+          </pre>
+        )}
+
+        {queryStatus.data !== undefined && (
+          <pre className="kubb-pre">{JSON.stringify(queryStatus.data, null, 2)}</pre>
+        )}
+      </section>
+
+      <section className="kubb-card">
+        <div className="kubb-card-topo">
+          <div>
+            <h2>2. Handlers MSW</h2>
+            <span className="kubb-versao">@kubb/plugin-msw + msw@3.0.11</span>
+          </div>
+          <span className="kubb-badge">{mswHandlers.length} handlers gerados</span>
+        </div>
+
+        <div className="kubb-acoes-linha">
+          <button
+            type="button"
+            className="kubb-btn kubb-btn--primario"
+            onClick={() => {
+              void gerarPreviewMsw();
+            }}
+          >
+            <Icon name="refresh" size={15} />
+            Gerar Response MSW (200)
+          </button>
+          <button type="button" className="kubb-btn" onClick={() => void alternarMswNavegador()}>
+            <Icon name={mswAtivo ? "stop" : "activity"} size={15} />
+            {mswAtivo ? "Parar MSW" : "Ativar MSW no navegador"}
+          </button>
+        </div>
+
+        {statusMswMsg && (
+          <span className={`kubb-badge ${mswAtivo ? "" : "kubb-badge--pendente"}`}>
+            {statusMswMsg}
+          </span>
+        )}
+
+        {respostaMswPreview && (
+          <div>
+            <span className="kubb-badge">
+              HTTP {respostaMswPreview.status} · {respostaMswPreview.contentType}
+            </span>
+            <pre className="kubb-pre" style={{ marginTop: 8 }}>
+              {respostaMswPreview.corpo}
+            </pre>
+          </div>
+        )}
+
+        <label className="kubb-campo">
+          <span>Filtrar handlers MSW ({handlersFiltrados.length})</span>
+          <input
+            type="search"
+            className="kubb-input"
+            placeholder="Ex.: GET, /harmonia, /notas..."
+            value={filtroHandlers}
+            onChange={(evento) => setFiltroHandlers(evento.target.value)}
+          />
+        </label>
+
+        <div className="kubb-lista-scroll" aria-label="Handlers MSW gerados">
+          {handlersFiltrados.map((handler, indice) => (
+            <div key={`${String(handler.info.method)}-${String(handler.info.path)}-${indice}`} className="kubb-item-spec">
+              <span>
+                <strong>{String(handler.info.method)}</strong>{" "}
+                <code>{String(handler.info.path)}</code>
+              </span>
+              <span>MSW v3</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
 }
 
 export default function KubbLab({ onClose }: { onClose: () => void }) {
@@ -271,7 +515,7 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="kubb-topo-acoes">
-          <span className="kubb-badge">Etapa 1 ativa (5/12 libs)</span>
+          <span className="kubb-badge">Etapas 1–2 ativas (7/12 libs)</span>
           <button
             type="button"
             className="kubb-btn"
@@ -308,14 +552,14 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
               className={`kubb-btn ${filtroLibs === "ativas" ? "kubb-btn--primario" : ""}`}
               onClick={() => setFiltroLibs("ativas")}
             >
-              Ativas na Etapa 1 (5)
+              Ativas nas Etapas 1–2 (7)
             </button>
             <button
               type="button"
               className={`kubb-btn ${filtroLibs === "aguardando" ? "kubb-btn--primario" : ""}`}
               onClick={() => setFiltroLibs("aguardando")}
             >
-              Aguardando validação (7)
+              Aguardando validação (5)
             </button>
           </div>
 
@@ -525,12 +769,16 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
         </div>
       )}
 
+      {abaAtiva === "Playground Etapa 2" && (
+        <PlaygroundEtapa2 baseURL={baseURL} onChangeBaseURL={setBaseURL} />
+      )}
+
       {abaAtiva === "Plano em Etapas" && (
         <div role="tabpanel" aria-label="Plano em Etapas" className="kubb-etapas">
           {ETAPAS_PLANO.map((item) => (
             <article
               key={item.etapa}
-              className={`kubb-card ${item.etapa === 1 ? "kubb-card--ativa" : ""}`}
+              className={`kubb-card ${item.etapa <= 2 ? "kubb-card--ativa" : ""}`}
             >
               <div className="kubb-card-topo">
                 <div>
@@ -538,7 +786,7 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
                   <span className="kubb-versao">{item.libs.join(" · ")}</span>
                 </div>
                 <span
-                  className={`kubb-badge ${item.etapa === 1 ? "" : "kubb-badge--pendente"}`}
+                  className={`kubb-badge ${item.etapa <= 2 ? "" : "kubb-badge--pendente"}`}
                 >
                   {item.status}
                 </span>

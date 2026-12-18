@@ -1,5 +1,7 @@
 import * as kubbClients from "../../api/kubb/clients";
+import * as kubbHooks from "../../api/kubb/hooks";
 import * as kubbMocks from "../../api/kubb/mocks";
+import * as kubbMsw from "../../api/kubb/msw";
 import * as kubbZod from "../../api/kubb/zod";
 
 export type StatusLibKubb = "ativa" | "aguardando";
@@ -29,7 +31,7 @@ export const SPEC_INFO = {
   openApi: "3.1.1",
   totalPaths: 21,
   totalSchemas: 27,
-  arquivosGerados: 161,
+  arquivosGerados: 208,
 } as const;
 
 export const ENDPOINTS_RECONHECIDOS: readonly EndpointReconhecido[] = [
@@ -87,6 +89,8 @@ export const SCHEMAS_RECONHECIDOS: readonly string[] = [
 ] as const;
 
 const totalClientsGerados = Object.keys(kubbClients).length;
+const totalHooksGerados = Object.keys(kubbHooks).length;
+const totalMswGerados = Object.keys(kubbMsw).length;
 const totalZodGerados = Object.keys(kubbZod).length;
 const totalMocksGerados = Object.keys(kubbMocks).length;
 
@@ -99,7 +103,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     papel: "CLI e orquestrador central que lê v1.json e executa os plugins configurados.",
     peerDependency: "Nenhuma",
     reconhecido: "OpenAPI 3.1.1 (21 paths, 27 schemas)",
-    usadoNoProjeto: "kubb.config.ts + script npm run kubb:generate gerando 161 arquivos em src/api/kubb.",
+    usadoNoProjeto: "kubb.config.ts + script npm run kubb:generate gerando 208 arquivos em src/api/kubb.",
     pastaSaida: "src/api/kubb",
     contagemExportacoes: SPEC_INFO.arquivosGerados,
   },
@@ -155,25 +159,25 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     nome: "@kubb/plugin-react-query",
     versao: "5.14.12",
     etapa: 2,
-    status: "aguardando",
+    status: "ativa",
     papel: "Gera hooks useQuery e useMutation integrados ao TanStack Query.",
     peerDependency: "@tanstack/react-query@5.108.7 (satisfeita)",
-    reconhecido: "Instalada no package.json; pronta para mapear os 21 endpoints na Etapa 2.",
-    usadoNoProjeto: "Aguardando validação da Etapa 1 antes de habilitar em kubb.config.ts.",
-    pastaSaida: "src/api/kubb/hooks (planejado)",
-    contagemExportacoes: 0,
+    reconhecido: `${totalHooksGerados} exports (hooks, queryOptions e queryKeys dos 21 endpoints)`,
+    usadoNoProjeto: "useGetApiHarmoniaV1Status integrado ao Playground Etapa 2 com QueryClientProvider.",
+    pastaSaida: "src/api/kubb/hooks",
+    contagemExportacoes: totalHooksGerados,
   },
   {
     nome: "@kubb/plugin-msw",
     versao: "6.4.6",
     etapa: 2,
-    status: "aguardando",
+    status: "ativa",
     papel: "Gera handlers Mock Service Worker para interceptar rotas HTTP em dev e testes.",
-    peerDependency: "msw@^3.0.0 (ausente — instalar na Etapa 2)",
-    reconhecido: "Instalada no package.json; integrará os mocks Faker com o navegador e Vitest.",
-    usadoNoProjeto: "Aguardando validação da Etapa 1 e instalação de msw.",
-    pastaSaida: "src/api/kubb/msw (planejado)",
-    contagemExportacoes: 0,
+    peerDependency: "msw@3.0.11 (satisfeita)",
+    reconhecido: `${totalMswGerados} exports (21 handlers HTTP + helpers de resposta + createHandlers)`,
+    usadoNoProjeto: "Playground Etapa 2, public/mockServiceWorker.js e testes com msw/node.",
+    pastaSaida: "src/api/kubb/msw",
+    contagemExportacoes: totalMswGerados,
   },
   {
     nome: "@kubb/plugin-ky",
