@@ -62,7 +62,7 @@ export class EditorAnotacoes {
           if (!old) throw new Error("Rascunho ausente."); return old.pendente ? old : { ...old, pendente: c };
         })); this.publicar(r);
       }
-      const c = r.pendente!; await this.api.enviar(id, c); this.abort.signal.throwIfAborted();
+      const c = r.pendente!; if ((r.proximaTentativa || 0) > Date.now() || (r.tentativas || 0) >= 5) return; await this.api.enviar(id, c); this.abort.signal.throwIfAborted();
       if (c.metodo === "DELETE") {
         this.publicar(await this.banco.alterar(this.particao, id, old => ({ ...old!, excluido: true, pendente: null, alterado: false }))); return;
       }
@@ -72,26 +72,27 @@ export class EditorAnotacoes {
         const coincide = server.titulo === c.titulo && server.texto === c.texto && Boolean(server.arquivadoEm) === c.arquivado;
         if (!coincide) return { ...old, pendente: null, conflito: server, erro: "Outra edição chegou ao servidor. Compare as versões.", revisao: old.revisao + 1 };
         const novoTexto = old.titulo !== c.titulo || old.texto !== c.texto;
-        return { ...old, versao: server.versao, arquivadoEm: server.arquivadoEm, pendente: null, alterado: novoTexto, erro: null, revisao: old.revisao + 1 };
+        return { ...old, versao: server.versao, arquivadoEm: server.arquivadoEm, pendente: null, alterado: novoTexto, erro: null, tentativas: 0, proximaTentativa: 0, retryObrigatorioAte: 0, revisao: old.revisao + 1 };
       })); this.status = salvo.alterado ? "Salvo no dispositivo" : "Sincronizado"; this.publicar(salvo);
     } catch (error) {
       if (!this.vivo) return;
       let conflito: Anotacao | null = null;
       if (error instanceof ErroAnotacao && error.status === 412) { try { conflito = await this.api.obter(id); } catch { /* manter rascunho */ } }
-      const permanente = error instanceof ErroAnotacao && [400, 401, 403, 404, 409, 412, 428].includes(error.status);
+      const permanente = error instanceof ErroAnotacao && [400, 401, 403, 404, 409, 412, 422, 428].includes(error.status);
       const salvo = await this.fila(id, () => this.banco.alterar(this.particao, id, old => ({ ...old!, conflito,
-        erro: permanente ? error.message : "Salvo no dispositivo · aguardando conexão" })));
+        erro: permanente ? error.message : "Salvo no dispositivo · aguardando conexão", tentativas: (old?.tentativas || 0) + 1, retryObrigatorioAte: error instanceof ErroAnotacao ? error.retryDepois : 0, proximaTentativa: Math.max(error instanceof ErroAnotacao ? error.retryDepois : 0, Date.now() + Math.min(60000, 1000 * 2 ** Math.min(old?.tentativas || 0, 6)) * (0.75 + Math.random() * 0.5)) })));
       this.status = permanente ? (error as Error).message : "Salvo no dispositivo · aguardando conexão"; this.publicar(salvo);
     }
   }
-  async tentarNovamente(id: string) {
-    this.publicar(await this.banco.alterar(this.particao, id, old => ({ ...old!, erro: null })));
+  async tentarNovamente(id: string, automatico = false) {
+    const r = this.itens.find(x => x.publicId === id); if ((r?.retryObrigatorioAte || 0) > Date.now()) return;
+    this.publicar(await this.banco.alterar(this.particao, id, old => ({ ...old!, erro: null, tentativas: automatico ? old?.tentativas : 0, proximaTentativa: automatico ? old?.proximaTentativa : 0 })));
     await this.sincronizar(id);
   }
   async resolver(id: string, usarServidor: boolean) {
     const server = await this.api.obter(id);
     const salvo = await this.fila(id, () => this.banco.alterar(this.particao, id, old => usarServidor ? { ...this.doServidor(server), revisao: old!.revisao + 1 }
-      : { ...old!, versao: server.versao, conflito: null, erro: null, pendente: null, alterado: true, revisao: old!.revisao + 1 })); this.publicar(salvo);
+      : { ...old!, versao: server.versao, conflito: null, erro: null, pendente: null, alterado: true, tentativas: 0, proximaTentativa: 0, retryObrigatorioAte: 0, revisao: old!.revisao + 1 })); this.publicar(salvo);
   }
   async definirEstado(id: string, acao: "arquivar" | "excluir", arquivado = false) {
     await this.filas.get(id)?.catch(() => {});

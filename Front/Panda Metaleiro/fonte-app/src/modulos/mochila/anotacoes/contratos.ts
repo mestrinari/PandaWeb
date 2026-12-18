@@ -16,7 +16,7 @@ export const rascunhoSchema = z.object({
   chave: z.string(), particao: z.string(), publicId: z.string().uuid(), titulo: z.string().nullable(), texto: z.string(),
   versao: z.string().nullable(), arquivadoEm: z.string().nullable(), revisao: z.number().int(),
   alterado: z.boolean(), excluido: z.boolean(), pendente: comandoSchema.nullable(),
-  conflito: anotacaoSchema.nullable(), erro: z.string().nullable(),
+  conflito: anotacaoSchema.nullable(), erro: z.string().nullable(), tentativas: z.number().int().nonnegative().optional(), proximaTentativa: z.number().optional(), retryObrigatorioAte: z.number().optional(),
 }).strict();
 export type Rascunho = z.infer<typeof rascunhoSchema>;
 export const chaveRascunho = (particao: string, id: string) => JSON.stringify([particao, id]);

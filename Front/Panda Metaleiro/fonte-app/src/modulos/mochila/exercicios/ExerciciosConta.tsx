@@ -1,3 +1,6 @@
+import { guardar } from "../sincronizacao/banco";
+import SincronizacaoConta from "../sincronizacao/SincronizacaoConta";
+import RascunhoEstudo from "../sincronizacao/RascunhoEstudo";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { entrarAnotacoes, observarLoginAnotacoes, sairAnotacoes } from "../anotacoes/firebase";
@@ -36,12 +39,13 @@ export function EditorExercicios({ sessao, onEnviarBpm }: { sessao: SessaoAnotac
     return () => { ativo = false; };
   }, [geracao, pagina, origem, busca, inativos]);
   useEffect(() => { if (!pdf) return; const clear = () => setPdf(null); window.addEventListener("afterprint", clear); const timer = setTimeout(() => window.print(), 60); return () => { clearTimeout(timer); window.removeEventListener("afterprint", clear); }; }, [pdf]);
-  async function abrir(id: string) {
+  useEffect(() => { const confirmar = (e: Event) => { if (enviando.current || (e as CustomEvent).detail.particao !== particaoSessao(sessao)) return; setPendente(null); setGeracao(g => g + 1); }; window.addEventListener("maestro-confirmada", confirmar); return () => window.removeEventListener("maestro-confirmada", confirmar); }, [sessao]);
+  async function abrir(id: string, preservar = false) {
     const c = conexao.current; if (!c) return; const atual = ++selecao.current;
-    const [detail, materiais] = await Promise.all([c.api.obter(id), c.api.conteudos(id)]);
+    const [detail, materiais] = await Promise.all([c.api.obter(id), c.api.conteudos(id).catch(e => { if (e instanceof ErroExercicio) throw e; setAviso("Materiais não guardados para uso offline. A ficha local permanece disponível."); return []; })]);
     if (c.abort.signal.aborted || atual !== selecao.current) return;
-    setFicha(detail); setBlocos(materiais); setCriando(false); setEditandoBloco(null); setNovoTexto(""); setNovoTitulo("");
-    setForm({ titulo: detail.ficha.titulo, descricao: detail.ficha.descricao || "", objetivo: detail.objetivo || "", categoriaId: detail.ficha.categoriaId,
+    setFicha(detail); setBlocos(materiais); setCriando(false); if (!preservar) { setEditandoBloco(null); setNovoTexto(""); setNovoTitulo(""); }
+    if (!preservar) setForm({ titulo: detail.ficha.titulo, descricao: detail.ficha.descricao || "", objetivo: detail.objetivo || "", categoriaId: detail.ficha.categoriaId,
       duracao: detail.ficha.duracaoSegundos === null ? "" : String(detail.ficha.duracaoSegundos), bpm: detail.ficha.bpm === null ? "" : String(detail.ficha.bpm), instrumentos: detail.instrumentoIds, estilos: detail.estiloMusicalIds });
   }
   async function acao(fn: () => Promise<void>) { try { await fn(); } catch (e) { if (!conexao.current?.abort.signal.aborted) setAviso(e instanceof Error ? e.message : "Operação não confirmada."); } }
@@ -68,13 +72,15 @@ export function EditorExercicios({ sessao, onEnviarBpm }: { sessao: SessaoAnotac
   function seletores(label: string, refs: Referencia[], valores: number[], campo: "instrumentos" | "estilos") {
     return <fieldset><legend>{label}</legend>{refs.map(r => <label key={r.id} style={{ marginRight: 12 }}><input type="checkbox" checked={valores.includes(r.id)} onChange={e => setForm(f => ({ ...f, [campo]: e.target.checked ? [...f[campo], r.id] : f[campo].filter(id => id !== r.id) }))} />{r.nome}</label>)}</fieldset>;
   }
-  return <section className="exercicios-conta" aria-label="Exercícios da conta">
+  return <section className="exercicios-conta" aria-label="Exercícios da conta"><SincronizacaoConta sessao={sessao} /><p><a href={import.meta.env.BASE_URL + "estudos-offline/"}>Abrir estudos no modo offline</a></p><RascunhoEstudo key={ficha?.ficha.publicId || "nova"} sessao={sessao} id={"exercicio:" + (ficha?.ficha.publicId || "nova")} valor={{ form, criando, novoTipo, novoTexto, novoTitulo, editandoBloco }} restaurar={r => { setForm(r.form); setCriando(r.criando); setNovoTipo(r.novoTipo); setNovoTexto(r.novoTexto); setNovoTitulo(r.novoTitulo); setEditandoBloco(r.editandoBloco); }}>
     <header className="mochila-row-wrap"><h3>Exercícios oficiais e pessoais</h3><button type="button" onClick={() => { conexao.current?.abort.abort(); setLista([]); setFicha(null); setBlocos([]); setForm(vazio()); setCriando(false); setPendente(null); setNovoTexto(""); setNovoTitulo(""); void sairAnotacoes().catch(() => setAviso("Não foi possível encerrar a sessão. Tente novamente.")); }}>Sair da conta</button></header>
     <div className="mochila-row-wrap"><label>Origem <select value={origem} onChange={e => { setOrigem(e.target.value); setPagina(1); }}>{["todas", "oficial", "pessoal"].map(x => <option key={x}>{x}</option>)}</select></label>
       <label>Buscar título <input value={busca} maxLength={200} onChange={e => { setBusca(e.target.value); setPagina(1); }} /></label><label><input type="checkbox" checked={inativos} onChange={e => { setInativos(e.target.checked); setPagina(1); }} />Incluir minhas fichas inativas</label>
       <button type="button" disabled={bloqueado} onClick={() => { ++selecao.current; setFicha(null); setBlocos([]); setForm(vazio()); setCriando(true); setAviso(""); }}>Nova ficha pessoal</button></div>
     <ul>{lista.map(e => <li key={e.publicId}><button type="button" disabled={bloqueado} onClick={() => void acao(() => abrir(e.publicId))}>{e.titulo} · {e.origem === "OFICIAL" ? "Oficial" : "Pessoal"}{!e.ativo ? " · inativo" : ""}</button> · {e.bpm === null ? "BPM não definido" : e.bpm + " BPM"}</li>)}</ul>
     <button type="button" disabled={pagina === 1} onClick={() => setPagina(p => p - 1)}>Anterior</button> Página {pagina} <button type="button" disabled={pagina * 20 >= total} onClick={() => setPagina(p => p + 1)}>Próxima</button>
+    {ficha && <button type="button" disabled={bloqueado} onClick={() => void acao(() => abrir(ficha.ficha.publicId, true))}>Reler ficha preservando formulário</button>}
+    {ficha && <button type="button" onClick={() => void guardar(particaoSessao(sessao), "cache", "exercicios/" + ficha.ficha.publicId + "/conteudos", blocos).then(() => setAviso("Materiais desta ficha guardados neste dispositivo para uso offline.")).catch(e => setAviso(e.message))}>Guardar materiais desta ficha para offline</button>}
     {(criando || ficha) && <section aria-label="Ficha de exercício">
       <h3>{criando ? "Nova ficha pessoal" : ficha!.ficha.titulo}</h3>
       {(criando || propria) ? <fieldset disabled={bloqueado}>
@@ -108,5 +114,5 @@ export function EditorExercicios({ sessao, onEnviarBpm }: { sessao: SessaoAnotac
     </section>}
     {aviso && <p role="alert">{aviso}</p>}{pendente && !ocupado && <button type="button" onClick={() => void enviar(pendente)}>Reenviar mesma operação</button>}
     {pdf && createPortal(<article className="anotacoes-impressao"><h1>{pdf.ficha.ficha.titulo}</h1><p>{pdf.ficha.objetivo}</p>{pdf.blocos.map(b => <section key={b.publicId}><h2>{b.titulo}</h2><pre>{b.conteudo}</pre></section>)}</article>, document.body)}
-  </section>;
+  </RascunhoEstudo></section>;
 }

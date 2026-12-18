@@ -34,6 +34,7 @@ export default function AnotacoesPessoais({ sessao, sair }: { sessao: SessaoAnot
     const timer = window.setTimeout(() => { for (const r of pendentes) void editor.sincronizar(r.publicId); }, 700);
     return () => window.clearTimeout(timer);
   }, [editor, editor.itens, salvando]);
+  useEffect(() => { const timer = setInterval(() => { if (!navigator.onLine) return; for (const r of editor.itens) if (r.erro === "Salvo no dispositivo · aguardando conexão" && (r.tentativas || 0) < 5 && (r.proximaTentativa || 0) <= Date.now()) void editor.tentarNovamente(r.publicId, true); }, 2500); return () => clearInterval(timer); }, [editor]);
   useEffect(() => {
     const online = () => { void editor.api.provisionar().then(() => Promise.all(editor.itens.filter(x => (x.alterado || x.pendente) && (!x.erro || x.erro === "Salvo no dispositivo · aguardando conexão")).map(x => editor.tentarNovamente(x.publicId)))).then(() => { if (vivo.current) setAviso(""); }).catch(() => {}); };
     window.addEventListener("online", online); return () => window.removeEventListener("online", online);

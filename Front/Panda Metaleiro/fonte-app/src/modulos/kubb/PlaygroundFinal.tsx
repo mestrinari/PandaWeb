@@ -6,6 +6,7 @@ import {
 } from "../../api/kubb-validonce/validonce.gen";
 import { Icon } from "../../compartilhado/ui";
 import { LIBS_KUBB, SPEC_INFO } from "./catalogo-kubb";
+import { CONTAGEM_POR_DOMINIO, DOMINIOS_ENDPOINT, type DominioEndpoint } from "./rotas-openapi";
 import {
   INVENTARIO_ENDPOINTS,
   INVENTARIO_SCHEMAS,
@@ -62,9 +63,9 @@ export default function PlaygroundFinal({
   const [mswAtivo, setMswAtivo] = useState(false);
   const [msgMsw, setMsgMsw] = useState<string | null>(null);
 
-  // Estado da visão Endpoints (21)
+  // Estado da visão Endpoints
   const [buscaEndpoint, setBuscaEndpoint] = useState("");
-  const [filtroDominio, setFiltroDominio] = useState<"todos" | "Harmonia" | "Notas">("todos");
+  const [filtroDominio, setFiltroDominio] = useState<"todos" | DominioEndpoint>("todos");
   const [endpointId, setEndpointId] = useState<string>(INVENTARIO_ENDPOINTS[0].id);
   const [valoresPorEndpoint, setValoresPorEndpoint] = useState<
     Record<string, Record<string, string>>
@@ -78,7 +79,7 @@ export default function PlaygroundFinal({
   >([]);
   const [historico, setHistorico] = useState<ItemHistorico[]>([]);
 
-  // Estado da visão Schemas (27)
+  // Estado da visão Schemas
   const [buscaSchema, setBuscaSchema] = useState("");
   const [schemaNome, setSchemaNome] = useState<string>(INVENTARIO_SCHEMAS[0].nome);
   const [jsonSchemaTexto, setJsonSchemaTexto] = useState<string>(() => {
@@ -323,7 +324,7 @@ export default function PlaygroundFinal({
     }));
     const ms = (performance.now() - t0).toFixed(2);
     setAmostraFakerResumo(
-      `27/27 mocks gerados em ${ms}ms (${amostra.map((a) => a.schema).slice(0, 6).join(", ")}...)`,
+      `${INVENTARIO_SCHEMAS.length}/${INVENTARIO_SCHEMAS.length} mocks gerados em ${ms}ms (${amostra.map((a) => a.schema).slice(0, 6).join(", ")}...)`,
     );
   }
 
@@ -439,14 +440,14 @@ export default function PlaygroundFinal({
               onChange={(evento) => setBuscaEndpoint(evento.target.value)}
             />
             <div className="kubb-acoes-linha">
-              {(["todos", "Harmonia", "Notas"] as const).map((dom) => (
+              {(["todos", ...DOMINIOS_ENDPOINT] as const).map((dom) => (
                 <button
                   key={dom}
                   type="button"
                   className={`kubb-btn ${filtroDominio === dom ? "kubb-btn--primario" : ""}`}
                   onClick={() => setFiltroDominio(dom)}
                 >
-                  {dom === "todos" ? "Todos (21)" : dom === "Harmonia" ? "Harmonia (2)" : "Notas (19)"}
+                  {dom === "todos" ? `Todos (${INVENTARIO_ENDPOINTS.length})` : `${dom} (${CONTAGEM_POR_DOMINIO[dom]})`}
                 </button>
               ))}
             </div>
@@ -916,7 +917,7 @@ export default function PlaygroundFinal({
                       className="kubb-btn kubb-btn--primario"
                       onClick={() => setVisao("schemas")}
                     >
-                      Inspecionar 27 DTOs + 21 rotas
+                      Inspecionar {INVENTARIO_SCHEMAS.length} DTOs + {INVENTARIO_ENDPOINTS.length} rotas
                     </button>
                   )}
                   {lib.nome === "@kubb/plugin-zod" && (
@@ -926,7 +927,7 @@ export default function PlaygroundFinal({
                       disabled={rodando}
                       onClick={() => void executarBateriaLib(lib.nome, testarTodosSchemasZod)}
                     >
-                      Testar todos os 27 schemas no Zod v4
+                      Testar todos os {INVENTARIO_SCHEMAS.length} schemas no Zod v4
                     </button>
                   )}
                   {lib.nome === "@kubb/plugin-faker" && (
@@ -935,7 +936,7 @@ export default function PlaygroundFinal({
                       className="kubb-btn kubb-btn--primario"
                       onClick={gerarAmostraFaker27}
                     >
-                      Gerar amostra dos 27 mocks Faker
+                      Gerar amostra dos {INVENTARIO_SCHEMAS.length} mocks Faker
                     </button>
                   )}
                   {lib.nome === "@kubb/plugin-fetch" && (
@@ -947,7 +948,7 @@ export default function PlaygroundFinal({
                         void executarBateriaLib(lib.nome, () => testarTodosEndpointsFetch(baseURL))
                       }
                     >
-                      Testar todos os 21 endpoints no Fetch
+                      Testar todos os {INVENTARIO_ENDPOINTS.length} endpoints no Fetch
                     </button>
                   )}
                   {lib.nome === "@kubb/plugin-react-query" && (
@@ -961,7 +962,7 @@ export default function PlaygroundFinal({
                         )
                       }
                     >
-                      Testar todos os 21 hooks no QueryClient
+                      Testar todos os {INVENTARIO_ENDPOINTS.length} hooks no QueryClient
                     </button>
                   )}
                   {lib.nome === "@kubb/plugin-msw" && (
@@ -972,7 +973,7 @@ export default function PlaygroundFinal({
                         disabled={rodando}
                         onClick={() => void executarBateriaLib(lib.nome, testarTodosEndpointsMsw)}
                       >
-                        Testar todos os 21 handlers MSW
+                        Testar todos os {INVENTARIO_ENDPOINTS.length} handlers MSW
                       </button>
                       <button
                         type="button"
@@ -992,7 +993,7 @@ export default function PlaygroundFinal({
                         void executarBateriaLib(lib.nome, () => testarTodosEndpointsKy(baseURL))
                       }
                     >
-                      Testar todos os 21 endpoints no Ky
+                      Testar todos os {INVENTARIO_ENDPOINTS.length} endpoints no Ky
                     </button>
                   )}
                   {lib.nome === "@kubb/plugin-valibot" && (
@@ -1002,7 +1003,7 @@ export default function PlaygroundFinal({
                       disabled={rodando}
                       onClick={() => void executarBateriaLib(lib.nome, testarTodosSchemasValibot)}
                     >
-                      Testar todos os 27 schemas no Valibot
+                      Testar todos os {INVENTARIO_SCHEMAS.length} schemas no Valibot
                     </button>
                   )}
                   {lib.nome === "kubb-plugin-validonce" && (
@@ -1042,7 +1043,7 @@ export default function PlaygroundFinal({
                         void executarBateriaLib(lib.nome, () => testarTodosEndpointsMcp(baseURL))
                       }
                     >
-                      Testar todos os 21 handlers MCP
+                      Testar todos os {INVENTARIO_ENDPOINTS.length} handlers MCP
                     </button>
                   )}
                 </div>

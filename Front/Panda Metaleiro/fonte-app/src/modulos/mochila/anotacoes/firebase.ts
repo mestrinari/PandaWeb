@@ -1,3 +1,4 @@
+import { definirContaSincronizacao } from "../sincronizacao/transporte";
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { browserLocalPersistence, getAuth, GoogleAuthProvider, onAuthStateChanged, setPersistence, signInWithPopup, signOut, type User } from "firebase/auth";
 import type { SessaoAnotacoes } from "./contratos";
@@ -15,6 +16,6 @@ export function sessaoDoUsuario(user: User): SessaoAnotacoes {
   if (url.protocol !== "https:" && !(url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname))) throw new Error("A API das anotações exige HTTPS.");
   return { uid: user.uid, projeto: config.projectId!, ambiente, obterToken: renovar => user.getIdToken(renovar) };
 }
-export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null) => void) => onAuthStateChanged(obterAuthAnotacoes(), user => callback(user ? sessaoDoUsuario(user) : null));
+export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null) => void) => onAuthStateChanged(obterAuthAnotacoes(), user => { const s = user ? sessaoDoUsuario(user) : null; definirContaSincronizacao(s); callback(s); });
 export async function entrarAnotacoes() { const auth = obterAuthAnotacoes(); await setPersistence(auth, browserLocalPersistence); await signInWithPopup(auth, new GoogleAuthProvider()); }
-export const sairAnotacoes = () => signOut(obterAuthAnotacoes());
+export const sairAnotacoes = () => { definirContaSincronizacao(null); return signOut(obterAuthAnotacoes()); };

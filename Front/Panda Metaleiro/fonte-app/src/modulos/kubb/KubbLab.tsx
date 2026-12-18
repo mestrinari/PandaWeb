@@ -33,12 +33,13 @@ import {
   SPEC_INFO,
 } from "./catalogo-kubb";
 import { iniciarMswNavegador, pararMswNavegador } from "./msw-browser";
+import { NOMES_SCHEMAS_OPENAPI, ROTAS_OPENAPI } from "./rotas-openapi";
 import "./kubb.css";
 
 const PlaygroundFinal = lazy(() => import("./PlaygroundFinal"));
 
 const ABAS_KUBB: readonly Aba[] = [
-  { nome: "Playground Final", icon: "lab", meta: "21 rotas · 27 schemas · 12 libs" },
+  { nome: "Playground Final", icon: "lab", meta: `${ROTAS_OPENAPI.length} rotas · ${NOMES_SCHEMAS_OPENAPI.length} schemas · 12 libs` },
   { nome: "Status das Libs", icon: "layers", meta: `${LIBS_KUBB.length} libs` },
   { nome: "Playground Etapa 1", icon: "lab", meta: "TS · Faker · Zod · Fetch" },
   { nome: "Playground Etapa 2", icon: "activity", meta: "React Query · MSW" },
@@ -109,7 +110,7 @@ const ETAPAS_PLANO = [
     status: "Aplicada",
     libs: ["@kubb/plugin-redoc", "@kubb/plugin-mcp"],
     resumo:
-      "Documentação HTML estática Redoc em public/redoc-api.html e 21 ferramentas MCP + servidor stdio gerados em src/api/kubb-mcp/.",
+      `Documentação HTML estática Redoc em public/redoc-api.html e ${ROTAS_OPENAPI.length} ferramentas MCP + servidor stdio gerados em src/api/kubb-mcp/.`,
     criterios: [
       "@modelcontextprotocol/server@2.6.0 instalado e alvo kubb-mcp compilando sem erros.",
       "Documentação Redoc servida em /redoc-api.html e embutida no Playground Etapa 4.",
@@ -805,11 +806,11 @@ function PlaygroundEtapa4({ baseURL }: { baseURL: string }) {
             <h2>2. Ferramentas MCP</h2>
             <span className="kubb-versao">@kubb/plugin-mcp + @modelcontextprotocol/server@2.6.0</span>
           </div>
-          <span className="kubb-badge">21 handlers · server.ts</span>
+          <span className="kubb-badge">{ROTAS_OPENAPI.length} handlers · server.ts</span>
         </div>
 
         <p style={{ margin: 0, fontSize: "0.84rem", color: "var(--tinta-2, #525d54)" }}>
-          Artefatos gerados em <code>src/api/kubb-mcp/mcp/</code>: 21 handlers tipados,{" "}
+          Artefatos gerados em <code>src/api/kubb-mcp/mcp/</code>: {ROTAS_OPENAPI.length} handlers tipados,{" "}
           <code>server.ts</code>, <code>start.ts</code> (stdio) e <code>.mcp.json</code>.
         </p>
 

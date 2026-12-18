@@ -1,3 +1,4 @@
+import { transporteEstudo } from "../sincronizacao/transporte";
 import { z } from "zod";
 import type { SessaoAnotacoes } from "../anotacoes/contratos";
 
@@ -10,20 +11,13 @@ export type Exercicio = z.infer<typeof detalhe>;
 export type ResumoExercicio = z.infer<typeof resumo>;
 export type Bloco = z.infer<typeof blocoSchema>;
 export type Referencia = { id: number; nome: string; codigo: string; ativo: boolean; descricao: string | null };
-export type EnvioExercicio = { metodo: "POST" | "PATCH" | "PUT" | "DELETE"; rota: string; corpo?: unknown; versao?: string; chave: string };
+export type EnvioExercicio = { metodo: "POST" | "PATCH" | "PUT" | "DELETE"; rota: string; corpo?: unknown; versao?: string; chave: string; dependeDe?: string; atividadeOrigem?: string; baseAtividade?: Record<string, unknown> };
 export class ErroExercicio extends Error { constructor(readonly status: number, mensagem: string) { super(mensagem); } }
 export function criarApiExercicios(sessao: SessaoAnotacoes, signal: AbortSignal) {
   async function requisitar(rota: string, metodo = "GET", corpo?: unknown, envio?: EnvioExercicio) {
-    for (let tentativa = 0; tentativa < 2; tentativa++) {
-      const headers: Record<string, string> = { Authorization: "Bearer " + await sessao.obterToken(tentativa === 1) };
-      if (corpo !== undefined) headers["Content-Type"] = "application/json";
-      if (envio) { headers["Idempotency-Key"] = envio.chave; if (envio.versao) headers["If-Match"] = '"' + envio.versao + '"'; }
-      const r = await fetch(sessao.ambiente + "/api/v1/" + rota, { method: metodo, headers, body: corpo === undefined ? undefined : JSON.stringify(corpo), signal, cache: "no-store" });
-      if (r.status === 401 && tentativa === 0) continue;
+    const r = await transporteEstudo(sessao, signal, rota, metodo, corpo, envio);
       if (!r.ok) throw new ErroExercicio(r.status, r.status === 412 ? "A ficha foi alterada. Sua edição continua no formulário; releia a ficha antes de enviar uma nova operação." : r.status === 404 ? "Exercício indisponível ou sem acesso." : "Não foi possível confirmar a operação (" + r.status + ").");
-      return r.json();
-    }
-    throw new ErroExercicio(401, "Entre novamente com Google.");
+    return r.json();
   }
   return {
     provisionar: () => requisitar("usuarios/me/provisionar", "POST"),

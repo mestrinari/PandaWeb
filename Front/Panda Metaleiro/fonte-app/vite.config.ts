@@ -10,11 +10,13 @@ export default defineConfig({
     name: "versao-interface-anotacoes",
     async writeBundle(options) {
       const dir = options.dir || "dist";
-      const html = await readFile(resolve(dir, "anotacoes-offline/index.html"), "utf8");
+      for (const pagina of ["anotacoes-offline", "estudos-offline"]) {
+      const html = await readFile(resolve(dir, pagina + "/index.html"), "utf8");
       const versao = createHash("sha256").update(html).digest("hex").slice(0, 16);
-      const workerPath = resolve(dir, "anotacoes-offline/sw.js");
+      const workerPath = resolve(dir, pagina + "/sw.js");
       const worker = await readFile(workerPath, "utf8");
       await writeFile(workerPath, worker.replaceAll("__VERSAO_BUILD__", versao));
+      }
     },
   }],
   build: {
@@ -22,6 +24,7 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         app: fileURLToPath(new URL("./index.html", import.meta.url)),
+        estudos: fileURLToPath(new URL("./estudos-offline/index.html", import.meta.url)),
         anotacoes: fileURLToPath(new URL("./anotacoes-offline/index.html", import.meta.url)),
       },
       output: {

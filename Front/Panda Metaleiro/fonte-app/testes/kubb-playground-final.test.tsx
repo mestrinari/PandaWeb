@@ -14,49 +14,53 @@ import {
   testarTodosSchemasZod,
 } from "../src/modulos/kubb/inventario-kubb";
 import PlaygroundFinal from "../src/modulos/kubb/PlaygroundFinal";
+import { NOMES_SCHEMAS_OPENAPI, ROTAS_OPENAPI } from "../src/modulos/kubb/rotas-openapi";
+
+const TOTAL_SCHEMAS = NOMES_SCHEMAS_OPENAPI.length;
+const TOTAL_ROTAS = ROTAS_OPENAPI.length;
 
 afterEach(() => {
   cleanup();
 });
 
 describe("Playground Final Kubb — Inventário e Baterias Completas", () => {
-  it("valida todos os 27 schemas no Zod v4 e no Valibot v1", () => {
-    expect(INVENTARIO_SCHEMAS).toHaveLength(27);
+  it("valida todos os schemas do v1.json no Zod v4 e no Valibot v1", () => {
+    expect(INVENTARIO_SCHEMAS).toHaveLength(TOTAL_SCHEMAS);
 
     const resZod = testarTodosSchemasZod();
-    expect(resZod.total).toBe(27);
+    expect(resZod.total).toBe(TOTAL_SCHEMAS);
     expect(resZod.falhas).toBe(0);
-    expect(resZod.aprovados).toBe(27);
+    expect(resZod.aprovados).toBe(TOTAL_SCHEMAS);
 
     const resValibot = testarTodosSchemasValibot();
-    expect(resValibot.total).toBe(27);
+    expect(resValibot.total).toBe(TOTAL_SCHEMAS);
     expect(resValibot.falhas).toBe(0);
-    expect(resValibot.aprovados).toBe(27);
+    expect(resValibot.aprovados).toBe(TOTAL_SCHEMAS);
   });
 
-  it("executa todos os 21 endpoints com sucesso em Fetch, Ky, React Query, MSW e MCP", async () => {
-    expect(INVENTARIO_ENDPOINTS).toHaveLength(21);
+  it("executa todas as rotas do v1.json com sucesso em Fetch, Ky, React Query, MSW e MCP", async () => {
+    expect(INVENTARIO_ENDPOINTS).toHaveLength(TOTAL_ROTAS);
 
     const resFetch = await testarTodosEndpointsFetch();
     expect(resFetch.detalhes.filter((d) => !d.ok)).toEqual([]);
-    expect(resFetch.aprovados).toBe(21);
+    expect(resFetch.aprovados).toBe(TOTAL_ROTAS);
     expect(resFetch.falhas).toBe(0);
 
     const resKy = await testarTodosEndpointsKy();
-    expect(resKy.aprovados).toBe(21);
+    expect(resKy.aprovados).toBe(TOTAL_ROTAS);
     expect(resKy.falhas).toBe(0);
 
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const resQuery = await testarTodosEndpointsReactQuery(qc);
-    expect(resQuery.aprovados).toBe(21);
+    expect(resQuery.aprovados).toBe(TOTAL_ROTAS);
     expect(resQuery.falhas).toBe(0);
 
     const resMsw = await testarTodosEndpointsMsw();
-    expect(resMsw.aprovados).toBe(21);
+    expect(resMsw.aprovados).toBe(TOTAL_ROTAS);
     expect(resMsw.falhas).toBe(0);
 
     const resMcp = await testarTodosEndpointsMcp();
-    expect(resMcp.aprovados).toBe(21);
+    expect(resMcp.aprovados).toBe(TOTAL_ROTAS);
     expect(resMcp.falhas).toBe(0);
   });
 
@@ -80,16 +84,16 @@ describe("Playground Final Kubb — Inventário e Baterias Completas", () => {
       expect(screen.getByText(/comparativo das libs em \/api\/v1\/notas\/\{id\}/i)).toBeTruthy();
     });
 
-    // Alterna para Schemas (27)
-    fireEvent.click(screen.getByRole("tab", { name: /schemas \(27\)/i }));
+    // Alterna para Schemas
+    fireEvent.click(screen.getByRole("tab", { name: new RegExp(`schemas \\(${TOTAL_SCHEMAS}\\)`, "i") }));
     fireEvent.click(screen.getByRole("button", { name: /comparar zod vs valibot/i }));
     expect(screen.getByText(/zod: ok · valibot: ok/i)).toBeTruthy();
 
     // Alterna para 12 Libs em Ação e roda bateria Zod
     fireEvent.click(screen.getByRole("tab", { name: /12 libs em ação/i }));
-    fireEvent.click(screen.getByRole("button", { name: /testar todos os 27 schemas no zod v4/i }));
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(`testar todos os ${TOTAL_SCHEMAS} schemas no zod v4`, "i") }));
     await waitFor(() => {
-      expect(screen.getByText(/27\/27 aprovados/i)).toBeTruthy();
+      expect(screen.getByText(new RegExp(`${TOTAL_SCHEMAS}/${TOTAL_SCHEMAS} aprovados`, "i"))).toBeTruthy();
     });
   });
 

@@ -1,3 +1,4 @@
+import { transporteEstudo } from "../sincronizacao/transporte";
 import { z } from "zod";
 import type { SessaoAnotacoes } from "../anotacoes/contratos";
 import type { EnvioPlano } from "../planos/api";
@@ -15,16 +16,9 @@ export type EnvioSessao = EnvioPlano;
 export class ErroSessao extends Error { constructor(readonly status: number, message: string) { super(message); } }
 export function criarApiSessoes(sessao: SessaoAnotacoes, signal: AbortSignal) {
   async function request(rota: string, metodo = "GET", body?: unknown, envio?: EnvioSessao) {
-    for (let tentativa = 0; tentativa < 2; tentativa++) {
-      const headers: Record<string, string> = { Authorization: "Bearer " + await sessao.obterToken(tentativa === 1) };
-      if (body !== undefined) headers["Content-Type"] = "application/json";
-      if (envio) { headers["Idempotency-Key"] = envio.chave; if (envio.versao) headers["If-Match"] = '"' + envio.versao + '"'; }
-      const response = await fetch(sessao.ambiente + "/api/v1/" + rota, { method: metodo, headers, signal, cache: "no-store", body: body === undefined ? undefined : JSON.stringify(body) });
-      if (response.status === 401 && tentativa === 0) continue;
+    const response = await transporteEstudo(sessao, signal, rota, metodo, body, envio);
       if (!response.ok) { let mensagem = ""; try { const r = await response.json(); if (typeof r.mensagem === "string" && r.mensagem.length <= 500) mensagem = r.mensagem; } catch { /* sem envelope */ } throw new ErroSessao(response.status, response.status === 412 ? "A execução foi alterada. Suas medidas foram preservadas; releia a versão atual antes de uma nova intenção." : mensagem || "Operação não confirmada (" + response.status + ")."); }
-      return response.json();
-    }
-    throw new ErroSessao(401, "Entre novamente com Google.");
+    return response.json();
   }
   return {
     historico: async (pagina: number, estado: string, inicio: string, fim: string, plano?: string) => { const q = new URLSearchParams({ pagina: String(pagina), estado }); if (inicio) q.set("dataInicio", inicio); if (fim) q.set("dataFim", fim); if (plano) q.set("planoPublicId", plano); return z.object({ itens: z.array(resumo), total: z.number().int(), pagina: z.number().int(), tamanho: z.number().int() }).parse(await request("sessoes-estudo?" + q)); },

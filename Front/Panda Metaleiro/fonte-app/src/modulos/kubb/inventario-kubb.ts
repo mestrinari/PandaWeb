@@ -116,6 +116,10 @@ export interface ResultadoBateria {
   }>;
 }
 
+function jsonSeguro(valor: unknown, replacer?: null, espaco?: number): string {
+  return JSON.stringify(valor, (_chave, v) => (typeof v === "bigint" ? v.toString() : v), espaco);
+}
+
 const REGEX_NUMERO_DOTNET = /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/;
 
 function valorNumericoSeguroPorChave(chave: string): number {
@@ -269,7 +273,7 @@ export const INVENTARIO_SCHEMAS: readonly SchemaInventario[] = NOMES_SCHEMAS.map
         detalhes:
           valor instanceof Blob
             ? `Blob (${valor.size} bytes, ${valor.type || "binário"})`
-            : JSON.stringify(res.data, null, 2),
+            : jsonSeguro(res.data, null, 2),
       };
     }
     return {
@@ -293,7 +297,7 @@ export const INVENTARIO_SCHEMAS: readonly SchemaInventario[] = NOMES_SCHEMAS.map
         detalhes:
           valor instanceof Blob
             ? `Blob (${valor.size} bytes, ${valor.type || "binário"})`
-            : JSON.stringify(res.output, null, 2),
+            : jsonSeguro(res.output, null, 2),
       };
     }
     return {
@@ -327,7 +331,7 @@ export const INVENTARIO_SCHEMAS: readonly SchemaInventario[] = NOMES_SCHEMAS.map
         return {
           ok: true,
           mensagem: "Válido com regra x-validonce (inicio <= fim)",
-          detalhes: JSON.stringify(res.data, null, 2),
+          detalhes: jsonSeguro(res.data, null, 2),
         };
       }
       return {
@@ -621,7 +625,7 @@ const ENDPOINTS_MANUAIS: readonly EndpointInventario[] = [
         local: "body",
         tipo: "json",
         obrigatorio: true,
-        valorPadrao: JSON.stringify({ ids: [60, 64, 67], referenciaHz: 440 }, null, 2),
+        valorPadrao: jsonSeguro({ ids: [60, 64, 67], referenciaHz: 440 }, null, 2),
       },
     ],
   }),
@@ -741,7 +745,7 @@ export function montarOpcoesEndpoint(
 function criarTransportSimulado(endpoint: EndpointInventario) {
   const payload = endpoint.gerarRespostaMock200();
   return async (req: { url: string; method: string }) => {
-    const webResponse = new Response(JSON.stringify(payload), {
+    const webResponse = new Response(jsonSeguro(payload), {
       status: 200,
       headers: { "Content-Type": "application/json" },
     });
@@ -775,7 +779,7 @@ export async function executarViaFetch(
       statusCodigo: res.response?.status ?? 200,
       resumo: `HTTP ${res.response?.status ?? 200} via Fetch + Zod`,
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
-      corpo: JSON.stringify(res.data, null, 2),
+      corpo: jsonSeguro(res.data, null, 2),
     };
   } catch (erro) {
     return {
@@ -812,7 +816,7 @@ export async function executarViaKy(
       statusCodigo: res.response?.status ?? 200,
       resumo: `HTTP ${res.response?.status ?? 200} via Ky + Valibot`,
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
-      corpo: JSON.stringify(res.data, null, 2),
+      corpo: jsonSeguro(res.data, null, 2),
     };
   } catch (erro) {
     return {
@@ -856,8 +860,8 @@ export async function executarViaReactQuery(
         statusCodigo: 200,
         resumo: "Query executada com cache TanStack Query",
         duracaoMs: Number((performance.now() - inicio).toFixed(2)),
-        meta: `queryKey: ${JSON.stringify(qOpts.queryKey)}`,
-        corpo: JSON.stringify(data, null, 2),
+        meta: `queryKey: ${jsonSeguro(qOpts.queryKey)}`,
+        corpo: jsonSeguro(data, null, 2),
       };
     }
 
@@ -873,8 +877,8 @@ export async function executarViaReactQuery(
       statusCodigo: 200,
       resumo: "Mutation executada via mutationOptions",
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
-      meta: `mutationKey: ${JSON.stringify(mOpts.mutationKey)}`,
-      corpo: JSON.stringify(data, null, 2),
+      meta: `mutationKey: ${jsonSeguro(mOpts.mutationKey)}`,
+      corpo: jsonSeguro(data, null, 2),
     };
   } catch (erro) {
     return {
@@ -906,7 +910,7 @@ export async function executarViaMsw(endpoint: EndpointInventario): Promise<Resu
       resumo: `Handler MSW HTTP ${resp.status}`,
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
       meta: `Content-Type: ${resp.headers.get("Content-Type") ?? "application/json"}`,
-      corpo: JSON.stringify(JSON.parse(texto), null, 2),
+      corpo: jsonSeguro(JSON.parse(texto), null, 2),
     };
   } catch (erro) {
     return {
@@ -930,6 +934,14 @@ export async function executarViaMcp(
   const controller = new AbortController();
   const ctx = { mcpReq: { signal: controller.signal } } as ServerContext;
 
+  // Os handlers MCP gerados fazem JSON.stringify do corpo validado; campos int64 (bigint) do
+  // contrato .NET exigem um toJSON temporário para serem serializáveis durante a execução.
+  const protoBigInt = BigInt.prototype as unknown as { toJSON?: () => string };
+  const toJsonOriginal = protoBigInt.toJSON;
+  protoBigInt.toJSON = function toJSON(this: bigint) {
+    return this.toString();
+  };
+
   try {
     mcpClient.setConfig(
       opcoesExec.modo === "simulado"
@@ -950,7 +962,7 @@ export async function executarViaMcp(
       statusCodigo: 200,
       resumo: "CallToolResult OK",
       duracaoMs: Number((performance.now() - inicio).toFixed(2)),
-      corpo: JSON.stringify(resultado, null, 2),
+      corpo: jsonSeguro(resultado, null, 2),
     };
   } catch (erro) {
     return {
@@ -963,6 +975,8 @@ export async function executarViaMcp(
       corpo: erro instanceof Error ? erro.message : String(erro),
     };
   } finally {
+    if (toJsonOriginal) protoBigInt.toJSON = toJsonOriginal;
+    else delete protoBigInt.toJSON;
     mcpClient.setConfig({
       baseURL: opcoesExec.baseURL,
       transport: defaultMcpTransport,
@@ -989,7 +1003,7 @@ export function validarRespostaEndpoint(endpoint: EndpointInventario): Resultado
     statusCodigo: ok ? 200 : null,
     resumo: `Zod v4: ${resZod.success ? "OK" : "Falhou"} · Valibot: ${resValibot.success ? "OK" : "Falhou"}`,
     duracaoMs: Number((performance.now() - inicio).toFixed(2)),
-    corpo: JSON.stringify(payload, null, 2),
+    corpo: jsonSeguro(payload, null, 2),
   };
 }
 

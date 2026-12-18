@@ -1,6 +1,6 @@
 import { anotacaoSchema, type Anotacao, type Comando, type SessaoAnotacoes } from "./contratos";
 
-export class ErroAnotacao extends Error { constructor(public status: number) { super(status === 412 ? "Conflito: outra edição foi salva. Compare as versões." : status === 403 ? "Acesso bloqueado; o rascunho continua neste dispositivo." : status === 401 ? "Entre novamente para sincronizar." : status === 404 ? "A anotação foi excluída ou está indisponível." : "Não foi possível sincronizar; rascunho preservado."); } }
+export class ErroAnotacao extends Error { constructor(public status: number, public retryDepois = 0) { super(status === 412 ? "Conflito: outra edição foi salva. Compare as versões." : status === 403 ? "Acesso bloqueado; o rascunho continua neste dispositivo." : status === 401 ? "Entre novamente para sincronizar." : status === 404 ? "A anotação foi excluída ou está indisponível." : "Não foi possível sincronizar; rascunho preservado."); } }
 export function criarApiAnotacoes(sessao: SessaoAnotacoes, signal: AbortSignal) {
   const base = sessao.ambiente.replace(/\/+$/, "") + "/api/v1";
   async function request(path: string, init: RequestInit = {}, renovar = false): Promise<Response> {
@@ -8,7 +8,7 @@ export function criarApiAnotacoes(sessao: SessaoAnotacoes, signal: AbortSignal) 
     const headers = new Headers(init.headers); headers.set("Authorization", `Bearer ${token}`);
     const r = await fetch(base + path, { ...init, headers, signal, cache: "no-store" });
     if (r.status === 401 && !renovar) return request(path, init, true);
-    if (!r.ok) throw new ErroAnotacao(r.status);
+    if (!r.ok) { const retry = r.headers.get("Retry-After"); const ms = retry && /^\d+$/.test(retry) ? Number(retry) * 1000 : retry ? Date.parse(retry) - Date.now() : 0; throw new ErroAnotacao(r.status, Date.now() + Math.max(0, Number.isFinite(ms) ? ms : 0)); }
     return r;
   }
   return {

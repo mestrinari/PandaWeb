@@ -1,3 +1,4 @@
+import { transporteEstudo } from "../sincronizacao/transporte";
 import { z } from "zod";
 import type { SessaoAnotacoes } from "../anotacoes/contratos";
 import type { EnvioExercicio, Referencia } from "../exercicios/api";
@@ -14,19 +15,12 @@ export type EnvioPlano = EnvioExercicio;
 export class ErroPlano extends Error { constructor(readonly status: number, mensagem: string) { super(mensagem); } }
 export function criarApiPlanos(sessao: SessaoAnotacoes, signal: AbortSignal) {
   async function request(rota: string, metodo = "GET", corpo?: unknown, envio?: EnvioPlano) {
-    for (let tentativa = 0; tentativa < 2; tentativa++) {
-      const headers: Record<string, string> = { Authorization: "Bearer " + await sessao.obterToken(tentativa === 1) };
-      if (corpo !== undefined) headers["Content-Type"] = "application/json";
-      if (envio) { headers["Idempotency-Key"] = envio.chave; if (envio.versao) headers["If-Match"] = '"' + envio.versao + '"'; }
-      const r = await fetch(sessao.ambiente + "/api/v1/" + rota, { method: metodo, headers, body: corpo === undefined ? undefined : JSON.stringify(corpo), signal, cache: "no-store" });
-      if (r.status === 401 && tentativa === 0) continue;
+    const r = await transporteEstudo(sessao, signal, rota, metodo, corpo, envio);
       if (!r.ok) {
         let mensagem = ""; try { const erro = await r.json(); if (typeof erro.mensagem === "string" && erro.mensagem.length <= 500) mensagem = erro.mensagem; } catch { /* resposta sem envelope */ }
         throw new ErroPlano(r.status, r.status === 412 ? "O plano foi alterado. Seu formulário foi preservado; releia explicitamente antes de enviar outra edição." : mensagem || (r.status === 409 ? "Identidade, operação ou slot já utilizado. Uma regra inativa também ocupa seu horário." : r.status === 422 ? "Regra do plano ou referência indisponível. Confira modalidade, atividades e agenda." : "Operação não confirmada (" + r.status + "). Confira os campos e a conexão."));
       }
-      return r.json();
-    }
-    throw new ErroPlano(401, "Entre novamente com Google.");
+    return r.json();
   }
   return {
     provisionar: () => request("usuarios/me/provisionar", "POST"),
