@@ -32,9 +32,11 @@ import {
   SPEC_INFO,
 } from "./catalogo-kubb";
 import { iniciarMswNavegador, pararMswNavegador } from "./msw-browser";
+import PlaygroundFinal from "./PlaygroundFinal";
 import "./kubb.css";
 
 const ABAS_KUBB: readonly Aba[] = [
+  { nome: "Playground Final", icon: "lab", meta: "21 rotas · 27 schemas · 12 libs" },
   { nome: "Status das Libs", icon: "layers", meta: `${LIBS_KUBB.length} libs` },
   { nome: "Playground Etapa 1", icon: "lab", meta: "TS · Faker · Zod · Fetch" },
   { nome: "Playground Etapa 2", icon: "activity", meta: "React Query · MSW" },
@@ -860,7 +862,7 @@ function PlaygroundEtapa4({ baseURL }: { baseURL: string }) {
 
 export default function KubbLab({ onClose }: { onClose: () => void }) {
   const focoRef = useFocoDoModulo();
-  const [abaAtiva, setAbaAtiva] = useState<string>("Status das Libs");
+  const [abaAtiva, setAbaAtiva] = useState<string>("Playground Final");
   const [filtroLibs, setFiltroLibs] = useState<FiltroLibs>("todas");
   const [buscaSpec, setBuscaSpec] = useState("");
   const [modelo, setModelo] = useState<ModeloPlayground>("StatusHarmonia");
@@ -1048,6 +1050,10 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
         mudar={setAbaAtiva}
         itens={ABAS_KUBB}
       />
+
+      {abaAtiva === "Playground Final" && (
+        <PlaygroundFinal baseURL={baseURL} onChangeBaseURL={setBaseURL} />
+      )}
 
       {abaAtiva === "Status das Libs" && (
         <div role="tabpanel" aria-label="Status das Libs">

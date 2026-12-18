@@ -3,7 +3,6 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 20px clamp(16px, 3vw, 34px) 32px;
   background: var(--fundo, #f7f4ec);
   color: var(--tinta, #1b221c);
   outline: none;
@@ -295,4 +294,140 @@
 .kubb-etapas {
   display: grid;
   gap: 14px;
+}
+
+.kubb-final {
+  display: grid;
+  gap: 14px;
+}
+
+.kubb-barra-global {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--papel, #fffdf7);
+  border: 1px solid var(--borda, rgba(27, 34, 28, 0.12));
+}
+
+.kubb-split {
+  display: grid;
+  grid-template-columns: minmax(270px, 360px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.kubb-lista-lateral {
+  position: sticky;
+  top: 12px;
+}
+
+.kubb-item-btn {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--borda, rgba(27, 34, 28, 0.12));
+  background: #ffffff;
+  color: var(--tinta, #1b221c);
+  cursor: pointer;
+}
+
+.kubb-item-btn small {
+  color: var(--tinta-2, #525d54);
+  font-size: 0.76rem;
+}
+
+.kubb-item-btn--ativo {
+  border-color: var(--bambu, #3a7d44);
+  background: rgba(58, 125, 68, 0.09);
+}
+
+.kubb-item-btn-topo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  word-break: break-word;
+}
+
+.kubb-metodo {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(58, 125, 68, 0.16);
+  color: #24572c;
+}
+
+.kubb-metodo--post {
+  background: rgba(180, 118, 22, 0.18);
+  color: #844e06;
+}
+
+.kubb-chips-exports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kubb-chips-exports code {
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(27, 34, 28, 0.05);
+  font-size: 0.74rem;
+}
+
+.kubb-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.kubb-tabela-bateria {
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--borda, rgba(27, 34, 28, 0.16));
+  font-size: 0.82rem;
+}
+
+@media (max-width: 960px) {
+  .kubb-split {
+    grid-template-columns: 1fr;
+  }
+  .kubb-lista-lateral {
+    position: static;
+  }
+}
+
+.kubb-historico-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.kubb-historico-lista {
+  display: grid;
+  gap: 10px;
+}
+
+.kubb-resposta-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+.kubb-resposta-card[data-redimensionado="true"] .kubb-pre {
+  max-height: none;
+  flex: 1;
+  min-height: 80px;
 }

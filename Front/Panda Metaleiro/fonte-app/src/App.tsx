@@ -10,6 +10,7 @@ import {
 } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Tema } from "./compartilhado/tema";
+import RedimensionamentoGlobal from "./compartilhado/RedimensionamentoGlobal";
 import Home from "./paginas/inicio/Home";
 type Modulo = "home" | "pet" | "tutor" | "kubb";
 const Pet = lazy(() => import("./modulos/pet/Pet"));
@@ -52,6 +53,7 @@ export default function App() {
   return (
     <QueryClientProvider client={cliente}>
       <Tema nome={modulo === "pet" ? "urbano" : "bambu"}>
+      <RedimensionamentoGlobal />
       {modulo === "home" ? (
         <Home openModule={setModulo} />
       ) : (

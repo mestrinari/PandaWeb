@@ -42,6 +42,8 @@ describe("Laboratório Kubb", () => {
   it("exibe todas as 12 libs com filtros na aba Status das Libs", () => {
     renderKubbLab();
 
+    fireEvent.click(screen.getByRole("tab", { name: /status das libs/i }));
+
     expect(screen.getByText("@kubb/plugin-ts")).toBeTruthy();
     expect(screen.getByText("@kubb/plugin-mcp")).toBeTruthy();
 

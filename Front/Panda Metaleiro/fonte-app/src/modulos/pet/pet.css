@@ -1,6 +1,5 @@
 .desktop-shell {
   min-height: 100vh;
-  padding: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -43,8 +42,8 @@
   background: var(--cyan);
 }
 .app-window {
-  width: min(1480px, calc(100vw - 48px));
-  height: min(930px, calc(100vh - 48px));
+  width: 100vw;
+  height: 100vh;
   min-height: 680px;
   position: relative;
   z-index: 1;
@@ -52,7 +51,6 @@
   flex-direction: column;
   background: var(--bg);
   border: 1px solid #33435a;
-  border-radius: 12px;
   overflow: hidden;
   box-shadow:
     0 32px 90px rgba(0, 0, 0, 0.55),
