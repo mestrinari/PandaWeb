@@ -1,0 +1,31 @@
+import { anotacaoSchema, type Anotacao, type Comando, type SessaoAnotacoes } from "./contratos";
+
+export class ErroAnotacao extends Error { constructor(public status: number) { super(status === 412 ? "Conflito: outra edição foi salva. Compare as versões." : status === 403 ? "Acesso bloqueado; o rascunho continua neste dispositivo." : status === 401 ? "Entre novamente para sincronizar." : status === 404 ? "A anotação foi excluída ou está indisponível." : "Não foi possível sincronizar; rascunho preservado."); } }
+export function criarApiAnotacoes(sessao: SessaoAnotacoes, signal: AbortSignal) {
+  const base = sessao.ambiente.replace(/\/+$/, "") + "/api/v1";
+  async function request(path: string, init: RequestInit = {}, renovar = false): Promise<Response> {
+    signal.throwIfAborted(); const token = await sessao.obterToken(renovar); signal.throwIfAborted();
+    const headers = new Headers(init.headers); headers.set("Authorization", `Bearer ${token}`);
+    const r = await fetch(base + path, { ...init, headers, signal, cache: "no-store" });
+    if (r.status === 401 && !renovar) return request(path, init, true);
+    if (!r.ok) throw new ErroAnotacao(r.status);
+    return r;
+  }
+  return {
+    async provisionar() { await request("/usuarios/me/provisionar", { method: "POST" }); },
+    async listar(pagina = 1, estado = "ativas"): Promise<{ itens: Omit<Anotacao, "texto" | "criadoEm">[]; total: number; pagina: number; tamanho: number }> {
+      return (await request(`/anotacoes?pagina=${pagina}&estado=${estado}`)).json();
+    },
+    async obter(id: string): Promise<Anotacao> { return anotacaoSchema.parse(await (await request(`/anotacoes/${id}`)).json()); },
+    async enviar(id: string, c: Comando) {
+      const headers: Record<string, string> = { "Idempotency-Key": c.chave };
+      if (c.versao) headers["If-Match"] = `"${c.versao}"`;
+      let body: string | undefined;
+      if (c.metodo === "POST") body = JSON.stringify({ publicId: id, titulo: c.titulo, texto: c.texto });
+      if (c.metodo === "PATCH") body = JSON.stringify({ titulo: c.titulo, texto: c.texto });
+      if (c.metodo === "PUT") body = JSON.stringify({ arquivado: c.arquivado });
+      if (body) headers["Content-Type"] = "application/json";
+      await request(`/anotacoes${c.metodo === "POST" ? "" : "/" + id}${c.metodo === "PUT" ? "/arquivamento" : ""}`, { method: c.metodo, headers, body });
+    },
+  };
+}

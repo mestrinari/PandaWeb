@@ -1,58 +1,22 @@
-import { baixarPdfTexto } from "../../../compartilhado/pdf";
+import { useEffect, useState } from "react";
 import PainelMochila from "../PainelMochila";
-import { ANOTACAO_INICIAL, esquemaAnotacaoMochila } from "../persistencia/esquemas";
-import { usePersistenciaMochila } from "../persistencia/usePersistenciaMochila";
+import AnotacaoLocalLegada from "./AnotacaoLocalLegada";
+import AnotacoesPessoais from "../anotacoes/AnotacoesPessoais";
+import { entrarAnotacoes, firebaseConfigurado, observarLoginAnotacoes, sairAnotacoes } from "../anotacoes/firebase";
+import { particaoSessao, type SessaoAnotacoes } from "../anotacoes/contratos";
 
 export default function AnotacaoTab() {
-  const {
-    valor: anotacao,
-    atualizar: atualizarAnotacao,
-    statusTexto,
-  } = usePersistenciaMochila("mochila/anotacao", esquemaAnotacaoMochila, ANOTACAO_INICIAL);
-
-  return (
-    <PainelMochila
-      title="Anotação"
-      detail="Guarde ideias de riffs, dúvidas ou o que funcionou no último ensaio."
-      icon="file"
-    >
-      <label className="mochila-label" style={{ marginBottom: 16 }}>
-        Título
-        <input
-          className="mochila-input"
-          placeholder="Ex.: Ideias para o próximo ensaio"
-          value={anotacao.titulo}
-          onChange={(e) => atualizarAnotacao((ant) => ({ ...ant, titulo: e.target.value }))}
-        />
-      </label>
-      <label className="mochila-label">
-        Minhas anotações
-        <textarea
-          className="mochila-textarea"
-          placeholder="O que descobri hoje no violão?"
-          value={anotacao.texto}
-          onChange={(e) => atualizarAnotacao((ant) => ({ ...ant, texto: e.target.value }))}
-        />
-      </label>
-      <div className="mochila-row-wrap" style={{ justifyContent: "space-between" }}>
-        <p className="mochila-nota-rodape" style={{ marginTop: 0 }}>
-          {statusTexto}
-        </p>
-        <button
-          type="button"
-          className="mochila-btn"
-          disabled={!anotacao.titulo.trim() && !anotacao.texto.trim()}
-          onClick={() =>
-            baixarPdfTexto({
-              titulo: anotacao.titulo.trim() || "Anotacao Mochila",
-              subtitulo: "Panda Metaleiro · Mochila",
-              blocos: [anotacao.texto || "(Sem texto)"],
-            })
-          }
-        >
-          Baixar PDF ↓
-        </button>
-      </div>
-    </PainelMochila>
-  );
+  const [sessao, setSessao] = useState<SessaoAnotacoes | null>(null); const [pronto, setPronto] = useState(false); const [erro, setErro] = useState("");
+  useEffect(() => {
+    if (!firebaseConfigurado) return;
+    return observarLoginAnotacoes(s => { setSessao(s); setPronto(true); });
+  }, []);
+  if (!firebaseConfigurado) return <AnotacaoLocalLegada />;
+  return <PainelMochila title="Anotações" detail="Ideias e rascunhos pessoais, salvos no dispositivo e sincronizados com sua conta." icon="file">
+    {!pronto ? <p role="status">Recuperando sua sessão…</p> : sessao ? <AnotacoesPessoais key={particaoSessao(sessao)} sessao={sessao} sair={sairAnotacoes} /> : <>
+      <p>Entre para acessar suas anotações pessoais neste dispositivo e em outros navegadores.</p>
+      <button type="button" className="mochila-btn" onClick={() => { setErro(""); void entrarAnotacoes().catch(() => setErro("Não foi possível entrar com Google. Verifique a conexão e tente novamente.")); }}>Entrar com Google</button>
+      {erro && <p role="alert">{erro}</p>}
+    </>}
+  </PainelMochila>;
 }

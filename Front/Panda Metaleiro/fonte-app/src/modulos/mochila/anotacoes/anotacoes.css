@@ -1,0 +1,14 @@
+.anotacoes-shell header { display:flex; justify-content:space-between; gap:1rem; align-items:center; flex-wrap:wrap }
+.anotacoes-colunas { display:grid; grid-template-columns:minmax(140px,220px) minmax(0,1fr); gap:1.25rem; margin-top:1rem }
+.anotacoes-colunas nav ul { list-style:none; padding:0; display:grid; gap:.5rem }
+.anotacoes-colunas button { cursor:pointer; padding:.45rem .7rem; border:1px solid currentColor; border-radius:.4rem; background:transparent; color:inherit }
+.anotacoes-colunas button:disabled { opacity:.5; cursor:default }
+.anotacoes-colunas [aria-current="true"] { outline:2px solid currentColor }
+.anotacoes-shell pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:300px; overflow:auto }
+.anotacoes-impressao { display:none }
+@media(max-width:650px) { .anotacoes-colunas { grid-template-columns:1fr } }
+@media print {
+  body:has(>.anotacoes-impressao)>*:not(.anotacoes-impressao) { display:none!important }
+  .anotacoes-impressao { display:block; color:#000; font:12pt Arial,sans-serif }
+  .anotacoes-impressao pre { font:inherit; white-space:pre-wrap; overflow-wrap:anywhere }
+}
