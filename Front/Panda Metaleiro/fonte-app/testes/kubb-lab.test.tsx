@@ -45,14 +45,18 @@ describe("Laboratório Kubb", () => {
     expect(screen.getByText("@kubb/plugin-ts")).toBeTruthy();
     expect(screen.getByText("@kubb/plugin-mcp")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: /ativas nas etapas 1–2 \(7\)/i }));
+    fireEvent.click(screen.getByRole("button", { name: /ativas nas etapas 1–3 \(10\)/i }));
     expect(screen.getByText("@kubb/plugin-zod")).toBeTruthy();
     expect(screen.getByText("@kubb/plugin-react-query")).toBeTruthy();
     expect(screen.getByText("@kubb/plugin-msw")).toBeTruthy();
+    expect(screen.getByText("@kubb/plugin-ky")).toBeTruthy();
+    expect(screen.getByText("@kubb/plugin-valibot")).toBeTruthy();
+    expect(screen.getByText("kubb-plugin-validonce")).toBeTruthy();
     expect(screen.queryByText("@kubb/plugin-mcp")).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: /aguardando validação \(5\)/i }));
-    expect(screen.getByText("@kubb/plugin-ky")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /aguardando validação \(2\)/i }));
+    expect(screen.getByText("@kubb/plugin-redoc")).toBeTruthy();
+    expect(screen.getByText("@kubb/plugin-mcp")).toBeTruthy();
     expect(screen.queryByText("@kubb/plugin-zod")).toBeNull();
   });
 
@@ -89,6 +93,23 @@ describe("Laboratório Kubb", () => {
     await waitFor(() => {
       expect(screen.getByText(/http 200 · application\/json/i)).toBeTruthy();
     });
+  });
+
+  it("executa comparativos Ky, Valibot e Validonce na aba Playground Etapa 3", async () => {
+    renderKubbLab();
+
+    fireEvent.click(screen.getByRole("tab", { name: /playground etapa 3/i }));
+
+    fireEvent.click(screen.getByRole("button", { name: /simular get \/status via ky \+ valibot/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/ky \+ valibot:/i)).toBeTruthy();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /comparar valibot vs zod/i }));
+    expect(screen.getByText(/valibot: válido/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /testar nota inválida/i }));
+    expect(screen.getByText(/rejeitado pela regra x-validonce/i)).toBeTruthy();
   });
 
   it("exibe as 4 etapas planejadas na aba Plano em Etapas", () => {

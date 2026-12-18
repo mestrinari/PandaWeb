@@ -10,13 +10,16 @@ importers:
     dependencies:
       '@hookform/resolvers':
         specifier: 7.0.21
-        version: 7.0.21(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.2.14)(react@19.2.4))(zod@4.6.7)
+        version: 7.0.21(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.2.14)(react@19.2.4))(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7)
       '@tanstack/react-query':
         specifier: 5.108.7
         version: 5.108.7(@types/react@19.2.14)(react@19.2.4)
       framer-motion:
         specifier: 15.0.3
         version: 15.0.3(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      ky:
+        specifier: ^2.3.0
+        version: 2.3.0
       lucide-react:
         specifier: 1.93.0
         version: 1.93.0(@types/react@19.2.14)(react@19.2.4)
@@ -38,6 +41,12 @@ importers:
       tone:
         specifier: ^15.1.22
         version: 15.1.22
+      valibot:
+        specifier: ^1.6.0
+        version: 1.6.0(typescript@5.9.3)
+      validonce:
+        specifier: ^0.7.0
+        version: 0.7.0(kubb@5.41.7(@scalar/openapi-types@0.9.10)(rolldown@1.1.8)(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)))(react-hook-form@7.93.0(@types/react@19.2.14)(react@19.2.4))(zod@4.6.7)
       wavesurfer.js:
         specifier: 8.1.2
         version: 8.1.2
@@ -56,10 +65,10 @@ importers:
         version: 5.6.15(@faker-js/faker@10.6.0)(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(typescript@5.9.3)
       '@kubb/plugin-fetch':
         specifier: ^6.10.0
-        version: 6.10.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15)(@kubb/plugin-zod@5.14.2(zod@4.6.7))(typescript@5.9.3)
+        version: 6.10.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15(valibot@1.6.0(typescript@5.9.3)))(@kubb/plugin-zod@5.14.2(zod@4.6.7))(typescript@5.9.3)
       '@kubb/plugin-ky':
         specifier: ^0.9.0
-        version: 0.9.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15)(@kubb/plugin-zod@5.14.2(zod@4.6.7))(typescript@5.9.3)
+        version: 0.9.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15(valibot@1.6.0(typescript@5.9.3)))(@kubb/plugin-zod@5.14.2(zod@4.6.7))(ky@2.3.0)(typescript@5.9.3)
       '@kubb/plugin-mcp':
         specifier: ^5.9.13
         version: 5.9.13(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(typescript@5.9.3)(zod@4.6.7)
@@ -77,7 +86,7 @@ importers:
         version: 6.0.14(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(typescript@5.9.3)
       '@kubb/plugin-valibot':
         specifier: ^0.4.15
-        version: 0.4.15
+        version: 0.4.15(valibot@1.6.0(typescript@5.9.3))
       '@kubb/plugin-zod':
         specifier: ^5.14.2
         version: 5.14.2(zod@4.6.7)
@@ -1262,6 +1271,10 @@ packages:
     engines: {node: '>=22.22'}
     hasBin: true
 
+  ky@2.3.0:
+    resolution: {integrity: sha512-xHHet508jUmMN2J7v50YZLirF6+exNSm9EfBWZ3mDyO3bEhV6c77AWKws51SX7VIElm8UHU5TvDZCQ3mTnScIw==}
+    engines: {node: '>=22'}
+
   leven@3.1.0:
     resolution: {integrity: sha512-qsda+H8jTaUaN/x5vzW2rzc+8Rw4TAQ/4KjB46IwK5VH+IlVeeeje/EoZRpiXvIqjFgK84QffqPztGI3VBLG1A==}
     engines: {node: '>=6'}
@@ -1696,6 +1709,14 @@ packages:
   until-async@3.0.3:
     resolution: {integrity: sha512-Ix78tBf1shsd8V8zc+msjiUk8Yf6upBuqR9iTgcWTyNFkTPy7hMonnsG/W6jhu53vrNTB0VZHxSNayRHrF+Auw==}
 
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
+    peerDependencies:
+      typescript: '>=5'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   validonce@0.7.0:
     resolution: {integrity: sha512-od0m8/s3nIcH/X27rSqq3lDfiYUzro9BiRnpIeiTF1eH+/cApNLoJwwyXAlE4tWogYBRVC+7H0ZvC+FwVVwiYQ==}
     engines: {node: '>=20'}
@@ -1979,12 +2000,13 @@ snapshots:
 
   '@gunshi/plugin@0.37.3': {}
 
-  '@hookform/resolvers@7.0.21(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.2.14)(react@19.2.4))(zod@4.6.7)':
+  '@hookform/resolvers@7.0.21(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.2.14)(react@19.2.4))(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
       react-hook-form: 7.93.0(@types/react@19.2.14)(react@19.2.4)
     optionalDependencies:
       ajv: 8.20.0
+      valibot: 1.6.0(typescript@5.9.3)
       zod: 4.6.7
 
   '@humanwhocodes/momoa@2.0.4': {}
@@ -2104,14 +2126,14 @@ snapshots:
       '@kubb/core': 5.41.7
       '@kubb/kit': 5.41.7
 
-  '@kubb/plugin-client@6.9.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15)(@kubb/plugin-zod@5.14.2(zod@4.6.7))(typescript@5.9.3)':
+  '@kubb/plugin-client@6.9.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15(valibot@1.6.0(typescript@5.9.3)))(@kubb/plugin-zod@5.14.2(zod@4.6.7))(typescript@5.9.3)':
     dependencies:
       '@kubb/ast': 5.41.7
       '@kubb/kit': 5.41.7
       '@kubb/plugin-ts': 6.0.14(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(typescript@5.9.3)
       '@kubb/renderer-jsx': 5.41.7(@kubb/ast@5.41.7)
     optionalDependencies:
-      '@kubb/plugin-valibot': 0.4.15
+      '@kubb/plugin-valibot': 0.4.15(valibot@1.6.0(typescript@5.9.3))
       '@kubb/plugin-zod': 5.14.2(zod@4.6.7)
     transitivePeerDependencies:
       - '@kubb/parser-ts'
@@ -2133,10 +2155,10 @@ snapshots:
       - '@yuku-toolchain/wasm'
       - typescript
 
-  '@kubb/plugin-fetch@6.10.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15)(@kubb/plugin-zod@5.14.2(zod@4.6.7))(typescript@5.9.3)':
+  '@kubb/plugin-fetch@6.10.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15(valibot@1.6.0(typescript@5.9.3)))(@kubb/plugin-zod@5.14.2(zod@4.6.7))(typescript@5.9.3)':
     dependencies:
       '@kubb/kit': 5.41.7
-      '@kubb/plugin-client': 6.9.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15)(@kubb/plugin-zod@5.14.2(zod@4.6.7))(typescript@5.9.3)
+      '@kubb/plugin-client': 6.9.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15(valibot@1.6.0(typescript@5.9.3)))(@kubb/plugin-zod@5.14.2(zod@4.6.7))(typescript@5.9.3)
     transitivePeerDependencies:
       - '@kubb/parser-ts'
       - '@kubb/plugin-valibot'
@@ -2145,10 +2167,12 @@ snapshots:
       - '@yuku-toolchain/wasm'
       - typescript
 
-  '@kubb/plugin-ky@0.9.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15)(@kubb/plugin-zod@5.14.2(zod@4.6.7))(typescript@5.9.3)':
+  '@kubb/plugin-ky@0.9.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15(valibot@1.6.0(typescript@5.9.3)))(@kubb/plugin-zod@5.14.2(zod@4.6.7))(ky@2.3.0)(typescript@5.9.3)':
     dependencies:
       '@kubb/kit': 5.41.7
-      '@kubb/plugin-client': 6.9.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15)(@kubb/plugin-zod@5.14.2(zod@4.6.7))(typescript@5.9.3)
+      '@kubb/plugin-client': 6.9.0(@kubb/parser-ts@5.41.7(@kubb/ast@5.41.7)(@kubb/core@5.41.7))(@kubb/plugin-valibot@0.4.15(valibot@1.6.0(typescript@5.9.3)))(@kubb/plugin-zod@5.14.2(zod@4.6.7))(typescript@5.9.3)
+    optionalDependencies:
+      ky: 2.3.0
     transitivePeerDependencies:
       - '@kubb/parser-ts'
       - '@kubb/plugin-valibot'
@@ -2219,11 +2243,13 @@ snapshots:
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
 
-  '@kubb/plugin-valibot@0.4.15':
+  '@kubb/plugin-valibot@0.4.15(valibot@1.6.0(typescript@5.9.3))':
     dependencies:
       '@kubb/ast': 5.41.7
       '@kubb/kit': 5.41.7
       '@kubb/renderer-jsx': 5.41.7(@kubb/ast@5.41.7)
+    optionalDependencies:
+      valibot: 1.6.0(typescript@5.9.3)
 
   '@kubb/plugin-zod@5.14.2(zod@4.6.7)':
     dependencies:
@@ -2849,6 +2875,8 @@ snapshots:
       - vite
       - webpack
 
+  ky@2.3.0: {}
+
   leven@3.1.0: {}
 
   lightningcss-android-arm64@1.32.0:
@@ -3198,6 +3226,10 @@ snapshots:
       vite: 8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)
 
   until-async@3.0.3: {}
+
+  valibot@1.6.0(typescript@5.9.3):
+    optionalDependencies:
+      typescript: 5.9.3
 
   validonce@0.7.0(kubb@5.41.7(@scalar/openapi-types@0.9.10)(rolldown@1.1.8)(vite@8.1.7(@types/node@22.19.17)(jiti@2.7.0)(yaml@2.9.1)))(react-hook-form@7.93.0(@types/react@19.2.14)(react@19.2.4))(zod@4.6.7):
     optionalDependencies:

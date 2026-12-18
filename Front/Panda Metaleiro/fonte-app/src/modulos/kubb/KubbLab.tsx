@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import * as v from "valibot";
 import { createFetch } from "../../api/kubb/.kubb/client";
 import { getApiHarmoniaV1Status } from "../../api/kubb/clients/getApiHarmoniaV1Status";
 import * as kubbHooks from "../../api/kubb/hooks";
@@ -13,6 +14,10 @@ import { getApiHarmoniaV1StatusHandlerResponse200 } from "../../api/kubb/msw/get
 import { handlers as mswHandlers } from "../../api/kubb/msw/handlers";
 import { resultadoAnaliseSchema } from "../../api/kubb/zod/resultadoAnaliseSchema";
 import { statusHarmoniaSchema } from "../../api/kubb/zod/statusHarmoniaSchema";
+import { createKy } from "../../api/kubb-ky/.kubb/client";
+import { getApiHarmoniaV1Status as getApiHarmoniaV1StatusKy } from "../../api/kubb-ky/clients/getApiHarmoniaV1Status";
+import { statusHarmoniaSchema as valibotStatusHarmoniaSchema } from "../../api/kubb-ky/valibot/statusHarmoniaSchema";
+import { notaTranscritaSchema as validonceNotaTranscritaSchema } from "../../api/kubb-validonce/validonce.gen";
 import { Abas, Icon, useFocoDoModulo, type Aba } from "../../compartilhado/ui";
 import {
   ENDPOINTS_RECONHECIDOS,
@@ -27,6 +32,7 @@ const ABAS_KUBB: readonly Aba[] = [
   { nome: "Status das Libs", icon: "layers", meta: `${LIBS_KUBB.length} libs` },
   { nome: "Playground Etapa 1", icon: "lab", meta: "TS · Faker · Zod · Fetch" },
   { nome: "Playground Etapa 2", icon: "activity", meta: "React Query · MSW" },
+  { nome: "Playground Etapa 3", icon: "spark", meta: "Ky · Valibot · Validonce" },
   { nome: "Plano em Etapas", icon: "list", meta: "4 etapas" },
 ];
 
@@ -76,13 +82,14 @@ const ETAPAS_PLANO = [
   {
     etapa: 3,
     titulo: "Etapa 3 — Ky + Valibot + Validonce",
-    status: "Aguardando validação",
+    status: "Aplicada",
     libs: ["@kubb/plugin-ky", "@kubb/plugin-valibot", "kubb-plugin-validonce"],
     resumo:
-      "Comparativo entre transporte Ky e Fetch, validação com Valibot e deduplicação de validadores.",
+      "Alvo paralelo kubb-ky (Ky + Valibot) e alvo demonstrativo kubb-validonce com regras cross-field x-validonce.",
     criterios: [
-      "Instalar peer dependencies ky@^2.0.0 e valibot@^1.2.0 antes de ativar.",
-      "Benchmark de payload e DX dentro do Laboratório Kubb.",
+      "ky@2.3.0, valibot@1.6.0 e validonce@0.7.0 instalados.",
+      "Alvo kubb-ky gerando 112 arquivos e alvo kubb-validonce gerando 5 arquivos.",
+      "Playground Etapa 3 comparando Ky + Valibot vs Fetch + Zod e testando regra cross-field.",
     ],
   },
   {
@@ -346,6 +353,323 @@ function PlaygroundEtapa2({
   );
 }
 
+function PlaygroundEtapa3({
+  baseURL,
+  onChangeBaseURL,
+}: {
+  baseURL: string;
+  onChangeBaseURL: (url: string) => void;
+}) {
+  const [carregandoKy, setCarregandoKy] = useState(false);
+  const [comparativoHttp, setComparativoHttp] = useState<{
+    ok: boolean;
+    resumo: string;
+    corpo: string;
+  } | null>(null);
+
+  const [jsonValibot, setJsonValibot] = useState(() =>
+    JSON.stringify(
+      createStatusHarmonia({
+        referencia: createResumoReferenciaHarmonica({ versao: 1 }),
+      }),
+      null,
+      2,
+    ),
+  );
+  const [comparativoValidacao, setComparativoValidacao] = useState<{
+    ok: boolean;
+    resumo: string;
+    detalhes: string;
+  } | null>(null);
+
+  const [resultadoValidonce, setResultadoValidonce] = useState<{
+    ok: boolean;
+    resumo: string;
+    detalhes: string;
+  } | null>(null);
+
+  async function simularKyVsFetch() {
+    setCarregandoKy(true);
+    try {
+      const payload = createStatusHarmonia({
+        referencia: createResumoReferenciaHarmonica({ versao: 1 }),
+      });
+
+      const t0Ky = performance.now();
+      const clienteKySimulado = createKy({
+        baseURL,
+        transport: async (req) => {
+          const webResponse = new Response(JSON.stringify(payload), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          });
+          return {
+            webResponse,
+            request: new Request(req.url, { method: req.method }),
+            response: webResponse,
+          };
+        },
+      });
+      const respKy = await getApiHarmoniaV1StatusKy({ client: clienteKySimulado });
+      const msKy = (performance.now() - t0Ky).toFixed(2);
+
+      const t0Fetch = performance.now();
+      const clienteFetchSimulado = createFetch({
+        baseURL,
+        transport: async (req) => {
+          const webResponse = new Response(JSON.stringify(payload), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          });
+          return {
+            webResponse,
+            request: new Request(req.url, { method: req.method }),
+            response: webResponse,
+          };
+        },
+      });
+      const respFetch = await getApiHarmoniaV1Status({ client: clienteFetchSimulado });
+      const msFetch = (performance.now() - t0Fetch).toFixed(2);
+
+      setComparativoHttp({
+        ok: true,
+        resumo: `Ky + Valibot: ${msKy}ms (HTTP 200) · Fetch + Zod: ${msFetch}ms (HTTP 200)`,
+        corpo: JSON.stringify({ kyValibot: respKy.data, fetchZod: respFetch.data }, null, 2),
+      });
+    } catch (erro) {
+      setComparativoHttp({
+        ok: false,
+        resumo: "Erro na simulação Ky vs Fetch",
+        corpo: erro instanceof Error ? erro.message : String(erro),
+      });
+    } finally {
+      setCarregandoKy(false);
+    }
+  }
+
+  async function testarKyReal() {
+    setCarregandoKy(true);
+    try {
+      const clienteKyReal = createKy({ baseURL });
+      const resp = await getApiHarmoniaV1StatusKy({ client: clienteKyReal });
+      setComparativoHttp({
+        ok: true,
+        resumo: "HTTP 200 via Ky real + Valibot",
+        corpo: JSON.stringify(resp.data, null, 2),
+      });
+    } catch (erro) {
+      setComparativoHttp({
+        ok: false,
+        resumo: "Falha ao consultar backend real com Ky",
+        corpo: erro instanceof Error ? erro.message : String(erro),
+      });
+    } finally {
+      setCarregandoKy(false);
+    }
+  }
+
+  function compararValibotVsZod() {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(jsonValibot);
+    } catch (erro) {
+      setComparativoValidacao({
+        ok: false,
+        resumo: "JSON inválido",
+        detalhes: erro instanceof Error ? erro.message : "Erro ao interpretar JSON.",
+      });
+      return;
+    }
+
+    const t0Valibot = performance.now();
+    const resValibot = v.safeParse(valibotStatusHarmoniaSchema, parsed);
+    const msValibot = (performance.now() - t0Valibot).toFixed(3);
+
+    const t0Zod = performance.now();
+    const resZod = statusHarmoniaSchema.safeParse(parsed);
+    const msZod = (performance.now() - t0Zod).toFixed(3);
+
+    const ambosOk = resValibot.success && resZod.success;
+    setComparativoValidacao({
+      ok: ambosOk,
+      resumo: `Valibot: ${resValibot.success ? "Válido" : `Inválido (${resValibot.issues.length})`} (${msValibot}ms) · Zod v4: ${resZod.success ? "Válido" : `Inválido (${resZod.error.issues.length})`} (${msZod}ms)`,
+      detalhes: JSON.stringify(
+        {
+          valibot: resValibot.success ? "OK" : resValibot.issues.map((i) => i.message),
+          zod: resZod.success ? "OK" : resZod.error.issues.map((i) => i.message),
+        },
+        null,
+        2,
+      ),
+    });
+  }
+
+  function testarValidonce(valido: boolean) {
+    const exemplo = valido
+      ? { notaOriginal: "C4", midi: 60, oitava: 4, inicio: 1.0, fim: 2.5 }
+      : { notaOriginal: "C4", midi: 60, oitava: 4, inicio: 3.0, fim: 1.5 };
+
+    const res = validonceNotaTranscritaSchema.safeParse(exemplo);
+    if (res.success) {
+      setResultadoValidonce({
+        ok: true,
+        resumo: "Válido segundo validonce.gen.ts (inicio <= fim)",
+        detalhes: JSON.stringify(res.data, null, 2),
+      });
+      return;
+    }
+
+    setResultadoValidonce({
+      ok: false,
+      resumo: `Rejeitado pela regra x-validonce (${res.error.issues.length} ocorrência)`,
+      detalhes: res.error.issues
+        .map((issue) => `${issue.path.join(".") || "(raiz)"}: ${issue.message}`)
+        .join("\n"),
+    });
+  }
+
+  return (
+    <div role="tabpanel" aria-label="Playground Etapa 3" className="kubb-playground">
+      <section className="kubb-card">
+        <div className="kubb-card-topo">
+          <div>
+            <h2>1. Client Ky + Valibot</h2>
+            <span className="kubb-versao">@kubb/plugin-ky + ky@2.3.0</span>
+          </div>
+          <span className="kubb-badge">Alvo kubb-ky</span>
+        </div>
+
+        <label className="kubb-campo">
+          <span>Base URL</span>
+          <input
+            type="url"
+            className="kubb-input"
+            value={baseURL}
+            onChange={(evento) => onChangeBaseURL(evento.target.value)}
+          />
+        </label>
+
+        <div className="kubb-acoes-linha">
+          <button
+            type="button"
+            className="kubb-btn kubb-btn--primario"
+            disabled={carregandoKy}
+            onClick={() => void simularKyVsFetch()}
+          >
+            <Icon name="play" size={15} />
+            Simular GET /status via Ky + Valibot
+          </button>
+          <button
+            type="button"
+            className="kubb-btn"
+            disabled={carregandoKy}
+            onClick={() => void testarKyReal()}
+          >
+            <Icon name="send" size={15} />
+            Testar GET /status real (Ky)
+          </button>
+        </div>
+
+        {comparativoHttp && (
+          <div>
+            <span className={`kubb-badge ${comparativoHttp.ok ? "" : "kubb-badge--erro"}`}>
+              {comparativoHttp.resumo}
+            </span>
+            <pre className="kubb-pre" style={{ marginTop: 8 }}>
+              {comparativoHttp.corpo}
+            </pre>
+          </div>
+        )}
+      </section>
+
+      <section className="kubb-card">
+        <div className="kubb-card-topo">
+          <div>
+            <h2>2. Valibot vs Zod v4</h2>
+            <span className="kubb-versao">@kubb/plugin-valibot + valibot@1.6.0</span>
+          </div>
+          <span className="kubb-badge">Comparativo runtime</span>
+        </div>
+
+        <div className="kubb-acoes-linha">
+          <button
+            type="button"
+            className="kubb-btn kubb-btn--primario"
+            onClick={compararValibotVsZod}
+          >
+            <Icon name="check" size={15} />
+            Comparar Valibot vs Zod
+          </button>
+        </div>
+
+        <label className="kubb-campo">
+          <span>Payload StatusHarmonia (JSON)</span>
+          <textarea
+            aria-label="Payload JSON para comparativo Valibot vs Zod"
+            className="kubb-textarea"
+            value={jsonValibot}
+            onChange={(evento) => setJsonValibot(evento.target.value)}
+          />
+        </label>
+
+        {comparativoValidacao && (
+          <div>
+            <span className={`kubb-badge ${comparativoValidacao.ok ? "" : "kubb-badge--erro"}`}>
+              {comparativoValidacao.resumo}
+            </span>
+            <pre className="kubb-pre" style={{ marginTop: 8 }}>
+              {comparativoValidacao.detalhes}
+            </pre>
+          </div>
+        )}
+      </section>
+
+      <section className="kubb-card">
+        <div className="kubb-card-topo">
+          <div>
+            <h2>3. Validonce Cross-Field</h2>
+            <span className="kubb-versao">kubb-plugin-validonce + validonce@0.7.0</span>
+          </div>
+          <span className="kubb-badge">x-validonce</span>
+        </div>
+
+        <p style={{ margin: 0, fontSize: "0.84rem", color: "var(--tinta-2, #525d54)" }}>
+          O contrato <code>v1.json</code> ainda possui 0 regras <code>x-validonce</code>. Este
+          card usa o <code>validonce.gen.ts</code> gerado a partir de{" "}
+          <code>v1.validonce-demo.json</code> com a regra <code>inicio &lt;= fim</code> em{" "}
+          <code>NotaTranscrita</code>.
+        </p>
+
+        <div className="kubb-acoes-linha">
+          <button
+            type="button"
+            className="kubb-btn kubb-btn--primario"
+            onClick={() => testarValidonce(true)}
+          >
+            <Icon name="check" size={15} />
+            Testar nota válida (inicio ≤ fim)
+          </button>
+          <button type="button" className="kubb-btn" onClick={() => testarValidonce(false)}>
+            <Icon name="close" size={15} />
+            Testar nota inválida (inicio &gt; fim)
+          </button>
+        </div>
+
+        {resultadoValidonce && (
+          <div>
+            <span className={`kubb-badge ${resultadoValidonce.ok ? "" : "kubb-badge--erro"}`}>
+              {resultadoValidonce.resumo}
+            </span>
+            <pre className="kubb-pre" style={{ marginTop: 8 }}>
+              {resultadoValidonce.detalhes}
+            </pre>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
 export default function KubbLab({ onClose }: { onClose: () => void }) {
   const focoRef = useFocoDoModulo();
   const [abaAtiva, setAbaAtiva] = useState<string>("Status das Libs");
@@ -515,7 +839,7 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="kubb-topo-acoes">
-          <span className="kubb-badge">Etapas 1–2 ativas (7/12 libs)</span>
+          <span className="kubb-badge">Etapas 1–3 ativas (10/12 libs)</span>
           <button
             type="button"
             className="kubb-btn"
@@ -552,14 +876,14 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
               className={`kubb-btn ${filtroLibs === "ativas" ? "kubb-btn--primario" : ""}`}
               onClick={() => setFiltroLibs("ativas")}
             >
-              Ativas nas Etapas 1–2 (7)
+              Ativas nas Etapas 1–3 (10)
             </button>
             <button
               type="button"
               className={`kubb-btn ${filtroLibs === "aguardando" ? "kubb-btn--primario" : ""}`}
               onClick={() => setFiltroLibs("aguardando")}
             >
-              Aguardando validação (5)
+              Aguardando validação (2)
             </button>
           </div>
 
@@ -773,12 +1097,16 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
         <PlaygroundEtapa2 baseURL={baseURL} onChangeBaseURL={setBaseURL} />
       )}
 
+      {abaAtiva === "Playground Etapa 3" && (
+        <PlaygroundEtapa3 baseURL={baseURL} onChangeBaseURL={setBaseURL} />
+      )}
+
       {abaAtiva === "Plano em Etapas" && (
         <div role="tabpanel" aria-label="Plano em Etapas" className="kubb-etapas">
           {ETAPAS_PLANO.map((item) => (
             <article
               key={item.etapa}
-              className={`kubb-card ${item.etapa <= 2 ? "kubb-card--ativa" : ""}`}
+              className={`kubb-card ${item.etapa <= 3 ? "kubb-card--ativa" : ""}`}
             >
               <div className="kubb-card-topo">
                 <div>
@@ -786,7 +1114,7 @@ export default function KubbLab({ onClose }: { onClose: () => void }) {
                   <span className="kubb-versao">{item.libs.join(" · ")}</span>
                 </div>
                 <span
-                  className={`kubb-badge ${item.etapa <= 2 ? "" : "kubb-badge--pendente"}`}
+                  className={`kubb-badge ${item.etapa <= 3 ? "" : "kubb-badge--pendente"}`}
                 >
                   {item.status}
                 </span>

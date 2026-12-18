@@ -3,6 +3,9 @@ import * as kubbHooks from "../../api/kubb/hooks";
 import * as kubbMocks from "../../api/kubb/mocks";
 import * as kubbMsw from "../../api/kubb/msw";
 import * as kubbZod from "../../api/kubb/zod";
+import * as kubbKyClients from "../../api/kubb-ky/clients";
+import * as kubbValibot from "../../api/kubb-ky/valibot";
+import * as kubbValidonce from "../../api/kubb-validonce/validonce.gen";
 
 export type StatusLibKubb = "ativa" | "aguardando";
 
@@ -31,7 +34,7 @@ export const SPEC_INFO = {
   openApi: "3.1.1",
   totalPaths: 21,
   totalSchemas: 27,
-  arquivosGerados: 208,
+  arquivosGerados: 325,
 } as const;
 
 export const ENDPOINTS_RECONHECIDOS: readonly EndpointReconhecido[] = [
@@ -93,6 +96,9 @@ const totalHooksGerados = Object.keys(kubbHooks).length;
 const totalMswGerados = Object.keys(kubbMsw).length;
 const totalZodGerados = Object.keys(kubbZod).length;
 const totalMocksGerados = Object.keys(kubbMocks).length;
+const totalKyGerados = Object.keys(kubbKyClients).length;
+const totalValibotGerados = Object.keys(kubbValibot).length;
+const totalValidonceGerados = Object.keys(kubbValidonce).length;
 
 export const LIBS_KUBB: readonly LibKubbInfo[] = [
   {
@@ -103,7 +109,7 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     papel: "CLI e orquestrador central que lê v1.json e executa os plugins configurados.",
     peerDependency: "Nenhuma",
     reconhecido: "OpenAPI 3.1.1 (21 paths, 27 schemas)",
-    usadoNoProjeto: "kubb.config.ts + script npm run kubb:generate gerando 208 arquivos em src/api/kubb.",
+    usadoNoProjeto: "kubb.config.ts (3 alvos) + npm run kubb:generate gerando 325 arquivos.",
     pastaSaida: "src/api/kubb",
     contagemExportacoes: SPEC_INFO.arquivosGerados,
   },
@@ -183,37 +189,37 @@ export const LIBS_KUBB: readonly LibKubbInfo[] = [
     nome: "@kubb/plugin-ky",
     versao: "0.9.0",
     etapa: 3,
-    status: "aguardando",
-    papel: "Gera clients HTTP usando Ky para comparar ergonomia, retries e hooks com plugin-fetch.",
-    peerDependency: "ky@^2.0.0 (ausente — instalar na Etapa 3)",
-    reconhecido: "Instalada no package.json; prevista para o comparativo HTTP da Etapa 3.",
-    usadoNoProjeto: "Aguardando validação das etapas anteriores.",
-    pastaSaida: "src/api/kubb/ky (planejado)",
-    contagemExportacoes: 0,
+    status: "ativa",
+    papel: "Gera clients HTTP baseados em Ky no alvo paralelo kubb-ky com suporte a Standard Schema.",
+    peerDependency: "ky@2.3.0 (satisfeita)",
+    reconhecido: `${totalKyGerados} funções client para Harmonia e Notas validadas com Valibot`,
+    usadoNoProjeto: "Comparativo Ky + Valibot vs Fetch + Zod no Playground Etapa 3.",
+    pastaSaida: "src/api/kubb-ky/clients",
+    contagemExportacoes: totalKyGerados,
   },
   {
     nome: "@kubb/plugin-valibot",
     versao: "0.4.15",
     etapa: 3,
-    status: "aguardando",
-    papel: "Gera schemas Valibot ultraleves como alternativa ao Zod para validação em runtime.",
-    peerDependency: "valibot@^1.2.0 (ausente — instalar na Etapa 3)",
-    reconhecido: "Instalada no package.json; prevista para comparativo de bundle e validação.",
-    usadoNoProjeto: "Aguardando validação das etapas anteriores.",
-    pastaSaida: "src/api/kubb/valibot (planejado)",
-    contagemExportacoes: 0,
+    status: "ativa",
+    papel: "Gera schemas Valibot v1 ultraleves como alternativa ao Zod para validação em runtime.",
+    peerDependency: "valibot@1.6.0 (satisfeita)",
+    reconhecido: `${totalValibotGerados} exports Valibot em src/api/kubb-ky/valibot`,
+    usadoNoProjeto: "Validação comparativa Valibot vs Zod e validador padrão do plugin-ky.",
+    pastaSaida: "src/api/kubb-ky/valibot",
+    contagemExportacoes: totalValibotGerados,
   },
   {
     nome: "kubb-plugin-validonce",
     versao: "0.7.1",
     etapa: 3,
-    status: "aguardando",
-    papel: "Plugin comunitário para otimizar e reutilizar validadores Zod sem duplicação excessiva.",
-    peerDependency: "kubb>=5.23.0, zod^4.0.0 (satisfeitas)",
-    reconhecido: "Instalada no package.json; será avaliada junto com Valibot/Zod na Etapa 3.",
-    usadoNoProjeto: "Aguardando validação das etapas anteriores.",
-    pastaSaida: "src/api/kubb/validonce (planejado)",
-    contagemExportacoes: 0,
+    status: "ativa",
+    papel: "Envolve schemas Zod do @kubb/plugin-zod com regras cross-field x-validonce do OpenAPI em validonce.gen.ts.",
+    peerDependency: "validonce@0.7.0, zod@4.6.7 (satisfeitas)",
+    reconhecido: "v1.json possui 0 regras x-validonce; alvo v1.validonce-demo.json gerou validonce.gen.ts (inicio <= fim em NotaTranscrita).",
+    usadoNoProjeto: "Validação cross-field no Playground Etapa 3 e testes automatizados.",
+    pastaSaida: "src/api/kubb-validonce/validonce.gen.ts",
+    contagemExportacoes: totalValidonceGerados,
   },
   {
     nome: "@kubb/plugin-redoc",

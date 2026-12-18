@@ -1,0 +1,66 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Panda Metaleiro — Demo x-validonce",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/validonce/demo/nota": {
+      "post": {
+        "operationId": "postValidonceDemoNota",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotaTranscrita"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotaTranscrita"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "NotaTranscrita": {
+        "type": "object",
+        "required": ["notaOriginal", "midi", "oitava", "inicio", "fim"],
+        "properties": {
+          "notaOriginal": { "type": "string" },
+          "midi": { "type": "integer", "minimum": 0, "maximum": 127 },
+          "oitava": { "type": "integer", "minimum": -1, "maximum": 10 },
+          "inicio": { "type": "number", "minimum": 0 },
+          "fim": { "type": "number", "minimum": 0 }
+        },
+        "x-validonce": {
+          "version": 1,
+          "rules": [
+            {
+              "id": "nota-intervalo-valido",
+              "kind": "compare",
+              "left": { "field": "inicio" },
+              "op": "le",
+              "right": { "field": "fim" },
+              "type": "number",
+              "path": "fim",
+              "message": { "key": "fim_menor_que_inicio" }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
