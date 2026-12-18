@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Partitura, type FontePartitura } from "maestro-partitura";
 import BarraControlesPartitura from "./BarraControlesPartitura";
 import ControlesAudioPartitura from "./audio/ControlesAudioPartitura";
+import { aplicarDestaqueSvg, limparDestaqueSvg } from "./audio/sincronizadorSvg";
 import { useAudioPartitura } from "./audio/useAudioPartitura";
 import { baixarMusicXml } from "./maestroParaMusicXml";
 import "./osmd.css";
@@ -53,6 +54,8 @@ export function ScoreView({
   const [pageFormat, setPageFormat] = useState(pageFormatInicial);
   const [arquivoLocal, setArquivoLocal] = useState<File | null>(null);
   const [erroRender, setErroRender] = useState("");
+  const [renderSeq, setRenderSeq] = useState(0);
+  const canvasBoxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setArquivoLocal(null);
@@ -61,6 +64,17 @@ export function ScoreView({
 
   const fonteEfetiva: FontePartitura = arquivoLocal ?? source ?? url ?? null;
   const audio = useAudioPartitura(mostrarAudio ? fonteEfetiva : null);
+
+  useEffect(() => {
+    const container = canvasBoxRef.current;
+    aplicarDestaqueSvg(container, {
+      timeline: audio.timeline,
+      estado: audio.estado,
+      batidaAtual: audio.batidaAtual,
+      partesMutadas: audio.partesMutadas,
+    });
+    return () => limparDestaqueSvg(container);
+  }, [audio.timeline, audio.estado, audio.batidaAtual, audio.partesMutadas, renderSeq]);
   const xmlBruto =
     typeof fonteEfetiva === "string" && fonteEfetiva.trim().startsWith("<")
       ? fonteEfetiva
@@ -97,7 +111,7 @@ export function ScoreView({
         </p>
       )}
 
-      <div className="osmd-canvas-box">
+      <div className="osmd-canvas-box" ref={canvasBoxRef}>
         <Partitura
           source={fonteEfetiva}
           zoom={zoom}
@@ -111,9 +125,13 @@ export function ScoreView({
           ariaLabel={ariaLabel}
           onReady={() => {
             setErroRender("");
+            setRenderSeq((s) => s + 1);
             onReady?.();
           }}
-          onRender={onRender}
+          onRender={() => {
+            setRenderSeq((s) => s + 1);
+            onRender?.();
+          }}
           onError={(err) => {
             setErroRender(err.message || "Falha ao renderizar a partitura.");
             onError?.(err);

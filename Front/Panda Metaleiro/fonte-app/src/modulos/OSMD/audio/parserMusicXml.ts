@@ -1,5 +1,6 @@
 import type { FontePartitura } from "maestro-partitura";
 import { formatarCifraPitch, pitchParaMidi } from "./afinacao";
+import { ehAssinaturaZip, extrairXmlDeMxl } from "./mxl";
 import type {
   CompassoTimeline,
   EventoNotaTimeline,
@@ -363,8 +364,9 @@ export async function resolverFonteParaTimeline(
   if (typeof Blob !== "undefined" && source instanceof Blob) {
     const buffer = await source.arrayBuffer();
     const bytes = new Uint8Array(buffer);
-    if (bytes.length >= 2 && bytes[0] === 0x50 && bytes[1] === 0x4b) {
-      throw new Error("Arquivos .mxl comprimidos serão suportados na Etapa 4 do motor de áudio.");
+    if (ehAssinaturaZip(bytes)) {
+      const xml = await extrairXmlDeMxl(bytes);
+      return parseMusicXmlParaTimeline(xml);
     }
     const texto = new TextDecoder().decode(bytes);
     return parseMusicXmlParaTimeline(texto);
@@ -380,7 +382,13 @@ export async function resolverFonteParaTimeline(
     if (!resposta.ok) {
       throw new Error(`Falha ao carregar partitura (${resposta.status}).`);
     }
-    const texto = await resposta.text();
+    const buffer = await resposta.arrayBuffer();
+    const bytes = new Uint8Array(buffer);
+    if (ehAssinaturaZip(bytes)) {
+      const xml = await extrairXmlDeMxl(bytes);
+      return parseMusicXmlParaTimeline(xml);
+    }
+    const texto = new TextDecoder().decode(bytes);
     return parseMusicXmlParaTimeline(texto);
   }
 

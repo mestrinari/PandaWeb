@@ -344,6 +344,17 @@
   color: #fffbed;
 }
 
+.osmd-nota-destacada path,
+.osmd-nota-destacada ellipse,
+.osmd-nota-destacada rect {
+  fill: #d9480f !important;
+  stroke: #d9480f !important;
+}
+
+.osmd-nota-destacada {
+  filter: drop-shadow(0 0 2px rgba(217, 72, 15, 0.35));
+}
+
 @media (max-width: 960px) {
   .osmd-page-grid {
     grid-template-columns: 1fr;
