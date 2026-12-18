@@ -1,9 +1,11 @@
+import { httpEstudoGerado } from "../integracao/httpGerado";
+import { consultarEstudo, invalidarEstudo, trocarContaConsultas } from "../integracao/consultas";
 import { particaoSessao, type SessaoAnotacoes } from "../anotacoes/contratos";
 import { chaveLocal, confirmar, guardar, limparCache, registro, registros, remover, salvar, type EnvioDuravel, type OperacaoLocal } from "./banco";
 
 export class SalvoLocalmente extends Error { constructor() { super("Salvo localmente. Aguardando confirmação; consulte a fila de sincronização."); } }
 let contaAtual: string | null | undefined;
-export function definirContaSincronizacao(sessao: SessaoAnotacoes | null) { contaAtual = sessao ? particaoSessao(sessao) : null; window.dispatchEvent(new Event("maestro-conta")); }
+export function definirContaSincronizacao(sessao: SessaoAnotacoes | null) { trocarContaConsultas(sessao); contaAtual = sessao ? particaoSessao(sessao) : null; window.dispatchEvent(new Event("maestro-conta")); }
 const conferir = (s: SessaoAnotacoes, signal: AbortSignal) => { if (signal.aborted || contaAtual !== undefined && contaAtual !== particaoSessao(s)) throw new DOMException("Conta suspensa", "AbortError"); };
 const alterou = () => window.dispatchEvent(new Event("maestro-fila"));
 // Evita duplo processamento na aba. Web Locks faz a mesma coordenacao entre abas.
@@ -12,15 +14,15 @@ async function trava<T>(p: string, fn: () => Promise<T>): Promise<T> { const ant
 const copia = <T,>(v: T): T => JSON.parse(JSON.stringify(v, (_k, value) => { if (typeof value === "number" && !Number.isFinite(value)) throw new Error("Número inválido na intenção. Confira os campos."); return value; }));
 const serializar = (v: unknown): string => JSON.stringify(v, (_k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(k => [k, x[k]])) : x);
 function agregado(e: EnvioDuravel) { if (e.metodo === "POST" && !e.rota.includes("/")) return e.rota + "/" + (e.corpo as any).publicId; return /planos-estudo\/[^/]+\/sessoes$/.test(e.rota) ? "sessoes-estudo/" + (e.corpo as any).publicId : e.rota.split("/").slice(0, 2).join("/"); }
-function rotaEstado(e: EnvioDuravel, id: string) { return (e.rota.startsWith("planos-estudo/") && e.rota.endsWith("/sessoes") || e.rota.startsWith("sessoes-estudo/") ? "sessoes-estudo/" : e.rota.startsWith("exercicios") ? "exercicios/" : "planos-estudo/") + id; }
+function rotaEstado(e: EnvioDuravel, id: string) { if (e.rota === "usuarios/me") return "usuarios/me"; return (e.rota.startsWith("planos-estudo/") && e.rota.endsWith("/sessoes") || e.rota.startsWith("sessoes-estudo/") ? "sessoes-estudo/" : e.rota.startsWith("exercicios") ? "exercicios/" : "planos-estudo/") + id; }
 async function http(s: SessaoAnotacoes, signal: AbortSignal, rota: string, metodo = "GET", corpo?: unknown, e?: EnvioDuravel) {
   for (let n = 0; n < 2; n++) { conferir(s, signal); const token = await s.obterToken(n === 1); conferir(s, signal); const headers: Record<string, string> = { Authorization: "Bearer " + token }; if (corpo !== undefined) headers["Content-Type"] = "application/json"; if (e) { headers["Idempotency-Key"] = e.chave; if (e.versao) headers["If-Match"] = '"' + e.versao + '"'; }
     const local = new AbortController(); const cancelar = () => local.abort(); signal.addEventListener("abort", cancelar, { once: true }); const timer = setTimeout(cancelar, 20000);
-    try { const r = await fetch(s.ambiente + "/api/v1/" + rota, { method: metodo, headers, signal: local.signal, cache: "no-store", body: corpo === undefined ? undefined : JSON.stringify(corpo) }); conferir(s, signal); if (r.status === 401 && n === 0) continue; return r; }
+    try { const r = await httpEstudoGerado(s.ambiente, rota, { method: metodo, headers, signal: local.signal, cache: "no-store", body: corpo === undefined ? undefined : JSON.stringify(corpo) }); conferir(s, signal); if (r.status === 401 && n === 0) continue; return r; }
     finally { clearTimeout(timer); signal.removeEventListener("abort", cancelar); }
   } throw new Error("Autenticação não confirmada.");
 }
-async function consultar(s: SessaoAnotacoes, signal: AbortSignal, rota: string) { const p = particaoSessao(s); const r = await http(s, signal, rota); if (r.ok) { const valor = await r.clone().json(); conferir(s, signal); if (!rota.includes("/conteudos") || await registro(p, "cache", rota)) await guardar(p, "cache", rota, valor); } else if (r.status === 404) await remover(p, "cache", rota); return r; }
+async function consultar(s: SessaoAnotacoes, signal: AbortSignal, rota: string) { const p = particaoSessao(s); const r = await consultarEstudo(s, signal, rota, () => http(s, signal, rota)); if (r.ok) { const valor = await r.clone().json(); conferir(s, signal); if (!rota.includes("/conteudos") || await registro(p, "cache", rota)) await guardar(p, "cache", rota, valor); } else if (r.status === 404) await remover(p, "cache", rota); return r; }
 export async function operacoesConta(s: SessaoAnotacoes) { return (await registros(particaoSessao(s))).filter((r): r is OperacaoLocal => r.tipo === "operacao").sort((a, b) => a.criadaEm - b.criadaEm || a.id.localeCompare(b.id)); }
 export async function retomarOperacao(s: SessaoAnotacoes, id: string) { const r = await registro(particaoSessao(s), "operacao", id); if (r?.tipo === "operacao" && ["pendente", "enviada", "aguardando", "autenticacao", "negada"].includes(r.estado)) { await salvar({ ...r, estado: "pendente", tentativas: 0, proxima: r.retryDepois || 0 }); alterou(); } }
 function atividadeCompativel(a: any, base?: Record<string, unknown>) {
@@ -44,9 +46,9 @@ async function executar(s: SessaoAnotacoes, signal: AbortSignal, op: OperacaoLoc
   try {
     const r = await http(s, signal, e.rota, e.metodo, e.corpo, e);
     if (r.ok) {
-      const c = await r.clone().json(); if (c.operacaoId !== e.chave || typeof c.recursoPublicId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(c.recursoPublicId) || !["OK", "CRIADO"].includes(c.status)) throw new Error("Confirmação inválida; intenção mantida.");
+      const c = await r.clone().json(); if (c.operacaoId !== e.chave || (e.rota !== "usuarios/me" || c.recursoPublicId !== null) && (typeof c.recursoPublicId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(c.recursoPublicId)) || !["OK", "CRIADO"].includes(c.status)) throw new Error("Confirmação inválida; intenção mantida.");
       // Se a leitura falhar, conservar comando congelado: replay reconhecera o commit.
-      const state = await consultar(s, signal, rotaEstado(e, c.recursoPublicId)); let estado: unknown = null;
+      await invalidarEstudo(s, e.rota); const state = await consultar(s, signal, rotaEstado(e, c.recursoPublicId)); let estado: unknown = null;
       if (state.ok) estado = await state.json(); else if (!(e.metodo === "DELETE" && e.rota.split("/").length === 2 && state.status === 404)) throw new Error("Estado autoritativo indisponível.");
       conferir(s, signal); await confirmar(op, { confirmacao: c, estado, status: r.status, envio: op.envio }); window.dispatchEvent(new CustomEvent("maestro-confirmada", { detail: { particao: p, confirmacao: c, rota: rotaEstado(e, c.recursoPublicId) } })); alterou(); return r;
     }

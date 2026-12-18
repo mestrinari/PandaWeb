@@ -1,3 +1,4 @@
+import ContaEstudo from "./integracao/ContaEstudo";
 import { useState } from "react";
 import { Abas, Icon, useFocoDoModulo, type Aba } from "../../compartilhado/ui";
 import ForestArt from "./ForestArt";
@@ -13,6 +14,9 @@ import { usePersistenciaMochila } from "./persistencia/usePersistenciaMochila";
 import "./mochila.css";
 
 const ABAS_MOCHILA: readonly Aba[] = [
+  { nome: "Conta", icon: "file", meta: "Perfil pessoal" },
+  { nome: "Prática diária", icon: "list", meta: "Calendário e checklist" },
+  { nome: "Histórico", icon: "list", meta: "Execuções anteriores" },
   { nome: "Treino", icon: "tuner", meta: "Afinador e metrônomo" },
   { nome: "Anotação", icon: "file", meta: "Rascunho de sessão" },
   { nome: "Livro de teoria", icon: "notes", meta: "Escalas, acordes e intervalos" },
@@ -106,6 +110,9 @@ export default function Mochila({ onClose }: { onClose: () => void }) {
         )}
 
         <section role="tabpanel" aria-label={abaAtiva}>
+          {abaAtiva === "Conta" && <ContaEstudo />}
+          {abaAtiva === "Prática diária" && <ContaEstudo modo="pratica" />}
+          {abaAtiva === "Histórico" && <ContaEstudo modo="historico" />}
           {abaAtiva === "Treino" && <TreinoTab preset={treinoPreset} />}
           {abaAtiva === "Anotação" && <AnotacaoTab />}
           {abaAtiva === "Livro de teoria" && <TeoriaTab />}

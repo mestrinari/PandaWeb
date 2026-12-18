@@ -3,7 +3,7 @@ import { particaoSessao, type SessaoAnotacoes } from "../anotacoes/contratos";
 import { remover, type OperacaoLocal } from "./banco";
 import { limparConsultasConta, operacoesConta, retomarOperacao, sincronizarConta } from "./transporte";
 
-const descricao = (op: OperacaoLocal) => op.envio.rota.endsWith("/conclusao") ? "Conclusão ou reabertura de atividade" : op.envio.rota.endsWith("/medicao") ? "Medidas da prática" : op.envio.rota.endsWith("/sessoes") ? "Abrir checklist" : op.envio.rota.startsWith("planos-estudo") ? "Planejamento de estudo" : "Ficha de exercício";
+const descricao = (op: OperacaoLocal) => op.envio.rota === "usuarios/me" ? "Nome de exibição" : op.envio.rota.endsWith("/conclusao") ? "Conclusão ou reabertura de atividade" : op.envio.rota.endsWith("/medicao") ? "Medidas da prática" : op.envio.rota.endsWith("/sessoes") ? "Abrir checklist" : op.envio.rota.startsWith("planos-estudo") ? "Planejamento de estudo" : "Ficha de exercício";
 const apresentar = (valor: unknown) => JSON.stringify(valor, (chave, v) => /publicId|versao|usuarioId|operacaoId/i.test(chave) ? undefined : v, 2);
 export default function SincronizacaoConta({ sessao }: { sessao: SessaoAnotacoes }) {
   const manual = useRef<AbortController | null>(null);

@@ -165,3 +165,6 @@ python qa/transcricao-real.py CAMINHO_DA_AMOSTRA.wav --porta 8787 --saida smoke-
 ```
 
 Para a matriz real, forneça os drivers descritos em “Matriz e instrumentação”, `PANDA_FIXTURE_TRANSCRICAO` com o WAV sintético e `PANDA_PREVIEW_URL` com o endereço do servidor local. Execute `node qa/transcricao-interface.cjs`. O script confirma que nenhum POST parte antes do consentimento, verifica o resultado real, controla as dimensões e reporta a rede sem guardar conteúdo transcrito. As suítes de regressão de áudio e navegação continuam nas seções anteriores.
+
+
+Integração de estudo (etapa 9): consulte [contratos, telas, PDF e validação](INTEGRACAO_ESTUDO.md). A etapa 10 permanece pendente.

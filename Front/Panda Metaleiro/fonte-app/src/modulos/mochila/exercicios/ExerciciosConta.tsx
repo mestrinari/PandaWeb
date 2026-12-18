@@ -113,6 +113,6 @@ export function EditorExercicios({ sessao, onEnviarBpm }: { sessao: SessaoAnotac
       </>}
     </section>}
     {aviso && <p role="alert">{aviso}</p>}{pendente && !ocupado && <button type="button" onClick={() => void enviar(pendente)}>Reenviar mesma operação</button>}
-    {pdf && createPortal(<article className="anotacoes-impressao"><h1>{pdf.ficha.ficha.titulo}</h1><p>{pdf.ficha.objetivo}</p>{pdf.blocos.map(b => <section key={b.publicId}><h2>{b.titulo}</h2><pre>{b.conteudo}</pre></section>)}</article>, document.body)}
+    {pdf && createPortal(<article className="anotacoes-impressao"><h1>{pdf.ficha.ficha.titulo}</h1><p>{pdf.ficha.objetivo}</p>{pdf.blocos.map(b => <section key={b.publicId}><h2>{b.titulo}</h2>{b.tipoConteudoId === 3 && <p>Partitura MusicXML incluída como texto neste PDF. A visualização musical está disponível na ficha; o conteúdo original foi preservado.</p>}<pre>{b.conteudo}</pre></section>)}</article>, document.body)}
   </RascunhoEstudo></section>;
 }
