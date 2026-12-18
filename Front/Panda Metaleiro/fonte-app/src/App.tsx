@@ -12,10 +12,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Tema } from "./compartilhado/tema";
 import RedimensionamentoGlobal from "./compartilhado/RedimensionamentoGlobal";
 import Home from "./paginas/inicio/Home";
-type Modulo = "home" | "pet" | "tutor" | "kubb";
+type Modulo = "home" | "pet" | "tutor" | "kubb" | "mochila";
 const Pet = lazy(() => import("./modulos/pet/Pet"));
 const Tutor = lazy(() => import("./modulos/tutor/Tutor"));
 const KubbLab = lazy(() => import("./modulos/kubb/KubbLab"));
+const Mochila = lazy(() => import("./modulos/mochila/Mochila"));
 
 class LimiteDeModulo extends Component<
   { voltar: () => void; children: ReactNode },
@@ -72,8 +73,10 @@ export default function App() {
               <Pet onClose={voltar} />
             ) : modulo === "tutor" ? (
               <Tutor onClose={voltar} />
-            ) : (
+            ) : modulo === "kubb" ? (
               <KubbLab onClose={voltar} />
+            ) : (
+              <Mochila onClose={voltar} />
             )}
           </Suspense>
         </LimiteDeModulo>

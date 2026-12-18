@@ -36,6 +36,9 @@ const SELETOR_UNIVERSAL = [
   ".kubb-barra-global",
   ".kubb-lista-lateral",
   ".kubb-card",
+  ".mochila-hero",
+  ".mochila-panel",
+  ".mochila-card",
 ].join(", ");
 
 interface IndicadorTamanho {
@@ -62,7 +65,8 @@ function analisarTrilhasGrid(parent: HTMLElement): string[] {
     parent.classList.contains("field-columns") ||
     parent.classList.contains("two-cards") ||
     parent.classList.contains("transcription-split") ||
-    parent.classList.contains("kubb-split");
+    parent.classList.contains("kubb-split") ||
+    parent.classList.contains("mochila-grid-2");
 
   if (!estiloComputado.display.includes("grid") && !ehGridPorClasse) return [];
 
