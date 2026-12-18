@@ -1,0 +1,62 @@
+import {BoundingBox} from "./BoundingBox";
+import {GraphicalObject} from "./GraphicalObject";
+import {GraphicalLabel} from "./GraphicalLabel";
+import {MusicSystem} from "./MusicSystem";
+import {EngravingRules} from "./EngravingRules";
+import {PointF2D} from "../../Common/DataObjects/PointF2D";
+import {GraphicalMusicSheet} from "./GraphicalMusicSheet";
+
+export class GraphicalMusicPage extends GraphicalObject {
+    private musicSystems: MusicSystem[] = [];
+    private labels: GraphicalLabel[] = [];
+    private parent: GraphicalMusicSheet;
+    private pageNumber: number;
+
+    constructor(parent: GraphicalMusicSheet) {
+        super();
+        this.parent = parent;
+        this.boundingBox = new BoundingBox(this, undefined);
+    }
+
+    public get MusicSystems(): MusicSystem[] {
+        return this.musicSystems;
+    }
+
+    public set MusicSystems(value: MusicSystem[]) {
+        this.musicSystems = value;
+    }
+
+    public get Labels(): GraphicalLabel[] {
+        return this.labels;
+    }
+
+    public set Labels(value: GraphicalLabel[]) {
+        this.labels = value;
+    }
+
+    public get Parent(): GraphicalMusicSheet {
+        return this.parent;
+    }
+
+    public set Parent(value: GraphicalMusicSheet) {
+        this.parent = value;
+    }
+
+    public get PageNumber(): number {
+        return this.pageNumber;
+    }
+
+    public set PageNumber(value: number) {
+        this.pageNumber = value;
+    }
+
+    /**
+     * This method calculates the absolute Position of each GraphicalMusicPage according to a given placement
+     * @param pageIndex
+     * @param rules
+     * @returns {PointF2D}
+     */
+    public setMusicPageAbsolutePosition(pageIndex: number, rules: EngravingRules): PointF2D {
+        return new PointF2D(0.0, 0.0);
+    }
+}
