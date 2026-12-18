@@ -112,6 +112,7 @@ export default function Mochila({ onClose }: { onClose: () => void }) {
           {abaAtiva === "Exercícios" && (
             <ExerciciosTab
               onEnviarParaTreino={handleEnviarParaTreino}
+              onEnviarBpm={(bpm,titulo) => { setTreinoPreset({bpm,origem:titulo,seq:Date.now()}); setAvisoAcao(`Metrônomo ajustado para ${bpm} BPM (${titulo}).`); setAbaAtiva("Treino"); }}
               onAdicionarAoPlano={handleAdicionarAoPlano}
             />
           )}

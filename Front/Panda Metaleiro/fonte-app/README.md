@@ -4,6 +4,10 @@ Aplicação React autônoma em português. O lançador abre Pet AI e Tutor de Vi
 
 A aba Anotações integra a PandaApi com login Google, autosave, rascunhos offline e PDF. Consulte [configuração, validação e limites](ANOTACOES.md). A etapa 3 está concluída; a suíte geral mantém falhas anteriores documentadas no guia.
 
+A aba Exercícios também integra a PandaApi: fichas oficiais/pessoais, materiais seguros, cópia, edição e PDF. Consulte [o guia da etapa 4](EXERCICIOS.md).
+
+A aba Plano de estudo integra definições de planos, atividades e regras semanais, com prévia de calendário sem criar sessões. Consulte [o guia da etapa 5](PLANOS.md). A etapa 6 acrescenta execuções, checklist, medições e histórico: [guia de uso e validação](SESSOES.md). Dez critérios aprovados; etapa 7 não iniciada. Oito critérios da etapa 5 aprovados. A suíte geral mantém as mesmas seis falhas anteriores.
+
 ## Reprodução
 
 Ambiente verificado com Node 22.24.0 e pnpm 10.34.3.

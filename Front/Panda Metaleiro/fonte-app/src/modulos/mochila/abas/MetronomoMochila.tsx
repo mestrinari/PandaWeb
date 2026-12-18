@@ -3,7 +3,7 @@ import PainelMochila from "../PainelMochila";
 
 export interface PresetTreinoMochila {
   bpm: number;
-  compasso: number;
+  compasso?: number;
   origem?: string;
   seq: number;
 }
@@ -21,7 +21,7 @@ export default function MetronomoMochila({ preset }: { preset?: PresetTreinoMoch
   useEffect(() => {
     if (!preset) return;
     setBpm(Math.max(35, Math.min(220, Math.round(preset.bpm))));
-    setMeter(COMPASSOS_VALIDOS.includes(preset.compasso) ? preset.compasso : 4);
+    if (preset.compasso !== undefined) setMeter(COMPASSOS_VALIDOS.includes(preset.compasso) ? preset.compasso : 4);
   }, [preset?.seq]);
 
   useEffect(() => () => {
@@ -87,7 +87,7 @@ export default function MetronomoMochila({ preset }: { preset?: PresetTreinoMoch
     >
       {preset?.origem && (
         <p className="mochila-preset-badge" aria-live="polite">
-          Preset carregado: <strong>{preset.origem}</strong> · {preset.bpm} BPM ({preset.compasso}/4)
+          Preset carregado: <strong>{preset.origem}</strong> · {preset.bpm} BPM {preset.compasso !== undefined ? `(${preset.compasso}/4)` : ""}
         </p>
       )}
 
