@@ -47,11 +47,27 @@ export const getApiV1NotasOitavaOitavaStatus400Schema = z.union([getApiV1NotasOi
 
 export type GetApiV1NotasOitavaOitavaStatus400SchemaType = z.infer<typeof getApiV1NotasOitavaOitavaStatus400Schema>
 
+export const getApiV1NotasOitavaOitavaStatus500SchemaPlain = z.string()
+
+export type GetApiV1NotasOitavaOitavaStatus500SchemaPlainType = z.infer<typeof getApiV1NotasOitavaOitavaStatus500SchemaPlain>
+
+export const getApiV1NotasOitavaOitavaStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasOitavaOitavaStatus500SchemaJsonType = z.infer<typeof getApiV1NotasOitavaOitavaStatus500SchemaJson>
+
+export const getApiV1NotasOitavaOitavaStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasOitavaOitavaStatus500SchemaJson2Type = z.infer<typeof getApiV1NotasOitavaOitavaStatus500SchemaJson2>
+
+export const getApiV1NotasOitavaOitavaStatus500Schema = z.union([getApiV1NotasOitavaOitavaStatus500SchemaPlain, getApiV1NotasOitavaOitavaStatus500SchemaJson, getApiV1NotasOitavaOitavaStatus500SchemaJson2])
+
+export type GetApiV1NotasOitavaOitavaStatus500SchemaType = z.infer<typeof getApiV1NotasOitavaOitavaStatus500Schema>
+
 export const getApiV1NotasOitavaOitavaResponseSchema = getApiV1NotasOitavaOitavaStatus200Schema
 
 export type GetApiV1NotasOitavaOitavaResponseSchemaType = z.infer<typeof getApiV1NotasOitavaOitavaResponseSchema>
 
-export const getApiV1NotasOitavaOitavaErrorSchema = getApiV1NotasOitavaOitavaStatus400Schema
+export const getApiV1NotasOitavaOitavaErrorSchema = z.union([getApiV1NotasOitavaOitavaStatus400Schema, getApiV1NotasOitavaOitavaStatus500Schema])
 
 export type GetApiV1NotasOitavaOitavaErrorSchemaType = z.infer<typeof getApiV1NotasOitavaOitavaErrorSchema>
 
@@ -103,6 +119,20 @@ export const getApiV1NotasOitavaOitavaResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: getApiV1NotasOitavaOitavaStatus400SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: getApiV1NotasOitavaOitavaStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: getApiV1NotasOitavaOitavaStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: getApiV1NotasOitavaOitavaStatus500SchemaJson2,
     }),
   ]),
 })

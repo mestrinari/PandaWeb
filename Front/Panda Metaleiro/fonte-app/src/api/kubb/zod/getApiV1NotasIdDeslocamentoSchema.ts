@@ -83,11 +83,27 @@ export const getApiV1NotasIdDeslocamentoStatus422Schema = z.union([getApiV1Notas
 
 export type GetApiV1NotasIdDeslocamentoStatus422SchemaType = z.infer<typeof getApiV1NotasIdDeslocamentoStatus422Schema>
 
+export const getApiV1NotasIdDeslocamentoStatus500SchemaPlain = z.string()
+
+export type GetApiV1NotasIdDeslocamentoStatus500SchemaPlainType = z.infer<typeof getApiV1NotasIdDeslocamentoStatus500SchemaPlain>
+
+export const getApiV1NotasIdDeslocamentoStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasIdDeslocamentoStatus500SchemaJsonType = z.infer<typeof getApiV1NotasIdDeslocamentoStatus500SchemaJson>
+
+export const getApiV1NotasIdDeslocamentoStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasIdDeslocamentoStatus500SchemaJson2Type = z.infer<typeof getApiV1NotasIdDeslocamentoStatus500SchemaJson2>
+
+export const getApiV1NotasIdDeslocamentoStatus500Schema = z.union([getApiV1NotasIdDeslocamentoStatus500SchemaPlain, getApiV1NotasIdDeslocamentoStatus500SchemaJson, getApiV1NotasIdDeslocamentoStatus500SchemaJson2])
+
+export type GetApiV1NotasIdDeslocamentoStatus500SchemaType = z.infer<typeof getApiV1NotasIdDeslocamentoStatus500Schema>
+
 export const getApiV1NotasIdDeslocamentoResponseSchema = getApiV1NotasIdDeslocamentoStatus200Schema
 
 export type GetApiV1NotasIdDeslocamentoResponseSchemaType = z.infer<typeof getApiV1NotasIdDeslocamentoResponseSchema>
 
-export const getApiV1NotasIdDeslocamentoErrorSchema = z.union([getApiV1NotasIdDeslocamentoStatus400Schema, getApiV1NotasIdDeslocamentoStatus404Schema, getApiV1NotasIdDeslocamentoStatus422Schema])
+export const getApiV1NotasIdDeslocamentoErrorSchema = z.union([getApiV1NotasIdDeslocamentoStatus400Schema, getApiV1NotasIdDeslocamentoStatus404Schema, getApiV1NotasIdDeslocamentoStatus422Schema, getApiV1NotasIdDeslocamentoStatus500Schema])
 
 export type GetApiV1NotasIdDeslocamentoErrorSchemaType = z.infer<typeof getApiV1NotasIdDeslocamentoErrorSchema>
 
@@ -168,6 +184,20 @@ export const getApiV1NotasIdDeslocamentoResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: getApiV1NotasIdDeslocamentoStatus422SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: getApiV1NotasIdDeslocamentoStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: getApiV1NotasIdDeslocamentoStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: getApiV1NotasIdDeslocamentoStatus500SchemaJson2,
     }),
   ]),
 })

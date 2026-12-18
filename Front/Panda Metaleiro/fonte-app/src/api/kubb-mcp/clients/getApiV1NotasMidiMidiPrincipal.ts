@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { RespostaNotaDto } from '../types/RespostaNotaDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasMidiMidiPrincipalResponseSchema, getApiV1NotasMidiMidiPrincipalStatus400Schema, getApiV1NotasMidiMidiPrincipalStatus404Schema } from '../zod/getApiV1NotasMidiMidiPrincipalSchema'
+import { getApiV1NotasMidiMidiPrincipalResponseSchema, getApiV1NotasMidiMidiPrincipalStatus400Schema, getApiV1NotasMidiMidiPrincipalStatus404Schema, getApiV1NotasMidiMidiPrincipalStatus500Schema } from '../zod/getApiV1NotasMidiMidiPrincipalSchema'
 
 type GetApiV1NotasMidiMidiPrincipalResponses = {
   '200': {
@@ -40,6 +40,16 @@ type GetApiV1NotasMidiMidiPrincipalResponses = {
     contentType: 'text/json';
     data: ApiErroDto;
   };
+  '500': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
 }
 
 /**
@@ -58,5 +68,5 @@ export function getApiV1NotasMidiMidiPrincipal<ThrowOnError extends boolean = tr
 }), ThrowOnError>): Unwrappable<RequestResult<GetApiV1NotasMidiMidiPrincipalResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasMidiMidiPrincipalResponses, ThrowOnError>>(apiClient<GetApiV1NotasMidiMidiPrincipalResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/midi/{midi}/principal', ...config, validator: { response: getApiV1NotasMidiMidiPrincipalResponseSchema, error: { 400: getApiV1NotasMidiMidiPrincipalStatus400Schema, 404: getApiV1NotasMidiMidiPrincipalStatus404Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasMidiMidiPrincipalResponses, ThrowOnError>>(apiClient<GetApiV1NotasMidiMidiPrincipalResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/midi/{midi}/principal', ...config, validator: { response: getApiV1NotasMidiMidiPrincipalResponseSchema, error: { 400: getApiV1NotasMidiMidiPrincipalStatus400Schema, 404: getApiV1NotasMidiMidiPrincipalStatus404Schema, 500: getApiV1NotasMidiMidiPrincipalStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

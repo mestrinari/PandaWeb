@@ -51,11 +51,27 @@ export const getApiV1NotasPorNomeStatus400Schema = z.union([getApiV1NotasPorNome
 
 export type GetApiV1NotasPorNomeStatus400SchemaType = z.infer<typeof getApiV1NotasPorNomeStatus400Schema>
 
+export const getApiV1NotasPorNomeStatus500SchemaPlain = z.string()
+
+export type GetApiV1NotasPorNomeStatus500SchemaPlainType = z.infer<typeof getApiV1NotasPorNomeStatus500SchemaPlain>
+
+export const getApiV1NotasPorNomeStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasPorNomeStatus500SchemaJsonType = z.infer<typeof getApiV1NotasPorNomeStatus500SchemaJson>
+
+export const getApiV1NotasPorNomeStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasPorNomeStatus500SchemaJson2Type = z.infer<typeof getApiV1NotasPorNomeStatus500SchemaJson2>
+
+export const getApiV1NotasPorNomeStatus500Schema = z.union([getApiV1NotasPorNomeStatus500SchemaPlain, getApiV1NotasPorNomeStatus500SchemaJson, getApiV1NotasPorNomeStatus500SchemaJson2])
+
+export type GetApiV1NotasPorNomeStatus500SchemaType = z.infer<typeof getApiV1NotasPorNomeStatus500Schema>
+
 export const getApiV1NotasPorNomeResponseSchema = getApiV1NotasPorNomeStatus200Schema
 
 export type GetApiV1NotasPorNomeResponseSchemaType = z.infer<typeof getApiV1NotasPorNomeResponseSchema>
 
-export const getApiV1NotasPorNomeErrorSchema = getApiV1NotasPorNomeStatus400Schema
+export const getApiV1NotasPorNomeErrorSchema = z.union([getApiV1NotasPorNomeStatus400Schema, getApiV1NotasPorNomeStatus500Schema])
 
 export type GetApiV1NotasPorNomeErrorSchemaType = z.infer<typeof getApiV1NotasPorNomeErrorSchema>
 
@@ -103,6 +119,20 @@ export const getApiV1NotasPorNomeResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: getApiV1NotasPorNomeStatus400SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: getApiV1NotasPorNomeStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: getApiV1NotasPorNomeStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: getApiV1NotasPorNomeStatus500SchemaJson2,
     }),
   ]),
 })

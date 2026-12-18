@@ -1,4 +1,4 @@
-import { AudioLines, Backpack, FlaskConical } from "lucide-react";
+import { AudioLines, Backpack, FlaskConical, Music } from "lucide-react";
 import pandaMetal from "../../assets/panda-metal.png";
 import Catalogo from "./Catalogo";
 import "./home.css";
@@ -19,7 +19,7 @@ function BambooSprig({ side = "left" }: { side?: "left" | "right" }) {
 export default function Home({
   openModule,
 }: {
-  openModule: (module: "pet" | "tutor" | "kubb" | "mochila") => void;
+  openModule: (module: "pet" | "tutor" | "kubb" | "mochila" | "partitura") => void;
 }) {
   return (
     <main className="forest-home">
@@ -45,7 +45,7 @@ export default function Home({
           <span className="leaf-mark">⌁</span>
           <div>
             <strong>Tudo tranquilo na floresta</strong>
-            <small>4 módulos prontos para o próximo riff</small>
+            <small>5 módulos prontos para o próximo riff</small>
           </div>
         </div>
       </header>
@@ -135,6 +135,22 @@ export default function Home({
                 <small>CLAREIRA DE ESTUDO</small>
                 <strong>Mochila</strong>
                 <em>Afinador, metrônomo, teoria, exercícios e plano.</em>
+              </span>
+            </button>
+
+            <button
+              id="abrir-partitura"
+              type="button"
+              className="module-card"
+              onClick={() => openModule("partitura")}
+            >
+              <span className="module-illustration bamboo-plus">
+                <Music aria-hidden size={24} />
+              </span>
+              <span className="module-copy">
+                <small>NOTAÇÃO &amp; MUSICXML</small>
+                <strong>Partitura (OSMD)</strong>
+                <em>Renderize MusicXML/MXL, escalas enarmônicas e controle zoom.</em>
               </span>
             </button>
           </div>

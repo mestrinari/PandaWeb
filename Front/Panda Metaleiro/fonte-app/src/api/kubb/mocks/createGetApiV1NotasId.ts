@@ -15,6 +15,8 @@ type GetApiV1NotasIdStatus400 = string | ApiErroDto
 
 type GetApiV1NotasIdStatus404 = string | ApiErroDto
 
+type GetApiV1NotasIdStatus500 = string | ApiErroDto
+
 faker.seed([42])
 
 export function createGetApiV1NotasIdPath<TData extends Partial<({
@@ -123,6 +125,34 @@ export function createGetApiV1NotasIdStatus404Json2(data?: Partial<ApiErroDto>):
  */
 export function createGetApiV1NotasIdStatus404(data?: Partial<GetApiV1NotasIdStatus404>): GetApiV1NotasIdStatus404 {
   return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasIdStatus404Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasIdStatus404Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasIdStatus404Plain(), createGetApiV1NotasIdStatus404Json(), createGetApiV1NotasIdStatus404Json2()])) as GetApiV1NotasIdStatus404
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasIdStatus500Plain(data?: string): string {
+  return data ?? faker.string.alpha()
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasIdStatus500Json(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasIdStatus500Json2(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasIdStatus500(data?: Partial<GetApiV1NotasIdStatus500>): GetApiV1NotasIdStatus500 {
+  return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasIdStatus500Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasIdStatus500Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasIdStatus500Plain(), createGetApiV1NotasIdStatus500Json(), createGetApiV1NotasIdStatus500Json2()])) as GetApiV1NotasIdStatus500
 }
 
 export function createGetApiV1NotasIdResponse(data?: Partial<GetApiV1NotasIdStatus200>): GetApiV1NotasIdStatus200 {

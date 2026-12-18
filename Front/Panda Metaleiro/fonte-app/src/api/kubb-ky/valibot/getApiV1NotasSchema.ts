@@ -79,25 +79,41 @@ export const getApiV1NotasStatus400Schema = v.union([getApiV1NotasStatus400Schem
 
 export type GetApiV1NotasStatus400SchemaType = v.InferOutput<typeof getApiV1NotasStatus400Schema>
 
+export const getApiV1NotasStatus500SchemaPlain = v.string()
+
+export type GetApiV1NotasStatus500SchemaPlainType = v.InferOutput<typeof getApiV1NotasStatus500SchemaPlain>
+
+export const getApiV1NotasStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasStatus500SchemaJsonType = v.InferOutput<typeof getApiV1NotasStatus500SchemaJson>
+
+export const getApiV1NotasStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasStatus500SchemaJson2Type = v.InferOutput<typeof getApiV1NotasStatus500SchemaJson2>
+
+export const getApiV1NotasStatus500Schema = v.union([getApiV1NotasStatus500SchemaPlain, getApiV1NotasStatus500SchemaJson, getApiV1NotasStatus500SchemaJson2])
+
+export type GetApiV1NotasStatus500SchemaType = v.InferOutput<typeof getApiV1NotasStatus500Schema>
+
 export const getApiV1NotasResponseSchema = getApiV1NotasStatus200Schema
 
 export type GetApiV1NotasResponseSchemaType = v.InferOutput<typeof getApiV1NotasResponseSchema>
 
-export const getApiV1NotasErrorSchema = getApiV1NotasStatus400Schema
+export const getApiV1NotasErrorSchema = v.union([getApiV1NotasStatus400Schema, getApiV1NotasStatus500Schema])
 
 export type GetApiV1NotasErrorSchemaType = v.InferOutput<typeof getApiV1NotasErrorSchema>
 
 export const getApiV1NotasQuerySchema = v.object({
-  Nome: getApiV1NotasQueryNomeSchema,
-  Cifra: getApiV1NotasQueryCifraSchema,
-  Midi: getApiV1NotasQueryMidiSchema,
-  MidiInicial: getApiV1NotasQueryMidiInicialSchema,
-  MidiFinal: getApiV1NotasQueryMidiFinalSchema,
-  Oitava: getApiV1NotasQueryOitavaSchema,
-  SomentePrincipais: getApiV1NotasQuerySomentePrincipaisSchema,
-  SomenteNaturais: getApiV1NotasQuerySomenteNaturaisSchema,
-  Acidente: getApiV1NotasQueryAcidenteSchema,
-  ReferenciaHz: getApiV1NotasQueryReferenciaHzSchema,
+  nome: getApiV1NotasQueryNomeSchema,
+  cifra: getApiV1NotasQueryCifraSchema,
+  midi: getApiV1NotasQueryMidiSchema,
+  midiInicial: getApiV1NotasQueryMidiInicialSchema,
+  midiFinal: getApiV1NotasQueryMidiFinalSchema,
+  oitava: getApiV1NotasQueryOitavaSchema,
+  somentePrincipais: getApiV1NotasQuerySomentePrincipaisSchema,
+  somenteNaturais: getApiV1NotasQuerySomenteNaturaisSchema,
+  acidente: getApiV1NotasQueryAcidenteSchema,
+  referenciaHz: getApiV1NotasQueryReferenciaHzSchema,
 })
 
 export type GetApiV1NotasQuerySchemaType = v.InferInput<typeof getApiV1NotasQuerySchema>
@@ -138,6 +154,20 @@ export const getApiV1NotasResponsesSchema = v.object({
     v.object({
       contentType: v.literal('text/json'),
       data: getApiV1NotasStatus400SchemaJson2,
+    }),
+  ]),
+  '500': v.union([
+    v.object({
+      contentType: v.literal('text/plain'),
+      data: getApiV1NotasStatus500SchemaPlain,
+    }),
+    v.object({
+      contentType: v.literal('application/json'),
+      data: getApiV1NotasStatus500SchemaJson,
+    }),
+    v.object({
+      contentType: v.literal('text/json'),
+      data: getApiV1NotasStatus500SchemaJson2,
     }),
   ]),
 })

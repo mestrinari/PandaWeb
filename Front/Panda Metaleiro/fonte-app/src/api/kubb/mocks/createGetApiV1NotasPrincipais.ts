@@ -13,6 +13,8 @@ type GetApiV1NotasPrincipaisStatus200 = string | RespostaListaNotasDto
 
 type GetApiV1NotasPrincipaisStatus400 = string | ApiErroDto
 
+type GetApiV1NotasPrincipaisStatus500 = string | ApiErroDto
+
 faker.seed([42])
 
 export function createGetApiV1NotasPrincipaisQuery<TData extends Partial<({
@@ -85,6 +87,34 @@ export function createGetApiV1NotasPrincipaisStatus400Json2(data?: Partial<ApiEr
  */
 export function createGetApiV1NotasPrincipaisStatus400(data?: Partial<GetApiV1NotasPrincipaisStatus400>): GetApiV1NotasPrincipaisStatus400 {
   return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasPrincipaisStatus400Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasPrincipaisStatus400Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasPrincipaisStatus400Plain(), createGetApiV1NotasPrincipaisStatus400Json(), createGetApiV1NotasPrincipaisStatus400Json2()])) as GetApiV1NotasPrincipaisStatus400
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasPrincipaisStatus500Plain(data?: string): string {
+  return data ?? faker.string.alpha()
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasPrincipaisStatus500Json(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasPrincipaisStatus500Json2(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasPrincipaisStatus500(data?: Partial<GetApiV1NotasPrincipaisStatus500>): GetApiV1NotasPrincipaisStatus500 {
+  return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasPrincipaisStatus500Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasPrincipaisStatus500Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasPrincipaisStatus500Plain(), createGetApiV1NotasPrincipaisStatus500Json(), createGetApiV1NotasPrincipaisStatus500Json2()])) as GetApiV1NotasPrincipaisStatus500
 }
 
 export function createGetApiV1NotasPrincipaisResponse(data?: Partial<GetApiV1NotasPrincipaisStatus200>): GetApiV1NotasPrincipaisStatus200 {

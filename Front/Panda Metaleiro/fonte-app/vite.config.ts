@@ -34,6 +34,10 @@ export default defineConfig({
               test: /src[\\/]api[\\/]kubb-(ky|mcp|validonce)[\\/]/,
               maxSize: 400_000,
             },
+            {
+              name: "vendor-maestro-partitura",
+              test: /node_modules[\\/]maestro-partitura/,
+            },
           ],
         },
       },

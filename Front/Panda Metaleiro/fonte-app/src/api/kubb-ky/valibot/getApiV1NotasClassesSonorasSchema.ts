@@ -4,6 +4,7 @@
 */
 
 import * as v from 'valibot'
+import { apiErroDtoSchema } from './apiErroDtoSchema'
 import { classeSonoraDtoSchema } from './classeSonoraDtoSchema'
 
 export const getApiV1NotasClassesSonorasStatus200SchemaPlain = v.string()
@@ -22,9 +23,29 @@ export const getApiV1NotasClassesSonorasStatus200Schema = v.union([getApiV1Notas
 
 export type GetApiV1NotasClassesSonorasStatus200SchemaType = v.InferOutput<typeof getApiV1NotasClassesSonorasStatus200Schema>
 
+export const getApiV1NotasClassesSonorasStatus500SchemaPlain = v.string()
+
+export type GetApiV1NotasClassesSonorasStatus500SchemaPlainType = v.InferOutput<typeof getApiV1NotasClassesSonorasStatus500SchemaPlain>
+
+export const getApiV1NotasClassesSonorasStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasClassesSonorasStatus500SchemaJsonType = v.InferOutput<typeof getApiV1NotasClassesSonorasStatus500SchemaJson>
+
+export const getApiV1NotasClassesSonorasStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasClassesSonorasStatus500SchemaJson2Type = v.InferOutput<typeof getApiV1NotasClassesSonorasStatus500SchemaJson2>
+
+export const getApiV1NotasClassesSonorasStatus500Schema = v.union([getApiV1NotasClassesSonorasStatus500SchemaPlain, getApiV1NotasClassesSonorasStatus500SchemaJson, getApiV1NotasClassesSonorasStatus500SchemaJson2])
+
+export type GetApiV1NotasClassesSonorasStatus500SchemaType = v.InferOutput<typeof getApiV1NotasClassesSonorasStatus500Schema>
+
 export const getApiV1NotasClassesSonorasResponseSchema = getApiV1NotasClassesSonorasStatus200Schema
 
 export type GetApiV1NotasClassesSonorasResponseSchemaType = v.InferOutput<typeof getApiV1NotasClassesSonorasResponseSchema>
+
+export const getApiV1NotasClassesSonorasErrorSchema = getApiV1NotasClassesSonorasStatus500Schema
+
+export type GetApiV1NotasClassesSonorasErrorSchemaType = v.InferOutput<typeof getApiV1NotasClassesSonorasErrorSchema>
 
 export const getApiV1NotasClassesSonorasOptionsSchema = v.object({
   body: v.optional(v.never()),
@@ -48,6 +69,20 @@ export const getApiV1NotasClassesSonorasResponsesSchema = v.object({
     v.object({
       contentType: v.literal('text/json'),
       data: getApiV1NotasClassesSonorasStatus200SchemaJson2,
+    }),
+  ]),
+  '500': v.union([
+    v.object({
+      contentType: v.literal('text/plain'),
+      data: getApiV1NotasClassesSonorasStatus500SchemaPlain,
+    }),
+    v.object({
+      contentType: v.literal('application/json'),
+      data: getApiV1NotasClassesSonorasStatus500SchemaJson,
+    }),
+    v.object({
+      contentType: v.literal('text/json'),
+      data: getApiV1NotasClassesSonorasStatus500SchemaJson2,
     }),
   ]),
 })

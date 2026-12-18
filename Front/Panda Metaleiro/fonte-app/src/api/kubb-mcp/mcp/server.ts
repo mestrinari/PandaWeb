@@ -4,6 +4,45 @@
 */
 
 import { getApiHarmoniaV1StatusStatus200Schema } from '../zod/getApiHarmoniaV1StatusSchema'
+import { getApiV1CatalogosCardinalidadesEscalaresIdPathIdSchema, getApiV1CatalogosCardinalidadesEscalaresIdStatus200Schema } from '../zod/getApiV1CatalogosCardinalidadesEscalaresIdSchema'
+import { getApiV1CatalogosCardinalidadesEscalaresStatus200Schema } from '../zod/getApiV1CatalogosCardinalidadesEscalaresSchema'
+import { getApiV1CatalogosClassificacoesEscalaresIdPathIdSchema, getApiV1CatalogosClassificacoesEscalaresIdStatus200Schema } from '../zod/getApiV1CatalogosClassificacoesEscalaresIdSchema'
+import { getApiV1CatalogosClassificacoesEscalaresStatus200Schema } from '../zod/getApiV1CatalogosClassificacoesEscalaresSchema'
+import { getApiV1CatalogosDirecoesIntervalaresIdPathIdSchema, getApiV1CatalogosDirecoesIntervalaresIdStatus200Schema } from '../zod/getApiV1CatalogosDirecoesIntervalaresIdSchema'
+import { getApiV1CatalogosDirecoesIntervalaresStatus200Schema } from '../zod/getApiV1CatalogosDirecoesIntervalaresSchema'
+import { getApiV1CatalogosExtensoesIntervalaresIdPathIdSchema, getApiV1CatalogosExtensoesIntervalaresIdStatus200Schema } from '../zod/getApiV1CatalogosExtensoesIntervalaresIdSchema'
+import { getApiV1CatalogosExtensoesIntervalaresStatus200Schema } from '../zod/getApiV1CatalogosExtensoesIntervalaresSchema'
+import { getApiV1CatalogosGrausIdPathIdSchema, getApiV1CatalogosGrausIdStatus200Schema } from '../zod/getApiV1CatalogosGrausIdSchema'
+import { getApiV1CatalogosGrausStatus200Schema } from '../zod/getApiV1CatalogosGrausSchema'
+import { getApiV1EscalasFormasFormaidCardinalidadePathFormaIdSchema, getApiV1EscalasFormasFormaidCardinalidadeStatus200Schema } from '../zod/getApiV1EscalasFormasFormaidCardinalidadeSchema'
+import { getApiV1EscalasFormasFormaidClassificacoesPathFormaIdSchema, getApiV1EscalasFormasFormaidClassificacoesStatus200Schema } from '../zod/getApiV1EscalasFormasFormaidClassificacoesSchema'
+import { getApiV1EscalasFormasFormaidDistanciasPathFormaIdSchema, getApiV1EscalasFormasFormaidDistanciasStatus200Schema } from '../zod/getApiV1EscalasFormasFormaidDistanciasSchema'
+import { getApiV1EscalasFormasFormaidEstruturaPathFormaIdSchema, getApiV1EscalasFormasFormaidEstruturaStatus200Schema } from '../zod/getApiV1EscalasFormasFormaidEstruturaSchema'
+import { getApiV1EscalasFormasFormaidFormulaPathFormaIdSchema, getApiV1EscalasFormasFormaidFormulaStatus200Schema } from '../zod/getApiV1EscalasFormasFormaidFormulaSchema'
+import { getApiV1EscalasFormasFormaidGerarPathFormaIdSchema, getApiV1EscalasFormasFormaidGerarQueryDirecaoIdSchema, getApiV1EscalasFormasFormaidGerarQueryIncluirFechamentoSchema, getApiV1EscalasFormasFormaidGerarQueryReferenciaHzSchema, getApiV1EscalasFormasFormaidGerarQueryTonicaIdSchema, getApiV1EscalasFormasFormaidGerarStatus200Schema } from '../zod/getApiV1EscalasFormasFormaidGerarSchema'
+import { getApiV1EscalasFormasFormaidIntervalosPathFormaIdSchema, getApiV1EscalasFormasFormaidIntervalosStatus200Schema } from '../zod/getApiV1EscalasFormasFormaidIntervalosSchema'
+import { getApiV1EscalasFormasFormaidPertencePathFormaIdSchema, getApiV1EscalasFormasFormaidPertenceQueryNotaIdSchema, getApiV1EscalasFormasFormaidPertenceQueryTonicaIdSchema, getApiV1EscalasFormasFormaidPertenceStatus200Schema } from '../zod/getApiV1EscalasFormasFormaidPertenceSchema'
+import { getApiV1EscalasFormasFormaidPosicaoNotaPathFormaIdSchema, getApiV1EscalasFormasFormaidPosicaoNotaQueryNotaIdSchema, getApiV1EscalasFormasFormaidPosicaoNotaQueryTonicaIdSchema, getApiV1EscalasFormasFormaidPosicaoNotaStatus200Schema } from '../zod/getApiV1EscalasFormasFormaidPosicaoNotaSchema'
+import { getApiV1EscalasFormasFormaidPathFormaIdSchema, getApiV1EscalasFormasFormaidStatus200Schema } from '../zod/getApiV1EscalasFormasFormaidSchema'
+import { getApiV1EscalasFormasQueryCardinalidadeSchema, getApiV1EscalasFormasQueryClassificacaoIdSchema, getApiV1EscalasFormasQueryDirecaoIdSchema, getApiV1EscalasFormasQueryEscalaIdSchema, getApiV1EscalasFormasStatus200Schema } from '../zod/getApiV1EscalasFormasSchema'
+import { getApiV1EscalasIdFormasPathIdSchema, getApiV1EscalasIdFormasStatus200Schema } from '../zod/getApiV1EscalasIdFormasSchema'
+import { getApiV1EscalasIdGerarPathIdSchema, getApiV1EscalasIdGerarQueryDirecaoIdSchema, getApiV1EscalasIdGerarQueryIncluirFechamentoSchema, getApiV1EscalasIdGerarQueryReferenciaHzSchema, getApiV1EscalasIdGerarQueryTonicaIdSchema, getApiV1EscalasIdGerarStatus200Schema } from '../zod/getApiV1EscalasIdGerarSchema'
+import { getApiV1EscalasIdPathIdSchema, getApiV1EscalasIdStatus200Schema } from '../zod/getApiV1EscalasIdSchema'
+import { getApiV1EscalasQueryCardinalidadeSchema, getApiV1EscalasQueryClassificacaoIdSchema, getApiV1EscalasQueryDirecaoIdSchema, getApiV1EscalasQueryNomeSchema, getApiV1EscalasStatus200Schema } from '../zod/getApiV1EscalasSchema'
+import { getApiV1IntervalosCompararQueryNotaFinalIdSchema, getApiV1IntervalosCompararQueryNotaInicialIdSchema, getApiV1IntervalosCompararQueryReferenciaHzSchema, getApiV1IntervalosCompararStatus200Schema } from '../zod/getApiV1IntervalosCompararSchema'
+import { getApiV1IntervalosCompostosStatus200Schema } from '../zod/getApiV1IntervalosCompostosSchema'
+import { getApiV1IntervalosIdAplicarPathIdSchema, getApiV1IntervalosIdAplicarQueryDirecaoIdSchema, getApiV1IntervalosIdAplicarQueryNotaIdSchema, getApiV1IntervalosIdAplicarQueryReferenciaHzSchema, getApiV1IntervalosIdAplicarStatus200Schema } from '../zod/getApiV1IntervalosIdAplicarSchema'
+import { getApiV1IntervalosIdClassificacaoPathIdSchema, getApiV1IntervalosIdClassificacaoStatus200Schema } from '../zod/getApiV1IntervalosIdClassificacaoSchema'
+import { getApiV1IntervalosIdEquivalentesSonorosPathIdSchema, getApiV1IntervalosIdEquivalentesSonorosStatus200Schema } from '../zod/getApiV1IntervalosIdEquivalentesSonorosSchema'
+import { getApiV1IntervalosIdExpandirPathIdSchema, getApiV1IntervalosIdExpandirQueryOitavasAdicionaisSchema, getApiV1IntervalosIdExpandirStatus200Schema } from '../zod/getApiV1IntervalosIdExpandirSchema'
+import { getApiV1IntervalosIdInversaoPathIdSchema, getApiV1IntervalosIdInversaoStatus200Schema } from '../zod/getApiV1IntervalosIdInversaoSchema'
+import { getApiV1IntervalosIdReduzirPathIdSchema, getApiV1IntervalosIdReduzirStatus200Schema } from '../zod/getApiV1IntervalosIdReduzirSchema'
+import { getApiV1IntervalosIdPathIdSchema, getApiV1IntervalosIdStatus200Schema } from '../zod/getApiV1IntervalosIdSchema'
+import { getApiV1IntervalosPorGrauGrauPathGrauSchema, getApiV1IntervalosPorGrauGrauStatus200Schema } from '../zod/getApiV1IntervalosPorGrauGrauSchema'
+import { getApiV1IntervalosPorSemitonsSemitonsPathSemitonsSchema, getApiV1IntervalosPorSemitonsSemitonsStatus200Schema } from '../zod/getApiV1IntervalosPorSemitonsSemitonsSchema'
+import { getApiV1IntervalosPorSimboloQuerySimboloSchema, getApiV1IntervalosPorSimboloStatus200Schema } from '../zod/getApiV1IntervalosPorSimboloSchema'
+import { getApiV1IntervalosQueryGrauSchema, getApiV1IntervalosQuerySemitonsSchema, getApiV1IntervalosQuerySimboloSchema, getApiV1IntervalosStatus200Schema } from '../zod/getApiV1IntervalosSchema'
+import { getApiV1IntervalosSimplesStatus200Schema } from '../zod/getApiV1IntervalosSimplesSchema'
 import { getApiV1NotasClassesSonorasStatus200Schema } from '../zod/getApiV1NotasClassesSonorasSchema'
 import { getApiV1NotasCompararQueryNotaFinalIdSchema, getApiV1NotasCompararQueryNotaInicialIdSchema, getApiV1NotasCompararQueryReferenciaHzSchema, getApiV1NotasCompararStatus200Schema } from '../zod/getApiV1NotasCompararSchema'
 import { getApiV1NotasEnarmonicasQueryMidiFinalSchema, getApiV1NotasEnarmonicasQueryMidiInicialSchema, getApiV1NotasEnarmonicasQueryReferenciaHzSchema, getApiV1NotasEnarmonicasStatus200Schema } from '../zod/getApiV1NotasEnarmonicasSchema'
@@ -22,9 +61,55 @@ import { getApiV1NotasPorFrequenciaQueryHzSchema, getApiV1NotasPorFrequenciaQuer
 import { getApiV1NotasPorNomeQueryNomeSchema, getApiV1NotasPorNomeQueryOitavaSchema, getApiV1NotasPorNomeQueryReferenciaHzSchema, getApiV1NotasPorNomeStatus200Schema } from '../zod/getApiV1NotasPorNomeSchema'
 import { getApiV1NotasPrincipaisQueryMidiFinalSchema, getApiV1NotasPrincipaisQueryMidiInicialSchema, getApiV1NotasPrincipaisQueryReferenciaHzSchema, getApiV1NotasPrincipaisStatus200Schema } from '../zod/getApiV1NotasPrincipaisSchema'
 import { getApiV1NotasQueryAcidenteSchema, getApiV1NotasQueryCifraSchema, getApiV1NotasQueryMidiFinalSchema, getApiV1NotasQueryMidiInicialSchema, getApiV1NotasQueryMidiSchema, getApiV1NotasQueryNomeSchema, getApiV1NotasQueryOitavaSchema, getApiV1NotasQueryReferenciaHzSchema, getApiV1NotasQuerySomenteNaturaisSchema, getApiV1NotasQuerySomentePrincipaisSchema, getApiV1NotasStatus200Schema } from '../zod/getApiV1NotasSchema'
+import { getApiV1TeoriaMusicalCatalogosStatus200Schema } from '../zod/getApiV1TeoriaMusicalCatalogosSchema'
+import { getApiV1TeoriaMusicalInicializacaoStatus200Schema } from '../zod/getApiV1TeoriaMusicalInicializacaoSchema'
+import { getApiV1TeoriaMusicalMapaCromaticoStatus200Schema } from '../zod/getApiV1TeoriaMusicalMapaCromaticoSchema'
+import { getApiV1TeoriaMusicalResumoStatus200Schema } from '../zod/getApiV1TeoriaMusicalResumoSchema'
+import { getApiV1TeoriaMusicalTecladoQueryIncluirEnarmoniasSchema, getApiV1TeoriaMusicalTecladoQueryMidiFinalSchema, getApiV1TeoriaMusicalTecladoQueryMidiInicialSchema, getApiV1TeoriaMusicalTecladoQueryReferenciaHzSchema, getApiV1TeoriaMusicalTecladoStatus200Schema } from '../zod/getApiV1TeoriaMusicalTecladoSchema'
 import { postApiHarmoniaV1AnalisesBodySchema, postApiHarmoniaV1AnalisesStatus200Schema } from '../zod/postApiHarmoniaV1AnalisesSchema'
+import { postApiV1EscalasCompararBodySchema, postApiV1EscalasCompararStatus200Schema } from '../zod/postApiV1EscalasCompararSchema'
+import { postApiV1IntervalosCompararLoteBodySchema, postApiV1IntervalosCompararLoteStatus200Schema } from '../zod/postApiV1IntervalosCompararLoteSchema'
 import { postApiV1NotasLoteBodySchema, postApiV1NotasLoteStatus200Schema } from '../zod/postApiV1NotasLoteSchema'
 import { getApiHarmoniaV1StatusHandler } from './getApiHarmoniaV1Status'
+import { getApiV1CatalogosCardinalidadesEscalaresHandler } from './getApiV1CatalogosCardinalidadesEscalares'
+import { getApiV1CatalogosCardinalidadesEscalaresIdHandler } from './getApiV1CatalogosCardinalidadesEscalaresId'
+import { getApiV1CatalogosClassificacoesEscalaresHandler } from './getApiV1CatalogosClassificacoesEscalares'
+import { getApiV1CatalogosClassificacoesEscalaresIdHandler } from './getApiV1CatalogosClassificacoesEscalaresId'
+import { getApiV1CatalogosDirecoesIntervalaresHandler } from './getApiV1CatalogosDirecoesIntervalares'
+import { getApiV1CatalogosDirecoesIntervalaresIdHandler } from './getApiV1CatalogosDirecoesIntervalaresId'
+import { getApiV1CatalogosExtensoesIntervalaresHandler } from './getApiV1CatalogosExtensoesIntervalares'
+import { getApiV1CatalogosExtensoesIntervalaresIdHandler } from './getApiV1CatalogosExtensoesIntervalaresId'
+import { getApiV1CatalogosGrausHandler } from './getApiV1CatalogosGraus'
+import { getApiV1CatalogosGrausIdHandler } from './getApiV1CatalogosGrausId'
+import { getApiV1EscalasHandler } from './getApiV1Escalas'
+import { getApiV1EscalasFormasHandler } from './getApiV1EscalasFormas'
+import { getApiV1EscalasFormasFormaidHandler } from './getApiV1EscalasFormasFormaid'
+import { getApiV1EscalasFormasFormaidCardinalidadeHandler } from './getApiV1EscalasFormasFormaidCardinalidade'
+import { getApiV1EscalasFormasFormaidClassificacoesHandler } from './getApiV1EscalasFormasFormaidClassificacoes'
+import { getApiV1EscalasFormasFormaidDistanciasHandler } from './getApiV1EscalasFormasFormaidDistancias'
+import { getApiV1EscalasFormasFormaidEstruturaHandler } from './getApiV1EscalasFormasFormaidEstrutura'
+import { getApiV1EscalasFormasFormaidFormulaHandler } from './getApiV1EscalasFormasFormaidFormula'
+import { getApiV1EscalasFormasFormaidGerarHandler } from './getApiV1EscalasFormasFormaidGerar'
+import { getApiV1EscalasFormasFormaidIntervalosHandler } from './getApiV1EscalasFormasFormaidIntervalos'
+import { getApiV1EscalasFormasFormaidPertenceHandler } from './getApiV1EscalasFormasFormaidPertence'
+import { getApiV1EscalasFormasFormaidPosicaoNotaHandler } from './getApiV1EscalasFormasFormaidPosicaoNota'
+import { getApiV1EscalasIdHandler } from './getApiV1EscalasId'
+import { getApiV1EscalasIdFormasHandler } from './getApiV1EscalasIdFormas'
+import { getApiV1EscalasIdGerarHandler } from './getApiV1EscalasIdGerar'
+import { getApiV1IntervalosHandler } from './getApiV1Intervalos'
+import { getApiV1IntervalosCompararHandler } from './getApiV1IntervalosComparar'
+import { getApiV1IntervalosCompostosHandler } from './getApiV1IntervalosCompostos'
+import { getApiV1IntervalosIdHandler } from './getApiV1IntervalosId'
+import { getApiV1IntervalosIdAplicarHandler } from './getApiV1IntervalosIdAplicar'
+import { getApiV1IntervalosIdClassificacaoHandler } from './getApiV1IntervalosIdClassificacao'
+import { getApiV1IntervalosIdEquivalentesSonorosHandler } from './getApiV1IntervalosIdEquivalentesSonoros'
+import { getApiV1IntervalosIdExpandirHandler } from './getApiV1IntervalosIdExpandir'
+import { getApiV1IntervalosIdInversaoHandler } from './getApiV1IntervalosIdInversao'
+import { getApiV1IntervalosIdReduzirHandler } from './getApiV1IntervalosIdReduzir'
+import { getApiV1IntervalosPorGrauGrauHandler } from './getApiV1IntervalosPorGrauGrau'
+import { getApiV1IntervalosPorSemitonsSemitonsHandler } from './getApiV1IntervalosPorSemitonsSemitons'
+import { getApiV1IntervalosPorSimboloHandler } from './getApiV1IntervalosPorSimbolo'
+import { getApiV1IntervalosSimplesHandler } from './getApiV1IntervalosSimples'
 import { getApiV1NotasHandler } from './getApiV1Notas'
 import { getApiV1NotasClassesSonorasHandler } from './getApiV1NotasClassesSonoras'
 import { getApiV1NotasCompararHandler } from './getApiV1NotasComparar'
@@ -43,7 +128,14 @@ import { getApiV1NotasPorCifraHandler } from './getApiV1NotasPorCifra'
 import { getApiV1NotasPorFrequenciaHandler } from './getApiV1NotasPorFrequencia'
 import { getApiV1NotasPorNomeHandler } from './getApiV1NotasPorNome'
 import { getApiV1NotasPrincipaisHandler } from './getApiV1NotasPrincipais'
+import { getApiV1TeoriaMusicalCatalogosHandler } from './getApiV1TeoriaMusicalCatalogos'
+import { getApiV1TeoriaMusicalInicializacaoHandler } from './getApiV1TeoriaMusicalInicializacao'
+import { getApiV1TeoriaMusicalMapaCromaticoHandler } from './getApiV1TeoriaMusicalMapaCromatico'
+import { getApiV1TeoriaMusicalResumoHandler } from './getApiV1TeoriaMusicalResumo'
+import { getApiV1TeoriaMusicalTecladoHandler } from './getApiV1TeoriaMusicalTeclado'
 import { postApiHarmoniaV1AnalisesHandler } from './postApiHarmoniaV1Analises'
+import { postApiV1EscalasCompararHandler } from './postApiV1EscalasComparar'
+import { postApiV1IntervalosCompararLoteHandler } from './postApiV1IntervalosCompararLote'
 import { postApiV1NotasLoteHandler } from './postApiV1NotasLote'
 import { serveStdio } from '@modelcontextprotocol/server/stdio'
 import { McpServer } from '@modelcontextprotocol/server'
@@ -78,6 +170,235 @@ export function getServer() {
     version: '1.0.0',
   })
 
+  server.registerTool("get_api-v1-catalogos-graus", {
+    title: "C01 — Listar graus",
+    description: "Make a GET request to /api/v1/catalogos/graus",
+    outputSchema: toolSchema(z.object({ data: getApiV1CatalogosGrausStatus200Schema })),
+  }, async (ctx) => {
+    return getApiV1CatalogosGrausHandler(ctx)
+  })
+
+  server.registerTool("get_api-v1-catalogos-graus-id", {
+    title: "C02 — Obter grau por ID",
+    description: "Make a GET request to /api/v1/catalogos/graus/{id}",
+    outputSchema: toolSchema(z.object({ data: getApiV1CatalogosGrausIdStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1CatalogosGrausIdPathIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1CatalogosGrausIdHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-catalogos-direcoes-intervalares", {
+    title: "C03 — Listar direcoes-intervalares",
+    description: "Make a GET request to /api/v1/catalogos/direcoes-intervalares",
+    outputSchema: toolSchema(z.object({ data: getApiV1CatalogosDirecoesIntervalaresStatus200Schema })),
+  }, async (ctx) => {
+    return getApiV1CatalogosDirecoesIntervalaresHandler(ctx)
+  })
+
+  server.registerTool("get_api-v1-catalogos-direcoes-intervalares-id", {
+    title: "C04 — Obter direção intervalar por ID",
+    description: "Make a GET request to /api/v1/catalogos/direcoes-intervalares/{id}",
+    outputSchema: toolSchema(z.object({ data: getApiV1CatalogosDirecoesIntervalaresIdStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1CatalogosDirecoesIntervalaresIdPathIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1CatalogosDirecoesIntervalaresIdHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-catalogos-extensoes-intervalares", {
+    title: "C05 — Listar extensoes-intervalares",
+    description: "Make a GET request to /api/v1/catalogos/extensoes-intervalares",
+    outputSchema: toolSchema(z.object({ data: getApiV1CatalogosExtensoesIntervalaresStatus200Schema })),
+  }, async (ctx) => {
+    return getApiV1CatalogosExtensoesIntervalaresHandler(ctx)
+  })
+
+  server.registerTool("get_api-v1-catalogos-extensoes-intervalares-id", {
+    title: "C06 — Obter extensão intervalar por ID",
+    description: "Make a GET request to /api/v1/catalogos/extensoes-intervalares/{id}",
+    outputSchema: toolSchema(z.object({ data: getApiV1CatalogosExtensoesIntervalaresIdStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1CatalogosExtensoesIntervalaresIdPathIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1CatalogosExtensoesIntervalaresIdHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-catalogos-cardinalidades-escalares", {
+    title: "C07 — Listar cardinalidades-escalares",
+    description: "Make a GET request to /api/v1/catalogos/cardinalidades-escalares",
+    outputSchema: toolSchema(z.object({ data: getApiV1CatalogosCardinalidadesEscalaresStatus200Schema })),
+  }, async (ctx) => {
+    return getApiV1CatalogosCardinalidadesEscalaresHandler(ctx)
+  })
+
+  server.registerTool("get_api-v1-catalogos-cardinalidades-escalares-id", {
+    title: "C08 — Obter cardinalidade escalar por ID",
+    description: "Make a GET request to /api/v1/catalogos/cardinalidades-escalares/{id}",
+    outputSchema: toolSchema(z.object({ data: getApiV1CatalogosCardinalidadesEscalaresIdStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1CatalogosCardinalidadesEscalaresIdPathIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1CatalogosCardinalidadesEscalaresIdHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-catalogos-classificacoes-escalares", {
+    title: "C09 — Listar classificacoes-escalares",
+    description: "Make a GET request to /api/v1/catalogos/classificacoes-escalares",
+    outputSchema: toolSchema(z.object({ data: getApiV1CatalogosClassificacoesEscalaresStatus200Schema })),
+  }, async (ctx) => {
+    return getApiV1CatalogosClassificacoesEscalaresHandler(ctx)
+  })
+
+  server.registerTool("get_api-v1-catalogos-classificacoes-escalares-id", {
+    title: "C10 — Obter classificação escalar por ID",
+    description: "Make a GET request to /api/v1/catalogos/classificacoes-escalares/{id}",
+    outputSchema: toolSchema(z.object({ data: getApiV1CatalogosClassificacoesEscalaresIdStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1CatalogosClassificacoesEscalaresIdPathIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1CatalogosClassificacoesEscalaresIdHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-formas-formaid-pertence", {
+    title: "E13 — Verificar pertencimento sonoro e escrito",
+    description: "Make a GET request to /api/v1/escalas/formas/{formaId}/pertence",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasFormasFormaidPertenceStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "formaId": getApiV1EscalasFormasFormaidPertencePathFormaIdSchema }), query: z.object({ "tonicaId": getApiV1EscalasFormasFormaidPertenceQueryTonicaIdSchema, "notaId": getApiV1EscalasFormasFormaidPertenceQueryNotaIdSchema }) })),
+  }, async ({ path, query }, ctx) => {
+    return getApiV1EscalasFormasFormaidPertenceHandler({ path, query }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-formas-formaid-posicao-nota", {
+    title: "E14 — Localizar correspondências estruturais de uma nota",
+    description: "Make a GET request to /api/v1/escalas/formas/{formaId}/posicao-nota",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasFormasFormaidPosicaoNotaStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "formaId": getApiV1EscalasFormasFormaidPosicaoNotaPathFormaIdSchema }), query: z.object({ "tonicaId": getApiV1EscalasFormasFormaidPosicaoNotaQueryTonicaIdSchema, "notaId": getApiV1EscalasFormasFormaidPosicaoNotaQueryNotaIdSchema }) })),
+  }, async ({ path, query }, ctx) => {
+    return getApiV1EscalasFormasFormaidPosicaoNotaHandler({ path, query }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-formas-formaid-distancias", {
+    title: "E15 — Consultar distâncias e fechamento do ciclo",
+    description: "Make a GET request to /api/v1/escalas/formas/{formaId}/distancias",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasFormasFormaidDistanciasStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "formaId": getApiV1EscalasFormasFormaidDistanciasPathFormaIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1EscalasFormasFormaidDistanciasHandler({ path }, ctx)
+  })
+
+  server.registerTool("post_api-v1-escalas-comparar", {
+    title: "E16 — Comparar estruturas e classes sonoras de escalas",
+    description: "Make a POST request to /api/v1/escalas/comparar",
+    outputSchema: toolSchema(z.object({ data: postApiV1EscalasCompararStatus200Schema })),
+    inputSchema: toolSchema(z.object({ body: postApiV1EscalasCompararBodySchema })),
+  }, async ({ body }, ctx) => {
+    return postApiV1EscalasCompararHandler({ body }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas", {
+    title: "E01 — Consultar",
+    description: "Make a GET request to /api/v1/escalas",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasStatus200Schema })),
+    inputSchema: toolSchema(z.object({ query: z.object({ "nome": getApiV1EscalasQueryNomeSchema, "cardinalidade": getApiV1EscalasQueryCardinalidadeSchema, "direcaoId": getApiV1EscalasQueryDirecaoIdSchema, "classificacaoId": getApiV1EscalasQueryClassificacaoIdSchema }) })),
+  }, async ({ query }, ctx) => {
+    return getApiV1EscalasHandler({ query }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-id", {
+    title: "E02 — ObterPorId",
+    description: "Make a GET request to /api/v1/escalas/{id}",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasIdStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1EscalasIdPathIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1EscalasIdHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-id-formas", {
+    title: "E03 — ObterFormasDaEscala",
+    description: "Make a GET request to /api/v1/escalas/{id}/formas",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasIdFormasStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1EscalasIdFormasPathIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1EscalasIdFormasHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-formas", {
+    title: "E04 — ConsultarFormas",
+    description: "Make a GET request to /api/v1/escalas/formas",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasFormasStatus200Schema })),
+    inputSchema: toolSchema(z.object({ query: z.object({ "escalaId": getApiV1EscalasFormasQueryEscalaIdSchema, "cardinalidade": getApiV1EscalasFormasQueryCardinalidadeSchema, "direcaoId": getApiV1EscalasFormasQueryDirecaoIdSchema, "classificacaoId": getApiV1EscalasFormasQueryClassificacaoIdSchema }) })),
+  }, async ({ query }, ctx) => {
+    return getApiV1EscalasFormasHandler({ query }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-formas-formaid", {
+    title: "E05 — ObterForma",
+    description: "Make a GET request to /api/v1/escalas/formas/{formaId}",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasFormasFormaidStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "formaId": getApiV1EscalasFormasFormaidPathFormaIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1EscalasFormasFormaidHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-formas-formaid-estrutura", {
+    title: "E06 — ObterEstrutura",
+    description: "Make a GET request to /api/v1/escalas/formas/{formaId}/estrutura",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasFormasFormaidEstruturaStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "formaId": getApiV1EscalasFormasFormaidEstruturaPathFormaIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1EscalasFormasFormaidEstruturaHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-formas-formaid-intervalos", {
+    title: "E07 — ObterIntervalos",
+    description: "Make a GET request to /api/v1/escalas/formas/{formaId}/intervalos",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasFormasFormaidIntervalosStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "formaId": getApiV1EscalasFormasFormaidIntervalosPathFormaIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1EscalasFormasFormaidIntervalosHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-formas-formaid-formula", {
+    title: "E08 — ObterFormula",
+    description: "Make a GET request to /api/v1/escalas/formas/{formaId}/formula",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasFormasFormaidFormulaStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "formaId": getApiV1EscalasFormasFormaidFormulaPathFormaIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1EscalasFormasFormaidFormulaHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-formas-formaid-cardinalidade", {
+    title: "E09 — ObterCardinalidade",
+    description: "Make a GET request to /api/v1/escalas/formas/{formaId}/cardinalidade",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasFormasFormaidCardinalidadeStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "formaId": getApiV1EscalasFormasFormaidCardinalidadePathFormaIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1EscalasFormasFormaidCardinalidadeHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-formas-formaid-classificacoes", {
+    title: "E10 — ObterClassificacoes",
+    description: "Make a GET request to /api/v1/escalas/formas/{formaId}/classificacoes",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasFormasFormaidClassificacoesStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "formaId": getApiV1EscalasFormasFormaidClassificacoesPathFormaIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1EscalasFormasFormaidClassificacoesHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-id-gerar", {
+    title: "E11 — Gerar escala a partir de uma tônica escrita",
+    description: "Make a GET request to /api/v1/escalas/{id}/gerar",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasIdGerarStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1EscalasIdGerarPathIdSchema }), query: z.object({ "tonicaId": getApiV1EscalasIdGerarQueryTonicaIdSchema, "direcaoId": getApiV1EscalasIdGerarQueryDirecaoIdSchema, "referenciaHz": getApiV1EscalasIdGerarQueryReferenciaHzSchema, "incluirFechamento": getApiV1EscalasIdGerarQueryIncluirFechamentoSchema }) })),
+  }, async ({ path, query }, ctx) => {
+    return getApiV1EscalasIdGerarHandler({ path, query }, ctx)
+  })
+
+  server.registerTool("get_api-v1-escalas-formas-formaid-gerar", {
+    title: "E12 — Gerar uma forma de escala a partir de uma tônica escrita",
+    description: "Make a GET request to /api/v1/escalas/formas/{formaId}/gerar",
+    outputSchema: toolSchema(z.object({ data: getApiV1EscalasFormasFormaidGerarStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "formaId": getApiV1EscalasFormasFormaidGerarPathFormaIdSchema }), query: z.object({ "tonicaId": getApiV1EscalasFormasFormaidGerarQueryTonicaIdSchema, "direcaoId": getApiV1EscalasFormasFormaidGerarQueryDirecaoIdSchema, "referenciaHz": getApiV1EscalasFormasFormaidGerarQueryReferenciaHzSchema, "incluirFechamento": getApiV1EscalasFormasFormaidGerarQueryIncluirFechamentoSchema }) })),
+  }, async ({ path, query }, ctx) => {
+    return getApiV1EscalasFormasFormaidGerarHandler({ path, query }, ctx)
+  })
+
   server.registerTool("get_api-harmonia-v1-status", {
     title: "Consultar prontidão dos motores",
     description: "Make a GET request to /api/harmonia/v1/status",
@@ -95,11 +416,144 @@ export function getServer() {
     return postApiHarmoniaV1AnalisesHandler({ body }, ctx)
   })
 
+  server.registerTool("get_api-v1-intervalos", {
+    title: "I01 — Consultar intervalos com filtros combinados",
+    description: "Make a GET request to /api/v1/intervalos",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosStatus200Schema })),
+    inputSchema: toolSchema(z.object({ query: z.object({ "grau": getApiV1IntervalosQueryGrauSchema, "semitons": getApiV1IntervalosQuerySemitonsSchema, "simbolo": getApiV1IntervalosQuerySimboloSchema }) })),
+  }, async ({ query }, ctx) => {
+    return getApiV1IntervalosHandler({ query }, ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-id", {
+    title: "I02 — Obter intervalo por ID",
+    description: "Make a GET request to /api/v1/intervalos/{id}",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosIdStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1IntervalosIdPathIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1IntervalosIdHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-por-simbolo", {
+    title: "I03 — Obter intervalo pelo símbolo exato",
+    description: "Make a GET request to /api/v1/intervalos/por-simbolo",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosPorSimboloStatus200Schema })),
+    inputSchema: toolSchema(z.object({ query: z.object({ "simbolo": getApiV1IntervalosPorSimboloQuerySimboloSchema }) })),
+  }, async ({ query }, ctx) => {
+    return getApiV1IntervalosPorSimboloHandler({ query }, ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-por-semitons-semitons", {
+    title: "I04 — Listar intervalos pela distância cromática",
+    description: "Make a GET request to /api/v1/intervalos/por-semitons/{semitons}",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosPorSemitonsSemitonsStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "semitons": getApiV1IntervalosPorSemitonsSemitonsPathSemitonsSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1IntervalosPorSemitonsSemitonsHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-por-grau-grau", {
+    title: "I05 — Listar intervalos pelo número intervalar",
+    description: "Make a GET request to /api/v1/intervalos/por-grau/{grau}",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosPorGrauGrauStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "grau": getApiV1IntervalosPorGrauGrauPathGrauSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1IntervalosPorGrauGrauHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-simples", {
+    title: "I06 — Listar intervalos simples",
+    description: "Make a GET request to /api/v1/intervalos/simples",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosSimplesStatus200Schema })),
+  }, async (ctx) => {
+    return getApiV1IntervalosSimplesHandler(ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-compostos", {
+    title: "I07 — Listar intervalos compostos",
+    description: "Make a GET request to /api/v1/intervalos/compostos",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosCompostosStatus200Schema })),
+  }, async (ctx) => {
+    return getApiV1IntervalosCompostosHandler(ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-id-equivalentes-sonoros", {
+    title: "I08 — Listar demais intervalos com os mesmos semitons",
+    description: "Make a GET request to /api/v1/intervalos/{id}/equivalentes-sonoros",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosIdEquivalentesSonorosStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1IntervalosIdEquivalentesSonorosPathIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1IntervalosIdEquivalentesSonorosHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-id-classificacao", {
+    title: "I09 — Consultar extensão intervalar sem direção sonora",
+    description: "Make a GET request to /api/v1/intervalos/{id}/classificacao",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosIdClassificacaoStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1IntervalosIdClassificacaoPathIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1IntervalosIdClassificacaoHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-comparar", {
+    title: "I10 — Comparar duas notas pela escrita e altura",
+    description: "Make a GET request to /api/v1/intervalos/comparar",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosCompararStatus200Schema })),
+    inputSchema: toolSchema(z.object({ query: z.object({ "notaInicialId": getApiV1IntervalosCompararQueryNotaInicialIdSchema, "notaFinalId": getApiV1IntervalosCompararQueryNotaFinalIdSchema, "referenciaHz": getApiV1IntervalosCompararQueryReferenciaHzSchema }) })),
+  }, async ({ query }, ctx) => {
+    return getApiV1IntervalosCompararHandler({ query }, ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-id-aplicar", {
+    title: "I11 — Aplicar intervalo preservando a escrita",
+    description: "Make a GET request to /api/v1/intervalos/{id}/aplicar",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosIdAplicarStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1IntervalosIdAplicarPathIdSchema }), query: z.object({ "notaId": getApiV1IntervalosIdAplicarQueryNotaIdSchema, "direcaoId": getApiV1IntervalosIdAplicarQueryDirecaoIdSchema, "referenciaHz": getApiV1IntervalosIdAplicarQueryReferenciaHzSchema }) })),
+  }, async ({ path, query }, ctx) => {
+    return getApiV1IntervalosIdAplicarHandler({ path, query }, ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-id-inversao", {
+    title: "I12 — Inverter intervalo simples",
+    description: "Make a GET request to /api/v1/intervalos/{id}/inversao",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosIdInversaoStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1IntervalosIdInversaoPathIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1IntervalosIdInversaoHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-id-reduzir", {
+    title: "I13 — Reduzir intervalo à forma simples",
+    description: "Make a GET request to /api/v1/intervalos/{id}/reduzir",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosIdReduzirStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1IntervalosIdReduzirPathIdSchema }) })),
+  }, async ({ path }, ctx) => {
+    return getApiV1IntervalosIdReduzirHandler({ path }, ctx)
+  })
+
+  server.registerTool("get_api-v1-intervalos-id-expandir", {
+    title: "I14 — Expandir intervalo em oitavas",
+    description: "Make a GET request to /api/v1/intervalos/{id}/expandir",
+    outputSchema: toolSchema(z.object({ data: getApiV1IntervalosIdExpandirStatus200Schema })),
+    inputSchema: toolSchema(z.object({ path: z.object({ "id": getApiV1IntervalosIdExpandirPathIdSchema }), query: z.object({ "oitavasAdicionais": getApiV1IntervalosIdExpandirQueryOitavasAdicionaisSchema }) })),
+  }, async ({ path, query }, ctx) => {
+    return getApiV1IntervalosIdExpandirHandler({ path, query }, ctx)
+  })
+
+  server.registerTool("post_api-v1-intervalos-comparar-lote", {
+    title: "I15 — Comparar pares em lote sem persistência",
+    description: "Make a POST request to /api/v1/intervalos/comparar-lote",
+    outputSchema: toolSchema(z.object({ data: postApiV1IntervalosCompararLoteStatus200Schema })),
+    inputSchema: toolSchema(z.object({ body: postApiV1IntervalosCompararLoteBodySchema })),
+  }, async ({ body }, ctx) => {
+    return postApiV1IntervalosCompararLoteHandler({ body }, ctx)
+  })
+
   server.registerTool("get_api-v1-notas", {
     title: "N01 — Consultar notas com filtros combinados",
     description: "Make a GET request to /api/v1/notas",
     outputSchema: toolSchema(z.object({ data: getApiV1NotasStatus200Schema })),
-    inputSchema: toolSchema(z.object({ query: z.object({ "Nome": getApiV1NotasQueryNomeSchema, "Cifra": getApiV1NotasQueryCifraSchema, "Midi": getApiV1NotasQueryMidiSchema, "MidiInicial": getApiV1NotasQueryMidiInicialSchema, "MidiFinal": getApiV1NotasQueryMidiFinalSchema, "Oitava": getApiV1NotasQueryOitavaSchema, "SomentePrincipais": getApiV1NotasQuerySomentePrincipaisSchema, "SomenteNaturais": getApiV1NotasQuerySomenteNaturaisSchema, "Acidente": getApiV1NotasQueryAcidenteSchema, "ReferenciaHz": getApiV1NotasQueryReferenciaHzSchema }) })),
+    inputSchema: toolSchema(z.object({ query: z.object({ "nome": getApiV1NotasQueryNomeSchema, "cifra": getApiV1NotasQueryCifraSchema, "midi": getApiV1NotasQueryMidiSchema, "midiInicial": getApiV1NotasQueryMidiInicialSchema, "midiFinal": getApiV1NotasQueryMidiFinalSchema, "oitava": getApiV1NotasQueryOitavaSchema, "somentePrincipais": getApiV1NotasQuerySomentePrincipaisSchema, "somenteNaturais": getApiV1NotasQuerySomenteNaturaisSchema, "acidente": getApiV1NotasQueryAcidenteSchema, "referenciaHz": getApiV1NotasQueryReferenciaHzSchema }) })),
   }, async ({ query }, ctx) => {
     return getApiV1NotasHandler({ query }, ctx)
   })
@@ -262,6 +716,47 @@ export function getServer() {
     inputSchema: toolSchema(z.object({ body: postApiV1NotasLoteBodySchema })),
   }, async ({ body }, ctx) => {
     return postApiV1NotasLoteHandler({ body }, ctx)
+  })
+
+  server.registerTool("get_api-v1-teoria-musical-resumo", {
+    title: "T01 — ObterResumo",
+    description: "Make a GET request to /api/v1/teoria-musical/resumo",
+    outputSchema: toolSchema(z.object({ data: getApiV1TeoriaMusicalResumoStatus200Schema })),
+  }, async (ctx) => {
+    return getApiV1TeoriaMusicalResumoHandler(ctx)
+  })
+
+  server.registerTool("get_api-v1-teoria-musical-catalogos", {
+    title: "T02 — ObterCatalogos",
+    description: "Make a GET request to /api/v1/teoria-musical/catalogos",
+    outputSchema: toolSchema(z.object({ data: getApiV1TeoriaMusicalCatalogosStatus200Schema })),
+  }, async (ctx) => {
+    return getApiV1TeoriaMusicalCatalogosHandler(ctx)
+  })
+
+  server.registerTool("get_api-v1-teoria-musical-inicializacao", {
+    title: "T03 — ObterInicializacao",
+    description: "Make a GET request to /api/v1/teoria-musical/inicializacao",
+    outputSchema: toolSchema(z.object({ data: getApiV1TeoriaMusicalInicializacaoStatus200Schema })),
+  }, async (ctx) => {
+    return getApiV1TeoriaMusicalInicializacaoHandler(ctx)
+  })
+
+  server.registerTool("get_api-v1-teoria-musical-teclado", {
+    title: "T04 — ObterTeclado",
+    description: "Make a GET request to /api/v1/teoria-musical/teclado",
+    outputSchema: toolSchema(z.object({ data: getApiV1TeoriaMusicalTecladoStatus200Schema })),
+    inputSchema: toolSchema(z.object({ query: z.object({ "midiInicial": getApiV1TeoriaMusicalTecladoQueryMidiInicialSchema, "midiFinal": getApiV1TeoriaMusicalTecladoQueryMidiFinalSchema, "referenciaHz": getApiV1TeoriaMusicalTecladoQueryReferenciaHzSchema, "incluirEnarmonias": getApiV1TeoriaMusicalTecladoQueryIncluirEnarmoniasSchema }) })),
+  }, async ({ query }, ctx) => {
+    return getApiV1TeoriaMusicalTecladoHandler({ query }, ctx)
+  })
+
+  server.registerTool("get_api-v1-teoria-musical-mapa-cromatico", {
+    title: "T05 — ObterMapaCromatico",
+    description: "Make a GET request to /api/v1/teoria-musical/mapa-cromatico",
+    outputSchema: toolSchema(z.object({ data: getApiV1TeoriaMusicalMapaCromaticoStatus200Schema })),
+  }, async (ctx) => {
+    return getApiV1TeoriaMusicalMapaCromaticoHandler(ctx)
   })
 
   return server

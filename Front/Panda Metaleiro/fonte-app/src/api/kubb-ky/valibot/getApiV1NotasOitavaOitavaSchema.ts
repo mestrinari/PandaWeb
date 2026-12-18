@@ -47,11 +47,27 @@ export const getApiV1NotasOitavaOitavaStatus400Schema = v.union([getApiV1NotasOi
 
 export type GetApiV1NotasOitavaOitavaStatus400SchemaType = v.InferOutput<typeof getApiV1NotasOitavaOitavaStatus400Schema>
 
+export const getApiV1NotasOitavaOitavaStatus500SchemaPlain = v.string()
+
+export type GetApiV1NotasOitavaOitavaStatus500SchemaPlainType = v.InferOutput<typeof getApiV1NotasOitavaOitavaStatus500SchemaPlain>
+
+export const getApiV1NotasOitavaOitavaStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasOitavaOitavaStatus500SchemaJsonType = v.InferOutput<typeof getApiV1NotasOitavaOitavaStatus500SchemaJson>
+
+export const getApiV1NotasOitavaOitavaStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasOitavaOitavaStatus500SchemaJson2Type = v.InferOutput<typeof getApiV1NotasOitavaOitavaStatus500SchemaJson2>
+
+export const getApiV1NotasOitavaOitavaStatus500Schema = v.union([getApiV1NotasOitavaOitavaStatus500SchemaPlain, getApiV1NotasOitavaOitavaStatus500SchemaJson, getApiV1NotasOitavaOitavaStatus500SchemaJson2])
+
+export type GetApiV1NotasOitavaOitavaStatus500SchemaType = v.InferOutput<typeof getApiV1NotasOitavaOitavaStatus500Schema>
+
 export const getApiV1NotasOitavaOitavaResponseSchema = getApiV1NotasOitavaOitavaStatus200Schema
 
 export type GetApiV1NotasOitavaOitavaResponseSchemaType = v.InferOutput<typeof getApiV1NotasOitavaOitavaResponseSchema>
 
-export const getApiV1NotasOitavaOitavaErrorSchema = getApiV1NotasOitavaOitavaStatus400Schema
+export const getApiV1NotasOitavaOitavaErrorSchema = v.union([getApiV1NotasOitavaOitavaStatus400Schema, getApiV1NotasOitavaOitavaStatus500Schema])
 
 export type GetApiV1NotasOitavaOitavaErrorSchemaType = v.InferOutput<typeof getApiV1NotasOitavaOitavaErrorSchema>
 
@@ -103,6 +119,20 @@ export const getApiV1NotasOitavaOitavaResponsesSchema = v.object({
     v.object({
       contentType: v.literal('text/json'),
       data: getApiV1NotasOitavaOitavaStatus400SchemaJson2,
+    }),
+  ]),
+  '500': v.union([
+    v.object({
+      contentType: v.literal('text/plain'),
+      data: getApiV1NotasOitavaOitavaStatus500SchemaPlain,
+    }),
+    v.object({
+      contentType: v.literal('application/json'),
+      data: getApiV1NotasOitavaOitavaStatus500SchemaJson,
+    }),
+    v.object({
+      contentType: v.literal('text/json'),
+      data: getApiV1NotasOitavaOitavaStatus500SchemaJson2,
     }),
   ]),
 })

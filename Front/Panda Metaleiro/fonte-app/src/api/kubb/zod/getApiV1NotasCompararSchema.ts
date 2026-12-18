@@ -67,11 +67,27 @@ export const getApiV1NotasCompararStatus404Schema = z.union([getApiV1NotasCompar
 
 export type GetApiV1NotasCompararStatus404SchemaType = z.infer<typeof getApiV1NotasCompararStatus404Schema>
 
+export const getApiV1NotasCompararStatus500SchemaPlain = z.string()
+
+export type GetApiV1NotasCompararStatus500SchemaPlainType = z.infer<typeof getApiV1NotasCompararStatus500SchemaPlain>
+
+export const getApiV1NotasCompararStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasCompararStatus500SchemaJsonType = z.infer<typeof getApiV1NotasCompararStatus500SchemaJson>
+
+export const getApiV1NotasCompararStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasCompararStatus500SchemaJson2Type = z.infer<typeof getApiV1NotasCompararStatus500SchemaJson2>
+
+export const getApiV1NotasCompararStatus500Schema = z.union([getApiV1NotasCompararStatus500SchemaPlain, getApiV1NotasCompararStatus500SchemaJson, getApiV1NotasCompararStatus500SchemaJson2])
+
+export type GetApiV1NotasCompararStatus500SchemaType = z.infer<typeof getApiV1NotasCompararStatus500Schema>
+
 export const getApiV1NotasCompararResponseSchema = getApiV1NotasCompararStatus200Schema
 
 export type GetApiV1NotasCompararResponseSchemaType = z.infer<typeof getApiV1NotasCompararResponseSchema>
 
-export const getApiV1NotasCompararErrorSchema = z.union([getApiV1NotasCompararStatus400Schema, getApiV1NotasCompararStatus404Schema])
+export const getApiV1NotasCompararErrorSchema = z.union([getApiV1NotasCompararStatus400Schema, getApiV1NotasCompararStatus404Schema, getApiV1NotasCompararStatus500Schema])
 
 export type GetApiV1NotasCompararErrorSchemaType = z.infer<typeof getApiV1NotasCompararErrorSchema>
 
@@ -133,6 +149,20 @@ export const getApiV1NotasCompararResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: getApiV1NotasCompararStatus404SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: getApiV1NotasCompararStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: getApiV1NotasCompararStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: getApiV1NotasCompararStatus500SchemaJson2,
     }),
   ]),
 })

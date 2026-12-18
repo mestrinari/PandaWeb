@@ -13,31 +13,33 @@ type GetApiV1NotasStatus200 = string | RespostaListaNotasDto
 
 type GetApiV1NotasStatus400 = string | ApiErroDto
 
+type GetApiV1NotasStatus500 = string | ApiErroDto
+
 faker.seed([42])
 
 export function createGetApiV1NotasQuery<TData extends Partial<({
-  Nome?: string;
-  Cifra?: string;
-  Midi?: number | string;
-  MidiInicial?: number | string;
-  MidiFinal?: number | string;
-  Oitava?: number | string;
-  SomentePrincipais?: boolean;
-  SomenteNaturais?: boolean;
-  Acidente?: string;
-  ReferenciaHz?: number | string;
+  nome?: string;
+  cifra?: string;
+  midi?: number | string;
+  midiInicial?: number | string;
+  midiFinal?: number | string;
+  oitava?: number | string;
+  somentePrincipais?: boolean;
+  somenteNaturais?: boolean;
+  acidente?: string;
+  referenciaHz?: number | string;
 })> = object>(data?: TData) {
   const defaultFakeData = {
-    Nome: faker.string.alpha(),
-    Cifra: faker.string.alpha(),
-    Midi: faker.helpers.arrayElement([faker.number.int({ max: 2147483647 }), faker.helpers.fromRegExp(/^-?(?:0|[1-9][0-9]*)$/)]),
-    MidiInicial: faker.helpers.arrayElement([faker.number.int({ max: 2147483647 }), faker.helpers.fromRegExp(/^-?(?:0|[1-9][0-9]*)$/)]),
-    MidiFinal: faker.helpers.arrayElement([faker.number.int({ max: 2147483647 }), faker.helpers.fromRegExp(/^-?(?:0|[1-9][0-9]*)$/)]),
-    Oitava: faker.helpers.arrayElement([faker.number.int(), faker.helpers.fromRegExp(/^-?(?:0|[1-9][0-9]*)$/)]),
-    SomentePrincipais: faker.datatype.boolean(),
-    SomenteNaturais: faker.datatype.boolean(),
-    Acidente: faker.string.alpha(),
-    ReferenciaHz: faker.helpers.arrayElement([faker.number.float(), faker.helpers.fromRegExp(/^-?(?:0|[1-9][0-9]*)(?:[.][0-9]+)?$/)]),
+    nome: faker.string.alpha(),
+    cifra: faker.string.alpha(),
+    midi: faker.helpers.arrayElement([faker.number.int({ max: 2147483647 }), faker.helpers.fromRegExp(/^-?(?:0|[1-9][0-9]*)$/)]),
+    midiInicial: faker.helpers.arrayElement([faker.number.int({ max: 2147483647 }), faker.helpers.fromRegExp(/^-?(?:0|[1-9][0-9]*)$/)]),
+    midiFinal: faker.helpers.arrayElement([faker.number.int({ max: 2147483647 }), faker.helpers.fromRegExp(/^-?(?:0|[1-9][0-9]*)$/)]),
+    oitava: faker.helpers.arrayElement([faker.number.int(), faker.helpers.fromRegExp(/^-?(?:0|[1-9][0-9]*)$/)]),
+    somentePrincipais: faker.datatype.boolean(),
+    somenteNaturais: faker.datatype.boolean(),
+    acidente: faker.string.alpha(),
+    referenciaHz: faker.helpers.arrayElement([faker.number.float(), faker.helpers.fromRegExp(/^-?(?:0|[1-9][0-9]*)(?:[.][0-9]+)?$/)]),
   }
   return {
     ...defaultFakeData,
@@ -99,6 +101,34 @@ export function createGetApiV1NotasStatus400Json2(data?: Partial<ApiErroDto>): A
  */
 export function createGetApiV1NotasStatus400(data?: Partial<GetApiV1NotasStatus400>): GetApiV1NotasStatus400 {
   return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasStatus400Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasStatus400Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasStatus400Plain(), createGetApiV1NotasStatus400Json(), createGetApiV1NotasStatus400Json2()])) as GetApiV1NotasStatus400
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasStatus500Plain(data?: string): string {
+  return data ?? faker.string.alpha()
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasStatus500Json(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasStatus500Json2(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasStatus500(data?: Partial<GetApiV1NotasStatus500>): GetApiV1NotasStatus500 {
+  return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasStatus500Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasStatus500Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasStatus500Plain(), createGetApiV1NotasStatus500Json(), createGetApiV1NotasStatus500Json2()])) as GetApiV1NotasStatus500
 }
 
 export function createGetApiV1NotasResponse(data?: Partial<GetApiV1NotasStatus200>): GetApiV1NotasStatus200 {

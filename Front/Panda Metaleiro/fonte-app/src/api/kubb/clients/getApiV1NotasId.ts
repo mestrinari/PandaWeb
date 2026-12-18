@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { RespostaNotaDto } from '../types/RespostaNotaDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasIdResponseSchema, getApiV1NotasIdStatus400Schema, getApiV1NotasIdStatus404Schema } from '../zod/getApiV1NotasIdSchema'
+import { getApiV1NotasIdResponseSchema, getApiV1NotasIdStatus400Schema, getApiV1NotasIdStatus404Schema, getApiV1NotasIdStatus500Schema } from '../zod/getApiV1NotasIdSchema'
 
 type GetApiV1NotasIdResponses = {
   '200': {
@@ -40,6 +40,16 @@ type GetApiV1NotasIdResponses = {
     contentType: 'text/json';
     data: ApiErroDto;
   };
+  '500': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
 }
 
 /**
@@ -58,5 +68,5 @@ export function getApiV1NotasId<ThrowOnError extends boolean = true>(options: Op
 }), ThrowOnError>): Unwrappable<RequestResult<GetApiV1NotasIdResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasIdResponses, ThrowOnError>>(apiClient<GetApiV1NotasIdResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/{id}', ...config, validator: { response: getApiV1NotasIdResponseSchema, error: { 400: getApiV1NotasIdStatus400Schema, 404: getApiV1NotasIdStatus404Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasIdResponses, ThrowOnError>>(apiClient<GetApiV1NotasIdResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/{id}', ...config, validator: { response: getApiV1NotasIdResponseSchema, error: { 400: getApiV1NotasIdStatus400Schema, 404: getApiV1NotasIdStatus404Schema, 500: getApiV1NotasIdStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

@@ -4,6 +4,7 @@
 */
 
 import * as z from 'zod'
+import { apiErroDtoSchema } from './apiErroDtoSchema'
 
 export const getApiV1NotasOitavasStatus200SchemaPlain = z.string()
 
@@ -21,9 +22,29 @@ export const getApiV1NotasOitavasStatus200Schema = z.union([getApiV1NotasOitavas
 
 export type GetApiV1NotasOitavasStatus200SchemaType = z.infer<typeof getApiV1NotasOitavasStatus200Schema>
 
+export const getApiV1NotasOitavasStatus500SchemaPlain = z.string()
+
+export type GetApiV1NotasOitavasStatus500SchemaPlainType = z.infer<typeof getApiV1NotasOitavasStatus500SchemaPlain>
+
+export const getApiV1NotasOitavasStatus500SchemaJson = apiErroDtoSchema
+
+export type GetApiV1NotasOitavasStatus500SchemaJsonType = z.infer<typeof getApiV1NotasOitavasStatus500SchemaJson>
+
+export const getApiV1NotasOitavasStatus500SchemaJson2 = apiErroDtoSchema
+
+export type GetApiV1NotasOitavasStatus500SchemaJson2Type = z.infer<typeof getApiV1NotasOitavasStatus500SchemaJson2>
+
+export const getApiV1NotasOitavasStatus500Schema = z.union([getApiV1NotasOitavasStatus500SchemaPlain, getApiV1NotasOitavasStatus500SchemaJson, getApiV1NotasOitavasStatus500SchemaJson2])
+
+export type GetApiV1NotasOitavasStatus500SchemaType = z.infer<typeof getApiV1NotasOitavasStatus500Schema>
+
 export const getApiV1NotasOitavasResponseSchema = getApiV1NotasOitavasStatus200Schema
 
 export type GetApiV1NotasOitavasResponseSchemaType = z.infer<typeof getApiV1NotasOitavasResponseSchema>
+
+export const getApiV1NotasOitavasErrorSchema = getApiV1NotasOitavasStatus500Schema
+
+export type GetApiV1NotasOitavasErrorSchemaType = z.infer<typeof getApiV1NotasOitavasErrorSchema>
 
 export const getApiV1NotasOitavasOptionsSchema = z.object({
   body: z.never().optional(),
@@ -47,6 +68,20 @@ export const getApiV1NotasOitavasResponsesSchema = z.object({
     z.object({
       contentType: z.enum(['text/json']),
       data: getApiV1NotasOitavasStatus200SchemaJson2,
+    }),
+  ]),
+  '500': z.union([
+    z.object({
+      contentType: z.enum(['text/plain']),
+      data: getApiV1NotasOitavasStatus500SchemaPlain,
+    }),
+    z.object({
+      contentType: z.enum(['application/json']),
+      data: getApiV1NotasOitavasStatus500SchemaJson,
+    }),
+    z.object({
+      contentType: z.enum(['text/json']),
+      data: getApiV1NotasOitavasStatus500SchemaJson2,
     }),
   ]),
 })

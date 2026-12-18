@@ -7,7 +7,7 @@ import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ApiErroDto } from '../types/ApiErroDto'
 import type { RespostaListaNotasDto } from '../types/RespostaListaNotasDto'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
-import { getApiV1NotasIdOutrasOitavasResponseSchema, getApiV1NotasIdOutrasOitavasStatus400Schema, getApiV1NotasIdOutrasOitavasStatus404Schema } from '../valibot/getApiV1NotasIdOutrasOitavasSchema'
+import { getApiV1NotasIdOutrasOitavasResponseSchema, getApiV1NotasIdOutrasOitavasStatus400Schema, getApiV1NotasIdOutrasOitavasStatus404Schema, getApiV1NotasIdOutrasOitavasStatus500Schema } from '../valibot/getApiV1NotasIdOutrasOitavasSchema'
 
 type GetApiV1NotasIdOutrasOitavasResponses = {
   '200': {
@@ -40,6 +40,16 @@ type GetApiV1NotasIdOutrasOitavasResponses = {
     contentType: 'text/json';
     data: ApiErroDto;
   };
+  '500': {
+    contentType: 'text/plain';
+    data: string;
+  } | {
+    contentType: 'application/json';
+    data: ApiErroDto;
+  } | {
+    contentType: 'text/json';
+    data: ApiErroDto;
+  };
 }
 
 /**
@@ -58,5 +68,5 @@ export function getApiV1NotasIdOutrasOitavas<ThrowOnError extends boolean = true
 }), ThrowOnError>): Unwrappable<RequestResult<GetApiV1NotasIdOutrasOitavasResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap<RequestResult<GetApiV1NotasIdOutrasOitavasResponses, ThrowOnError>>(apiClient<GetApiV1NotasIdOutrasOitavasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/{id}/outras-oitavas', ...config, validator: { response: getApiV1NotasIdOutrasOitavasResponseSchema, error: { 400: getApiV1NotasIdOutrasOitavasStatus400Schema, 404: getApiV1NotasIdOutrasOitavasStatus404Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetApiV1NotasIdOutrasOitavasResponses, ThrowOnError>>(apiClient<GetApiV1NotasIdOutrasOitavasResponses, ThrowOnError>({ method: 'GET', url: '/api/v1/notas/{id}/outras-oitavas', ...config, validator: { response: getApiV1NotasIdOutrasOitavasResponseSchema, error: { 400: getApiV1NotasIdOutrasOitavasStatus400Schema, 404: getApiV1NotasIdOutrasOitavasStatus404Schema, 500: getApiV1NotasIdOutrasOitavasStatus500Schema }, ...config.validator }, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

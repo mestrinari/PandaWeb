@@ -39,6 +39,7 @@ const SELETOR_UNIVERSAL = [
   ".mochila-hero",
   ".mochila-panel",
   ".mochila-card",
+  ".osmd-panel",
 ].join(", ");
 
 interface IndicadorTamanho {
@@ -66,7 +67,8 @@ function analisarTrilhasGrid(parent: HTMLElement): string[] {
     parent.classList.contains("two-cards") ||
     parent.classList.contains("transcription-split") ||
     parent.classList.contains("kubb-split") ||
-    parent.classList.contains("mochila-grid-2");
+    parent.classList.contains("mochila-grid-2") ||
+    parent.classList.contains("osmd-page-grid");
 
   if (!estiloComputado.display.includes("grid") && !ehGridPorClasse) return [];
 

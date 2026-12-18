@@ -15,6 +15,8 @@ type GetApiV1NotasPorFrequenciaStatus400 = string | ApiErroDto
 
 type GetApiV1NotasPorFrequenciaStatus422 = string | ApiErroDto
 
+type GetApiV1NotasPorFrequenciaStatus500 = string | ApiErroDto
+
 faker.seed([42])
 
 export function createGetApiV1NotasPorFrequenciaQuery<TData extends Partial<({
@@ -113,6 +115,34 @@ export function createGetApiV1NotasPorFrequenciaStatus422Json2(data?: Partial<Ap
  */
 export function createGetApiV1NotasPorFrequenciaStatus422(data?: Partial<GetApiV1NotasPorFrequenciaStatus422>): GetApiV1NotasPorFrequenciaStatus422 {
   return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasPorFrequenciaStatus422Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasPorFrequenciaStatus422Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasPorFrequenciaStatus422Plain(), createGetApiV1NotasPorFrequenciaStatus422Json(), createGetApiV1NotasPorFrequenciaStatus422Json2()])) as GetApiV1NotasPorFrequenciaStatus422
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasPorFrequenciaStatus500Plain(data?: string): string {
+  return data ?? faker.string.alpha()
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasPorFrequenciaStatus500Json(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasPorFrequenciaStatus500Json2(data?: Partial<ApiErroDto>): ApiErroDto {
+  return createApiErroDto(data) as ApiErroDto
+}
+
+/**
+ * @description Internal Server Error
+ */
+export function createGetApiV1NotasPorFrequenciaStatus500(data?: Partial<GetApiV1NotasPorFrequenciaStatus500>): GetApiV1NotasPorFrequenciaStatus500 {
+  return (typeof data === 'object' && data !== null && !Array.isArray(data) ? faker.helpers.arrayElement([() => createGetApiV1NotasPorFrequenciaStatus500Json(data as Partial<ApiErroDto>), () => createGetApiV1NotasPorFrequenciaStatus500Json2(data as Partial<ApiErroDto>)])() : data ?? faker.helpers.arrayElement([createGetApiV1NotasPorFrequenciaStatus500Plain(), createGetApiV1NotasPorFrequenciaStatus500Json(), createGetApiV1NotasPorFrequenciaStatus500Json2()])) as GetApiV1NotasPorFrequenciaStatus500
 }
 
 export function createGetApiV1NotasPorFrequenciaResponse(data?: Partial<GetApiV1NotasPorFrequenciaStatus200>): GetApiV1NotasPorFrequenciaStatus200 {
