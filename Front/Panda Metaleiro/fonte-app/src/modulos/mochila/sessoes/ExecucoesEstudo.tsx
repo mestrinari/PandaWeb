@@ -138,14 +138,22 @@ export default function ExecucoesEstudo({
     const c = conexao.current
     if (!c) return
     const versao = ++leitura.current
-    const [hist, cal] = await Promise.all([
+    const [hist, cal] = await Promise.allSettled([
       c.api.historico(pagina, estado, inicio, fim, planoId),
-      c.api.calendario(inicio, fim, planoId),
+      somenteHistorico ? Promise.resolve(null) : c.api.calendario(inicio, fim, planoId),
     ])
     if (c.abort.signal.aborted || versao !== leitura.current) return
-    setHistorico(hist.itens)
-    setTotal(hist.total)
-    setCalendario(cal.itens)
+    if (hist.status === "fulfilled") {
+      setHistorico(hist.value.itens)
+      setTotal(hist.value.total)
+    } else {
+      setHistorico([])
+      setTotal(0)
+    }
+    setCalendario(cal.status === "fulfilled" ? cal.value?.itens || [] : [])
+    if (hist.status === "rejected") throw hist.reason
+    if (cal.status === "rejected") throw cal.reason
+    setAviso("")
   }
   async function acao(fn: () => Promise<void>) {
     try {
@@ -157,7 +165,7 @@ export default function ExecucoesEstudo({
   }
   useEffect(() => {
     void acao(carregar)
-  }, [pagina, estado, planoId])
+  }, [pagina, estado, planoId, somenteHistorico])
   async function abrir(id: string, preservar = false) {
     const c = conexao.current
     if (!c) return

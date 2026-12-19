@@ -85,10 +85,19 @@ const GRAUS_ESCALA: Record<NomeEscala, readonly number[]> = {
 
 const GRAUS_INTERVALO = [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6, 7] as const
 
+const BASES_NOTA: Record<string, string> = { Do: "Dó", Re: "Ré", Mi: "Mi", Fa: "Fá", Sol: "Sol", La: "Lá", Si: "Si" }
+function decomporNota(nota: string): { base: string; acidente: number } {
+  const limpa = nota.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  const partes = /^(Do|Re|Mi|Fa|Sol|La|Si)([♯♭#b]*)$/.exec(limpa)
+  if (!partes) throw new Error("Nota musical inválida.")
+  const acidente = [...partes[2]].reduce((s, c) => s + (c === "♯" || c === "#" ? 1 : -1), 0)
+  return { base: BASES_NOTA[partes[1]], acidente }
+}
 export function spell(root: string, offset: number, degree: number): string {
-  const note = DIATONICAS[(DIATONICAS.indexOf(root.replace("♯", "")) + degree) % 7]
-  const rootIndex = (NOTAS as readonly string[]).indexOf(root)
-  const delta = ((rootIndex + offset - ENARMONICOS[note] + 18) % 12) - 6
+  const raiz = decomporNota(root)
+  const note = DIATONICAS[((DIATONICAS.indexOf(raiz.base) + degree) % 7 + 7) % 7]
+  const alvo = ENARMONICOS[raiz.base] + raiz.acidente + offset
+  const delta = ((alvo - ENARMONICOS[note] + 18) % 12 + 12) % 12 - 6
   return note + (delta > 0 ? "♯".repeat(delta) : "♭".repeat(-delta))
 }
 
@@ -113,14 +122,8 @@ export function construirIntervalo(
 }
 
 export function notaParaSemitom(nota: string): number {
-  const base = nota.replace(/[♯♭#b]/g, "")
-  const baseSemitom = ENARMONICOS[base] ?? 0
-  let deslocamento = 0
-  for (const ch of nota) {
-    if (ch === "♯" || ch === "#") deslocamento += 1
-    else if (ch === "♭" || ch === "b") deslocamento -= 1
-  }
-  return (((baseSemitom + deslocamento) % 12) + 12) % 12
+  const { base, acidente } = decomporNota(nota)
+  return ((ENARMONICOS[base] + acidente) % 12 + 12) % 12
 }
 
 export function frequenciaPorMidi(midi: number, referenciaLa = 440): number {

@@ -29,6 +29,7 @@ export default function AnotacoesPessoais({
   const [estado, setEstado] = useState("ativas")
   const [pdf, setPdf] = useState<{ titulo: string | null; texto: string } | null>(null)
   const vivo = useRef(true)
+  const selecao = useRef(0)
   const filaLocal = useRef(Promise.resolve())
   const atual = editor.itens.find((x) => x.publicId === id)
   const lista = [
@@ -122,10 +123,11 @@ export default function AnotacoesPessoais({
     }
   }, [pdf])
   async function escolher(novoId: string) {
+    const pedido = ++selecao.current
     try {
       await filaLocal.current
       await editor.abrir(novoId)
-      if (!vivo.current) return
+      if (!vivo.current || pedido !== selecao.current) return
       const r = editor.itens.find((x) => x.publicId === novoId)!
       setId(novoId)
       setTitulo(r.titulo ?? "")
@@ -133,7 +135,7 @@ export default function AnotacoesPessoais({
       setAviso("")
       setErroLocal("")
     } catch (e) {
-      if (vivo.current)
+      if (vivo.current && pedido === selecao.current)
         setAviso(e instanceof Error ? e.message : "Não foi possível abrir a anotação.")
     }
   }

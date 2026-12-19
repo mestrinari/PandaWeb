@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 
 import Mochila from "../src/modulos/mochila/Mochila"
@@ -98,7 +98,7 @@ describe("Mochila — Etapa C/D (Componentização e integrações)", () => {
     fireEvent.click(screen.getByRole("button", { name: /consultar nota na api \(kubb\)/i }))
 
     await waitFor(() => {
-      expect(screen.getByText("C4")).toBeTruthy()
+      expect(within(screen.getByRole("region", { name: "Consulta de notas via Kubb" })).getByText("C4")).toBeTruthy()
       expect(screen.getByText(/midi 60 · 261\.63 hz/i)).toBeTruthy()
     })
   })

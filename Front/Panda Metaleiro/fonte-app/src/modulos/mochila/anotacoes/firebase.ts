@@ -1,7 +1,3 @@
-import { obterTokenApi } from "../../../api/autenticacao"
-import { obterUrlMaestroSalva } from "../../../api/maestro/cliente"
-import { config, firebaseConfigurado, obterAuthAnotacoes } from "../../../api/firebaseAuth"
-export { firebaseConfigurado, obterAuthAnotacoes } from "../../../api/firebaseAuth"
 import {
   GoogleAuthProvider,
   type User,
@@ -12,8 +8,12 @@ import {
   signOut,
 } from "firebase/auth"
 
+import { config, firebaseConfigurado, obterAuthAnotacoes } from "../../../api/firebaseAuth"
+import { obterUrlMaestroSalva } from "../../../api/maestro/cliente"
 import { definirContaSincronizacao } from "../sincronizacao/transporte"
 import type { SessaoAnotacoes } from "./contratos"
+
+export { firebaseConfigurado, obterAuthAnotacoes } from "../../../api/firebaseAuth"
 
 export function sessaoDoUsuario(user: User): SessaoAnotacoes {
   const ambiente = obterUrlMaestroSalva()
@@ -27,7 +27,18 @@ export function sessaoDoUsuario(user: User): SessaoAnotacoes {
     uid: user.uid,
     projeto: config.projectId!,
     ambiente,
-    obterToken: async (renovar) => await obterTokenApi(renovar) || await user.getIdToken(renovar),
+    obterToken: async (renovar) => {
+      const auth = obterAuthAnotacoes()
+      await auth.authStateReady()
+      const conferir = () => {
+        if (auth.currentUser?.uid !== user.uid)
+          throw new DOMException("Conta suspensa", "AbortError")
+      }
+      conferir()
+      const token = await user.getIdToken(renovar)
+      conferir()
+      return token
+    },
   }
 }
 export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null) => void) => {

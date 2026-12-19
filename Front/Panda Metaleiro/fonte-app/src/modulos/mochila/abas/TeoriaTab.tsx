@@ -74,7 +74,8 @@ export default function TeoriaTab() {
   )
   const referenciaHzGlobal = useMaestroConfigStore((s) => s.referenciaHz)
 
-  const root = (NOTAS as readonly string[]).includes(teoria.root) ? teoria.root : "DO"
+  const raizSalva = teoria.root.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  const root = (NOTAS as readonly string[]).includes(raizSalva) ? raizSalva : "Do"
   const scale = (teoria.scale in ESCALAS ? teoria.scale : "Maior") as NomeEscala
   const chord = (teoria.chord in ACORDES ? teoria.chord : "Maior") as NomeAcorde
   const interval = (INTERVALOS as readonly string[]).includes(teoria.interval)
