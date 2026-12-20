@@ -51,7 +51,9 @@ class LimiteDeModulo extends Component<
 export default function App() {
   const [cliente] = useState(() => new QueryClient())
   useEffect(() => () => cliente.clear(), [cliente])
-  const [modulo, setModulo] = useState<Modulo>("home")
+  const [modulo, setModulo] = useState<Modulo>(() =>
+    window.location.pathname.startsWith("/maestro/exercicios") ? "mochila" : "home",
+  )
   const anterior = useRef<Modulo>("home")
   const voltar = () => setModulo("home")
   useLayoutEffect(() => {

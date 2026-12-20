@@ -5,3 +5,7 @@ evidencias/
 servico-local/motores.local.json
 
 servico-local/inicializacao.local.json
+
+.wrangler/
+.dev.vars*
+cloudflare/*.secrets.json

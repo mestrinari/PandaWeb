@@ -3,8 +3,13 @@ import { useQueryClient } from "@tanstack/react-query"
 import { definirTokenApi } from "../api/autenticacao"
 import { normalizarBaseUrlMaestro } from "../api/maestro/cliente"
 import { useMaestroConfigStore } from "../api/maestro/useMaestroSessao"
+import { PUBLICACAO_EQUIPE } from "./publicacaoEquipe"
 
 export default function ConfiguracaoApi() {
+  return PUBLICACAO_EQUIPE ? null : <ConfiguracaoApiLocal />
+}
+
+function ConfiguracaoApiLocal() {
   const baseURL = useMaestroConfigStore((s) => s.baseURL)
   const setBaseURL = useMaestroConfigStore((s) => s.setBaseURL)
   const [uri, setUri] = useState(baseURL)

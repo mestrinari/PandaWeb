@@ -27,7 +27,7 @@ const ABAS_MOCHILA: readonly Aba[] = [
 
 export default function Mochila({ onClose }: { onClose: () => void }) {
   const focoRef = useFocoDoModulo()
-  const [abaAtiva, setAbaAtiva] = useState<string>("Treino")
+  const [abaAtiva, setAbaAtiva] = useState<string>(() => window.location.pathname.startsWith("/maestro/exercicios") ? "Exercícios" : "Treino")
   const [treinoPreset, setTreinoPreset] = useState<PresetTreinoMochila | null>(null)
   const [avisoAcao, setAvisoAcao] = useState("")
 

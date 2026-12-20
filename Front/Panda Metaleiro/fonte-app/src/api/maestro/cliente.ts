@@ -1,4 +1,5 @@
 import { obterTokenApi } from "../autenticacao"
+import { PUBLICACAO_EQUIPE, origemPublicacao } from "../../compartilhado/publicacaoEquipe"
 import {
   type ClientInstance,
   type Transport,
@@ -7,7 +8,7 @@ import {
 } from "../kubb/.kubb/client"
 import { MaestroError } from "./erros"
 
-export const MAESTRO_URL_PADRAO = import.meta.env.VITE_MAESTRO_API_URL || "https://localhost:7174"
+export const MAESTRO_URL_PADRAO = PUBLICACAO_EQUIPE ? origemPublicacao() : import.meta.env.VITE_MAESTRO_API_URL || "https://localhost:7174"
 export const MAESTRO_REFERENCIA_PADRAO = 440
 export const MAESTRO_REFERENCIA_MIN = 420
 export const MAESTRO_REFERENCIA_MAX = 460
@@ -24,12 +25,14 @@ export const ACIDENTES_MAESTRO_VALIDOS = [
 export type AcidenteMaestro = (typeof ACIDENTES_MAESTRO_VALIDOS)[number]
 
 export function normalizarBaseUrlMaestro(url?: string): string {
+  if (PUBLICACAO_EQUIPE) return origemPublicacao()
   const limpa = (url ?? "").trim()
   if (!limpa) return MAESTRO_URL_PADRAO
   return limpa.replace(/\/+$/, "").replace(/\/api\/v1$/i, "")
 }
 
 export function obterUrlMaestroSalva(): string {
+  if (PUBLICACAO_EQUIPE) return origemPublicacao()
   if (typeof window === "undefined") return MAESTRO_URL_PADRAO
   try {
     const salva = window.localStorage.getItem(CHAVE_STORAGE_URL_MAESTRO)
@@ -40,6 +43,7 @@ export function obterUrlMaestroSalva(): string {
 }
 
 export function salvarUrlMaestro(url: string): string {
+  if (PUBLICACAO_EQUIPE) return origemPublicacao()
   const normalizada = normalizarBaseUrlMaestro(url)
   if (typeof window !== "undefined") {
     try {
