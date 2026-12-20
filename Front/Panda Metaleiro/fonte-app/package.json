@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build --mode cloudflare && node cloudflare/build.mjs",
     "preview": "vite preview",
     "format": "oxfmt",
     "typecheck": "tsc --noEmit",
@@ -13,7 +13,9 @@
     "build:transcricao": "vite build --mode transcricao",
     "build:local": "vite build --mode gateway",
     "kubb:generate": "kubb generate",
-    "kubb:estudo": "kubb generate --config kubb.estudo.config.ts --no-lockfile"
+    "kubb:estudo": "kubb generate --config kubb.estudo.config.ts --no-lockfile",
+    "build:cloudflare": "npm run build",
+    "test:cloudflare": "vitest run --config cloudflare/vitest.config.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.21",
@@ -61,6 +63,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.0.0",
+    "esbuild": "0.28.2",
     "fake-indexeddb": "6.2.9",
     "jsdom": "31.3.0",
     "kubb": "^5.41.7",

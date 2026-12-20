@@ -12,7 +12,7 @@ function EstudosOffline() {
   const [aba, setAba] = useState("planos")
   const [pronto, setPronto] = useState(false)
   useEffect(() => {
-    if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return
+    if (!import.meta.env.PROD || import.meta.env.VITE_PUBLICACAO_EQUIPE === "true" || !("serviceWorker" in navigator)) return
     const base = import.meta.env.BASE_URL + "estudos-offline/"
     void navigator.serviceWorker
       .register(base + "sw.js", { scope: base })

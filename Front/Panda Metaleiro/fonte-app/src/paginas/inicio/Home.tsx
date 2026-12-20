@@ -3,6 +3,7 @@ import { AudioLines, Backpack, FlaskConical, Music } from "lucide-react"
 import pandaMetal from "../../assets/panda-metal.png"
 import Catalogo from "./Catalogo"
 import "./home.css"
+import { PUBLICACAO_EQUIPE } from "../../compartilhado/publicacaoEquipe"
 
 function BambooSprig({ side = "left" }: { side?: "left" | "right" }) {
   return (
@@ -49,7 +50,7 @@ export default function Home({
           <span className="leaf-mark">⌁</span>
           <div>
             <strong>Tudo tranquilo na floresta</strong>
-            <small>5 módulos prontos para o próximo riff</small>
+            <small>{PUBLICACAO_EQUIPE ? "Mochila e partituras para estudar" : "5 módulos prontos para o próximo riff"}</small>
           </div>
         </div>
       </header>
@@ -68,8 +69,9 @@ export default function Home({
         <div className="launcher-panel">
           <span className="kicker">CLAREIRA PRINCIPAL</span>
           <h1>Escolha seu próximo riff</h1>
-          <p>Ferramentas locais, bambu fresquinho e nenhum botão engravatado.</p>
+          <p>{PUBLICACAO_EQUIPE ? "Seu espaço para teoria, exercícios e histórico." : "Ferramentas locais, bambu fresquinho e nenhum botão engravatado."}</p>
           <div className="module-list">
+            {!PUBLICACAO_EQUIPE && <>
             <button
               id="abrir-pet"
               className="module-card voice-module"
@@ -139,6 +141,7 @@ export default function Home({
               </span>
             </button>
 
+            </>}
             <button
               id="abrir-mochila"
               type="button"
@@ -179,9 +182,9 @@ export default function Home({
           </div>
         </div>
       </section>
-      <Catalogo />
+      {!PUBLICACAO_EQUIPE && <Catalogo />}
       <footer className="home-footer">
-        <span>Pet AI · uso pessoal · floresta local</span>
+        <span>{PUBLICACAO_EQUIPE ? "Panda Metaleiro · estudo musical" : "Pet AI · uso pessoal · floresta local"}</span>
       </footer>
     </main>
   )
