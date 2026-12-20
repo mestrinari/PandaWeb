@@ -1,0 +1,10 @@
+{
+  "$schema": "Front/Panda Metaleiro/fonte-app/node_modules/wrangler/config-schema.json",
+  "name": "panda-metaleiro",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-19",
+  "vars": {
+    "PUBLIC_HOST": "www.pandametaleiro.com.br",
+    "API_ORIGIN": "https://origem-local.pandametaleiro.com.br"
+  }
+}
