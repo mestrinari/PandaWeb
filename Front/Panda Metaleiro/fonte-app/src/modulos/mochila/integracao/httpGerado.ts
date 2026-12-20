@@ -1,6 +1,7 @@
 import { type RequestConfig, createFetch } from "../../../api/estudo-gerado/.kubb/client"
 import * as operacoes from "../../../api/estudo-gerado/clients"
 import { rotasEstudo } from "./rotasGeradas"
+import { PUBLICACAO_EQUIPE, origemPublicacao } from "../../../compartilhado/publicacaoEquipe"
 
 // Ponte dos adaptadores existentes para os clients Kubb. O transporte conserva a
 // resposta original e os validadores de dominio dos adaptadores; nunca faz retry proprio.
@@ -9,6 +10,7 @@ export async function httpEstudoGerado(
   rota: string,
   init: RequestInit,
 ): Promise<Response> {
+  if (PUBLICACAO_EQUIPE) base = origemPublicacao()
   const url = new URL(base.replace(/\/+$/, "") + "/api/v1/" + rota)
   const metodo = init.method || "GET"
   let params: Record<string, string> = {}
