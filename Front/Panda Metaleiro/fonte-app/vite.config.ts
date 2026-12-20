@@ -4,7 +4,7 @@ import { readFile, writeFile } from "node:fs/promises"
 import { resolve } from "node:path"
 import { URL, fileURLToPath } from "node:url"
 import { defineConfig, loadEnv } from "vite"
-import { validarAmbientePublicacao } from "./cloudflare/build-config"
+import { validarAmbientePublicacao } from "./cloudflare/build-config.ts"
 
 export default defineConfig(({ mode }) => {
   if (mode === "cloudflare") validarAmbientePublicacao(loadEnv(mode, process.cwd(), "VITE_"))
