@@ -45,8 +45,8 @@ from posprocessamento import (
     consolidar_ritmo,
 )
 
-MAX_BYTES_MUSICA = 2 * 1024 * 1024 * 1024
-MAX_SEGUNDOS_MUSICA = 86400
+MAX_BYTES_MUSICA = 4 * 1024 * 1024 * 1024
+MAX_SEGUNDOS_MUSICA = 172800
 MAX_SEGUNDOS_TRANSCRICAO = 86400
 MAX_BYTES_TRANSCRICAO = 2 * 1024 * 1024 * 1024
 RETENCAO = 7200
@@ -958,6 +958,13 @@ class HandlerLocal(SimpleHTTPRequestHandler):
                 return
             if self.server.pasta is None:
                 raise Recusa(404, "arquivo")
+            # Firebase OAuth autoriza localhost; preservar a origem canonica inclusive em favoritos antigos.
+            if host_header == self.server.host and caminho in {"/", "/index.html", "/anotacoes-offline/", "/estudos-offline/"}:
+                self.send_response(302)
+                self.send_header("Location", f"http://localhost:{self.server.server_port}{self.path}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             if self.command not in {"GET", "HEAD"}:
                 raise Recusa(405, "operacao")
             self.directory = str(self.server.pasta)

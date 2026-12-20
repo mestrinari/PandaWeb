@@ -23,7 +23,7 @@ from executor import caminho_para_wsl, executar_script, expandir_wsl, testar_wsl
 from harmonia import carregar_base_acordes, comparar_acordes
 from harmonia.comparador import _normalizar_nota
 from posprocessamento import consolidar_afinador, consolidar_estrutura, consolidar_harmonia, consolidar_ritmo
-from servidor import Recusa, ServidorLocal, validar_url_youtube
+from servidor import MAX_BYTES_MUSICA, MAX_SEGUNDOS_MUSICA, Recusa, ServidorLocal, ler_wav_musica, validar_url_youtube
 
 
 def wav_teste(canais: int = 2, taxa: int = 44100, segundos: float = 0.5) -> bytes:
@@ -37,6 +37,20 @@ def wav_teste(canais: int = 2, taxa: int = 44100, segundos: float = 0.5) -> byte
 
 
 class TestesUnitariosGateway(unittest.TestCase):
+    def test_duracao_musical_aceita_novo_teto_e_rejeita_excesso(self):
+        dados = wav_teste()
+        with patch("servidor.wave.open") as abrir:
+            audio = abrir.return_value.__enter__.return_value
+            audio.getnchannels.return_value = 2
+            audio.getsampwidth.return_value = 2
+            audio.getframerate.return_value = 8000
+            audio.getnframes.return_value = MAX_SEGUNDOS_MUSICA * 8000
+            self.assertEqual(ler_wav_musica(dados)[0], 172800)
+            audio.getnframes.return_value += 8000
+            with self.assertRaises(Recusa) as erro:
+                ler_wav_musica(dados)
+            self.assertEqual((erro.exception.status, erro.exception.codigo), (413, "duracao_excedida"))
+
     def test_traducao_wsl(self):
         self.assertEqual(
             caminho_para_wsl(r"D:\Laboratorio\03-Inteligencia-Artificial\Modelos\BTC.pt"),
@@ -210,6 +224,8 @@ class TestesHttpGateway(unittest.TestCase):
         status, cap = self._req("/api/musica/v1/capacidade")
         self.assertEqual(status, 200)
         self.assertIn("chords", cap["operacoes"])
+        self.assertEqual(cap["maxBytes"], 4 * 1024 * 1024 * 1024)
+        self.assertEqual(cap["maxSegundos"], 172800)
 
         wav = wav_teste()
         status, take = self._req("/api/musica/v1/takes", method="POST", body=wav, headers={"Content-Type": "audio/wav"})

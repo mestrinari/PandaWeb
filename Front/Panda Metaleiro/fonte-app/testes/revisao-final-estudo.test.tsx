@@ -254,10 +254,7 @@ async function escolherForaDeOrdem(falhar = false) {
   expect(screen.getByLabelText("Minhas anotações", { selector: "textarea" })).toHaveValue(
     "Texto novo de B",
   )
-  expect(screen.getByRole("button", { name: "Nota B" })).toHaveAttribute(
-    "aria-current",
-    "true",
-  )
+  expect(screen.getByRole("button", { name: "Nota B" })).toHaveAttribute("aria-current", "true")
 }
 test("abertura atrasada de A nao substitui selecao nem texto posterior de B", async () => {
   await escolherForaDeOrdem()

@@ -3,9 +3,11 @@ import { z } from "zod"
 const modoLocalIrrestrito =
   import.meta.env.MODE !== "test" && (import.meta.env.DEV || import.meta.env.MODE === "gateway")
 
-export const MAX_BYTES = modoLocalIrrestrito ? 2 * 1024 * 1024 * 1024 : 32 * 1024 * 1024
-export const MAX_SEGUNDOS = modoLocalIrrestrito ? 7200 : 180
-const MAX_PCM = modoLocalIrrestrito ? 4 * 1024 * 1024 * 1024 : 96 * 1024 * 1024
+export const MAX_BYTES = modoLocalIrrestrito ? 4 * 1024 * 1024 * 1024 : 64 * 1024 * 1024
+export const MAX_SEGUNDOS = modoLocalIrrestrito ? 14400 : 360
+export const LIMITE_TAMANHO = modoLocalIrrestrito ? "4 GiB" : "64 MiB"
+export const LIMITE_DURACAO = modoLocalIrrestrito ? "4 horas" : "6 minutos"
+const MAX_PCM = modoLocalIrrestrito ? 8 * 1024 * 1024 * 1024 : 192 * 1024 * 1024
 
 const metadados = z.object({
   segundos: z.number().positive().max(MAX_SEGUNDOS),
@@ -14,7 +16,7 @@ const metadados = z.object({
 })
 
 export function validarPCM(segundos: number, canais: number, taxa: number) {
-  if (segundos > MAX_SEGUNDOS) throw new Error("O áudio ultrapassa 3 minutos.")
+  if (segundos > MAX_SEGUNDOS) throw new Error(`O áudio ultrapassa ${LIMITE_DURACAO}.`)
   if (canais > 2) throw new Error("Escolha um áudio com até dois canais.")
   if (
     !metadados.safeParse({ segundos, canais, taxa }).success ||
@@ -72,7 +74,7 @@ async function wav(blob: Blob, amostra: Uint8Array): Promise<MidiaValidada> {
 
 export async function inspecionarMidia(blob: Blob): Promise<MidiaValidada> {
   if (!blob.size) throw new Error("O áudio está vazio.")
-  if (blob.size > MAX_BYTES) throw new Error("O arquivo ultrapassa 32 MiB.")
+  if (blob.size > MAX_BYTES) throw new Error(`O arquivo ultrapassa ${LIMITE_TAMANHO}.`)
   const inicio = new Uint8Array(await blob.slice(0, 65536).arrayBuffer())
   if (inicio.length >= 12 && texto(inicio, 0, 4) === "RIFF" && texto(inicio, 8, 12) === "WAVE")
     return wav(blob, inicio)

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, test } from "vitest"
+import { describe, expect, test, vi } from "vitest"
 
 import {
   cordas,
@@ -79,10 +79,10 @@ describe("fronteira de mídia", () => {
     await expect(inspecionarMidia(new Blob())).rejects.toThrow("vazio")
     const wav = new Blob([wavPCM()])
     await expect(inspecionarMidia(wav.slice(0, 43))).rejects.toThrow(/incompleto/)
-    await expect(inspecionarMidia({ size: MAX_BYTES + 1 } as Blob)).rejects.toThrow("32 MiB")
+    await expect(inspecionarMidia({ size: MAX_BYTES + 1 } as Blob)).rejects.toThrow("64 MiB")
     await expect(inspecionarMidia(new Blob([wavPCM({ canais: 3 })]))).rejects.toThrow("dois canais")
-    expect(() => validarPCM(181, 1, 48000)).toThrow("3 minutos")
-    expect(() => validarPCM(180, 2, 96000)).toThrow("memória")
+    expect(() => validarPCM(361, 1, 48000)).toThrow("6 minutos")
+    expect(() => validarPCM(360, 2, 96000)).toThrow("memória")
   })
 
   test("identifica codecs de áudio antes de tentar decodificar", async () => {
@@ -98,4 +98,26 @@ describe("fronteira de mídia", () => {
     await expect(inspecionarMidia(new Blob(["OggS", "Speex"]))).rejects.toThrow("Opus ou Vorbis")
     await expect(inspecionarMidia(new Blob(["falso"]))).rejects.toThrow("Formato")
   })
+})
+
+test("aceita musica de seis minutos dentro dos novos limites de PCM", () => {
+  expect(MAX_BYTES).toBe(64 * 1024 * 1024)
+  expect(() => validarPCM(360, 2, 48000)).not.toThrow()
+  expect(() => validarPCM(360.001, 2, 48000)).toThrow("6 minutos")
+})
+
+test("modo gateway dobra tamanho, duracao e memoria para musicas locais", async () => {
+  vi.stubEnv("MODE", "gateway")
+  vi.resetModules()
+  try {
+    const limites = await import("../src/audio/navegador/formatos")
+    expect(limites.MAX_BYTES).toBe(4 * 1024 * 1024 * 1024)
+    expect(limites.MAX_SEGUNDOS).toBe(14400)
+    expect(limites.LIMITE_TAMANHO).toBe("4 GiB")
+    expect(() => limites.validarPCM(14400, 2, 48000)).not.toThrow()
+    expect(() => limites.validarPCM(14400.001, 2, 48000)).toThrow("4 horas")
+  } finally {
+    vi.unstubAllEnvs()
+    vi.resetModules()
+  }
 })

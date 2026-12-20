@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useId, useRef, useState } from "react"
 
 import { Button, Icon } from "../../compartilhado/ui"
+import { LIMITE_DURACAO, LIMITE_TAMANHO } from "../navegador/formatos"
 import { type SessaoAudio } from "../sessao/SessaoAudio"
 import { useEstadoAudio } from "../sessao/useSessaoAudio"
 import { Medidor } from "./Medidor"
@@ -151,7 +152,9 @@ export function CapturaAudio({
         <Cronometro inicio={estado.iniciadaEm} />
       </div>
       <Medidor no={estado.medidor} />
-      <small>Até 32 MiB e 3 min · armazenamento temporário</small>
+      <small>
+        Até {LIMITE_TAMANHO} e {LIMITE_DURACAO} · armazenamento temporário
+      </small>
       {estado.mensagem && (
         <p
           className="audio-mensagem"

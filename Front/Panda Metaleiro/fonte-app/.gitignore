@@ -3,3 +3,5 @@ node_modules/
 dist/
 evidencias/
 servico-local/motores.local.json
+
+servico-local/inicializacao.local.json

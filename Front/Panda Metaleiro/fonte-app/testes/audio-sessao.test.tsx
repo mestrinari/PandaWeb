@@ -192,7 +192,7 @@ test("MediaRecorder inclui o bloco final e cancela a captura acima do teto", asy
     Object.defineProperty(excesso, "size", { value: MAX_BYTES + 1 })
     Recorder.atual.ondataavailable?.({ data: excesso })
     expect(erro).toHaveBeenCalledWith(
-      expect.objectContaining({ message: expect.stringMatching(/32 MiB/) }),
+      expect.objectContaining({ message: expect.stringMatching(/64 MiB/) }),
     )
     expect(Recorder.atual.ondataavailable).toBeNull()
     expect(fim).toHaveBeenCalledOnce()

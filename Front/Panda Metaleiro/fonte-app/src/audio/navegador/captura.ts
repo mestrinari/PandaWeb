@@ -1,4 +1,4 @@
-import { MAX_BYTES, MAX_SEGUNDOS } from "./formatos"
+import { LIMITE_DURACAO, LIMITE_TAMANHO, MAX_BYTES, MAX_SEGUNDOS } from "./formatos"
 
 export type EntradaMicrofone = { stream: MediaStream; soltar(): void }
 
@@ -96,7 +96,7 @@ export function gravarNavegador(
   recorder.ondataavailable = (evento) => {
     if (!ativo || !evento.data.size) return
     if (bytes + evento.data.size > MAX_BYTES) {
-      falhar(new Error("A gravação excedeu 32 MiB e foi descartada."))
+      falhar(new Error(`A gravação excedeu ${LIMITE_TAMANHO} e foi descartada.`))
       return
     }
     bytes += evento.data.size
@@ -112,7 +112,7 @@ export function gravarNavegador(
   try {
     recorder.start(250)
     prazo = setTimeout(() => {
-      motivo = "Limite de 3 minutos atingido."
+      motivo = `Limite de ${LIMITE_DURACAO} atingido.`
       concluir()
     }, MAX_SEGUNDOS * 1000)
   } catch (erro) {
