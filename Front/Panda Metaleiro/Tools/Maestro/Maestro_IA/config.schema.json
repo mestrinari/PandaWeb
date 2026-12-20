@@ -1,0 +1,2755 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Maestro IA – configuração hierárquica",
+  "description": "Base integral, seleção de perfis, ajustes por instrumento, presets por motor e sobrescritas finais. Os valores null herdam o comportamento nativo ou removem limites, conforme o campo.",
+  "$defs": {
+    "effective": {
+      "type": "object",
+      "properties": {
+        "execution": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "health",
+                "tuner",
+                "chords",
+                "transcribe",
+                "full"
+              ],
+              "description": "Modo automático de seleção de motores. health não executa inferência.",
+              "default": "full"
+            },
+            "engines": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "swiftf0",
+                  "pesto",
+                  "chordino",
+                  "btc",
+                  "basicPitch"
+                ]
+              },
+              "uniqueItems": true,
+              "description": "Lista explícita; vazia usa enginesByMode. A execução segue a ordem canônica e é sequencial.",
+              "default": []
+            },
+            "enginesByMode": {
+              "type": "object",
+              "properties": {
+                "health": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "swiftf0",
+                      "pesto",
+                      "chordino",
+                      "btc",
+                      "basicPitch"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "default": []
+                },
+                "tuner": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "swiftf0",
+                      "pesto",
+                      "chordino",
+                      "btc",
+                      "basicPitch"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "default": [
+                    "swiftf0",
+                    "pesto"
+                  ]
+                },
+                "chords": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "swiftf0",
+                      "pesto",
+                      "chordino",
+                      "btc",
+                      "basicPitch"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "default": [
+                    "chordino",
+                    "btc"
+                  ]
+                },
+                "transcribe": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "swiftf0",
+                      "pesto",
+                      "chordino",
+                      "btc",
+                      "basicPitch"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "default": [
+                    "basicPitch"
+                  ]
+                },
+                "full": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "swiftf0",
+                      "pesto",
+                      "chordino",
+                      "btc",
+                      "basicPitch"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "default": [
+                    "swiftf0",
+                    "pesto",
+                    "chordino",
+                    "btc",
+                    "basicPitch"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "health",
+                "tuner",
+                "chords",
+                "transcribe",
+                "full"
+              ],
+              "description": "Mapeamento de cada modo aos motores, editável; health deve ser vazio.",
+              "default": {
+                "health": [],
+                "tuner": [
+                  "swiftf0",
+                  "pesto"
+                ],
+                "chords": [
+                  "chordino",
+                  "btc"
+                ],
+                "transcribe": [
+                  "basicPitch"
+                ],
+                "full": [
+                  "swiftf0",
+                  "pesto",
+                  "chordino",
+                  "btc",
+                  "basicPitch"
+                ]
+              }
+            },
+            "device": {
+              "const": "cpu",
+              "description": "CPU fixa, não habilita execução GPU.",
+              "default": "cpu",
+              "type": "string"
+            },
+            "cpuThreads": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Limite de threads de PyTorch/variáveis OMP e MKL; null usa a configuração nativa. Não controla todos os runtimes.",
+              "default": null
+            },
+            "continueOnEngineFailure": {
+              "type": "boolean",
+              "description": "True permite resultado parcial; false marca motores restantes como Skipped.",
+              "default": true
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "engines",
+            "enginesByMode",
+            "device",
+            "cpuThreads",
+            "continueOnEngineFailure"
+          ],
+          "default": {
+            "mode": "full",
+            "engines": [],
+            "enginesByMode": {
+              "health": [],
+              "tuner": [
+                "swiftf0",
+                "pesto"
+              ],
+              "chords": [
+                "chordino",
+                "btc"
+              ],
+              "transcribe": [
+                "basicPitch"
+              ],
+              "full": [
+                "swiftf0",
+                "pesto",
+                "chordino",
+                "btc",
+                "basicPitch"
+              ]
+            },
+            "device": "cpu",
+            "cpuThreads": null,
+            "continueOnEngineFailure": true
+          }
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "wavPath": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Caminho local; null recebe WAV via stdin. Pode ser sobrescrito pela CLI.",
+              "default": null
+            },
+            "maxDurationSeconds": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 600,
+              "description": "Duração máxima real, em segundos; validada para arquivo e stdin. Máximo de projeto: 600.",
+              "default": 600
+            },
+            "maxBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Limite de bytes do arquivo ou stdin, incluindo cabeçalho. 1 GiB suporta 600 s, 192 kHz, 2 canais, 32 bits.",
+              "default": 1073741824
+            },
+            "maxSampleRateHz": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Maior taxa de amostragem WAV aceita; não é a taxa interna dos modelos.",
+              "default": 192000
+            },
+            "maxChannels": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Número máximo de canais de entrada.",
+              "default": 2
+            },
+            "readBufferBytes": {
+              "type": "integer",
+              "minimum": 1024,
+              "maximum": 16777216,
+              "description": "Tamanho dos blocos de transferência stdin para o WAV temporário, em bytes.",
+              "default": 65536
+            },
+            "tempDirectory": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Diretório temporário; null usa o padrão do sistema.",
+              "default": null
+            },
+            "allowedFormats": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "WAV",
+                  "WAVEX",
+                  "RF64"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "Formatos soundfile permitidos; não inclui MP3, FLAC etc.",
+              "default": [
+                "WAV",
+                "WAVEX",
+                "RF64"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "wavPath",
+            "maxDurationSeconds",
+            "maxBytes",
+            "maxSampleRateHz",
+            "maxChannels",
+            "readBufferBytes",
+            "tempDirectory",
+            "allowedFormats"
+          ],
+          "default": {
+            "wavPath": null,
+            "maxDurationSeconds": 600,
+            "maxBytes": 1073741824,
+            "maxSampleRateHz": 192000,
+            "maxChannels": 2,
+            "readBufferBytes": 65536,
+            "tempDirectory": null,
+            "allowedFormats": [
+              "WAV",
+              "WAVEX",
+              "RF64"
+            ]
+          }
+        },
+        "preprocessing": {
+          "type": "object",
+          "properties": {
+            "pitchMono": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "enum": [
+                    "mean",
+                    "left",
+                    "right"
+                  ],
+                  "description": "Downmix para SwiftF0 e PESTO; mean pode atenuar conteúdo fora de fase, left/right selecionam canal, right usa mono se houver apenas um.",
+                  "default": "mean"
+                },
+                "highpass": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean",
+                      "description": "Filtro passa-altas somente nos motores de pitch. Desativado para preservar fundamentais graves.",
+                      "default": false
+                    },
+                    "cutoffHz": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Corte do passa-altas em Hz.",
+                      "default": 25.0
+                    },
+                    "order": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12,
+                      "description": "Ordem Butterworth; maior ordem aumenta seletividade e exigência de extensão.",
+                      "default": 4
+                    },
+                    "minimumSamples": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Mínimo de amostras do sinal; também valida padlen real.",
+                      "default": 32
+                    },
+                    "minimumSampleRateFactor": {
+                      "type": "number",
+                      "exclusiveMinimum": 2,
+                      "description": "Margem entre taxa de amostragem e corte; deve ser maior que 2.",
+                      "default": 2.5
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "enabled",
+                    "cutoffHz",
+                    "order",
+                    "minimumSamples",
+                    "minimumSampleRateFactor"
+                  ],
+                  "default": {
+                    "enabled": false,
+                    "cutoffHz": 25.0,
+                    "order": 4,
+                    "minimumSamples": 32,
+                    "minimumSampleRateFactor": 2.5
+                  }
+                },
+                "resampling": {
+                  "type": "object",
+                  "properties": {
+                    "soxrQuality": {
+                      "enum": [
+                        "QQ",
+                        "LQ",
+                        "MQ",
+                        "HQ",
+                        "VHQ"
+                      ],
+                      "description": "Qualidade da reamostragem SwiftF0 quando soxr está disponível. VHQ prioriza qualidade de reamostragem, não garante melhor reconhecimento.",
+                      "default": "VHQ"
+                    },
+                    "allowScipyFallback": {
+                      "type": "boolean",
+                      "description": "Permite reamostragem polifásica se soxr faltar ou falhar.",
+                      "default": true
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "soxrQuality",
+                    "allowScipyFallback"
+                  ],
+                  "default": {
+                    "soxrQuality": "VHQ",
+                    "allowScipyFallback": true
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "strategy",
+                "highpass",
+                "resampling"
+              ],
+              "default": {
+                "strategy": "mean",
+                "highpass": {
+                  "enabled": false,
+                  "cutoffHz": 25.0,
+                  "order": 4,
+                  "minimumSamples": 32,
+                  "minimumSampleRateFactor": 2.5
+                },
+                "resampling": {
+                  "soxrQuality": "VHQ",
+                  "allowScipyFallback": true
+                }
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "pitchMono"
+          ],
+          "default": {
+            "pitchMono": {
+              "strategy": "mean",
+              "highpass": {
+                "enabled": false,
+                "cutoffHz": 25.0,
+                "order": 4,
+                "minimumSamples": 32,
+                "minimumSampleRateFactor": 2.5
+              },
+              "resampling": {
+                "soxrQuality": "VHQ",
+                "allowScipyFallback": true
+              }
+            }
+          }
+        },
+        "pitch": {
+          "type": "object",
+          "properties": {
+            "minHz": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 20000,
+              "description": "Limite inferior inclusivo de F0 exportado, em Hz; não amplia suporte do modelo.",
+              "default": 20.0
+            },
+            "maxHz": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 20000,
+              "description": "Limite superior inclusivo de F0 exportado, em Hz; não amplia suporte do modelo.",
+              "default": 5000.0
+            },
+            "fallbackConfidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Confiança mínima quando o motor de F0 configura minConfidence null.",
+              "default": 0.5
+            },
+            "chunking": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Divide somente os motores de F0; desabilitar analisa o WAV inteiro, podendo aumentar RAM.",
+                  "default": true
+                },
+                "coreSeconds": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 600,
+                  "description": "Duração do núcleo de propriedade dos timestamps por bloco.",
+                  "default": 45.0
+                },
+                "overlapSeconds": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 300,
+                  "description": "Contexto extra de cada lado; deve ser menor que metade do núcleo. Eventos fora do núcleo são descartados.",
+                  "default": 2.0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "coreSeconds",
+                "overlapSeconds"
+              ],
+              "default": {
+                "enabled": true,
+                "coreSeconds": 45.0,
+                "overlapSeconds": 2.0
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "minHz",
+            "maxHz",
+            "fallbackConfidence",
+            "chunking"
+          ],
+          "default": {
+            "minHz": 20.0,
+            "maxHz": 5000.0,
+            "fallbackConfidence": 0.5,
+            "chunking": {
+              "enabled": true,
+              "coreSeconds": 45.0,
+              "overlapSeconds": 2.0
+            }
+          }
+        },
+        "engines": {
+          "type": "object",
+          "properties": {
+            "swiftf0": {
+              "type": "object",
+              "properties": {
+                "sampleRateHz": {
+                  "const": 16000,
+                  "description": "Taxa fixa do fluxo SwiftF0 utilizado; 16000 Hz.",
+                  "default": 16000,
+                  "type": "integer"
+                },
+                "minConfidence": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Limiar de confiança do SwiftF0; null usa fallback compartilhado.",
+                  "default": 0.5
+                },
+                "constructorArguments": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "description": "Argumentos nativos complementares do construtor SwiftF0. Mapa substituído por inteiro ao sobrescrever.",
+                  "default": {}
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "sampleRateHz",
+                "minConfidence",
+                "constructorArguments"
+              ],
+              "default": {
+                "sampleRateHz": 16000,
+                "minConfidence": 0.5,
+                "constructorArguments": {}
+              }
+            },
+            "pesto": {
+              "type": "object",
+              "properties": {
+                "minConfidence": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Limiar de confiança do PESTO; null usa fallback compartilhado.",
+                  "default": 0.5
+                },
+                "timestampUnit": {
+                  "enum": [
+                    "auto",
+                    "ms",
+                    "s"
+                  ],
+                  "description": "Unidade do timestamp produzido: auto (heurística), ms ou s. Confirmar para a versão instalada.",
+                  "default": "auto"
+                },
+                "timestampAutoFactor": {
+                  "type": "number",
+                  "exclusiveMinimum": 1,
+                  "description": "Com unidade auto, compara último timestamp com duração do bloco * fator.",
+                  "default": 5.0
+                },
+                "stepSizeMs": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Passo de inferência em ms de acordo com o código legado; null usa padrão da biblioteca. Valor explícito depende da assinatura e versão.",
+                  "default": null
+                },
+                "predictArguments": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "description": "Argumentos adicionais de predict; convert_to_freq e step_size são reservados.",
+                  "default": {}
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "minConfidence",
+                "timestampUnit",
+                "timestampAutoFactor",
+                "stepSizeMs",
+                "predictArguments"
+              ],
+              "default": {
+                "minConfidence": 0.5,
+                "timestampUnit": "auto",
+                "timestampAutoFactor": 5.0,
+                "stepSizeMs": null,
+                "predictArguments": {}
+              }
+            },
+            "chordino": {
+              "type": "object",
+              "properties": {
+                "executable": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Executável local sonic-annotator.",
+                  "default": "/usr/local/bin/sonic-annotator"
+                },
+                "vampPath": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "VAMP_PATH para localização de plugins.",
+                  "default": "/usr/local/lib/vamp"
+                },
+                "pluginId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Identificador do plugin verificado por health.",
+                  "default": "vamp:nnls-chroma:chordino"
+                },
+                "outputId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Saída do plugin; parser oferece simplechord ou chordnotes.",
+                  "default": "vamp:nnls-chroma:chordino:simplechord"
+                },
+                "healthTimeoutSeconds": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Timeout da descoberta de plugin em segundos; null sem timeout.",
+                  "default": 550
+                },
+                "analysisTimeoutSeconds": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Timeout do subprocesso de análise em segundos; null sem limite de tempo.",
+                  "default": null
+                },
+                "chordNotesGroupingDecimals": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Precisão usada para agrupar timestamps das notas do output chordnotes.",
+                  "default": 4
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "executable",
+                "vampPath",
+                "pluginId",
+                "outputId",
+                "healthTimeoutSeconds",
+                "analysisTimeoutSeconds",
+                "chordNotesGroupingDecimals"
+              ],
+              "default": {
+                "executable": "/usr/local/bin/sonic-annotator",
+                "vampPath": "/usr/local/lib/vamp",
+                "pluginId": "vamp:nnls-chroma:chordino",
+                "outputId": "vamp:nnls-chroma:chordino:simplechord",
+                "healthTimeoutSeconds": 550,
+                "analysisTimeoutSeconds": null,
+                "chordNotesGroupingDecimals": 4
+              }
+            },
+            "btc": {
+              "type": "object",
+              "properties": {
+                "repositoryPath": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Repositório BTC-ISMIR19 instalado localmente.",
+                  "default": "/home/mestrinari/AI-LAB/repos/BTC-ISMIR19"
+                },
+                "checkpointPath": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Checkpoint confiável e compatível com YAML/Vocabulário; carregamento seguro obrigatório.",
+                  "default": "/mnt/d/Laboratorio/03-Inteligencia-Artificial/Modelos/Audio/BTC/btc_model_large_voca.pt"
+                },
+                "yamlFilename": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Nome do YAML de arquitetura e features utilizado pelo checkpoint.",
+                  "default": "run_config.yaml"
+                },
+                "vocabulary": {
+                  "enum": [
+                    "auto",
+                    "25",
+                    "170"
+                  ],
+                  "description": "auto detecta pelo nome do checkpoint; 25/170 selecionam vocabulário correspondente aos pesos.",
+                  "default": "auto"
+                },
+                "largeVocabularyMarker": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Texto procurado no nome do checkpoint quando vocabulary=auto.",
+                  "default": "large_voca"
+                },
+                "largeVocabularyClasses": {
+                  "const": 170,
+                  "description": "Dimensão fixa do vocabulário ampliado.",
+                  "default": 170,
+                  "type": "integer"
+                },
+                "smallVocabularyClasses": {
+                  "const": 25,
+                  "description": "Dimensão fixa do vocabulário reduzido.",
+                  "default": 25,
+                  "type": "integer"
+                },
+                "device": {
+                  "const": "cpu",
+                  "description": "CPU fixa; tensores e pesos devem usar mesmo dispositivo.",
+                  "default": "cpu",
+                  "type": "string"
+                },
+                "cqtLogEpsilon": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Valor positivo somado antes do log da CQT. Mudar pode afetar normalização treinada.",
+                  "default": 1e-06
+                },
+                "paddingValue": {
+                  "type": "number",
+                  "description": "Valor de completamento no espaço de features normalizado.",
+                  "default": 0.0
+                },
+                "endToleranceFrames": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Margem em frames após duração real; frames artificiais do padding continuam excluídos.",
+                  "default": 0.0
+                },
+                "yamlOverrides": {
+                  "type": "object",
+                  "properties": {
+                    "sampleRateHz": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Amostragem interna da CQT; null herda mp3.song_hz.",
+                      "default": null
+                    },
+                    "hopLengthSamples": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Passo da CQT em amostras; null herda feature.hop_length.",
+                      "default": null
+                    },
+                    "binsPerOctave": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Resolução espectral em bandas por oitava; null herda feature.bins_per_octave.",
+                      "default": null
+                    },
+                    "nBins": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Número total de bandas CQT; null herda feature.n_bins.",
+                      "default": null
+                    },
+                    "framesPerBlock": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Frames por sequência BTC; null herda model.timestep.",
+                      "default": null
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "sampleRateHz",
+                    "hopLengthSamples",
+                    "binsPerOctave",
+                    "nBins",
+                    "framesPerBlock"
+                  ],
+                  "description": "Sobrescritas experimentais; null usa o YAML original.",
+                  "default": {
+                    "sampleRateHz": null,
+                    "hopLengthSamples": null,
+                    "binsPerOctave": null,
+                    "nBins": null,
+                    "framesPerBlock": null
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "repositoryPath",
+                "checkpointPath",
+                "yamlFilename",
+                "vocabulary",
+                "largeVocabularyMarker",
+                "largeVocabularyClasses",
+                "smallVocabularyClasses",
+                "device",
+                "cqtLogEpsilon",
+                "paddingValue",
+                "endToleranceFrames",
+                "yamlOverrides"
+              ],
+              "default": {
+                "repositoryPath": "/home/mestrinari/AI-LAB/repos/BTC-ISMIR19",
+                "checkpointPath": "/mnt/d/Laboratorio/03-Inteligencia-Artificial/Modelos/Audio/BTC/btc_model_large_voca.pt",
+                "yamlFilename": "run_config.yaml",
+                "vocabulary": "auto",
+                "largeVocabularyMarker": "large_voca",
+                "largeVocabularyClasses": 170,
+                "smallVocabularyClasses": 25,
+                "device": "cpu",
+                "cqtLogEpsilon": 1e-06,
+                "paddingValue": 0.0,
+                "endToleranceFrames": 0.0,
+                "yamlOverrides": {
+                  "sampleRateHz": null,
+                  "hopLengthSamples": null,
+                  "binsPerOctave": null,
+                  "nBins": null,
+                  "framesPerBlock": null
+                }
+              }
+            },
+            "basicPitch": {
+              "type": "object",
+              "properties": {
+                "modelPath": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Modelo local explícito; null usa modelo distribuído pela biblioteca.",
+                  "default": null
+                },
+                "preferOnnx": {
+                  "type": "boolean",
+                  "description": "Prefere arquivo ONNX vizinho se existir; não altera caminho explicitamente informado.",
+                  "default": true
+                },
+                "onsetThreshold": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Limiar de ataque: maior reduz falsos ataques, pode omitir notas suaves.",
+                  "default": 0.55
+                },
+                "frameThreshold": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Limiar de ativação temporal: maior pode omitir ou encurtar notas.",
+                  "default": 0.3
+                },
+                "minNoteLengthMs": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Duração mínima de nota em milissegundos.",
+                  "default": 60.0
+                },
+                "melodiaTrick": {
+                  "type": "boolean",
+                  "description": "Recuperação adicional de notas; pode preservar notas suaves ou gerar artefatos.",
+                  "default": true
+                },
+                "minFrequencyHz": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 20000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Limite grave do parâmetro nativo; null desativa restrição explícita da biblioteca.",
+                  "default": 27.5
+                },
+                "maxFrequencyHz": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 20000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Limite agudo do parâmetro nativo; null desativa restrição explícita da biblioteca.",
+                  "default": 4186.01
+                },
+                "multiplePitchBends": {
+                  "type": "boolean",
+                  "description": "Opção nativa de representação MIDI; não modifica diretamente o detector. O contrato de saída mantém notas sem pitch bends.",
+                  "default": false
+                },
+                "predictArguments": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "description": "Argumentos adicionais da função predict; não repetir campos tipados.",
+                  "default": {}
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "modelPath",
+                "preferOnnx",
+                "onsetThreshold",
+                "frameThreshold",
+                "minNoteLengthMs",
+                "melodiaTrick",
+                "minFrequencyHz",
+                "maxFrequencyHz",
+                "multiplePitchBends",
+                "predictArguments"
+              ],
+              "default": {
+                "modelPath": null,
+                "preferOnnx": true,
+                "onsetThreshold": 0.55,
+                "frameThreshold": 0.3,
+                "minNoteLengthMs": 60.0,
+                "melodiaTrick": true,
+                "minFrequencyHz": 27.5,
+                "maxFrequencyHz": 4186.01,
+                "multiplePitchBends": false,
+                "predictArguments": {}
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "swiftf0",
+            "pesto",
+            "chordino",
+            "btc",
+            "basicPitch"
+          ],
+          "default": {
+            "swiftf0": {
+              "sampleRateHz": 16000,
+              "minConfidence": 0.5,
+              "constructorArguments": {}
+            },
+            "pesto": {
+              "minConfidence": 0.5,
+              "timestampUnit": "auto",
+              "timestampAutoFactor": 5.0,
+              "stepSizeMs": null,
+              "predictArguments": {}
+            },
+            "chordino": {
+              "executable": "/usr/local/bin/sonic-annotator",
+              "vampPath": "/usr/local/lib/vamp",
+              "pluginId": "vamp:nnls-chroma:chordino",
+              "outputId": "vamp:nnls-chroma:chordino:simplechord",
+              "healthTimeoutSeconds": 550,
+              "analysisTimeoutSeconds": null,
+              "chordNotesGroupingDecimals": 4
+            },
+            "btc": {
+              "repositoryPath": "/home/mestrinari/AI-LAB/repos/BTC-ISMIR19",
+              "checkpointPath": "/mnt/d/Laboratorio/03-Inteligencia-Artificial/Modelos/Audio/BTC/btc_model_large_voca.pt",
+              "yamlFilename": "run_config.yaml",
+              "vocabulary": "auto",
+              "largeVocabularyMarker": "large_voca",
+              "largeVocabularyClasses": 170,
+              "smallVocabularyClasses": 25,
+              "device": "cpu",
+              "cqtLogEpsilon": 1e-06,
+              "paddingValue": 0.0,
+              "endToleranceFrames": 0.0,
+              "yamlOverrides": {
+                "sampleRateHz": null,
+                "hopLengthSamples": null,
+                "binsPerOctave": null,
+                "nBins": null,
+                "framesPerBlock": null
+              }
+            },
+            "basicPitch": {
+              "modelPath": null,
+              "preferOnnx": true,
+              "onsetThreshold": 0.55,
+              "frameThreshold": 0.3,
+              "minNoteLengthMs": 60.0,
+              "melodiaTrick": true,
+              "minFrequencyHz": 27.5,
+              "maxFrequencyHz": 4186.01,
+              "multiplePitchBends": false,
+              "predictArguments": {}
+            }
+          }
+        },
+        "postprocessing": {
+          "type": "object",
+          "properties": {
+            "chords": {
+              "type": "object",
+              "properties": {
+                "noChordLabel": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Rótulo para evento sem texto de acorde. Não remapeia todas as nomenclaturas do modelo.",
+                  "default": "N"
+                },
+                "mergeConsecutive": {
+                  "type": "boolean",
+                  "description": "Une somente segmentos contíguos com rótulos iguais, antes do filtro de duração.",
+                  "default": true
+                },
+                "minDurationSeconds": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Duração mínima em segundos (zero não descarta segmentos positivos). Exatamente no limite é aceito.",
+                  "default": 0.0
+                },
+                "clipToAudioDuration": {
+                  "type": "boolean",
+                  "description": "Restringe início e fim ao intervalo real do áudio.",
+                  "default": true
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "noChordLabel",
+                "mergeConsecutive",
+                "minDurationSeconds",
+                "clipToAudioDuration"
+              ],
+              "default": {
+                "noChordLabel": "N",
+                "mergeConsecutive": true,
+                "minDurationSeconds": 0.0,
+                "clipToAudioDuration": true
+              }
+            },
+            "notes": {
+              "type": "object",
+              "properties": {
+                "clipToAudioDuration": {
+                  "type": "boolean",
+                  "description": "Restringe início/fim das notas ao intervalo real do áudio.",
+                  "default": true
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "clipToAudioDuration"
+              ],
+              "default": {
+                "clipToAudioDuration": true
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "chords",
+            "notes"
+          ],
+          "default": {
+            "chords": {
+              "noChordLabel": "N",
+              "mergeConsecutive": true,
+              "minDurationSeconds": 0.0,
+              "clipToAudioDuration": true
+            },
+            "notes": {
+              "clipToAudioDuration": true
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "const": "1.0",
+              "description": "Versão do resultado 1.0; fixa. Estatísticas de truncamento de pitch são campos aditivos.",
+              "default": "1.0",
+              "type": "string"
+            },
+            "maxPitchFramesPerEngine": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Número máximo de frames válidos exportados por motor; null sem truncamento, zero só resumo. Não limita inferência.",
+              "default": null
+            },
+            "maxBasicPitchNotes": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Número máximo de notas exportadas; null sem truncamento, zero só contagem.",
+              "default": null
+            },
+            "midiNoteNames": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 12,
+              "maxItems": 12,
+              "uniqueItems": true,
+              "description": "12 nomes de classes de altura MIDI, na ordem C a B; altera texto, não MIDI.",
+              "default": [
+                "C",
+                "C#",
+                "D",
+                "D#",
+                "E",
+                "F",
+                "F#",
+                "G",
+                "G#",
+                "A",
+                "A#",
+                "B"
+              ]
+            },
+            "decimals": {
+              "type": "object",
+              "properties": {
+                "pitchTime": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo pitchTime. Não modifica a resolução nativa.",
+                  "default": 6
+                },
+                "frequencyHz": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo frequencyHz. Não modifica a resolução nativa.",
+                  "default": 3
+                },
+                "confidence": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo confidence. Não modifica a resolução nativa.",
+                  "default": 5
+                },
+                "segmentTime": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo segmentTime. Não modifica a resolução nativa.",
+                  "default": 6
+                },
+                "noteAmplitude": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo noteAmplitude. Não modifica a resolução nativa.",
+                  "default": 5
+                },
+                "audioDuration": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo audioDuration. Não modifica a resolução nativa.",
+                  "default": 6
+                },
+                "latencyMs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo latencyMs. Não modifica a resolução nativa.",
+                  "default": 2
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "pitchTime",
+                "frequencyHz",
+                "confidence",
+                "segmentTime",
+                "noteAmplitude",
+                "audioDuration",
+                "latencyMs"
+              ],
+              "description": "Precisão de serialização; mais casas não aumentam precisão do modelo.",
+              "default": {
+                "pitchTime": 6,
+                "frequencyHz": 3,
+                "confidence": 5,
+                "segmentTime": 6,
+                "noteAmplitude": 5,
+                "audioDuration": 6,
+                "latencyMs": 2
+              }
+            },
+            "includeConfiguration": {
+              "type": "boolean",
+              "description": "Inclui árvore efetiva no resultado; pode expor caminhos locais.",
+              "default": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "maxPitchFramesPerEngine",
+            "maxBasicPitchNotes",
+            "midiNoteNames",
+            "decimals",
+            "includeConfiguration"
+          ],
+          "default": {
+            "schemaVersion": "1.0",
+            "maxPitchFramesPerEngine": null,
+            "maxBasicPitchNotes": null,
+            "midiNoteNames": [
+              "C",
+              "C#",
+              "D",
+              "D#",
+              "E",
+              "F",
+              "F#",
+              "G",
+              "G#",
+              "A",
+              "A#",
+              "B"
+            ],
+            "decimals": {
+              "pitchTime": 6,
+              "frequencyHz": 3,
+              "confidence": 5,
+              "segmentTime": 6,
+              "noteAmplitude": 5,
+              "audioDuration": 6,
+              "latencyMs": 2
+            },
+            "includeConfiguration": false
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "execution",
+        "input",
+        "preprocessing",
+        "pitch",
+        "engines",
+        "postprocessing",
+        "output"
+      ]
+    },
+    "partial": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": [
+                "health",
+                "tuner",
+                "chords",
+                "transcribe",
+                "full"
+              ],
+              "description": "Modo automático de seleção de motores. health não executa inferência."
+            },
+            "engines": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "swiftf0",
+                  "pesto",
+                  "chordino",
+                  "btc",
+                  "basicPitch"
+                ]
+              },
+              "uniqueItems": true,
+              "description": "Lista explícita; vazia usa enginesByMode. A execução segue a ordem canônica e é sequencial."
+            },
+            "enginesByMode": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "health": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "swiftf0",
+                      "pesto",
+                      "chordino",
+                      "btc",
+                      "basicPitch"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "tuner": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "swiftf0",
+                      "pesto",
+                      "chordino",
+                      "btc",
+                      "basicPitch"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "chords": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "swiftf0",
+                      "pesto",
+                      "chordino",
+                      "btc",
+                      "basicPitch"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "transcribe": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "swiftf0",
+                      "pesto",
+                      "chordino",
+                      "btc",
+                      "basicPitch"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "full": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "swiftf0",
+                      "pesto",
+                      "chordino",
+                      "btc",
+                      "basicPitch"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "description": "Mapeamento de cada modo aos motores, editável; health deve ser vazio."
+            },
+            "device": {
+              "const": "cpu",
+              "description": "CPU fixa, não habilita execução GPU.",
+              "type": "string"
+            },
+            "cpuThreads": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Limite de threads de PyTorch/variáveis OMP e MKL; null usa a configuração nativa. Não controla todos os runtimes."
+            },
+            "continueOnEngineFailure": {
+              "type": "boolean",
+              "description": "True permite resultado parcial; false marca motores restantes como Skipped."
+            }
+          }
+        },
+        "input": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "wavPath": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Caminho local; null recebe WAV via stdin. Pode ser sobrescrito pela CLI."
+            },
+            "maxDurationSeconds": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 600,
+              "description": "Duração máxima real, em segundos; validada para arquivo e stdin. Máximo de projeto: 600."
+            },
+            "maxBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Limite de bytes do arquivo ou stdin, incluindo cabeçalho. 1 GiB suporta 600 s, 192 kHz, 2 canais, 32 bits."
+            },
+            "maxSampleRateHz": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Maior taxa de amostragem WAV aceita; não é a taxa interna dos modelos."
+            },
+            "maxChannels": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Número máximo de canais de entrada."
+            },
+            "readBufferBytes": {
+              "type": "integer",
+              "minimum": 1024,
+              "maximum": 16777216,
+              "description": "Tamanho dos blocos de transferência stdin para o WAV temporário, em bytes."
+            },
+            "tempDirectory": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Diretório temporário; null usa o padrão do sistema."
+            },
+            "allowedFormats": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "WAV",
+                  "WAVEX",
+                  "RF64"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "Formatos soundfile permitidos; não inclui MP3, FLAC etc."
+            }
+          }
+        },
+        "preprocessing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pitchMono": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "strategy": {
+                  "enum": [
+                    "mean",
+                    "left",
+                    "right"
+                  ],
+                  "description": "Downmix para SwiftF0 e PESTO; mean pode atenuar conteúdo fora de fase, left/right selecionam canal, right usa mono se houver apenas um."
+                },
+                "highpass": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean",
+                      "description": "Filtro passa-altas somente nos motores de pitch. Desativado para preservar fundamentais graves."
+                    },
+                    "cutoffHz": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Corte do passa-altas em Hz."
+                    },
+                    "order": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12,
+                      "description": "Ordem Butterworth; maior ordem aumenta seletividade e exigência de extensão."
+                    },
+                    "minimumSamples": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Mínimo de amostras do sinal; também valida padlen real."
+                    },
+                    "minimumSampleRateFactor": {
+                      "type": "number",
+                      "exclusiveMinimum": 2,
+                      "description": "Margem entre taxa de amostragem e corte; deve ser maior que 2."
+                    }
+                  }
+                },
+                "resampling": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "soxrQuality": {
+                      "enum": [
+                        "QQ",
+                        "LQ",
+                        "MQ",
+                        "HQ",
+                        "VHQ"
+                      ],
+                      "description": "Qualidade da reamostragem SwiftF0 quando soxr está disponível. VHQ prioriza qualidade de reamostragem, não garante melhor reconhecimento."
+                    },
+                    "allowScipyFallback": {
+                      "type": "boolean",
+                      "description": "Permite reamostragem polifásica se soxr faltar ou falhar."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pitch": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "minHz": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 20000,
+              "description": "Limite inferior inclusivo de F0 exportado, em Hz; não amplia suporte do modelo."
+            },
+            "maxHz": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 20000,
+              "description": "Limite superior inclusivo de F0 exportado, em Hz; não amplia suporte do modelo."
+            },
+            "fallbackConfidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Confiança mínima quando o motor de F0 configura minConfidence null."
+            },
+            "chunking": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Divide somente os motores de F0; desabilitar analisa o WAV inteiro, podendo aumentar RAM."
+                },
+                "coreSeconds": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 600,
+                  "description": "Duração do núcleo de propriedade dos timestamps por bloco."
+                },
+                "overlapSeconds": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 300,
+                  "description": "Contexto extra de cada lado; deve ser menor que metade do núcleo. Eventos fora do núcleo são descartados."
+                }
+              }
+            }
+          }
+        },
+        "engines": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "swiftf0": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sampleRateHz": {
+                  "const": 16000,
+                  "description": "Taxa fixa do fluxo SwiftF0 utilizado; 16000 Hz.",
+                  "type": "integer"
+                },
+                "minConfidence": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Limiar de confiança do SwiftF0; null usa fallback compartilhado."
+                },
+                "constructorArguments": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "description": "Argumentos nativos complementares do construtor SwiftF0. Mapa substituído por inteiro ao sobrescrever."
+                }
+              }
+            },
+            "pesto": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "minConfidence": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Limiar de confiança do PESTO; null usa fallback compartilhado."
+                },
+                "timestampUnit": {
+                  "enum": [
+                    "auto",
+                    "ms",
+                    "s"
+                  ],
+                  "description": "Unidade do timestamp produzido: auto (heurística), ms ou s. Confirmar para a versão instalada."
+                },
+                "timestampAutoFactor": {
+                  "type": "number",
+                  "exclusiveMinimum": 1,
+                  "description": "Com unidade auto, compara último timestamp com duração do bloco * fator."
+                },
+                "stepSizeMs": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Passo de inferência em ms de acordo com o código legado; null usa padrão da biblioteca. Valor explícito depende da assinatura e versão."
+                },
+                "predictArguments": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "description": "Argumentos adicionais de predict; convert_to_freq e step_size são reservados."
+                }
+              }
+            },
+            "chordino": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "executable": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Executável local sonic-annotator."
+                },
+                "vampPath": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "VAMP_PATH para localização de plugins."
+                },
+                "pluginId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Identificador do plugin verificado por health."
+                },
+                "outputId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Saída do plugin; parser oferece simplechord ou chordnotes."
+                },
+                "healthTimeoutSeconds": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Timeout da descoberta de plugin em segundos; null sem timeout."
+                },
+                "analysisTimeoutSeconds": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Timeout do subprocesso de análise em segundos; null sem limite de tempo."
+                },
+                "chordNotesGroupingDecimals": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Precisão usada para agrupar timestamps das notas do output chordnotes."
+                }
+              }
+            },
+            "btc": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "repositoryPath": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Repositório BTC-ISMIR19 instalado localmente."
+                },
+                "checkpointPath": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Checkpoint confiável e compatível com YAML/Vocabulário; carregamento seguro obrigatório."
+                },
+                "yamlFilename": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Nome do YAML de arquitetura e features utilizado pelo checkpoint."
+                },
+                "vocabulary": {
+                  "enum": [
+                    "auto",
+                    "25",
+                    "170"
+                  ],
+                  "description": "auto detecta pelo nome do checkpoint; 25/170 selecionam vocabulário correspondente aos pesos."
+                },
+                "largeVocabularyMarker": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Texto procurado no nome do checkpoint quando vocabulary=auto."
+                },
+                "largeVocabularyClasses": {
+                  "const": 170,
+                  "description": "Dimensão fixa do vocabulário ampliado.",
+                  "type": "integer"
+                },
+                "smallVocabularyClasses": {
+                  "const": 25,
+                  "description": "Dimensão fixa do vocabulário reduzido.",
+                  "type": "integer"
+                },
+                "device": {
+                  "const": "cpu",
+                  "description": "CPU fixa; tensores e pesos devem usar mesmo dispositivo.",
+                  "type": "string"
+                },
+                "cqtLogEpsilon": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Valor positivo somado antes do log da CQT. Mudar pode afetar normalização treinada."
+                },
+                "paddingValue": {
+                  "type": "number",
+                  "description": "Valor de completamento no espaço de features normalizado."
+                },
+                "endToleranceFrames": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Margem em frames após duração real; frames artificiais do padding continuam excluídos."
+                },
+                "yamlOverrides": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "sampleRateHz": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Amostragem interna da CQT; null herda mp3.song_hz."
+                    },
+                    "hopLengthSamples": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Passo da CQT em amostras; null herda feature.hop_length."
+                    },
+                    "binsPerOctave": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Resolução espectral em bandas por oitava; null herda feature.bins_per_octave."
+                    },
+                    "nBins": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Número total de bandas CQT; null herda feature.n_bins."
+                    },
+                    "framesPerBlock": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Frames por sequência BTC; null herda model.timestep."
+                    }
+                  },
+                  "description": "Sobrescritas experimentais; null usa o YAML original."
+                }
+              }
+            },
+            "basicPitch": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "modelPath": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Modelo local explícito; null usa modelo distribuído pela biblioteca."
+                },
+                "preferOnnx": {
+                  "type": "boolean",
+                  "description": "Prefere arquivo ONNX vizinho se existir; não altera caminho explicitamente informado."
+                },
+                "onsetThreshold": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Limiar de ataque: maior reduz falsos ataques, pode omitir notas suaves."
+                },
+                "frameThreshold": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Limiar de ativação temporal: maior pode omitir ou encurtar notas."
+                },
+                "minNoteLengthMs": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Duração mínima de nota em milissegundos."
+                },
+                "melodiaTrick": {
+                  "type": "boolean",
+                  "description": "Recuperação adicional de notas; pode preservar notas suaves ou gerar artefatos."
+                },
+                "minFrequencyHz": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 20000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Limite grave do parâmetro nativo; null desativa restrição explícita da biblioteca."
+                },
+                "maxFrequencyHz": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 20000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Limite agudo do parâmetro nativo; null desativa restrição explícita da biblioteca."
+                },
+                "multiplePitchBends": {
+                  "type": "boolean",
+                  "description": "Opção nativa de representação MIDI; não modifica diretamente o detector. O contrato de saída mantém notas sem pitch bends."
+                },
+                "predictArguments": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "description": "Argumentos adicionais da função predict; não repetir campos tipados."
+                }
+              }
+            }
+          }
+        },
+        "postprocessing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "chords": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "noChordLabel": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Rótulo para evento sem texto de acorde. Não remapeia todas as nomenclaturas do modelo."
+                },
+                "mergeConsecutive": {
+                  "type": "boolean",
+                  "description": "Une somente segmentos contíguos com rótulos iguais, antes do filtro de duração."
+                },
+                "minDurationSeconds": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Duração mínima em segundos (zero não descarta segmentos positivos). Exatamente no limite é aceito."
+                },
+                "clipToAudioDuration": {
+                  "type": "boolean",
+                  "description": "Restringe início e fim ao intervalo real do áudio."
+                }
+              }
+            },
+            "notes": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "clipToAudioDuration": {
+                  "type": "boolean",
+                  "description": "Restringe início/fim das notas ao intervalo real do áudio."
+                }
+              }
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "schemaVersion": {
+              "const": "1.0",
+              "description": "Versão do resultado 1.0; fixa. Estatísticas de truncamento de pitch são campos aditivos.",
+              "type": "string"
+            },
+            "maxPitchFramesPerEngine": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Número máximo de frames válidos exportados por motor; null sem truncamento, zero só resumo. Não limita inferência."
+            },
+            "maxBasicPitchNotes": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Número máximo de notas exportadas; null sem truncamento, zero só contagem."
+            },
+            "midiNoteNames": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 12,
+              "maxItems": 12,
+              "uniqueItems": true,
+              "description": "12 nomes de classes de altura MIDI, na ordem C a B; altera texto, não MIDI."
+            },
+            "decimals": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "pitchTime": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo pitchTime. Não modifica a resolução nativa."
+                },
+                "frequencyHz": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo frequencyHz. Não modifica a resolução nativa."
+                },
+                "confidence": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo confidence. Não modifica a resolução nativa."
+                },
+                "segmentTime": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo segmentTime. Não modifica a resolução nativa."
+                },
+                "noteAmplitude": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo noteAmplitude. Não modifica a resolução nativa."
+                },
+                "audioDuration": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo audioDuration. Não modifica a resolução nativa."
+                },
+                "latencyMs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Casas decimais na serialização do campo latencyMs. Não modifica a resolução nativa."
+                }
+              },
+              "description": "Precisão de serialização; mais casas não aumentam precisão do modelo."
+            },
+            "includeConfiguration": {
+              "type": "boolean",
+              "description": "Inclui árvore efetiva no resultado; pode expor caminhos locais."
+            }
+          }
+        }
+      }
+    }
+  },
+  "type": "object",
+  "properties": {
+    "configVersion": {
+      "const": "2.0",
+      "type": "string"
+    },
+    "selection": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instruments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "enginePresets": {
+          "type": "object",
+          "properties": {
+            "swiftf0": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pesto": {
+              "type": "string",
+              "minLength": 1
+            },
+            "chordino": {
+              "type": "string",
+              "minLength": 1
+            },
+            "btc": {
+              "type": "string",
+              "minLength": 1
+            },
+            "basicPitch": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "swiftf0",
+            "pesto",
+            "chordino",
+            "btc",
+            "basicPitch"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "instruments",
+        "enginePresets"
+      ]
+    },
+    "defaults": {
+      "$ref": "#/$defs/effective"
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "overrides": {
+            "$ref": "#/$defs/partial"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "overrides"
+        ]
+      }
+    },
+    "instruments": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "rangeHz": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 20000
+              },
+              "max": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 20000
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "min",
+              "max"
+            ]
+          },
+          "overrides": {
+            "$ref": "#/$defs/partial"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "rangeHz",
+          "overrides"
+        ]
+      }
+    },
+    "enginePresets": {
+      "type": "object",
+      "properties": {
+        "swiftf0": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "overrides": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "sampleRateHz": {
+                    "const": 16000,
+                    "description": "Taxa fixa do fluxo SwiftF0 utilizado; 16000 Hz.",
+                    "type": "integer"
+                  },
+                  "minConfidence": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Limiar de confiança do SwiftF0; null usa fallback compartilhado."
+                  },
+                  "constructorArguments": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Argumentos nativos complementares do construtor SwiftF0. Mapa substituído por inteiro ao sobrescrever."
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "description",
+              "overrides"
+            ]
+          }
+        },
+        "pesto": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "overrides": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "minConfidence": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Limiar de confiança do PESTO; null usa fallback compartilhado."
+                  },
+                  "timestampUnit": {
+                    "enum": [
+                      "auto",
+                      "ms",
+                      "s"
+                    ],
+                    "description": "Unidade do timestamp produzido: auto (heurística), ms ou s. Confirmar para a versão instalada."
+                  },
+                  "timestampAutoFactor": {
+                    "type": "number",
+                    "exclusiveMinimum": 1,
+                    "description": "Com unidade auto, compara último timestamp com duração do bloco * fator."
+                  },
+                  "stepSizeMs": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Passo de inferência em ms de acordo com o código legado; null usa padrão da biblioteca. Valor explícito depende da assinatura e versão."
+                  },
+                  "predictArguments": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Argumentos adicionais de predict; convert_to_freq e step_size são reservados."
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "description",
+              "overrides"
+            ]
+          }
+        },
+        "chordino": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "overrides": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "executable": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Executável local sonic-annotator."
+                  },
+                  "vampPath": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "VAMP_PATH para localização de plugins."
+                  },
+                  "pluginId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Identificador do plugin verificado por health."
+                  },
+                  "outputId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Saída do plugin; parser oferece simplechord ou chordnotes."
+                  },
+                  "healthTimeoutSeconds": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Timeout da descoberta de plugin em segundos; null sem timeout."
+                  },
+                  "analysisTimeoutSeconds": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Timeout do subprocesso de análise em segundos; null sem limite de tempo."
+                  },
+                  "chordNotesGroupingDecimals": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 12,
+                    "description": "Precisão usada para agrupar timestamps das notas do output chordnotes."
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "description",
+              "overrides"
+            ]
+          }
+        },
+        "btc": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "overrides": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "repositoryPath": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Repositório BTC-ISMIR19 instalado localmente."
+                  },
+                  "checkpointPath": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Checkpoint confiável e compatível com YAML/Vocabulário; carregamento seguro obrigatório."
+                  },
+                  "yamlFilename": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Nome do YAML de arquitetura e features utilizado pelo checkpoint."
+                  },
+                  "vocabulary": {
+                    "enum": [
+                      "auto",
+                      "25",
+                      "170"
+                    ],
+                    "description": "auto detecta pelo nome do checkpoint; 25/170 selecionam vocabulário correspondente aos pesos."
+                  },
+                  "largeVocabularyMarker": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Texto procurado no nome do checkpoint quando vocabulary=auto."
+                  },
+                  "largeVocabularyClasses": {
+                    "const": 170,
+                    "description": "Dimensão fixa do vocabulário ampliado.",
+                    "type": "integer"
+                  },
+                  "smallVocabularyClasses": {
+                    "const": 25,
+                    "description": "Dimensão fixa do vocabulário reduzido.",
+                    "type": "integer"
+                  },
+                  "device": {
+                    "const": "cpu",
+                    "description": "CPU fixa; tensores e pesos devem usar mesmo dispositivo.",
+                    "type": "string"
+                  },
+                  "cqtLogEpsilon": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Valor positivo somado antes do log da CQT. Mudar pode afetar normalização treinada."
+                  },
+                  "paddingValue": {
+                    "type": "number",
+                    "description": "Valor de completamento no espaço de features normalizado."
+                  },
+                  "endToleranceFrames": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Margem em frames após duração real; frames artificiais do padding continuam excluídos."
+                  },
+                  "yamlOverrides": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "sampleRateHz": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Amostragem interna da CQT; null herda mp3.song_hz."
+                      },
+                      "hopLengthSamples": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Passo da CQT em amostras; null herda feature.hop_length."
+                      },
+                      "binsPerOctave": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Resolução espectral em bandas por oitava; null herda feature.bins_per_octave."
+                      },
+                      "nBins": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Número total de bandas CQT; null herda feature.n_bins."
+                      },
+                      "framesPerBlock": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Frames por sequência BTC; null herda model.timestep."
+                      }
+                    },
+                    "description": "Sobrescritas experimentais; null usa o YAML original."
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "description",
+              "overrides"
+            ]
+          }
+        },
+        "basicPitch": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "overrides": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "modelPath": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Modelo local explícito; null usa modelo distribuído pela biblioteca."
+                  },
+                  "preferOnnx": {
+                    "type": "boolean",
+                    "description": "Prefere arquivo ONNX vizinho se existir; não altera caminho explicitamente informado."
+                  },
+                  "onsetThreshold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Limiar de ataque: maior reduz falsos ataques, pode omitir notas suaves."
+                  },
+                  "frameThreshold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Limiar de ativação temporal: maior pode omitir ou encurtar notas."
+                  },
+                  "minNoteLengthMs": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Duração mínima de nota em milissegundos."
+                  },
+                  "melodiaTrick": {
+                    "type": "boolean",
+                    "description": "Recuperação adicional de notas; pode preservar notas suaves ou gerar artefatos."
+                  },
+                  "minFrequencyHz": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 20000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Limite grave do parâmetro nativo; null desativa restrição explícita da biblioteca."
+                  },
+                  "maxFrequencyHz": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 20000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Limite agudo do parâmetro nativo; null desativa restrição explícita da biblioteca."
+                  },
+                  "multiplePitchBends": {
+                    "type": "boolean",
+                    "description": "Opção nativa de representação MIDI; não modifica diretamente o detector. O contrato de saída mantém notas sem pitch bends."
+                  },
+                  "predictArguments": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Argumentos adicionais da função predict; não repetir campos tipados."
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "description",
+              "overrides"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "swiftf0",
+        "pesto",
+        "chordino",
+        "btc",
+        "basicPitch"
+      ]
+    },
+    "overrides": {
+      "$ref": "#/$defs/partial"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "configVersion",
+    "selection",
+    "defaults",
+    "profiles",
+    "instruments",
+    "enginePresets",
+    "overrides"
+  ]
+}
