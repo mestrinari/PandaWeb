@@ -11,8 +11,7 @@ export class Tracker {
     let sum = 0
     for (const x of input) sum += x * x
     const db = 10 * Math.log10(sum / input.length + 1e-12)
-    const [hz, clarity] =
-      db > -58 ? this.detector.findPitch(input, rate) : [0, 0]
+    const [hz, clarity] = db > -58 ? this.detector.findPitch(input, rate) : [0, 0]
     if (!(hz >= 30 && hz <= 2000 && clarity >= 0.9)) {
       if (++this.misses >= 3) this.history = []
       return { db, hz: 0, clarity }
@@ -31,20 +30,7 @@ export function note(hz: number, a: number) {
     n = Math.round(midi)
   return {
     name:
-      [
-        "Dó",
-        "Dó♯",
-        "Ré",
-        "Ré♯",
-        "Mi",
-        "Fá",
-        "Fá♯",
-        "Sol",
-        "Sol♯",
-        "Lá",
-        "Lá♯",
-        "Si",
-      ][n % 12] +
+      ["Dó", "Dó♯", "Ré", "Ré♯", "Mi", "Fá", "Fá♯", "Sol", "Sol♯", "Lá", "Lá♯", "Si"][n % 12] +
       (Math.floor(n / 12) - 1),
     cents: 100 * (midi - n),
   }

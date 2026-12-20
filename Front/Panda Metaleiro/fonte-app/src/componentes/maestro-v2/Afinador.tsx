@@ -1,7 +1,9 @@
 "use client"
-import { useRef, useState, useEffect } from "react"
-import { Tracker, note } from "./pitch.ts"
+import { useEffect, useRef, useState } from "react"
+
 import "./Metronomo.css"
+import { Tracker, note } from "./pitch.ts"
+
 const empty = { hz: 0, db: -120, clarity: 0 }
 export default function Afinador() {
   const [a, setA] = useState(440)
@@ -34,8 +36,7 @@ export default function Afinador() {
     }
     change("Cancelar")
     try {
-      if (!navigator.mediaDevices?.getUserMedia)
-        throw Error("Abra em HTTPS ou localhost.")
+      if (!navigator.mediaDevices?.getUserMedia) throw Error("Abra em HTTPS ou localhost.")
       ctx = new AudioContext()
       await ctx.resume()
       if (cancelled) return
@@ -78,14 +79,23 @@ export default function Afinador() {
   const n = signal.hz ? note(signal.hz, a) : null
   const aligned = n && Math.abs(n.cents) <= 2
   return (
-    <section className="maestro tuner" aria-label="Afinador">
+    <section
+      className="maestro tuner"
+      aria-label="Afinador"
+    >
       <header>
         <strong>Afinador cromático</strong>
         <label>
           Lá4{" "}
-          <select value={a} onChange={(e) => setA(+e.target.value)}>
+          <select
+            value={a}
+            onChange={(e) => setA(+e.target.value)}
+          >
             {Array.from({ length: 51 }, (_, i) => (
-              <option key={i} value={415 + i}>
+              <option
+                key={i}
+                value={415 + i}
+              >
                 {415 + i} Hz
               </option>
             ))}
@@ -97,9 +107,7 @@ export default function Afinador() {
         <div>
           {n ? signal.hz.toFixed(2) + " Hz" : "Toque uma nota isolada"}
           <br />
-          {n
-            ? (n.cents > 0 ? "+" : "") + n.cents.toFixed(1) + " cents"
-            : "30–2.000 Hz"}
+          {n ? (n.cents > 0 ? "+" : "") + n.cents.toFixed(1) + " cents" : "30–2.000 Hz"}
         </div>
       </div>
       <div className="scale">
@@ -126,13 +134,15 @@ export default function Afinador() {
         <span>+50</span>
       </header>
       <div className="controls">
-        <span>
-          Entrada {signal.db < -99 ? "—" : Math.round(signal.db)} dBFS
-        </span>
+        <span>Entrada {signal.db < -99 ? "—" : Math.round(signal.db)} dBFS</span>
         <span>Clareza {Math.round(signal.clarity * 100)}%</span>
-        </div>
+      </div>
       <footer>
-        <button type="button" className="play" onClick={listen}>
+        <button
+          type="button"
+          className="play"
+          onClick={listen}
+        >
           {status}
         </button>
       </footer>

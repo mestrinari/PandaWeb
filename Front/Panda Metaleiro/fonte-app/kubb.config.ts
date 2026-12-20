@@ -1,15 +1,15 @@
-import { defineConfig } from "kubb";
-import { pluginFaker } from "@kubb/plugin-faker";
-import { pluginFetch } from "@kubb/plugin-fetch";
-import { pluginKy } from "@kubb/plugin-ky";
-import { pluginMcp } from "@kubb/plugin-mcp";
-import { pluginMsw } from "@kubb/plugin-msw";
-import { pluginReactQuery } from "@kubb/plugin-react-query";
-import { pluginRedoc } from "@kubb/plugin-redoc";
-import { pluginTs } from "@kubb/plugin-ts";
-import { pluginValibot } from "@kubb/plugin-valibot";
-import { pluginZod } from "@kubb/plugin-zod";
-import { pluginValidonce } from "kubb-plugin-validonce";
+import { pluginFaker } from "@kubb/plugin-faker"
+import { pluginFetch } from "@kubb/plugin-fetch"
+import { pluginKy } from "@kubb/plugin-ky"
+import { pluginMcp } from "@kubb/plugin-mcp"
+import { pluginMsw } from "@kubb/plugin-msw"
+import { pluginReactQuery } from "@kubb/plugin-react-query"
+import { pluginRedoc } from "@kubb/plugin-redoc"
+import { pluginTs } from "@kubb/plugin-ts"
+import { pluginValibot } from "@kubb/plugin-valibot"
+import { pluginZod } from "@kubb/plugin-zod"
+import { defineConfig } from "kubb"
+import { pluginValidonce } from "kubb-plugin-validonce"
 
 export default defineConfig([
   {
@@ -127,4 +127,4 @@ export default defineConfig([
       }),
     ],
   },
-]);
+])

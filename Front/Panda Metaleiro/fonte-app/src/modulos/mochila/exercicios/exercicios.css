@@ -1,0 +1,82 @@
+.exercicios-conta {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.exercicios-conta :is(section, fieldset, article) {
+  min-width: 0;
+}
+.exercicios-conta fieldset {
+  border: 1px solid #ccd5bd;
+  border-radius: 0.65rem;
+  padding: 1rem;
+  margin: 0.75rem 0;
+}
+.exercicios-conta label {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.6rem 0;
+  min-width: 0;
+}
+.exercicios-conta label:has(input[type="checkbox"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 0.8rem;
+}
+.exercicios-conta :is(input, textarea, select) {
+  box-sizing: border-box;
+  max-width: 100%;
+  font: inherit;
+  border: 1px solid #ccd5bd;
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.6rem;
+}
+.exercicios-conta input[type="checkbox"] {
+  padding: 0;
+  flex: none;
+}
+.exercicios-conta textarea {
+  min-height: 7rem;
+}
+.exercicios-conta button {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #8da38c;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: inherit;
+}
+.exercicios-conta button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.exercicios-conta button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.exercicios-conta ul {
+  display: grid;
+  gap: 0.55rem;
+  padding-left: 1.1rem;
+}
+.exercicios-conta article {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #ccd5bd;
+}
+.exercicios-conta pre {
+  max-height: 20rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 0.45rem;
+  background: #f3f5ec;
+  padding: 0.75rem;
+}
+.exercicios-conta .mochila-row-wrap {
+  align-items: center;
+}
+.exercicios-conta .mochila-row-wrap label {
+  max-width: 100%;
+}

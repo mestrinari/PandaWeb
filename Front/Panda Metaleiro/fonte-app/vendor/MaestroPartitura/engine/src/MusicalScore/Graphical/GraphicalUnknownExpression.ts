@@ -1,0 +1,50 @@
+import { log } from "../../Common/Logging"
+import { AbstractExpression, PlacementEnum } from "../VoiceData/Expressions/AbstractExpression"
+import { MultiExpression } from "../VoiceData/Expressions/MultiExpression"
+import { SourceMeasure } from "../VoiceData/SourceMeasure"
+import { AbstractGraphicalExpression } from "./AbstractGraphicalExpression"
+import { GraphicalLabel } from "./GraphicalLabel"
+import { SkyBottomLineCalculator } from "./SkyBottomLineCalculator"
+import { StaffLine } from "./StaffLine"
+
+export class GraphicalUnknownExpression extends AbstractGraphicalExpression {
+  public sourceMultiExpression: MultiExpression
+
+  constructor(
+    staffLine: StaffLine,
+    label: GraphicalLabel,
+    placement: PlacementEnum,
+    measure: SourceMeasure,
+    sourceMultiExpression: MultiExpression = undefined,
+  ) {
+    super(staffLine, new AbstractExpression(placement), measure)
+    this.label = label
+    this.sourceMultiExpression = sourceMultiExpression
+  }
+
+  public updateSkyBottomLine(): void {
+    // update Sky-BottomLine
+    const skyBottomLineCalculator: SkyBottomLineCalculator =
+      this.parentStaffLine.SkyBottomLineCalculator
+    const left: number =
+      this.label.PositionAndShape.RelativePosition.x + this.label.PositionAndShape.BorderMarginLeft
+    const right: number =
+      this.label.PositionAndShape.RelativePosition.x + this.label.PositionAndShape.BorderMarginRight
+    switch (this.Placement) {
+      case PlacementEnum.Above:
+        const yValueAbove: number =
+          this.label.PositionAndShape.BorderMarginTop +
+          this.label.PositionAndShape.RelativePosition.y
+        skyBottomLineCalculator.updateSkyLineWithLabel(left, right, yValueAbove)
+        break
+      case PlacementEnum.Below:
+        const yValueBelow: number =
+          this.label.PositionAndShape.BorderMarginBottom +
+          this.label.PositionAndShape.RelativePosition.y
+        skyBottomLineCalculator.updateBottomLineWithLabel(left, right, yValueBelow)
+        break
+      default:
+        log.error("Placement for GraphicalUnknownExpression is unknown")
+    }
+  }
+}

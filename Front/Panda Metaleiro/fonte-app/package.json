@@ -5,20 +5,28 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build --mode cloudflare && node cloudflare/build.mjs",
     "preview": "vite preview",
     "format": "oxfmt",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --maxWorkers=4",
     "build:transcricao": "vite build --mode transcricao",
     "build:local": "vite build --mode gateway",
-    "kubb:generate": "kubb generate"
+    "kubb:generate": "kubb generate",
+    "kubb:estudo": "kubb generate --config kubb.estudo.config.ts --no-lockfile",
+    "build:cloudflare": "npm run build",
+    "test:cloudflare": "vitest run --config cloudflare/vitest.config.ts",
+    "typecheck:cloudflare": "tsc --noEmit -p cloudflare/tsconfig.json",
+    "validate:publication": "npm run typecheck && npm run typecheck:cloudflare && npm test && npm run test:cloudflare && npm run build"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.21",
     "@tanstack/react-query": "5.108.7",
+    "firebase": "13.5.1",
+    "jose": "6.3.1",
     "ky": "^2.3.0",
     "lucide-react": "1.93.0",
+    "maestro-partitura": "file:vendor/MaestroPartitura/maestro-partitura-1.0.0.tgz",
     "motion": "15.0.3",
     "pitchy": "^4.1.0",
     "react": "^19.0.0",
@@ -33,6 +41,7 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261217.1",
     "@faker-js/faker": "^10.6.0",
     "@kubb/plugin-faker": "^5.6.15",
     "@kubb/plugin-fetch": "^6.10.0",
@@ -53,19 +62,30 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.0.0",
+    "esbuild": "0.28.2",
     "fake-indexeddb": "6.2.9",
     "jsdom": "31.3.0",
     "kubb": "^5.41.7",
     "kubb-plugin-validonce": "^0.7.1",
     "msw": "3.0.11",
     "oxfmt": "^0.76.0",
+    "playwright-core": "1.66.1",
     "typescript": "^5.7.0",
     "vite": "^8.1.7",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.176.0",
+    "@trivago/prettier-plugin-sort-imports": "^7.0.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1"
   },
   "msw": {
     "workerDirectory": [
       "public"
     ]
-  }
+  },
+  "engines": {
+    "node": ">=24 <27",
+    "npm": ">=11 <12"
+  },
+  "packageManager": "npm@11.20.0"
 }

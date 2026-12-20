@@ -1,5 +1,5 @@
-import Afinador from "../../../componentes/maestro-v2/Afinador.tsx";
-import Metronomo from "../../../componentes/maestro-v2/Metronomo.tsx";
+import Afinador from "../../../componentes/maestro-v2/Afinador.tsx"
+import Metronomo from "../../../componentes/maestro-v2/Metronomo.tsx"
 
 export default function MaestroV2Tab() {
   return (
@@ -7,5 +7,5 @@ export default function MaestroV2Tab() {
       <Metronomo />
       <Afinador />
     </div>
-  );
+  )
 }

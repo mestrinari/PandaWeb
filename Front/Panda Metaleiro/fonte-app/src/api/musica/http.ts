@@ -1,5 +1,9 @@
-import { z } from "zod";
+import { z } from "zod"
+
 import {
+  type ArtefatoRef,
+  type OperacaoMusica,
+  type ServicoMusica,
   capacidadeMusicaSchema,
   idSchema,
   jobMusicaSchema,
@@ -7,10 +11,7 @@ import {
   takeEnviadoSchema,
   youtubeBaixadoSchema,
   youtubeResolvidoSchema,
-  type ArtefatoRef,
-  type OperacaoMusica,
-  type ServicoMusica,
-} from "./contrato";
+} from "./contrato"
 
 const mensagens: Record<number, string> = {
   400: "O gateway local rejeitou os parâmetros da análise.",
@@ -21,20 +22,29 @@ const mensagens: Record<number, string> = {
   413: "O áudio excede o limite do gateway local.",
   415: "Formato de áudio não aceito pelo gateway local.",
   429: "Fila de análises cheia. Aguarde alguns segundos.",
-};
+}
 
 export class ErroMusica extends Error {
-  constructor(readonly status: number, mensagem: string) {
-    super(mensagem);
+  constructor(
+    readonly status: number,
+    mensagem: string,
+  ) {
+    super(mensagem)
   }
 }
 
 export function criarClienteMusica(origem: string, fetcher = fetch, prazo = 120000): ServicoMusica {
-  const urlOrigem = new URL(origem).origin;
+  const urlOrigem = new URL(origem).origin
 
-  async function pedir<T>(caminho: string, schema: z.ZodType<T>, sinal: AbortSignal, init: RequestInit = {}, prazoOverride?: number) {
-    const limite = new AbortController();
-    const timer = setTimeout(() => limite.abort(), prazoOverride ?? prazo);
+  async function pedir<T>(
+    caminho: string,
+    schema: z.ZodType<T>,
+    sinal: AbortSignal,
+    init: RequestInit = {},
+    prazoOverride?: number,
+  ) {
+    const limite = new AbortController()
+    const timer = setTimeout(() => limite.abort(), prazoOverride ?? prazo)
     try {
       const resposta = await fetcher(new URL(caminho, urlOrigem), {
         ...init,
@@ -42,26 +52,37 @@ export function criarClienteMusica(origem: string, fetcher = fetch, prazo = 1200
         credentials: "same-origin",
         redirect: "error",
         cache: "no-store",
-      });
+      })
       if (!resposta.ok) {
-        throw new ErroMusica(resposta.status, mensagens[resposta.status] ?? "Serviço musical local indisponível.");
+        throw new ErroMusica(
+          resposta.status,
+          mensagens[resposta.status] ?? "Serviço musical local indisponível.",
+        )
       }
-      const dados = schema.safeParse(await resposta.json());
-      if (!dados.success) throw new ErroMusica(0, "Resposta incompatível do gateway local.");
-      return dados.data;
+      const dados = schema.safeParse(await resposta.json())
+      if (!dados.success) throw new ErroMusica(0, "Resposta incompatível do gateway local.")
+      return dados.data
     } catch (erro) {
-      sinal.throwIfAborted();
-      if (limite.signal.aborted) throw new ErroMusica(0, "Tempo limite esgotado ao comunicar com o gateway local.");
-      if (erro instanceof ErroMusica) throw erro;
-      throw new ErroMusica(0, "Gateway local offline ou inacessível.");
+      sinal.throwIfAborted()
+      if (limite.signal.aborted)
+        throw new ErroMusica(0, "Tempo limite esgotado ao comunicar com o gateway local.")
+      if (erro instanceof ErroMusica) throw erro
+      throw new ErroMusica(0, "Gateway local offline ou inacessível.")
     } finally {
-      clearTimeout(timer);
+      clearTimeout(timer)
     }
   }
 
   return {
     destino: urlOrigem,
-    saude: (atualizar, sinal) => pedir(`/api/local/v1/saude${atualizar ? "?atualizar=1" : ""}`, saudeLocalSchema, sinal, {}, 60000),
+    saude: (atualizar, sinal) =>
+      pedir(
+        `/api/local/v1/saude${atualizar ? "?atualizar=1" : ""}`,
+        saudeLocalSchema,
+        sinal,
+        {},
+        60000,
+      ),
     capacidade: (sinal) => pedir("/api/musica/v1/capacidade", capacidadeMusicaSchema, sinal),
     enviarTake: (wav, sinal) =>
       pedir("/api/musica/v1/takes", takeEnviadoSchema, sinal, {
@@ -69,18 +90,40 @@ export function criarClienteMusica(origem: string, fetcher = fetch, prazo = 1200
         body: wav,
         headers: { "Content-Type": "audio/wav" },
       }),
-    criarJob: (operacao: OperacaoMusica, takeToken: string, tentativa: string, config: Record<string, unknown>, sinal: AbortSignal, artefatoRef?: ArtefatoRef) =>
+    criarJob: (
+      operacao: OperacaoMusica,
+      takeToken: string,
+      tentativa: string,
+      config: Record<string, unknown>,
+      sinal: AbortSignal,
+      artefatoRef?: ArtefatoRef,
+    ) =>
       pedir("/api/musica/v1/jobs", jobMusicaSchema, sinal, {
         method: "POST",
-        body: JSON.stringify({ operacao, takeToken, config, ...(artefatoRef ? { artefatoRef } : {}) }),
+        body: JSON.stringify({
+          operacao,
+          takeToken,
+          config,
+          ...(artefatoRef ? { artefatoRef } : {}),
+        }),
         headers: {
           "Content-Type": "application/json",
           "Idempotency-Key": idSchema.parse(tentativa),
         },
       }),
-    consultarJob: (id, sinal) => pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}`, jobMusicaSchema, sinal),
-    cancelarJob: (id, sinal) => pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}`, jobMusicaSchema, sinal, { method: "DELETE" }),
-    abrirPasta: (id, sinal) => pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}/abrir-pasta`, z.object({ ok: z.boolean(), pasta: z.string() }), sinal, { method: "POST" }),
+    consultarJob: (id, sinal) =>
+      pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}`, jobMusicaSchema, sinal),
+    cancelarJob: (id, sinal) =>
+      pedir(`/api/musica/v1/jobs/${idSchema.parse(id)}`, jobMusicaSchema, sinal, {
+        method: "DELETE",
+      }),
+    abrirPasta: (id, sinal) =>
+      pedir(
+        `/api/musica/v1/jobs/${idSchema.parse(id)}/abrir-pasta`,
+        z.object({ ok: z.boolean(), pasta: z.string() }),
+        sinal,
+        { method: "POST" },
+      ),
     resolverYoutube: (url, sinal) =>
       pedir("/api/musica/v1/youtube/resolver", youtubeResolvidoSchema, sinal, {
         method: "POST",
@@ -99,5 +142,5 @@ export function criarClienteMusica(origem: string, fetcher = fetch, prazo = 1200
         },
         300000,
       ),
-  };
+  }
 }

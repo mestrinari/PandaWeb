@@ -1,15 +1,17 @@
+import { useState } from "react"
+
 import {
+  Abas,
+  BarraStatus,
   Button,
   Field,
   Icon,
-  StatusDot,
-  Abas,
-  BarraStatus,
   type IconName,
-} from "../../compartilhado/ui";
-import { useState } from "react";
+  StatusDot,
+} from "../../compartilhado/ui"
+
 export default function Diagnostics({ onClose }: { onClose: () => void }) {
-  const [tab, setTab] = useState("Pipeline");
+  const [tab, setTab] = useState("Pipeline")
   return (
     <aside className="diagnostics">
       <div className="diagnostics-heading">
@@ -22,10 +24,16 @@ export default function Diagnostics({ onClose }: { onClose: () => void }) {
         </button>
       </div>
       <div className="diagnostic-tabs">
-        <button className={tab === "Pipeline" ? "active" : ""} onClick={() => setTab("Pipeline")}>
+        <button
+          className={tab === "Pipeline" ? "active" : ""}
+          onClick={() => setTab("Pipeline")}
+        >
           Pipeline
         </button>
-        <button className={tab === "Hardware" ? "active" : ""} onClick={() => setTab("Hardware")}>
+        <button
+          className={tab === "Hardware" ? "active" : ""}
+          onClick={() => setTab("Hardware")}
+        >
           IA e hardware
         </button>
       </div>
@@ -39,7 +47,10 @@ export default function Diagnostics({ onClose }: { onClose: () => void }) {
             ["05", "RAG", "Ignorado nesta execução", "skip"],
             ["06", "Patches", "2 ajustes aplicados", "done"],
           ].map(([n, title, meta, state]) => (
-            <div className={`pipeline-item ${state}`} key={n}>
+            <div
+              className={`pipeline-item ${state}`}
+              key={n}
+            >
               <span>{n}</span>
               <div>
                 <strong>{title}</strong>
@@ -115,5 +126,5 @@ export default function Diagnostics({ onClose }: { onClose: () => void }) {
         </div>
       </div>
     </aside>
-  );
+  )
 }

@@ -1,0 +1,51 @@
+{
+  "name": "maestro-partitura",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Componente React isolado de renderização de MusicXML usando o motor OSMD 3.0.0 do snapshot fornecido.",
+  "main": "dist/Partitura.js",
+  "types": "dist/Partitura.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/Partitura.d.ts",
+      "default": "./dist/Partitura.js"
+    }
+  },
+  "files": [
+    "dist",
+    "engine/dist",
+    "engine/LICENSE",
+    "engine/AUTHORS",
+    "engine/VEXFLOW-LICENSE.txt",
+    "README.md",
+    "engine/licenses"
+  ],
+  "scripts": {
+    "build": "npm run build:engine && npm run build:component",
+    "build:engine": "tsc -p engine/tsconfig.json && webpack --config engine/webpack.config.cjs",
+    "build:component": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "node tests/smoke.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18 <20",
+    "react-dom": ">=18 <20"
+  },
+  "devDependencies": {
+    "@types/node": "24.12.2",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/vexflow": "1.2.38",
+    "jszip": "3.10.2",
+    "loglevel": "1.8.0",
+    "playwright-core": "1.64.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "ts-loader": "9.5.7",
+    "typescript": "6.0.3",
+    "typescript-collections": "1.3.3",
+    "vexflow": "1.2.93",
+    "webpack": "5.112.2",
+    "webpack-cli": "7.3.1"
+  }
+}
