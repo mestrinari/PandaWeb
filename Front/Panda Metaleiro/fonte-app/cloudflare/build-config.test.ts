@@ -24,4 +24,8 @@ describe("configuracao da publicacao", () => {
     expect(() => validarAmbientePublicacao({ ...config(), VITE_FIREBASE_PROJECT_ID: "outro" })).toThrow()
     expect(() => validarAmbientePublicacao({ ...config(), VITE_FIREBASE_API_KEY: '{"type":"service_account"}' })).toThrow()
   })
+  it("distingue configuracao ausente de sobrescrita incorreta no Pages", () => {
+    expect(() => validarAmbientePublicacao({ ...config(), VITE_FIREBASE_PROJECT_ID: undefined })).toThrow("ausente")
+    expect(() => validarAmbientePublicacao({ ...config(), VITE_FIREBASE_PROJECT_ID: "outro" })).toThrow("Preview/Production")
+  })
 })

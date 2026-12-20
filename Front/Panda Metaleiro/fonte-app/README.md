@@ -24,8 +24,9 @@ de arquivos gerados que existam somente na maquina do desenvolvedor.
 
 `npm run build` gera a publicacao Cloudflare restrita a equipe, com IA web desligada,
 API no proprio dominio e Worker antes de todos os assets. O arquivo `.env.cloudflare`
-contem somente os dois parametros publicos desse modo. O build exige a configuracao
-publica do app Web Firebase e recusa outra origem da API ou outro projeto Firebase.
+contem os parametros desse modo e a configuracao publica do app Web Firebase.
+O build funciona sem .env.local e sem cadastrar VITE_FIREBASE_* no painel. Ainda
+recusa outra origem da API, outro projeto Firebase e credenciais administrativas.
 
 `npm run dev` e `npm run build:local` preservam o uso local anterior. O build gateway
 continua separado da publicacao Cloudflare. Nao usar o gateway local como origem

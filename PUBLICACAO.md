@@ -28,20 +28,25 @@ nao faz parte desta entrega.
 | Banco local | `PandaEquipe`, instancia `.\MAESTRO` |
 | API Windows | `PandaApiEquipe` |
 
-O `.env.cloudflare` versionado fixa `VITE_PUBLICACAO_EQUIPE=true` e `VITE_API_URL=/api`.
-Cadastrar no build Production do Pages:
+O `.env.cloudflare` versionado fixa `VITE_PUBLICACAO_EQUIPE=true`, `VITE_API_URL=/api`
+e os quatro campos publicos do app Web Firebase usado pelo Panda: Project ID,
+Auth Domain, App ID e a API key de identificacao do cliente Firebase. Assim o build
+Preview/Production nao depende de `.env.local` nem de cadastrar VITE_FIREBASE_* no
+painel. O Node 24 e declarado em `.node-version`; NODE_VERSION=24 tambem pode ser
+configurado no painel.
 
-```text
-NODE_VERSION=24
-VITE_FIREBASE_PROJECT_ID=panda-5854e
-VITE_FIREBASE_AUTH_DOMAIN=panda-5854e.firebaseapp.com
-VITE_FIREBASE_API_KEY=<apiKey publico do app Web>
-VITE_FIREBASE_APP_ID=<appId publico do mesmo app Web>
-```
+A API key do app Web e publica por desenho e ja integra o JavaScript entregue ao
+navegador. Ela nao concede privilegios administrativos nem substitui login, regras
+e autorizacao. Nao reutilizar essa chave para Gemini ou APIs privadas. Referencia:
+[documentacao Firebase](https://firebase.google.com/docs/projects/api-keys).
 
-O build falha se faltar Firebase, se a protecao for desativada ou se a API apontar
-para outro dominio. Campos VITE_* aparecem no JavaScript: nunca incluir neles
-chave administrativa, senha, connection string ou token Cloudflare.
+O build continua falhando se faltar configuracao valida, se a protecao for desativada
+ou se a API apontar para outro dominio. Variaveis explicitas do painel tem prioridade
+sobre o arquivo; remover sobrescritas antigas/vazias de VITE_FIREBASE_* em Preview
+e Production ou alinhar seus valores ao app Web deste projeto. Os secrets Access
+abaixo continuam obrigatorios no painel e nao devem entrar em `.env.cloudflare`.
+Campos VITE_* aparecem no JavaScript: nunca incluir neles chave administrativa,
+senha, connection string ou token Cloudflare.
 
 ## Access e secrets
 
