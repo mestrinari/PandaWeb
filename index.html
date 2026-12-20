@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0;url=https://www.pandametaleiro.com.br/">
 <title>Panda Metaleiro</title>
+<script>
+  const destino = new URL("https://www.pandametaleiro.com.br/");
+  const dominioPanda = ["pandametaleiro.com.br", "www.pandametaleiro.com.br"]
+    .includes(window.location.hostname);
+
+  if (dominioPanda && window.location.origin !== destino.origin) {
+    destino.pathname = window.location.pathname;
+    destino.search = window.location.search;
+    destino.hash = window.location.hash;
+    window.location.replace(destino.href);
+  }
+</script>
 </head>
 <body><a href="https://www.pandametaleiro.com.br/">Abrir Panda Metaleiro</a></body>
 </html>
