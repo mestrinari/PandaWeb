@@ -5,9 +5,10 @@ from pathlib import Path
 parser = argparse.ArgumentParser()
 parser.add_argument("url")
 parser.add_argument("--base", default="http://127.0.0.1:8787")
+parser.add_argument("--saida", type=Path, default=None)
 args = parser.parse_args()
 base = args.base.rstrip("/")
-out = Path(__file__).resolve().parents[1] / "evidencias/youtube-nkR0YHIu-n4"
+out = args.saida.resolve() if args.saida else Path(__file__).resolve().parents[1] / "evidencias/youtube-nkR0YHIu-n4"
 out.mkdir(parents=True, exist_ok=True)
 opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 result = {"url": args.url, "base": base, "aprovado": False}

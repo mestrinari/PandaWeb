@@ -1,5 +1,9 @@
 # Panda Metaleiro · Guia do projeto
 
+Inicialização local: use **Panda Local** na Área de Trabalho ou **http://localhost:8787/**.
+Gateway musical e PandaApi restrita iniciam ao entrar no Windows. Consulte
+[inicialização automática, limites e login Google](INICIAR_PANDA.md).
+
 Aplicação React autônoma em português. O lançador abre Pet AI e Tutor de Violão sob demanda. Captura, onda, afinação e transporte de estudo funcionam localmente. A transcrição real está disponível na variante que roda com o serviço local.
 
 A aba Anotações integra a PandaApi com login Google, autosave, rascunhos offline e PDF. Consulte [configuração, validação e limites](ANOTACOES.md). A etapa 3 está concluída; a suíte geral mantém falhas anteriores documentadas no guia.

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import io
+import http.client
+from tempfile import TemporaryDirectory
 import json
 from pathlib import Path
 import subprocess
@@ -37,6 +39,29 @@ def wav_teste(canais: int = 2, taxa: int = 44100, segundos: float = 0.5) -> byte
 
 
 class TestesUnitariosGateway(unittest.TestCase):
+    def test_pagina_por_ip_redireciona_para_localhost_sem_redirecionar_api(self):
+        with TemporaryDirectory() as temp:
+            (Path(temp) / "index.html").write_text("Panda", encoding="utf-8")
+            server = ServidorLocal(0, Path(temp), {"motores": {}}, Path(temp))
+            worker = Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                client = http.client.HTTPConnection("127.0.0.1", server.server_port)
+                client.request("GET", "/")
+                response = client.getresponse()
+                self.assertEqual(response.status, 302)
+                self.assertEqual(response.getheader("Location"), f"http://localhost:{server.server_port}/")
+                response.read()
+                client.request("GET", "/api/musica/v1/capacidade")
+                response = client.getresponse()
+                self.assertEqual(response.status, 200)
+                self.assertEqual(json.loads(response.read())["maxSegundos"], 172800)
+                client.close()
+            finally:
+                server.shutdown()
+                server.server_close()
+                server.fila_musica.fechar()
+
     def test_duracao_musical_aceita_novo_teto_e_rejeita_excesso(self):
         dados = wav_teste()
         with patch("servidor.wave.open") as abrir:

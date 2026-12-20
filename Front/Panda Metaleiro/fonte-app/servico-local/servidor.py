@@ -122,6 +122,8 @@ def baixar_audio_youtube(url: str, formato: str, pasta_destino: Path) -> tuple[P
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600, check=False)
     if proc.returncode != 0 or not saida_win.is_file():
+        detalhe = re.sub(r"https?://[^\s]+", "<url>", proc.stderr or "")[-1500:]
+        print(f"YouTube/ffmpeg: saida={proc.returncode}; {detalhe}", file=sys.stderr, flush=True)
         raise Recusa(502, "youtube_conversao_falhou")
     mime = "audio/mpeg" if formato == "mp3" else "audio/wav"
     return saida_win, resolvido["titulo"], mime

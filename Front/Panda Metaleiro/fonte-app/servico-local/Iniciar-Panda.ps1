@@ -37,11 +37,10 @@ function Api-Pronta {
     }
 }
 if (-not $Supervisionar) {
-    if (-not (Gateway-Pronto)) {
-        $argsSupervisor = @('-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File',(Quote $PSCommandPath),'-Supervisionar','-SemAbrirNavegador','-Porta',$Porta)
-        if ($SomenteGateway) { $argsSupervisor += '-SomenteGateway' }
-        Start-Process -FilePath $psExe -ArgumentList $argsSupervisor -WorkingDirectory $root -WindowStyle Hidden | Out-Null
-    }
+    # O mutex impede supervisores duplicados, inclusive ao abrir o atalho varias vezes.
+    $argsSupervisor = @('-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File',(Quote $PSCommandPath),'-Supervisionar','-SemAbrirNavegador','-Porta',$Porta)
+    if ($SomenteGateway) { $argsSupervisor += '-SomenteGateway' }
+    Start-Process -FilePath $psExe -ArgumentList $argsSupervisor -WorkingDirectory $root -WindowStyle Hidden | Out-Null
     $ready = $false
     for ($i=0; $i -lt 30; $i++) {
         if (Gateway-Pronto) { $ready = $true; break }

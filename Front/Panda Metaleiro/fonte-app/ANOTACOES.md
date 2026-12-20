@@ -1,5 +1,11 @@
 # Anotações pessoais — etapa 3
 
+> Execução local atual: use o atalho **Panda Local** ou **http://localhost:8787/**.
+> Gateway e PandaApi restrita iniciam ao entrar no Windows. A URI padrão da API
+> no build gateway é `http://127.0.0.1:5080`. O token da conta Google é enviado
+> automaticamente como Bearer; não preencher token manual para os estudos.
+> Consulte [inicialização e login](INICIAR_PANDA.md). Os marcos abaixo são históricos.
+
 A aba Anotações da Mochila está integrada à PandaApi, com login Google, múltiplas notas, autosave de 700 ms, conflitos explícitos, arquivamento, exclusão lógica e PDF. A etapa de exercícios não foi iniciada.
 
 ## Executar
