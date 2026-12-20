@@ -39,6 +39,20 @@ def wav_teste(canais: int = 2, taxa: int = 44100, segundos: float = 0.5) -> byte
 
 
 class TestesUnitariosGateway(unittest.TestCase):
+    def test_upload_recupera_pasta_temporaria_removida_com_gateway_ativo(self):
+        with TemporaryDirectory() as temp:
+            server = ServidorLocal(0, Path(temp), {"motores": {}}, Path(temp))
+            try:
+                pasta = Path(server.fila_musica.temp_dir.name)
+                pasta.rmdir()
+                dados = wav_teste()
+                take = server.fila_musica.registrar_take("sessao-teste", dados)
+                self.assertEqual((pasta / f"{take['takeToken']}.wav").read_bytes(), dados)
+                self.assertEqual(take["segundos"], 0.5)
+            finally:
+                server.server_close()
+                server.fila_musica.fechar()
+
     def test_pagina_por_ip_redireciona_para_localhost_sem_redirecionar_api(self):
         with TemporaryDirectory() as temp:
             (Path(temp) / "index.html").write_text("Panda", encoding="utf-8")

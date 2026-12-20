@@ -4,11 +4,12 @@ $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $python=(Get-Command python.exe -ErrorAction Stop).Source
 $backend=(Resolve-Path -LiteralPath $BackendRoot).Path
-$assembly=Join-Path $backend 'Validacao\UsuarioEstudo\Evidencias\Etapa11\Entrega\Api\PandaApi.dll'
+. (Join-Path $backend 'Infraestrutura\Execucao\Resolver-Publicacao.ps1')
+$assembly=Get-PandaApiPublicada -Root $backend
 foreach ($required in @($assembly,(Join-Path $root 'dist\index.html'),(Join-Path $PSScriptRoot 'motores.local.json'),(Join-Path $env:LOCALAPPDATA 'Maestro\Execucao\credencial.clixml'))) {
     if (-not (Test-Path -LiteralPath $required)) { throw "Dependencia ausente: $required" }
 }
-@{ PythonExe=$python; BackendRoot=$backend; ApiAssembly=$assembly } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'inicializacao.local.json') -Encoding UTF8
+@{ PythonExe=$python; BackendRoot=$backend; ApiAssembly=""; ApiManifest=(Join-Path $backend 'artefatos/runtime/api/atual.json') } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'inicializacao.local.json') -Encoding UTF8
 $launcher=Join-Path $PSScriptRoot 'Iniciar-Panda.ps1'
 $psExe="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
 $identity=[Security.Principal.WindowsIdentity]::GetCurrent().Name

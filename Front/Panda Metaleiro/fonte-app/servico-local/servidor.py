@@ -262,6 +262,7 @@ class FilaMusica:
         segundos, taxa, canais = ler_wav_musica(dados)
         token = str(uuid4())
         destino = Path(self.temp_dir.name) / f"{token}.wav"
+        destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_bytes(dados)
         take = TakeLocal(
             token=token,

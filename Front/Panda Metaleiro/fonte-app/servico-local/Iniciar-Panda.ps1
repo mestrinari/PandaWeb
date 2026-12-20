@@ -72,8 +72,19 @@ try {
                     if (-not (Test-Path -LiteralPath (Join-Path $root 'dist\index.html'))) { throw 'Build local ausente; execute npm run build:local.' }
                     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
                     $arguments = @('-u',(Quote (Join-Path $PSScriptRoot 'servidor.py')),'--porta',$Porta,'--dist',(Quote (Join-Path $root 'dist')),'--config',(Quote (Join-Path $PSScriptRoot 'motores.local.json')))
-                    $child = Start-Process -FilePath $config.PythonExe -ArgumentList $arguments -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logs "gateway-$Porta-$stamp.log") -RedirectStandardError (Join-Path $logs "gateway-$Porta-$stamp.err.log") -PassThru
-                    @{ pid=$child.Id; porta=$Porta; iniciadoEm=(Get-Date -Format o); script=(Join-Path $PSScriptRoot 'servidor.py') } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $logs "gateway-$Porta.json") -Encoding UTF8
+                    $gatewayTemp = Join-Path $logs 'TemporariosGateway'
+                    New-Item -ItemType Directory -Path $gatewayTemp -Force | Out-Null
+                    $previousTemp = $env:TEMP
+                    $previousTmp = $env:TMP
+                    try {
+                        $env:TEMP = $gatewayTemp
+                        $env:TMP = $gatewayTemp
+                        $child = Start-Process -FilePath $config.PythonExe -ArgumentList $arguments -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logs "gateway-$Porta-$stamp.log") -RedirectStandardError (Join-Path $logs "gateway-$Porta-$stamp.err.log") -PassThru
+                    } finally {
+                        $env:TEMP = $previousTemp
+                        $env:TMP = $previousTmp
+                    }
+                    @{ pid=$child.Id; porta=$Porta; iniciadoEm=(Get-Date -Format o); script=(Join-Path $PSScriptRoot 'servidor.py'); temporarios=$gatewayTemp } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $logs "gateway-$Porta.json") -Encoding UTF8
                     Write-Status "Gateway iniciado; PID $($child.Id); porta $Porta."
                 }
             }
@@ -82,7 +93,8 @@ try {
                 $occupiedApi = Get-NetTCPConnection -LocalPort 5080 -State Listen -ErrorAction SilentlyContinue
                 if (-not $occupiedApi) {
                     $launcher = Join-Path $config.BackendRoot 'Infraestrutura\Execucao\Iniciar-Api.ps1'
-                    $apiArgs = @('-NoProfile','-ExecutionPolicy','Bypass','-File',(Quote $launcher),'-Porta',5080,'-Assembly',(Quote $config.ApiAssembly))
+                    $apiArgs = @('-NoProfile','-ExecutionPolicy','Bypass','-File',(Quote $launcher),'-Porta',5080)
+                    if ($config.ApiAssembly) { $apiArgs += @('-Assembly',(Quote $config.ApiAssembly)) }
                     Start-Process -FilePath $psExe -ArgumentList $apiArgs -WorkingDirectory $config.BackendRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logs 'api-launcher.log') -RedirectStandardError (Join-Path $logs 'api-launcher.err.log') | Out-Null
                     Write-Status 'Inicio da PandaApi solicitado pelo launcher MaestroRuntime em loopback:5080.'
                 }
