@@ -1,5 +1,10 @@
 # Panda local — inicialização e login Google
 
+Estado recente e pendências de homologação: [contexto do projeto](CONTEXTO_PROJETO.md).
+O supervisor usa o manifesto estável da API e mantém temporários do gateway em
+`%LOCALAPPDATA%\Panda\Execucao\TemporariosGateway`, fora do TEMP geral. Esses
+uploads/resultados ativos não fazem parte da limpeza de cache da assistência.
+
 Abra **Panda Local** na Área de Trabalho ou acesse **http://localhost:8787/**.
 O atalho garante o supervisor antes de abrir a interface. A tarefa agendada
 `Panda-GatewayLocal` inicia o supervisor automaticamente ao entrar nesta conta

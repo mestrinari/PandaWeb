@@ -1,5 +1,10 @@
 # Panda Metaleiro · Guia do projeto
 
+Contexto consolidado para continuidade: [CONTEXTO_PROJETO.md](CONTEXTO_PROJETO.md),
+[memória técnica](documentacao/MEMORIA_TECNICA.md) e
+[limpeza dos temporários da assistência](documentacao/CACHE_DA_ASSISTENCIA.md).
+Esses documentos distinguem o estado recente dos registros históricos abaixo.
+
 Inicialização local: use **Panda Local** na Área de Trabalho ou **http://localhost:8787/**.
 Gateway musical e PandaApi restrita iniciam ao entrar no Windows. Consulte
 [inicialização automática, limites e login Google](INICIAR_PANDA.md).
