@@ -1,17 +1,19 @@
-import { Dialogo } from "../../compartilhado/Dialogo";
-import { useState } from "react";
+import { useState } from "react"
+
+import { Dialogo } from "../../compartilhado/Dialogo"
 import {
+  Abas,
   BotaoTutor as B,
+  BarraStatus,
   CampoTutor as F,
   Icon as G,
-  Abas,
-  BarraStatus,
   type IconName,
-} from "../../compartilhado/ui";
-import { Waveform } from "./Paineis";
+} from "../../compartilhado/ui"
+import { Waveform } from "./Paineis"
+
 export default function RagModal({ onClose }: { onClose: () => void }) {
-  const [tab, setTab] = useState("Música & Experimentos");
-  const songs = ["Riff da Clareira", "Estudo em Mi menor", "Balada do Bambu", "Take sem nome 04"];
+  const [tab, setTab] = useState("Música & Experimentos")
+  const songs = ["Riff da Clareira", "Estudo em Mi menor", "Balada do Bambu", "Take sem nome 04"]
   return (
     <Dialogo
       tema="bambu"
@@ -31,7 +33,10 @@ export default function RagModal({ onClose }: { onClose: () => void }) {
           <span />
           <B>Exportar Música…</B>
           <B>Excluir Música</B>
-          <B primary onClick={onClose}>
+          <B
+            primary
+            onClick={onClose}
+          >
             Fechar
           </B>
         </>
@@ -45,7 +50,10 @@ export default function RagModal({ onClose }: { onClose: () => void }) {
           </div>
           <small>4 MÚSICAS NA FLORESTA</small>
           {songs.map((s, i) => (
-            <button className={i === 0 ? "active" : ""} key={s}>
+            <button
+              className={i === 0 ? "active" : ""}
+              key={s}
+            >
               <span className="song-thumb">
                 <G name="notes" />
               </span>
@@ -62,7 +70,11 @@ export default function RagModal({ onClose }: { onClose: () => void }) {
           <nav>
             {["Música & Experimentos", "Chunks & Vetores", "Simulador de Busca RAG Top-K"].map(
               (x) => (
-                <button className={tab === x ? "active" : ""} onClick={() => setTab(x)} key={x}>
+                <button
+                  className={tab === x ? "active" : ""}
+                  onClick={() => setTab(x)}
+                  key={x}
+                >
                   {x}
                 </button>
               ),
@@ -72,7 +84,10 @@ export default function RagModal({ onClose }: { onClose: () => void }) {
             <div className="rag-inner">
               <div className="music-hero">
                 <span>
-                  <G name="guitar" size={28} />
+                  <G
+                    name="guitar"
+                    size={28}
+                  />
                 </span>
                 <div>
                   <small>MÚSICA ATIVA</small>
@@ -142,5 +157,5 @@ export default function RagModal({ onClose }: { onClose: () => void }) {
         </section>
       </div>
     </Dialogo>
-  );
+  )
 }

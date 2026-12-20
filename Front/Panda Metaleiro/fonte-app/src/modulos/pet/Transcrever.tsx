@@ -1,34 +1,33 @@
-import { Button, Icon } from "../../compartilhado/ui";
-import pandaMetal from "../../assets/panda-metal.png";
-import type { SessaoAudio, Take } from "../../audio/sessao/SessaoAudio";
-import { CapturaAudio, SeletorMicrofone, TransporteAudio } from "../../audio/visualizacao/Controles";
-
-import { PainelTranscricao } from "./transcricao/PainelTranscricao";
-import type { useTranscricao } from "./transcricao/useTranscricao";
-import type { ServicoTranscricao } from "../../api/transcricao/contrato";
+import type { ServicoTranscricao } from "../../api/transcricao/contrato"
+import pandaMetal from "../../assets/panda-metal.png"
+import type { SessaoAudio, Take } from "../../audio/sessao/SessaoAudio"
+import { CapturaAudio, SeletorMicrofone, TransporteAudio } from "../../audio/visualizacao/Controles"
+import { Button, Icon } from "../../compartilhado/ui"
+import { PainelTranscricao } from "./transcricao/PainelTranscricao"
+import type { useTranscricao } from "./transcricao/useTranscricao"
 
 export const transcriptText = `Hoje pela manhã o usuário relatou lentidão ao abrir o sistema de chamados. O problema ocorre apenas ao acessar a fila de atendimento e começou após a atualização de ontem.
 
-Foi realizada a limpeza do cache local e a reinicialização do serviço. O acesso voltou ao normal, mas precisamos monitorar o ambiente nas próximas vinte e quatro horas.`;
+Foi realizada a limpeza do cache local e a reinicialização do serviço. O acesso voltou ao normal, mas precisamos monitorar o ambiente nas próximas vinte e quatro horas.`
 
 export default function Transcrever(props: {
-  audio: SessaoAudio;
-  dispositivo: string;
-  setDispositivo: (id: string) => void;
-  reviewed: boolean;
-  autoReview: boolean;
-  take: Take | null;
-  servico: ServicoTranscricao | null;
-  transcricao: ReturnType<typeof useTranscricao>;
-  texto: string;
-  editar: (texto: string) => void;
-  aplicar: (texto: string, jobId: string) => void;
-  jobDoEditor?: string;
-  setReviewed: (v: boolean) => void;
-  setAutoReview: (v: boolean) => void;
-  setStatus: (v: string) => void;
-  setSettingsOpen: (v: boolean) => void;
-  setActiveTab: (v: string) => void;
+  audio: SessaoAudio
+  dispositivo: string
+  setDispositivo: (id: string) => void
+  reviewed: boolean
+  autoReview: boolean
+  take: Take | null
+  servico: ServicoTranscricao | null
+  transcricao: ReturnType<typeof useTranscricao>
+  texto: string
+  editar: (texto: string) => void
+  aplicar: (texto: string, jobId: string) => void
+  jobDoEditor?: string
+  setReviewed: (v: boolean) => void
+  setAutoReview: (v: boolean) => void
+  setStatus: (v: string) => void
+  setSettingsOpen: (v: boolean) => void
+  setActiveTab: (v: string) => void
 }) {
   const {
     audio,
@@ -36,13 +35,19 @@ export default function Transcrever(props: {
     setDispositivo,
     reviewed,
     autoReview,
-    take, servico, transcricao, texto, editar, aplicar, jobDoEditor,
+    take,
+    servico,
+    transcricao,
+    texto,
+    editar,
+    aplicar,
+    jobDoEditor,
     setReviewed,
     setAutoReview,
     setStatus,
     setSettingsOpen,
     setActiveTab,
-  } = props;
+  } = props
   return (
     <div className="two-column transcribe-layout">
       <aside className="control-column">
@@ -53,11 +58,23 @@ export default function Transcrever(props: {
               <h2>Áudio e captura</h2>
             </div>
           </div>
-          <SeletorMicrofone id={dispositivo} selecionar={setDispositivo} />
-          <CapturaAudio sessao={audio} dispositivo={dispositivo} />
+          <SeletorMicrofone
+            id={dispositivo}
+            selecionar={setDispositivo}
+          />
+          <CapturaAudio
+            sessao={audio}
+            dispositivo={dispositivo}
+          />
         </section>
 
-        <PainelTranscricao servico={servico} take={take} transcricao={transcricao} aplicar={aplicar} editorPreenchido={Boolean(texto.trim())} />
+        <PainelTranscricao
+          servico={servico}
+          take={take}
+          transcricao={transcricao}
+          aplicar={aplicar}
+          editorPreenchido={Boolean(texto.trim())}
+        />
 
         <section className="panel action-panel">
           <div className="button-row">
@@ -65,14 +82,18 @@ export default function Transcrever(props: {
               icon="spark"
               className="grow"
               onClick={() => {
-                setReviewed(true);
-                setStatus("Revisão PT-BR simulada.");
+                setReviewed(true)
+                setStatus("Revisão PT-BR simulada.")
               }}
             >
               Revisar PT-BR
             </Button>
             {reviewed && (
-              <Button kind="ghost" icon="undo" onClick={() => setReviewed(false)}>
+              <Button
+                kind="ghost"
+                icon="undo"
+                onClick={() => setReviewed(false)}
+              >
                 Restaurar bruto
               </Button>
             )}
@@ -86,7 +107,10 @@ export default function Transcrever(props: {
             <span>Revisão automática (preferência em simulação)</span>
           </label>
           <div className="panel-footer-action">
-            <button className="text-button" onClick={() => setSettingsOpen(true)}>
+            <button
+              className="text-button"
+              onClick={() => setSettingsOpen(true)}
+            >
               <Icon name="settings" />
               Configurar IAs…
             </button>
@@ -107,17 +131,25 @@ export default function Transcrever(props: {
             </div>
           </div>
           <div className="editor-actions">
-            <Button kind="ghost" icon="copy" onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(texto);
-                setStatus("Texto copiado.");
-              } catch {
-                setStatus("Não foi possível copiar automaticamente. Use Ctrl+C no editor.");
-              }
-            }}>
+            <Button
+              kind="ghost"
+              icon="copy"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(texto)
+                  setStatus("Texto copiado.")
+                } catch {
+                  setStatus("Não foi possível copiar automaticamente. Use Ctrl+C no editor.")
+                }
+              }}
+            >
               Copiar
             </Button>
-            <Button kind="ghost" icon="volume" onClick={() => setStatus("Leitura de texto em simulação.")}>
+            <Button
+              kind="ghost"
+              icon="volume"
+              onClick={() => setStatus("Leitura de texto em simulação.")}
+            >
               Ler transcrição
             </Button>
             <button className="more-btn">•••</button>
@@ -128,13 +160,27 @@ export default function Transcrever(props: {
           <span>·</span>
           <span>{texto.trim() ? texto.trim().split(/\s+/).length : 0} palavras</span>
           <span>·</span>
-          <span>{jobDoEditor ? "Resultado do serviço" : texto === transcriptText ? "Texto de exemplo" : "Rascunho local"}</span>
+          <span>
+            {jobDoEditor
+              ? "Resultado do serviço"
+              : texto === transcriptText
+                ? "Texto de exemplo"
+                : "Rascunho local"}
+          </span>
           <span className="saved">
-            <Icon name="check" size={13} /> Edição nesta aba
+            <Icon
+              name="check"
+              size={13}
+            />{" "}
+            Edição nesta aba
           </span>
         </div>
         <div className="text-editor-wrap">
-          <textarea value={texto} onChange={event => editar(event.target.value)} aria-label="Transcrição editável" />
+          <textarea
+            value={texto}
+            onChange={(event) => editar(event.target.value)}
+            aria-label="Transcrição editável"
+          />
           <div className="selection-toolbar">
             <button>
               <Icon name="send" />
@@ -151,7 +197,10 @@ export default function Transcrever(props: {
         </div>
         <TransporteAudio sessao={audio} />
         <div className="next-step-card">
-          <img src={pandaMetal} alt="Panda Metaleiro fazendo gesto de metal" />
+          <img
+            src={pandaMetal}
+            alt="Panda Metaleiro fazendo gesto de metal"
+          />
           <div>
             <span className="eyebrow">PRÓXIMO PASSO</span>
             <strong>O texto está afinado.</strong>
@@ -160,11 +209,15 @@ export default function Transcrever(props: {
               estruturada.
             </p>
           </div>
-          <Button kind="primary" icon="send" onClick={() => setActiveTab("Voz & Pet")}>
+          <Button
+            kind="primary"
+            icon="send"
+            onClick={() => setActiveTab("Voz & Pet")}
+          >
             Conversar com o Pet
           </Button>
         </div>
       </section>
     </div>
-  );
+  )
 }

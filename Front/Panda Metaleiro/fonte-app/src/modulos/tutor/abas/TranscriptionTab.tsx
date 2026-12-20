@@ -1,6 +1,8 @@
-import { useMemo, useState } from "react";
-import { BotaoTutor as B, CampoTutor as F, Icon as G } from "../../../compartilhado/ui";
-import { Section, Waveform } from "../Paineis";
+import { useMemo, useState } from "react"
+
+import { BotaoTutor as B, CampoTutor as F, Icon as G } from "../../../compartilhado/ui"
+import { Section, Waveform } from "../Paineis"
+
 export default function TranscriptionTab() {
   return (
     <div className="tab-stack transcription-view">
@@ -44,7 +46,10 @@ export default function TranscriptionTab() {
             Piano Note_pedal <span>Recolhido</span>
           </summary>
         </details>
-        <details className="t-accordion" open>
+        <details
+          className="t-accordion"
+          open
+        >
           <summary>
             Configuração da partitura PDF <span>Pronta para imprimir</span>
           </summary>
@@ -61,7 +66,11 @@ export default function TranscriptionTab() {
               </select>
             </F>
             <label>
-              <input type="checkbox" defaultChecked /> Exibir acordes
+              <input
+                type="checkbox"
+                defaultChecked
+              />{" "}
+              Exibir acordes
             </label>
             <F label="Início">
               <input defaultValue="1" />
@@ -129,10 +138,16 @@ export default function TranscriptionTab() {
             <h4>Riff da Clareira</h4>
             <small>Panda & Eu · Violão</small>
             {Array.from({ length: 4 }).map((_, i) => (
-              <div className="staff" key={i}>
+              <div
+                className="staff"
+                key={i}
+              >
                 <span>𝄞</span>
                 {["●", "♪", "●", "♫", "●"].map((n, j) => (
-                  <i key={j} style={{ top: `${6 + ((i + j * 3) % 20)}px` }}>
+                  <i
+                    key={j}
+                    style={{ top: `${6 + ((i + j * 3) % 20)}px` }}
+                  >
                     {n}
                   </i>
                 ))}
@@ -142,5 +157,5 @@ export default function TranscriptionTab() {
         </Section>
       </div>
     </div>
-  );
+  )
 }

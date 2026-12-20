@@ -1,5 +1,6 @@
-import { createGlobalStyle, ThemeProvider } from "styled-components";
-import type { ReactNode } from "react";
+import type { ReactNode } from "react"
+
+import { ThemeProvider, createGlobalStyle } from "styled-components"
 
 const temas = {
   urbano: {
@@ -36,24 +37,24 @@ const temas = {
     alerta: "#a4671f",
     esquema: "light",
   },
-};
+}
 declare module "styled-components" {
   export interface DefaultTheme {
-    fundo: string;
-    texto: string;
-    foco: string;
-    painel: string;
-    painel2: string;
-    painel3: string;
-    borda: string;
-    bordaSuave: string;
-    discreto: string;
-    fraco: string;
-    forte: string;
-    erro: string;
-    sucesso: string;
-    alerta: string;
-    esquema: string;
+    fundo: string
+    texto: string
+    foco: string
+    painel: string
+    painel2: string
+    painel3: string
+    borda: string
+    bordaSuave: string
+    discreto: string
+    fraco: string
+    forte: string
+    erro: string
+    sucesso: string
+    alerta: string
+    esquema: string
   }
 }
 const Base = createGlobalStyle`
@@ -74,12 +75,12 @@ const Base = createGlobalStyle`
   @media(prefers-reduced-motion:reduce) {
     *,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   }
-`;
+`
 export function Tema({ nome, children }: { nome: keyof typeof temas; children: ReactNode }) {
   return (
     <ThemeProvider theme={temas[nome]}>
       <Base />
       {children}
     </ThemeProvider>
-  );
+  )
 }

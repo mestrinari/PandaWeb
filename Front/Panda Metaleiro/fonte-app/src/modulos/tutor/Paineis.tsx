@@ -4,10 +4,10 @@ export function Section({
   children,
   className = "",
 }: {
-  title: string;
-  note?: string;
-  children: React.ReactNode;
-  className?: string;
+  title: string
+  note?: string
+  children: React.ReactNode
+  className?: string
 }) {
   return (
     <section className={`t-card ${className}`}>
@@ -20,7 +20,7 @@ export function Section({
       </header>
       {children}
     </section>
-  );
+  )
 }
 
 export function Waveform() {
@@ -28,12 +28,15 @@ export function Waveform() {
     <div className="forest-wave">
       <div>
         {Array.from({ length: 84 }).map((_, i) => (
-          <i key={i} style={{ height: `${14 + ((i * 17) % 42)}px` }} />
+          <i
+            key={i}
+            style={{ height: `${14 + ((i * 17) % 42)}px` }}
+          />
         ))}
       </div>
       <span style={{ left: "18%" }} />
       <span style={{ left: "62%" }} />
       <b>Trecho de estudo · 00:24</b>
     </div>
-  );
+  )
 }

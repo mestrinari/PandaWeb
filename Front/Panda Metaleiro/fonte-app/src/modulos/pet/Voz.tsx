@@ -1,40 +1,42 @@
+import { useEffect, useRef, useState } from "react"
+
+import pandaFeliz from "../../assets/panda-feliz.png"
 import {
+  Abas,
+  BarraStatus,
   Button,
   Field,
   Icon,
-  StatusDot,
-  Abas,
-  BarraStatus,
   type IconName,
-} from "../../compartilhado/ui";
-import { useState, useRef, useEffect } from "react";
-import pandaFeliz from "../../assets/panda-feliz.png";
+  StatusDot,
+} from "../../compartilhado/ui"
+
 const petResponse = `Entendido. Organizei o relato e identifiquei um possível impacto da atualização na fila de atendimento.
 
-Sugestão: registrar o horário da ocorrência, monitorar o tempo de resposta por 24 horas e, se a lentidão voltar, coletar os logs do serviço antes de uma nova reinicialização.`;
+Sugestão: registrar o horário da ocorrência, monitorar o tempo de resposta por 24 horas e, se a lentidão voltar, coletar os logs do serviço antes de uma nova reinicialização.`
 
 export default function VoiceWorkspace({
   settings,
   status,
 }: {
-  settings: () => void;
-  status: (s: string) => void;
+  settings: () => void
+  status: (s: string) => void
 }) {
-  const [engine, setEngine] = useState("Windows");
-  const [speaking, setSpeaking] = useState(false);
-  const [sending, setSending] = useState(false);
-  const fishLocal = engine.includes("local");
-  const timer = useRef<number>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const [engine, setEngine] = useState("Windows")
+  const [speaking, setSpeaking] = useState(false)
+  const [sending, setSending] = useState(false)
+  const fishLocal = engine.includes("local")
+  const timer = useRef<number>(undefined)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
   const send = () => {
-    window.clearTimeout(timer.current);
-    setSending(true);
-    status("O Panda está pensando no próximo riff…");
+    window.clearTimeout(timer.current)
+    setSending(true)
+    status("O Panda está pensando no próximo riff…")
     timer.current = window.setTimeout(() => {
-      setSending(false);
-      status("Resposta do Pet concluída.");
-    }, 900);
-  };
+      setSending(false)
+      status("Resposta do Pet concluída.")
+    }, 900)
+  }
   return (
     <div className="two-column voice-layout">
       <aside className="control-column">
@@ -50,7 +52,10 @@ export default function VoiceWorkspace({
             </span>
           </div>
           <Field label="Motor de voz">
-            <select value={engine} onChange={(e) => setEngine(e.target.value)}>
+            <select
+              value={engine}
+              onChange={(e) => setEngine(e.target.value)}
+            >
               <option>Windows</option>
               <option>WSL</option>
               <option>Fish Audio API</option>
@@ -76,7 +81,10 @@ export default function VoiceWorkspace({
               <Icon name="refresh" />
               Atualizar vozes
             </button>
-            <button className="text-button" onClick={settings}>
+            <button
+              className="text-button"
+              onClick={settings}
+            >
               <Icon name="settings" />
               Configurar
             </button>
@@ -93,7 +101,10 @@ export default function VoiceWorkspace({
             <Field label="Nome da referência">
               <input defaultValue="Voz principal do Panda" />
             </Field>
-            <Button icon="wave" className="full">
+            <Button
+              icon="wave"
+              className="full"
+            >
               Salvar WAV e transcrição
             </Button>
             <div className="split-fields">
@@ -101,7 +112,10 @@ export default function VoiceWorkspace({
               <Button icon="file">Salvar prompt…</Button>
             </div>
             <label className="check-row">
-              <input type="checkbox" defaultChecked />
+              <input
+                type="checkbox"
+                defaultChecked
+              />
               <span>GPU no codec S2</span>
             </label>
           </section>
@@ -113,20 +127,34 @@ export default function VoiceWorkspace({
               <h2>Enviar e reproduzir</h2>
             </div>
           </div>
-          <Button kind="primary" icon="send" className="full" onClick={send}>
+          <Button
+            kind="primary"
+            icon="send"
+            className="full"
+            onClick={send}
+          >
             {sending ? "Gerando resposta…" : "Enviar transcrição ao Pet"}
           </Button>
           <label className="check-row">
-            <input type="checkbox" defaultChecked />
+            <input
+              type="checkbox"
+              defaultChecked
+            />
             <span>Falar a resposta automaticamente</span>
           </label>
           <div className="voice-button-grid">
-            <Button icon="volume" onClick={() => setSpeaking(!speaking)}>
+            <Button
+              icon="volume"
+              onClick={() => setSpeaking(!speaking)}
+            >
               {speaking ? "Parar voz" : "Ouvir resposta"}
             </Button>
             <Button icon="wave">Ler transcrição</Button>
             <Button icon="play">Último áudio</Button>
-            <Button kind="ghost" icon="stop">
+            <Button
+              kind="ghost"
+              icon="stop"
+            >
               Parar voz
             </Button>
           </div>
@@ -151,7 +179,10 @@ export default function VoiceWorkspace({
             </div>
           </div>
           <div className="editor-actions">
-            <Button kind="ghost" icon="copy">
+            <Button
+              kind="ghost"
+              icon="copy"
+            >
               Copiar
             </Button>
             <button className="more-btn">•••</button>
@@ -159,9 +190,15 @@ export default function VoiceWorkspace({
         </div>
         <div className="pet-response-area">
           <div className="pet-avatar">
-            <img src={pandaFeliz} alt="Panda Metaleiro feliz" />
+            <img
+              src={pandaFeliz}
+              alt="Panda Metaleiro feliz"
+            />
           </div>
-          <textarea defaultValue={petResponse} aria-label="Resposta do Pet editável" />
+          <textarea
+            defaultValue={petResponse}
+            aria-label="Resposta do Pet editável"
+          />
         </div>
         <div className="fish-actions">
           <div>
@@ -178,7 +215,10 @@ export default function VoiceWorkspace({
           <span className="time">00:00</span>
           <div className="timeline-track">
             {Array.from({ length: 48 }).map((_, i) => (
-              <i key={i} style={{ height: `${7 + ((i * 5) % 17)}px` }} />
+              <i
+                key={i}
+                style={{ height: `${7 + ((i * 5) % 17)}px` }}
+              />
             ))}
           </div>
           <span className="time">00:24</span>
@@ -188,5 +228,5 @@ export default function VoiceWorkspace({
         </div>
       </section>
     </div>
-  );
+  )
 }

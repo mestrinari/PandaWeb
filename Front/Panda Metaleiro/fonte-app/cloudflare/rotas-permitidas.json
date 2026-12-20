@@ -1,0 +1,342 @@
+{
+  "/api/v1/notas": [
+    "get"
+  ],
+  "/api/v1/notas/{id}": [
+    "get"
+  ],
+  "/api/v1/notas/por-cifra": [
+    "get"
+  ],
+  "/api/v1/notas/por-nome": [
+    "get"
+  ],
+  "/api/v1/notas/midi/{midi}": [
+    "get"
+  ],
+  "/api/v1/notas/midi/{midi}/principal": [
+    "get"
+  ],
+  "/api/v1/notas/oitava/{oitava}": [
+    "get"
+  ],
+  "/api/v1/notas/principais": [
+    "get"
+  ],
+  "/api/v1/notas/enarmonicas": [
+    "get"
+  ],
+  "/api/v1/notas/{id}/enarmonias": [
+    "get"
+  ],
+  "/api/v1/notas/{id}/outras-oitavas": [
+    "get"
+  ],
+  "/api/v1/notas/{id}/vizinhas": [
+    "get"
+  ],
+  "/api/v1/notas/{id}/frequencia": [
+    "get"
+  ],
+  "/api/v1/notas/{id}/deslocamento": [
+    "get"
+  ],
+  "/api/v1/notas/por-frequencia": [
+    "get"
+  ],
+  "/api/v1/notas/classes-sonoras": [
+    "get"
+  ],
+  "/api/v1/notas/oitavas": [
+    "get"
+  ],
+  "/api/v1/notas/comparar": [
+    "get"
+  ],
+  "/api/v1/notas/lote": [
+    "post"
+  ],
+  "/api/v1/intervalos": [
+    "get"
+  ],
+  "/api/v1/intervalos/{id}": [
+    "get"
+  ],
+  "/api/v1/intervalos/por-simbolo": [
+    "get"
+  ],
+  "/api/v1/intervalos/por-semitons/{semitons}": [
+    "get"
+  ],
+  "/api/v1/intervalos/por-grau/{grau}": [
+    "get"
+  ],
+  "/api/v1/intervalos/simples": [
+    "get"
+  ],
+  "/api/v1/intervalos/compostos": [
+    "get"
+  ],
+  "/api/v1/intervalos/{id}/equivalentes-sonoros": [
+    "get"
+  ],
+  "/api/v1/intervalos/{id}/classificacao": [
+    "get"
+  ],
+  "/api/v1/intervalos/comparar": [
+    "get"
+  ],
+  "/api/v1/intervalos/{id}/aplicar": [
+    "get"
+  ],
+  "/api/v1/intervalos/{id}/inversao": [
+    "get"
+  ],
+  "/api/v1/intervalos/{id}/reduzir": [
+    "get"
+  ],
+  "/api/v1/intervalos/{id}/expandir": [
+    "get"
+  ],
+  "/api/v1/intervalos/comparar-lote": [
+    "post"
+  ],
+  "/api/v1/escalas/formas/{formaId}/pertence": [
+    "get"
+  ],
+  "/api/v1/escalas/formas/{formaId}/posicao-nota": [
+    "get"
+  ],
+  "/api/v1/escalas/formas/{formaId}/distancias": [
+    "get"
+  ],
+  "/api/v1/escalas/comparar": [
+    "post"
+  ],
+  "/api/v1/escalas": [
+    "get"
+  ],
+  "/api/v1/escalas/{id}": [
+    "get"
+  ],
+  "/api/v1/escalas/{id}/formas": [
+    "get"
+  ],
+  "/api/v1/escalas/formas": [
+    "get"
+  ],
+  "/api/v1/escalas/formas/{formaId}": [
+    "get"
+  ],
+  "/api/v1/escalas/formas/{formaId}/estrutura": [
+    "get"
+  ],
+  "/api/v1/escalas/formas/{formaId}/intervalos": [
+    "get"
+  ],
+  "/api/v1/escalas/formas/{formaId}/formula": [
+    "get"
+  ],
+  "/api/v1/escalas/formas/{formaId}/cardinalidade": [
+    "get"
+  ],
+  "/api/v1/escalas/formas/{formaId}/classificacoes": [
+    "get"
+  ],
+  "/api/v1/escalas/{id}/gerar": [
+    "get"
+  ],
+  "/api/v1/escalas/formas/{formaId}/gerar": [
+    "get"
+  ],
+  "/api/v1/teoria-musical/resumo": [
+    "get"
+  ],
+  "/api/v1/teoria-musical/catalogos": [
+    "get"
+  ],
+  "/api/v1/teoria-musical/inicializacao": [
+    "get"
+  ],
+  "/api/v1/teoria-musical/teclado": [
+    "get"
+  ],
+  "/api/v1/teoria-musical/mapa-cromatico": [
+    "get"
+  ],
+  "/api/v1/catalogos/graus": [
+    "get"
+  ],
+  "/api/v1/catalogos/graus/{id}": [
+    "get"
+  ],
+  "/api/v1/catalogos/direcoes-intervalares": [
+    "get"
+  ],
+  "/api/v1/catalogos/direcoes-intervalares/{id}": [
+    "get"
+  ],
+  "/api/v1/catalogos/extensoes-intervalares": [
+    "get"
+  ],
+  "/api/v1/catalogos/extensoes-intervalares/{id}": [
+    "get"
+  ],
+  "/api/v1/catalogos/cardinalidades-escalares": [
+    "get"
+  ],
+  "/api/v1/catalogos/cardinalidades-escalares/{id}": [
+    "get"
+  ],
+  "/api/v1/catalogos/classificacoes-escalares": [
+    "get"
+  ],
+  "/api/v1/catalogos/classificacoes-escalares/{id}": [
+    "get"
+  ],
+  "/api/v1/planos-estudo": [
+    "get",
+    "post"
+  ],
+  "/api/v1/planos-estudo/{id}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/api/v1/planos-estudo/{id}/atividades": [
+    "get",
+    "post"
+  ],
+  "/api/v1/planos-estudo/{id}/atividades/{atividadeId}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/api/v1/planos-estudo/{id}/agenda": [
+    "get",
+    "post"
+  ],
+  "/api/v1/planos-estudo/{id}/disponibilidade": [
+    "put"
+  ],
+  "/api/v1/planos-estudo/{id}/arquivamento": [
+    "put"
+  ],
+  "/api/v1/planos-estudo/{id}/atividades/ordenacao": [
+    "put"
+  ],
+  "/api/v1/planos-estudo/{id}/instrumentos": [
+    "put"
+  ],
+  "/api/v1/planos-estudo/{id}/estilos-musicais": [
+    "put"
+  ],
+  "/api/v1/planos-estudo/{id}/agenda/{agendaId}": [
+    "delete",
+    "patch"
+  ],
+  "/api/v1/exercicios": [
+    "get",
+    "post"
+  ],
+  "/api/v1/exercicios/{id}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/api/v1/exercicios/{id}/conteudos": [
+    "get",
+    "post"
+  ],
+  "/api/v1/exercicios/{id}/conteudos/{conteudoId}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/api/v1/exercicios/{id}/copias": [
+    "post"
+  ],
+  "/api/v1/exercicios/{id}/disponibilidade": [
+    "put"
+  ],
+  "/api/v1/exercicios/{id}/conteudos/ordenacao": [
+    "put"
+  ],
+  "/api/v1/exercicios/{id}/instrumentos": [
+    "put"
+  ],
+  "/api/v1/exercicios/{id}/estilos-musicais": [
+    "put"
+  ],
+  "/api/v1/admin/exercicios": [
+    "post"
+  ],
+  "/api/v1/usuarios/me/provisionar": [
+    "post"
+  ],
+  "/api/v1/usuarios/me": [
+    "get",
+    "patch"
+  ],
+  "/api/v1/anotacoes": [
+    "get",
+    "post"
+  ],
+  "/api/v1/anotacoes/{id}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/api/v1/anotacoes/{id}/arquivamento": [
+    "put"
+  ],
+  "/api/v1/estudos/calendario": [
+    "get"
+  ],
+  "/api/v1/planos-estudo/{id}/sessoes": [
+    "get",
+    "post"
+  ],
+  "/api/v1/sessoes-estudo": [
+    "get"
+  ],
+  "/api/v1/sessoes-estudo/{id}": [
+    "get"
+  ],
+  "/api/v1/sessoes-estudo/{id}/inicio": [
+    "put"
+  ],
+  "/api/v1/sessoes-estudo/{id}/atividades": [
+    "get"
+  ],
+  "/api/v1/sessoes-estudo/{id}/atividades/{atividadeId}/conclusao": [
+    "put"
+  ],
+  "/api/v1/sessoes-estudo/{id}/atividades/{atividadeId}/medicao": [
+    "patch"
+  ],
+  "/api/v1/sessoes-estudo/{id}/progresso": [
+    "get"
+  ],
+  "/api/v1/catalogos/instrumentos": [
+    "get"
+  ],
+  "/api/v1/catalogos/estilos-musicais": [
+    "get"
+  ],
+  "/api/v1/catalogos/categorias-exercicio": [
+    "get"
+  ],
+  "/api/v1/catalogos/tipos-conteudo": [
+    "get"
+  ],
+  "/api/v1/catalogos/tipos-plano": [
+    "get"
+  ],
+  "/api/health/live": [
+    "get"
+  ],
+  "/api/health/ready": [
+    "get"
+  ]
+}
