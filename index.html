@@ -2,20 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Panda Metaleiro</title>
-<script>
-  const destino = new URL("https://www.pandametaleiro.com.br/");
-  const dominioPanda = ["pandametaleiro.com.br", "www.pandametaleiro.com.br"]
-    .includes(window.location.hostname);
-
-  if (dominioPanda && window.location.origin !== destino.origin) {
-    destino.pathname = window.location.pathname;
-    destino.search = window.location.search;
-    destino.hash = window.location.hash;
-    window.location.replace(destino.href);
-  }
-</script>
 </head>
-<body><a href="https://www.pandametaleiro.com.br/">Abrir Panda Metaleiro</a></body>
+<body>
+  <!-- Contingencia da raiz. A publicacao usa dist/index.html gerado pelo build. -->
+  <!-- O dominio canonico e tratado no servidor; nao redirecionar pelo HTML. -->
+  <main>
+    <h1>Panda Metaleiro</h1>
+    <a href="https://www.pandametaleiro.com.br/">Abrir Panda Metaleiro</a>
+  </main>
+</body>
 </html>
