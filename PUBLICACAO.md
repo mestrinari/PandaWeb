@@ -23,7 +23,7 @@ nao faz parte desta entrega.
 | Dominio oficial | `www.pandametaleiro.com.br` |
 | Origem tecnica | `https://origem-local.pandametaleiro.com.br` |
 | Destino do tunel | `http://127.0.0.1:5082` |
-| Nome proposto do Pages | `panda-metaleiro`; alinhar nos wrangler.jsonc se o projeto real tiver outro nome |
+| Projeto Pages confirmado | `pandametaleiro`, endereco tecnico `pandametaleiro.pages.dev` |
 | Firebase Project ID | `panda-5854e` |
 | Banco local | `PandaEquipe`, instancia `.\MAESTRO` |
 | API Windows | `PandaApiEquipe` |
