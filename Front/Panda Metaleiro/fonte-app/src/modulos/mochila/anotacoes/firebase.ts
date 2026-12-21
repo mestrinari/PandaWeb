@@ -13,6 +13,7 @@ import { obterUrlMaestroSalva } from "../../../api/maestro/cliente"
 import { definirContaSincronizacao } from "../sincronizacao/transporte"
 import type { SessaoAnotacoes } from "./contratos"
 import { PUBLICACAO_EQUIPE } from "../../../compartilhado/publicacaoEquipe"
+import { sairDoAccess } from "../../../api/saidaAccess"
 
 export { firebaseConfigurado, obterAuthAnotacoes } from "../../../api/firebaseAuth"
 
@@ -91,13 +92,20 @@ export async function entrarAnotacoes() {
   await signInWithPopup(auth, new GoogleAuthProvider())
 }
 export const sairAnotacoes = async () => {
-  definirContaSincronizacao(null)
   if (PUBLICACAO_EQUIPE) {
-    const { encerrarSessaoAccess } = await import("../../../api/sessaoAccess")
-    encerrarSessaoAccess(obterAuthAnotacoes())
-    try { await signOut(obterAuthAnotacoes()) }
-    finally { window.location.assign("/cdn-cgi/access/logout") }
+    try {
+      definirContaSincronizacao(null)
+      if (firebaseConfigurado) {
+        const { encerrarSessaoAccess } = await import("../../../api/sessaoAccess")
+        const auth = obterAuthAnotacoes()
+        encerrarSessaoAccess(auth)
+        await signOut(auth)
+      }
+    } catch {
+      // Uma falha local no Firebase nao pode impedir o encerramento do Access.
+    } finally { sairDoAccess() }
     return
   }
+  definirContaSincronizacao(null)
   return signOut(obterAuthAnotacoes())
 }

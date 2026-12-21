@@ -26,6 +26,12 @@
   align-items: center;
   gap: 12px;
 }
+.mochila-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
 
 .mochila-brand-icon {
   width: 44px;

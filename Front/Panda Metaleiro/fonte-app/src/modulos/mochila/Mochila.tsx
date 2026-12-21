@@ -1,4 +1,5 @@
 import { useState } from "react"
+import BotaoSairConta from "../../compartilhado/BotaoSairConta"
 
 import { type Aba, Abas, Icon, useFocoDoModulo } from "../../compartilhado/ui"
 import ForestArt from "./ForestArt"
@@ -80,14 +81,17 @@ export default function Mochila({ onClose }: { onClose: () => void }) {
               <span>Estudo musical</span>
             </div>
           </div>
-          <button
-            type="button"
-            className="mochila-btn"
-            aria-label="Voltar à clareira"
-            onClick={onClose}
-          >
-            ← Voltar à clareira
-          </button>
+          <div className="mochila-header-actions">
+            <button
+              type="button"
+              className="mochila-btn"
+              aria-label="Voltar à clareira"
+              onClick={onClose}
+            >
+              ← Voltar à clareira
+            </button>
+            <BotaoSairConta />
+          </div>
         </div>
       </header>
 

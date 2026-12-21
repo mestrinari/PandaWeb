@@ -1,0 +1,20 @@
+.conta-sair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid #b8c7a7;
+  border-radius: 12px;
+  background: #fffdf4;
+  color: #294e3e;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.conta-sair:hover:not(:disabled) { background: #edf1df; }
+.conta-sair:focus-visible { outline: 3px solid #527b44; outline-offset: 3px; }
+.conta-sair:disabled { cursor: wait; opacity: 0.65; }

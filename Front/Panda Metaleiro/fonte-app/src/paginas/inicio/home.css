@@ -48,6 +48,13 @@
   align-items: center;
   gap: 12px;
 }
+.home-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
 .home-brand > div,
 .home-weather > div {
   display: flex;
@@ -511,7 +518,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .home-topbar {
-    padding-inline: 16px;
+    height: auto;
+    min-height: 74px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
   }
   .home-panda img {
     max-height: 320px;

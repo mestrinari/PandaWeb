@@ -4,6 +4,7 @@ import pandaMetal from "../../assets/panda-metal.png"
 import Catalogo from "./Catalogo"
 import "./home.css"
 import { PUBLICACAO_EQUIPE } from "../../compartilhado/publicacaoEquipe"
+import BotaoSairConta from "../../compartilhado/BotaoSairConta"
 
 function BambooSprig({ side = "left" }: { side?: "left" | "right" }) {
   return (
@@ -46,12 +47,15 @@ export default function Home({
             <small>Minha clareira de utilidades</small>
           </div>
         </div>
-        <div className="home-weather">
-          <span className="leaf-mark">⌁</span>
-          <div>
-            <strong>Tudo tranquilo na floresta</strong>
-            <small>{PUBLICACAO_EQUIPE ? "Mochila e partituras para estudar." : "5 módulos prontos para você se virar! Kkkkk"}</small>
+        <div className="home-header-actions">
+          <div className="home-weather">
+            <span className="leaf-mark">⌁</span>
+            <div>
+              <strong>Tudo tranquilo na floresta</strong>
+              <small>{PUBLICACAO_EQUIPE ? "Mochila e partituras para estudar." : "5 módulos prontos para você se virar! Kkkkk"}</small>
+            </div>
           </div>
+          <BotaoSairConta />
         </div>
       </header>
       <section className="home-stage">
