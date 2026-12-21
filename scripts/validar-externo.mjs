@@ -6,7 +6,7 @@ const tests = [
   [site + "/maestro/exercicios", "restrito"],
   [site + "/api/health/live", "restrito"],
   [site + "/api/rota-inexistente", "restrito"],
-  ["https://origem-local.pandametaleiro.com.br/api/health/live", "restrito"],
+  ["https://sai-fora-mane.pandametaleiro.com.br/api/health/live", "restrito"],
   ["https://pandametaleiro.com.br/", "canonico"],
 ]
 const results = []

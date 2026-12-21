@@ -6,7 +6,7 @@ import { verifyAccess, type CloudflareEnv } from "./security"
 const emails = ["a@example.test", "b@example.test"]
 function env(): CloudflareEnv {
   return {
-    PUBLIC_HOST: "www.pandametaleiro.com.br", API_ORIGIN: "https://origem-local.pandametaleiro.com.br",
+    PUBLIC_HOST: "www.pandametaleiro.com.br", API_ORIGIN: "https://sai-fora-mane.pandametaleiro.com.br",
     ACCESS_TEAM_DOMAIN: "https://fixture-team.cloudflareaccess.com", ACCESS_APP_AUD: "fixture-audience",
     ACCESS_TEAM_EMAILS: JSON.stringify(emails), ORIGIN_ACCESS_CLIENT_ID: "fixture-service-id",
     ORIGIN_ACCESS_CLIENT_SECRET: "fixture-service-secret",

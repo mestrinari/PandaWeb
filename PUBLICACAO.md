@@ -21,7 +21,7 @@ nao faz parte desta entrega.
 | Campo | Valor |
 |---|---|
 | Dominio oficial | `www.pandametaleiro.com.br` |
-| Origem tecnica | `https://origem-local.pandametaleiro.com.br` |
+| Origem tecnica | `https://sai-fora-mane.pandametaleiro.com.br` |
 | Destino do tunel | `http://127.0.0.1:5082` |
 | Projeto Pages confirmado | `pandametaleiro`, endereco tecnico `pandametaleiro.pages.dev` |
 | Firebase Project ID | `panda-5854e` |
@@ -56,7 +56,7 @@ individuais autorizados, sem Everyone, Bypass ou dominio de e-mail inteiro. Habi
 MFA nas contas; registrar a verificacao do provedor antes do aceite.
 
 Criar service token exclusivo para o Pages e outra aplicacao Self-hosted para
-`origem-local.pandametaleiro.com.br`, politica **Service Auth** limitada a esse token.
+`sai-fora-mane.pandametaleiro.com.br`, politica **Service Auth** limitada a esse token.
 No Pages Production → Variables and Secrets, cadastrar com Encrypt:
 
 | Secret | Conteudo |

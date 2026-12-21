@@ -5,6 +5,6 @@
   "compatibility_date": "2026-12-19",
   "vars": {
     "PUBLIC_HOST": "www.pandametaleiro.com.br",
-    "API_ORIGIN": "https://origem-local.pandametaleiro.com.br"
+    "API_ORIGIN": "https://sai-fora-mane.pandametaleiro.com.br"
   }
 }
