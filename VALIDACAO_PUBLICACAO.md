@@ -1,5 +1,31 @@
 # Validacao da publicacao — 20/12/2026
 
+## Revalidacao de 21/12/2026: nova origem e Mochila
+
+Origem tecnica agora https://sai-fora-mane.pandametaleiro.com.br. API local aceita
+o novo Host apos reinicio, conector esta conectado ao tunel escolhido e recebeu
+a rota. Site exige Access e pages.dev retorna 404. A origem anonima retorna 403;
+isso nao comprova Service Auth ou o fluxo positivo completo.
+
+A configuracao efetiva recebida pelo conector ainda tem Team name vazio e AUD
+ausente na rota e no nivel global. Protect with Access do conector nao confirmado.
+O usuario informou erro/indisponibilidade na Mochila; status/codigo do POST de
+bootstrap solicitado. Navegador automatizado indisponivel nesta sessao.
+
+Corrigida a renovacao de token da sessao de anotacoes: apos reconexao Access com
+o mesmo UID, usar auth.currentUser em vez do objeto User anterior. Quatro novos
+testes cobrem renovacao, troca de conta e logout. Nao se atribui a indisponibilidade
+atual a essa falha sem o resultado da chamada real.
+
+Validacao atual: 259/259 testes de interface, 37/37 Worker, 18/18 backend SSO e
+sete controles HTTP locais. TypeScript e build aprovados. Tres testes que esperavam
+rotulos antigos da Home/Partitura foram alinhados ao produto atual, preservando
+as verificacoes funcionais. A integracao externa permanece pendente de homologacao.
+
+Nenhum commit ou deploy pela assistencia. O commit externo 55008aa absorveu parte
+das alteracoes durante a execucao e foi preservado. Confirmar o deployment efetivo
+antes de considerar a correcao ativa em producao.
+
 ## Atualizacao final: Access e sessao unica
 
 Esta secao substitui o estado operacional e as contagens historicas abaixo.

@@ -8,7 +8,7 @@ test("abre o Pet AI, troca de aba, abre configurações e retorna à Home", asyn
   const usuario = userEvent.setup()
   render(<App />)
 
-  expect(screen.getByRole("heading", { name: "Escolha seu próximo riff" })).toBeVisible()
+  expect(screen.getByRole("heading", { name: "Utilidades do Panda" })).toBeVisible()
   await usuario.click(screen.getByRole("button", { name: /Pet AI · Voz e transcrição/i }))
   expect(await screen.findByRole("heading", { name: "Transcrição editável" })).toBeVisible()
 
@@ -25,7 +25,7 @@ test("abre o Pet AI, troca de aba, abre configurações e retorna à Home", asyn
   await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument())
 
   await usuario.click(screen.getByRole("button", { name: "Fechar" }))
-  expect(screen.getByRole("heading", { name: "Escolha seu próximo riff" })).toBeVisible()
+  expect(screen.getByRole("heading", { name: "Utilidades do Panda" })).toBeVisible()
 })
 
 test("abre o Tutor, navega de Afinador a Ritmo e retorna à Home", async () => {
@@ -42,5 +42,5 @@ test("abre o Tutor, navega de Afinador a Ritmo e retorna à Home", async () => {
   expect(screen.queryByRole("heading", { name: "Afinador" })).not.toBeInTheDocument()
 
   await usuario.click(screen.getByRole("button", { name: "Fechar Tutor" }))
-  expect(screen.getByRole("heading", { name: "Escolha seu próximo riff" })).toBeVisible()
+  expect(screen.getByRole("heading", { name: "Utilidades do Panda" })).toBeVisible()
 })

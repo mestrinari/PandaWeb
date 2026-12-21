@@ -152,7 +152,7 @@ describe("OSMD + MaestroPartitura (Opção A)", () => {
   it("abre a página Partitura pela Home, equipa redimensionamento, alterna exemplo enarmônico e retorna foco ao fechar", async () => {
     render(<App />)
 
-    const botaoAbrir = screen.getByRole("button", { name: /partitura \(osmd\)/i })
+    const botaoAbrir = screen.getByRole("button", { name: /^notação & musicalpartitura/i })
     expect(botaoAbrir.id).toBe("abrir-partitura")
     fireEvent.click(botaoAbrir)
 
