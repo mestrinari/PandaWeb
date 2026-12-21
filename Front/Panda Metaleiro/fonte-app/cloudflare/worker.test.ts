@@ -62,6 +62,39 @@ describe("fronteira Pages", () => {
 })
 
 describe("proxy da API", () => {
+  it("inicia sessao somente por POST autorizado pelo Access sem confiar na conta enviada pelo cliente", async () => {
+    const e = env()
+    const upstream = vi.fn(async () => Response.json({ token: "fixture-custom-token", uid: "uid-existente", expiraEm: 123 }))
+    const request = req("/api/v1/autenticacao/access", { method: "POST", headers: { "X-Panda-Access-Assertion": "forjado" } })
+    request.headers.delete("Authorization")
+    const response = await createPagesHandler(member, upstream as typeof fetch)(request, e)
+    expect(response.status).toBe(200)
+    const init = (upstream.mock.calls[0] as unknown as [URL, RequestInit])[1]
+    const headers = new Headers(init.headers)
+    expect(headers.get("X-Panda-Access-Assertion")).toBe("fixture-assertion")
+    expect(headers.has("Authorization")).toBe(false)
+    expect(headers.get("CF-Access-Client-Secret")).toBe(e.ORIGIN_ACCESS_CLIENT_SECRET)
+    expect(response.headers.get("Cache-Control")).toContain("no-store")
+  })
+  it("nao encaminha Bearer antigo na troca de sessao nem aceita GET no bootstrap", async () => {
+    let sent: RequestInit | undefined
+    const upstream = vi.fn(async (_url, init) => { sent = init; return Response.json({}) }) as unknown as typeof fetch
+    const handler = createPagesHandler(member, upstream)
+    expect((await handler(req("/api/v1/autenticacao/access", { method: "POST" }), env())).status).toBe(200)
+    expect(new Headers(sent?.headers).has("Authorization")).toBe(false)
+    expect((await handler(req("/api/v1/autenticacao/access"), env())).status).toBe(405)
+    expect(upstream).toHaveBeenCalledTimes(1)
+  })
+  it("bootstrap continua exigindo Access valido e credencial da origem", async () => {
+    const upstream = vi.fn()
+    const request = req("/api/v1/autenticacao/access", { method: "POST" })
+    request.headers.delete("CF-Access-Jwt-Assertion")
+    expect((await createPagesHandler(member, upstream)(request, env())).status).toBe(403)
+    expect((await createPagesHandler(async () => { throw new Error() }, upstream)(req("/api/v1/autenticacao/access", { method: "POST" }), env())).status).toBe(403)
+    const e = env(); e.ORIGIN_ACCESS_CLIENT_SECRET = ""
+    expect((await createPagesHandler(member, upstream)(req("/api/v1/autenticacao/access", { method: "POST" }), e)).status).toBe(503)
+    expect(upstream).not.toHaveBeenCalled()
+  })
   it("preserva metodo, query, JSON, Bearer e concorrencia; substitui cabecalhos internos", async () => {
     const e = env(); let sent: RequestInit | undefined; let destination = ""
     const upstream = vi.fn(async (url, init) => {
@@ -69,13 +102,14 @@ describe("proxy da API", () => {
       return Response.json({ titulo: "Exercício" }, { status: 201, headers: { ETag: '"v1"', Location: `${e.API_ORIGIN}/api/v1/exercicios/123`, "CF-Access-Client-Secret": "nao-repassar", "Set-Cookie": "nao-repassar=1" } })
     }) as unknown as typeof fetch
     const response = await createPagesHandler(member, upstream)(req("/api/v1/exercicios?pagina=1", {
-      method: "POST", body: JSON.stringify({ titulo: "Exercício" }), headers: { "Content-Type": "application/json", "If-Match": '"v0"', "Idempotency-Key": "fixture-key", "CF-Access-Client-Secret": "client-forgery", "X-User-Email": "forged@example.test", "X-Forwarded-Proto": "http" },
+      method: "POST", body: JSON.stringify({ titulo: "Exercício" }), headers: { "Content-Type": "application/json", "If-Match": '"v0"', "Idempotency-Key": "fixture-key", "CF-Access-Client-Secret": "client-forgery", "X-User-Email": "forged@example.test", "X-Forwarded-Proto": "http", "X-Panda-Access-Assertion": "client-forgery" },
     }), e)
     expect(destination).toBe(`${e.API_ORIGIN}/api/v1/exercicios?pagina=1`)
     const headers = new Headers(sent?.headers)
     expect(headers.get("Authorization")).toBe("Bearer fixture.user.token")
     expect(headers.get("CF-Access-Client-Secret")).toBe(e.ORIGIN_ACCESS_CLIENT_SECRET)
     expect(headers.has("CF-Access-Jwt-Assertion")).toBe(false)
+    expect(headers.get("X-Panda-Access-Assertion")).toBe("fixture-assertion")
     expect(headers.has("X-User-Email")).toBe(false)
     expect(headers.has("X-Forwarded-Proto")).toBe(false)
     expect(headers.get("If-Match")).toBe('"v0"')

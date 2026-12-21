@@ -18,7 +18,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 describe("sessao unica Access e Firebase", () => {
   it("une chamadas simultaneas e confirma o UID antes de liberar a conta", async () => {
-    const fetcher = vi.fn(async () => Response.json(valid())); vi.stubGlobal("fetch", fetcher)
+    const fetcher = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => Response.json(valid())); vi.stubGlobal("fetch", fetcher)
     const sso = await import("../src/api/sessaoAccess")
     const a = sso.conectarContaAccess(auth), b = sso.conectarContaAccess(auth)
     expect(a).toBe(b); await a
@@ -70,7 +70,7 @@ describe("sessao unica Access e Firebase", () => {
     expect(sso.estadoSessaoAccess()).toBe("saindo")
   })
   it("reconecta ao mudar a conta sem repetir a operacao recusada", async () => {
-    const fetcher = vi.fn(async () => Response.json(valid())); vi.stubGlobal("fetch", fetcher)
+    const fetcher = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => Response.json(valid())); vi.stubGlobal("fetch", fetcher)
     const sso = await import("../src/api/sessaoAccess"); await sso.conectarContaAccess(auth)
     await sso.revalidarContaDivergente(Response.json({ codigo: "SESSAO_DIVERGENTE" }, { status: 403 }), auth)
     expect(fetcher).toHaveBeenCalledTimes(2)

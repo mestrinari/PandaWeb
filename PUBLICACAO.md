@@ -74,7 +74,43 @@ protegido do Windows e nao deve ir para o Pages. Nunca encaminhar o tunel para 5
 
 Access autentica a entrada no site. Firebase autentica a pessoa na API. O proxy
 preserva `Authorization: Bearer <Firebase ID token>` e injeta a credencial de servico
-somente na chamada entre servidores. As duas identidades nao se substituem.
+somente na chamada entre servidores. A sessao Firebase passa a ser iniciada
+automaticamente a partir da identidade Access validada, sem outro popup Google.
+
+## Login unico da Mochila
+
+O cliente envia POST vazio para `/api/v1/autenticacao/access`. O Worker confere
+Access e a lista da equipe, e encaminha a assercao original assinada em
+`X-Panda-Access-Assertion` junto com o Service Auth da origem. A API valida o JWT
+novamente usando o AUD do **site**, localiza a conta Firebase pelo email verificado
+e emite um custom token com o UID existente. Uma conta ainda inexistente e criada
+na primeira entrada. Contas desativadas ou nao verificadas sao recusadas.
+
+Essa unica rota dispensa Bearer Firebase anterior; as rotas de dados continuam
+exigindo `Authorization: Bearer <Firebase ID token>`. Todas recebem a assercao
+Access assinada, definida pelo Worker, e a API recusa identidades divergentes.
+Nenhuma chave administrativa e colocada no Worker ou no navegador. A resposta do
+bootstrap usa no-store e o token nao deve ser copiado para logs ou tickets.
+
+O front so libera a conta persistida apos confirmar o UID com o servidor. Se o
+integrante mudar, reconecta a identidade sem repetir automaticamente a escrita
+recusada. Rascunhos continuam separados por UID, projeto e ambiente. A validade
+maxima permanece 8 h, inclusive apos refresh Firebase. Sair em producao encerra
+Firebase e Access. O login Google local permanece disponivel fora do perfil de equipe.
+
+O instalador do back requer `AccessTeamDomain` e `AccessAppAud` no arquivo privado;
+devem coincidir com ACCESS_TEAM_DOMAIN e ACCESS_APP_AUD do Pages. Esses campos
+identificam a aplicacao do site, enquanto Protect with Access usa o AUD da origem.
+Preparar a API e a origem antes de publicar o front com SSO. Sem a API conectada,
+a Mochila mostra indisponibilidade e preservacao de rascunhos, sem pedir outro login.
+
+Homologar depois da ativacao: entrar uma vez no Access, abrir Mochila sem popup,
+confirmar autoria dos dados anteriores e inspecionar a presenca de Bearer nas
+chamadas de dados, sem compartilhar seu valor. Repetir com o outro integrante,
+troca de conta, expiracao e terceiro nao autorizado.
+
+Referencias: [Firebase custom auth](https://firebase.google.com/docs/auth/web/custom-auth)
+e [validacao Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/).
 
 ## API e dados locais
 

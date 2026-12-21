@@ -57,8 +57,8 @@ export default function Home({
       <section className="home-stage">
         <div className="home-panda">
           <div className="speech-leaf">
-            <strong>E aí, chefe!</strong>
-            <span>Qual vai ser a aventura de hoje?</span>
+            <strong>Bem vindo a minha toca!</strong>
+            <span>Vamos aprontar o que hoje?</span>
           </div>
           <img
             src={pandaMetal}
@@ -68,7 +68,7 @@ export default function Home({
         </div>
         <div className="launcher-panel">
           <span className="kicker">CLAREIRA PRINCIPAL</span>
-          <h1>Escolha seu próximo riff</h1>
+          <h1>Utilidades do Panda</h1>
           <p>{PUBLICACAO_EQUIPE ? "Seu espaço para teoria, exercícios e histórico." : "Ferramentas locais, bambu fresquinho e nenhum botão engravatado."}</p>
           <div className="module-list">
             {!PUBLICACAO_EQUIPE && <>

@@ -1,5 +1,47 @@
 # Validacao da publicacao — 20/12/2026
 
+## Atualizacao final: Access e sessao unica
+
+Esta secao substitui o estado operacional e as contagens historicas abaixo.
+O usuario confirmou login e navegacao no site apos publicar. A consulta HTTP sem
+sessao confirmou 302 para o Access em ambos os dominios, na rota de exercicios e
+na rota da API; pages.dev retornou 404. A assistencia nao possui sessao autenticada
+do navegador e nao atesta o percurso positivo completo por observacao propria.
+
+Foi implementado o bootstrap Access -> API local -> Firebase custom token. A
+Mochila deixa de pedir outro popup Google no perfil de equipe; aguarda o servico
+de estudos. O UID Firebase existente e preservado e chamadas com identidades
+divergentes sao recusadas antes dos controllers. Sair encerra tambem o Access.
+O novo front depende da API e da origem protegida operacionais.
+
+| Verificacao atual | Resultado |
+|---|---|
+| TypeScript da aplicacao e do Worker | Aprovado |
+| Testes da interface, incluindo sessao e entrada da conta | 255/255 |
+| Testes Cloudflare, proxy e pre-condicoes do build | 37/37 |
+| Build da aplicacao oficial e Worker protegido | Aprovado; aviso conhecido de chunk grande |
+| Testes novos SSO da API, sem SQL ou Firebase real | 18/18 |
+| Regressao da API de publicacao, banco exclusivo de teste | 20/20 |
+| Build Release da API | 0 erros, 0 avisos |
+| Artefato local da API | 73 arquivos aprovados; ZIP/SHA-256 locais |
+| Banco original: dados, teoria e estrutura | Hashes iguais ao baseline conferido |
+| Servico PandaApiEquipe / listener 5082 | Ainda ausentes |
+| Origem tecnica externa | Indisponivel |
+| SSO completo pelo site ate dados locais | Pendente da ativacao da origem e homologacao real |
+
+O AUD informado foi aplicado somente a configuracao privada do instalador, fora
+do Git. Preparar servico/banco isolado, Service Auth, os dois secrets da origem no
+Pages e rota protegida do tunel. Depois homologar com ambos os integrantes,
+autoria de dados antigos, troca de conta, expiracao, negativa de terceiro e reinicio.
+A etapa 1 continua em homologacao e a etapa 2 nao foi iniciada.
+
+O HEAD do front avancou externamente para 41c2455 durante o trabalho e absorveu
+parte das alteracoes de SSO; foi preservado. A assistencia nao fez commit, push ou
+deploy, nem instalou servicos ou alterou DNS/Access. Revisar tambem alteracoes ja
+absorvidas por commits externos. Consultar [PUBLICACAO.md](PUBLICACAO.md).
+
+## Registro historico anterior a esta atualizacao
+
 ## Resultado do repositorio
 
 Os bloqueios de fontes ausentes, dependencias sem lockfile, entrada de build antiga
