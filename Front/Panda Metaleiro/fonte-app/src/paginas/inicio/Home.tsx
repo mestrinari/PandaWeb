@@ -39,10 +39,10 @@ export default function Home({
           <span className="panda-face">
             <i />
             <i />
-            <b>PA</b>
+            <b>Panda</b>
           </span>
           <div>
-            <strong>Pet AI</strong>
+            <strong>Panda Metaleiro</strong>
             <small>Minha clareira de utilidades</small>
           </div>
         </div>
@@ -50,7 +50,7 @@ export default function Home({
           <span className="leaf-mark">⌁</span>
           <div>
             <strong>Tudo tranquilo na floresta</strong>
-            <small>{PUBLICACAO_EQUIPE ? "Mochila e partituras para estudar" : "5 módulos prontos para o próximo riff"}</small>
+            <small>{PUBLICACAO_EQUIPE ? "Mochila e partituras para estudar." : "5 módulos prontos para você se virar! Kkkkk"}</small>
           </div>
         </div>
       </header>
@@ -69,7 +69,7 @@ export default function Home({
         <div className="launcher-panel">
           <span className="kicker">CLAREIRA PRINCIPAL</span>
           <h1>Utilidades do Panda</h1>
-          <p>{PUBLICACAO_EQUIPE ? "Seu espaço para teoria, exercícios e histórico." : "Ferramentas locais, bambu fresquinho e nenhum botão engravatado."}</p>
+          <p>{PUBLICACAO_EQUIPE ? "Bem vindo à clareira! Encontre suas ferramentas de estudo, se achar no meio da minha bagunça." : "Ferramentas locais, bambu fresquinho, uma bagunça da porra e nenhum instrumento desafinado."}</p>
           <div className="module-list">
             {!PUBLICACAO_EQUIPE && <>
             <button
@@ -157,7 +157,9 @@ export default function Home({
               <span className="module-copy">
                 <small>CLAREIRA DE ESTUDO</small>
                 <strong>Mochila</strong>
-                <em>Afinador, metrônomo, teoria, exercícios e plano.</em>
+                <em>
+                  Veja o que tenho aqui na mochila hoje para estudar hoje.
+                </em>
               </span>
             </button>
 
@@ -174,9 +176,9 @@ export default function Home({
                 />
               </span>
               <span className="module-copy">
-                <small>NOTAÇÃO &amp; MUSICXML</small>
-                <strong>Partitura (OSMD)</strong>
-                <em>Renderize MusicXML/MXL, escalas enarmônicas e controle zoom.</em>
+                <small>NOTAÇÃO &amp; Musical</small>
+                <strong>Partitura </strong>
+                <em>Escreva sua partitura, renderize MusicXML/MXL, escalas enarmônicas e controle zoom.</em>
               </span>
             </button>
           </div>
@@ -184,7 +186,7 @@ export default function Home({
       </section>
       {!PUBLICACAO_EQUIPE && <Catalogo />}
       <footer className="home-footer">
-        <span>{PUBLICACAO_EQUIPE ? "Panda Metaleiro · estudo musical" : "Pet AI · uso pessoal · floresta local"}</span>
+        <span>{PUBLICACAO_EQUIPE ? "Panda Metaleiro · Bora fumar um?" : "Panda Metaleiro tá preparando coisas..."}</span>
       </footer>
     </main>
   )

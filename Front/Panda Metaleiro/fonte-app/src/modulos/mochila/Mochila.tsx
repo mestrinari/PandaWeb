@@ -96,7 +96,7 @@ export default function Mochila({ onClose }: { onClose: () => void }) {
           <div className="mochila-hero-copy">
             <span className="mochila-hero-kicker">◆ &nbsp; Clareira de estudo</span>
             <h1>Mochila</h1>
-            <p>Afine o violão, tire um riff do papel e organize seu próximo treino.</p>
+            <p>Monte seu plano de estudo e organize seus material de estudo.</p>
           </div>
           <div className="mochila-hero-art">
             <ForestArt />
