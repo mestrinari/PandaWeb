@@ -32,8 +32,10 @@ export function sessaoDoUsuario(user: User): SessaoAnotacoes {
       const auth = obterAuthAnotacoes()
       await auth.authStateReady()
       const conferir = () => {
-        if (auth.currentUser?.uid !== user.uid)
+        const atual = auth.currentUser
+        if (!atual || atual.uid !== user.uid)
           throw new DOMException("Conta suspensa", "AbortError")
+        return atual
       }
       conferir()
       if (PUBLICACAO_EQUIPE) {
@@ -41,7 +43,7 @@ export function sessaoDoUsuario(user: User): SessaoAnotacoes {
         await conectarContaAccess(auth)
         conferir()
       }
-      const token = await user.getIdToken(renovar)
+      const token = await conferir().getIdToken(renovar)
       conferir()
       return token
     },
