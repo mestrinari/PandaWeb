@@ -14,5 +14,9 @@ export async function obterTokenApi(renovar = false): Promise<string | undefined
   const auth = obterAuthAnotacoes()
   // A restaura??o da sess?o persistida ? ass?ncrona; currentUser pode ser null at? terminar.
   await auth.authStateReady()
+  if (PUBLICACAO_EQUIPE) {
+    const { conectarContaAccess } = await import("./sessaoAccess")
+    await conectarContaAccess(auth)
+  }
   return auth.currentUser?.getIdToken(renovar)
 }

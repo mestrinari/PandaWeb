@@ -29,7 +29,7 @@ export function createPagesHandler(verifier: AccessVerifier = verifyAccess, upst
     } catch { return apiError(403, "ACESSO_NEGADO", "Acesso restrito a equipe.") }
     const origin = request.headers.get("Origin")
     if (origin && origin !== url.origin) return apiError(403, "ORIGEM_NEGADA", "Origem nao autorizada.")
-    if (url.pathname === "/api" || url.pathname.startsWith("/api/")) return proxyApi(request, env, upstream)
+    if (url.pathname === "/api" || url.pathname.startsWith("/api/")) return proxyApi(request, env, upstream, assertion)
     if (request.method !== "GET" && request.method !== "HEAD") return apiError(405, "METODO_NAO_PERMITIDO", "Metodo nao permitido.")
     if (/^\/(?:\.git|\.env[^/]*|\.wrangler|_worker\.js|_routes\.json|functions|firebase-functions|cloudflare|node_modules)(?:\/|$)/i.test(url.pathname)) return apiError(404, "NAO_ENCONTRADO", "Recurso nao encontrado.")
     return privateResponse(await env.ASSETS.fetch(request))

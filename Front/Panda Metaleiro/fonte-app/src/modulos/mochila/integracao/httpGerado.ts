@@ -37,6 +37,12 @@ export async function httpEstudoGerado(
     retry: false,
     transport: async (request) => {
       resposta = await fetch(request.url, init)
+      if (PUBLICACAO_EQUIPE && resposta.status === 403) {
+        const [{ revalidarContaDivergente }, { obterAuthAnotacoes }] = await Promise.all([
+          import("../../../api/sessaoAccess"), import("../../../api/firebaseAuth"),
+        ])
+        await revalidarContaDivergente(resposta, obterAuthAnotacoes())
+      }
       return resposta.clone()
     },
   })

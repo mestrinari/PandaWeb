@@ -168,7 +168,13 @@ export function criarClienteMaestro(
       const headers = new Headers(request.headers)
       if (token) headers.set("Authorization", `Bearer ${token}`)
       const autenticada = { ...request, headers: Object.fromEntries(headers.entries()) }
-      return opcoes.transport ? opcoes.transport(autenticada) : defaultTransport(autenticada)
+      const response = await (opcoes.transport ? opcoes.transport(autenticada) : defaultTransport(autenticada))
+      const webResponse = "webResponse" in response ? response.webResponse : response
+      if (PUBLICACAO_EQUIPE && webResponse.status === 403) {
+        const [{ revalidarContaDivergente }, { obterAuthAnotacoes }] = await Promise.all([import("../sessaoAccess"), import("../firebaseAuth")])
+        await revalidarContaDivergente(webResponse, obterAuthAnotacoes())
+      }
+      return response
     },
   })
 }

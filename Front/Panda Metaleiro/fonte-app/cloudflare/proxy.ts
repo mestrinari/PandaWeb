@@ -9,7 +9,7 @@ const routeRules = Object.entries(routes).map(([path, methods]) => ({
 const requestHeaders = ["accept", "content-type", "authorization", "if-match", "if-none-match", "idempotency-key"]
 const responseHeaders = ["content-type", "etag", "retry-after", "deprecation", "x-correlation-id", "www-authenticate"]
 
-export async function proxyApi(request: Request, env: CloudflareEnv, upstream: typeof fetch = fetch): Promise<Response> {
+export async function proxyApi(request: Request, env: CloudflareEnv, upstream: typeof fetch = fetch, accessAssertion?: string): Promise<Response> {
   const url = new URL(request.url)
   if (/%(?:2f|5c|25)|\\|;|\/\//i.test(url.pathname)) return apiError(400, "CAMINHO_INVALIDO", "Caminho invalido.")
   const rule = routeRules.find((r) => r.pattern.test(url.pathname))
@@ -17,8 +17,10 @@ export async function proxyApi(request: Request, env: CloudflareEnv, upstream: t
   if (!rule.methods.includes(request.method.toLowerCase() as never) && !(request.method === "HEAD" && rule.methods.includes("get" as never))) {
     return apiError(405, "METODO_NAO_PERMITIDO", "Metodo nao permitido.")
   }
-  if (!/^Bearer [A-Za-z0-9._-]+$/.test(request.headers.get("Authorization") || "") ||
-      (request.headers.get("Authorization")?.length || 0) > 16400) return apiError(401, "NAO_AUTENTICADO", "Entre com o Google.")
+  const iniciarSessao = url.pathname === "/api/v1/autenticacao/access" && request.method === "POST"
+  if (!accessAssertion) return apiError(401, "NAO_AUTENTICADO", "Sessao do site ausente ou expirada.")
+  if (!iniciarSessao && (!/^Bearer [A-Za-z0-9._-]+$/.test(request.headers.get("Authorization") || "") ||
+      (request.headers.get("Authorization")?.length || 0) > 16400)) return apiError(401, "NAO_AUTENTICADO", "Entre com o Google.")
   if (!env.ORIGIN_ACCESS_CLIENT_ID || !env.ORIGIN_ACCESS_CLIENT_SECRET) return apiError(503, "INDISPONIVEL", "Servico temporariamente indisponivel.")
   let origin: URL
   try {
@@ -28,11 +30,13 @@ export async function proxyApi(request: Request, env: CloudflareEnv, upstream: t
   } catch { return apiError(503, "INDISPONIVEL", "Servico temporariamente indisponivel.") }
   const headers = new Headers()
   for (const name of requestHeaders) {
+    if (iniciarSessao && name === "authorization") continue
     const value = request.headers.get(name)
     if (value !== null) headers.set(name, value)
   }
   headers.set("CF-Access-Client-Id", env.ORIGIN_ACCESS_CLIENT_ID)
   headers.set("CF-Access-Client-Secret", env.ORIGIN_ACCESS_CLIENT_SECRET)
+  headers.set("X-Panda-Access-Assertion", accessAssertion)
   let body: ArrayBuffer | undefined
   if (!["GET", "HEAD"].includes(request.method)) {
     const declared = request.headers.get("Content-Length")

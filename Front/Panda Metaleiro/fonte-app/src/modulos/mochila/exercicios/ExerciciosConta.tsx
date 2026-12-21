@@ -1,10 +1,11 @@
+import EntradaConta from "../integracao/EntradaConta"
 import { useEffect, useRef, useState } from "react"
 
 import { createPortal } from "react-dom"
 
 import "../anotacoes/anotacoes.css"
 import { type SessaoAnotacoes, particaoSessao } from "../anotacoes/contratos"
-import { entrarAnotacoes, observarLoginAnotacoes, sairAnotacoes } from "../anotacoes/firebase"
+import { observarLoginAnotacoes, sairAnotacoes } from "../anotacoes/firebase"
 import RascunhoEstudo from "../sincronizacao/RascunhoEstudo"
 import SincronizacaoConta from "../sincronizacao/SincronizacaoConta"
 import { guardar } from "../sincronizacao/banco"
@@ -48,7 +49,6 @@ export default function ExerciciosConta({
 }) {
   const [sessao, setSessao] = useState<SessaoAnotacoes | null>(null)
   const [pronto, setPronto] = useState(false)
-  const [erro, setErro] = useState("")
   useEffect(
     () =>
       observarLoginAnotacoes((s) => {
@@ -61,16 +61,7 @@ export default function ExerciciosConta({
   if (!sessao)
     return (
       <section aria-label="Exercícios da conta">
-        <p>Entre para consultar o catálogo oficial e suas fichas pessoais.</p>
-        <button
-          type="button"
-          onClick={() => {
-            void entrarAnotacoes().catch(() => setErro("Não foi possível entrar com Google."))
-          }}
-        >
-          Entrar com Google
-        </button>
-        {erro && <p role="alert">{erro}</p>}
+        <EntradaConta descricao="Entre para consultar o catálogo oficial e suas fichas pessoais." />
       </section>
     )
   return (

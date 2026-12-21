@@ -1,7 +1,8 @@
+import EntradaConta from "../integracao/EntradaConta"
 import { useEffect, useRef, useState } from "react"
 
 import { type SessaoAnotacoes, particaoSessao } from "../anotacoes/contratos"
-import { entrarAnotacoes, observarLoginAnotacoes, sairAnotacoes } from "../anotacoes/firebase"
+import { observarLoginAnotacoes, sairAnotacoes } from "../anotacoes/firebase"
 import type { Referencia } from "../exercicios/api"
 import "../exercicios/exercicios.css"
 import ImpressaoEstudo, { type DocumentoEstudo } from "../integracao/DocumentoEstudo"
@@ -56,7 +57,6 @@ const numero = (s: string) => (s === "" ? null : Number(s))
 export default function PlanosConta() {
   const [sessao, setSessao] = useState<SessaoAnotacoes | null>(null)
   const [pronto, setPronto] = useState(false)
-  const [erro, setErro] = useState("")
   useEffect(
     () =>
       observarLoginAnotacoes((s) => {
@@ -69,16 +69,7 @@ export default function PlanosConta() {
   if (!sessao)
     return (
       <section>
-        <p>Entre para organizar seus planejamentos.</p>
-        <button
-          type="button"
-          onClick={() =>
-            void entrarAnotacoes().catch(() => setErro("Não foi possível entrar com Google."))
-          }
-        >
-          Entrar com Google
-        </button>
-        {erro && <p role="alert">{erro}</p>}
+        <EntradaConta descricao="Entre para organizar seus planejamentos." />
       </section>
     )
   return (

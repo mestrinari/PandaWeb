@@ -12,6 +12,7 @@ import { config, firebaseConfigurado, obterAuthAnotacoes } from "../../../api/fi
 import { obterUrlMaestroSalva } from "../../../api/maestro/cliente"
 import { definirContaSincronizacao } from "../sincronizacao/transporte"
 import type { SessaoAnotacoes } from "./contratos"
+import { PUBLICACAO_EQUIPE } from "../../../compartilhado/publicacaoEquipe"
 
 export { firebaseConfigurado, obterAuthAnotacoes } from "../../../api/firebaseAuth"
 
@@ -35,6 +36,11 @@ export function sessaoDoUsuario(user: User): SessaoAnotacoes {
           throw new DOMException("Conta suspensa", "AbortError")
       }
       conferir()
+      if (PUBLICACAO_EQUIPE) {
+        const { conectarContaAccess } = await import("../../../api/sessaoAccess")
+        await conectarContaAccess(auth)
+        conferir()
+      }
       const token = await user.getIdToken(renovar)
       conferir()
       return token
@@ -42,25 +48,54 @@ export function sessaoDoUsuario(user: User): SessaoAnotacoes {
   }
 }
 export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null) => void) => {
+  const auth = obterAuthAnotacoes()
+  let cancelado = false
+  let cancelarAccess = () => {}
+  let confirmado = (_user: User | null) => !PUBLICACAO_EQUIPE
   const atualizar = (user: User | null) => {
+    if (cancelado || user && !confirmado(user)) return
     const s = user ? sessaoDoUsuario(user) : null
     definirContaSincronizacao(s)
     callback(s)
   }
-  const cancelar = onAuthStateChanged(obterAuthAnotacoes(), atualizar)
+  const cancelar = onAuthStateChanged(auth, atualizar)
+  if (PUBLICACAO_EQUIPE) {
+    definirContaSincronizacao(null)
+    callback(null)
+    void import("../../../api/sessaoAccess").then(async (sso) => {
+      if (cancelado) return
+      confirmado = (user) => sso.contaAccessConfirmada(auth, user)
+      cancelarAccess = sso.observarEstadoAccess(() => atualizar(confirmado(auth.currentUser) ? auth.currentUser : null))
+      await sso.conectarContaAccess(auth)
+      atualizar(auth.currentUser)
+    }).catch(() => atualizar(null))
+  }
   const configurar = () => atualizar(obterAuthAnotacoes().currentUser)
   window.addEventListener("maestro-api-config", configurar)
   return () => {
+    cancelado = true
+    cancelarAccess()
     cancelar()
     window.removeEventListener("maestro-api-config", configurar)
   }
 }
 export async function entrarAnotacoes() {
   const auth = obterAuthAnotacoes()
+  if (PUBLICACAO_EQUIPE) {
+    const { conectarContaAccess } = await import("../../../api/sessaoAccess")
+    return conectarContaAccess(auth)
+  }
   await setPersistence(auth, browserLocalPersistence)
   await signInWithPopup(auth, new GoogleAuthProvider())
 }
-export const sairAnotacoes = () => {
+export const sairAnotacoes = async () => {
   definirContaSincronizacao(null)
+  if (PUBLICACAO_EQUIPE) {
+    const { encerrarSessaoAccess } = await import("../../../api/sessaoAccess")
+    encerrarSessaoAccess(obterAuthAnotacoes())
+    try { await signOut(obterAuthAnotacoes()) }
+    finally { window.location.assign("/cdn-cgi/access/logout") }
+    return
+  }
   return signOut(obterAuthAnotacoes())
 }

@@ -1,8 +1,8 @@
+import EntradaConta from "./EntradaConta"
 import { useEffect, useState } from "react"
 
 import { type SessaoAnotacoes, particaoSessao } from "../anotacoes/contratos"
 import {
-  entrarAnotacoes,
   firebaseConfigurado,
   observarLoginAnotacoes,
   sairAnotacoes,
@@ -39,17 +39,7 @@ export default function ContaEstudo({
       }
     >
       {!sessao ? (
-        <>
-          <p>Entre para acessar seus estudos pessoais.</p>
-          <button
-            type="button"
-            onClick={() =>
-              void entrarAnotacoes().catch(() => setAviso("Não foi possível entrar com Google."))
-            }
-          >
-            Entrar com Google
-          </button>
-        </>
+        <EntradaConta descricao="Entre para acessar seus estudos pessoais." />
       ) : (
         <>
           <button

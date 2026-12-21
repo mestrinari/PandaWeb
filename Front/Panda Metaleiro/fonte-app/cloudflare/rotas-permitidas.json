@@ -338,5 +338,8 @@
   ],
   "/api/health/ready": [
     "get"
+  ],
+  "/api/v1/autenticacao/access": [
+    "post"
   ]
 }
