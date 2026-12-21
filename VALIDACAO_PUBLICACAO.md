@@ -1,5 +1,24 @@
 # Validacao da publicacao — 20/12/2026
 
+## Entrega local de 21/12/2026: botao Sair
+
+Adicionado Sair no cabecalho da Home e da Mochila no ambiente de equipe. O botao
+funciona sem depender de uma conta Firebase conectada ou da disponibilidade da API.
+A saida suspende a sincronizacao, tenta encerrar Firebase e encaminha ao logout
+do Access, inclusive em falha local no SDK. Rascunhos locais nao sao removidos.
+O modo local preserva o logout Firebase existente e nao exibe o controle Access.
+
+Doze novos testes cobrem os botoes nos dois cabecalhos, clique repetido, fallback,
+Firebase nao configurado, falha de inicializacao/signOut e comportamento local.
+Resultado: 271/271 testes de interface, 37/37 Worker, TypeScript e build aprovados.
+Permanece apenas o aviso conhecido de chunk grande. Nenhum teste de logout real
+foi executado na sessao de producao do usuario e nenhum servico foi reiniciado.
+Isso nao conclui as pendencias de integracao externa registradas abaixo.
+
+Nenhum commit, push ou deploy pela assistencia. Durante o trabalho, o commit
+externo fb62c9c absorveu os fontes e testes de logout; foi preservado. Revisar o
+deployment efetivo separadamente antes de considerar o botao ativo em producao.
+
 ## Revalidacao de 21/12/2026: nova origem e Mochila
 
 Origem tecnica agora https://sai-fora-mane.pandametaleiro.com.br. API local aceita

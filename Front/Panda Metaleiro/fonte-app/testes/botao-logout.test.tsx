@@ -5,6 +5,7 @@ import Home from "../src/paginas/inicio/Home"
 import Mochila from "../src/modulos/mochila/Mochila"
 
 const fixture = vi.hoisted(() => ({ equipe: true, sair: vi.fn(), navegar: vi.fn() }))
+vi.mock("../src/api/sessaoSite", () => ({ estadoSessaoSite: () => "autenticado", observarSessaoSite: () => () => {}, consultarSessaoSite: async () => true, URL_ENTRADA_SITE: "/auth/entrar" }))
 vi.mock("../src/compartilhado/publicacaoEquipe", async (original) => ({ ...await original<Record<string, unknown>>(), get PUBLICACAO_EQUIPE() { return fixture.equipe } }))
 vi.mock("../src/modulos/mochila/anotacoes/firebase", async (original) => ({ ...await original<Record<string, unknown>>(), sairAnotacoes: fixture.sair }))
 vi.mock("../src/api/saidaAccess", () => ({ sairDoAccess: fixture.navegar }))

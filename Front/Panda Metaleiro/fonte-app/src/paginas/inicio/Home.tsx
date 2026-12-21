@@ -4,7 +4,8 @@ import pandaMetal from "../../assets/panda-metal.png"
 import Catalogo from "./Catalogo"
 import "./home.css"
 import { PUBLICACAO_EQUIPE } from "../../compartilhado/publicacaoEquipe"
-import BotaoSairConta from "../../compartilhado/BotaoSairConta"
+import ContaEquipe from "../../compartilhado/ContaEquipe"
+import { useSessaoSite } from "../../compartilhado/useSessaoSite"
 
 function BambooSprig({ side = "left" }: { side?: "left" | "right" }) {
   return (
@@ -27,6 +28,8 @@ export default function Home({
 }: {
   openModule: (module: "pet" | "tutor" | "kubb" | "mochila" | "partitura") => void
 }) {
+  const estadoConta = useSessaoSite()
+  const mostrarTodos = !PUBLICACAO_EQUIPE || estadoConta === "autenticado"
   return (
     <main className="forest-home">
       <div className="mist mist-one" />
@@ -55,7 +58,7 @@ export default function Home({
               <small>{PUBLICACAO_EQUIPE ? "Mochila e partituras para estudar." : "5 módulos prontos para você se virar! Kkkkk"}</small>
             </div>
           </div>
-          <BotaoSairConta />
+          <ContaEquipe estado={estadoConta} />
         </div>
       </header>
       <section className="home-stage">
@@ -75,7 +78,7 @@ export default function Home({
           <h1>Utilidades do Panda</h1>
           <p>{PUBLICACAO_EQUIPE ? "Bem vindo à clareira! Encontre suas ferramentas de estudo, se achar no meio da minha bagunça." : "Ferramentas locais, bambu fresquinho, uma bagunça da porra e nenhum instrumento desafinado."}</p>
           <div className="module-list">
-            {!PUBLICACAO_EQUIPE && <>
+            {mostrarTodos && <>
             <button
               id="abrir-pet"
               className="module-card voice-module"
@@ -102,7 +105,7 @@ export default function Home({
                   aria-hidden
                   className="status-dot green"
                 />{" "}
-                PRONTO
+                {PUBLICACAO_EQUIPE ? "IA DESATIVADA" : "PRONTO"}
               </span>
             </button>
             <button
@@ -188,7 +191,7 @@ export default function Home({
           </div>
         </div>
       </section>
-      {!PUBLICACAO_EQUIPE && <Catalogo />}
+      {mostrarTodos && <Catalogo />}
       <footer className="home-footer">
         <span>{PUBLICACAO_EQUIPE ? "Panda Metaleiro · Bora fumar um?" : "Panda Metaleiro tá preparando coisas..."}</span>
       </footer>

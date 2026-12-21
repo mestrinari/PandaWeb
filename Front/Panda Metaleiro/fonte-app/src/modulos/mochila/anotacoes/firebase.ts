@@ -14,6 +14,7 @@ import { definirContaSincronizacao } from "../sincronizacao/transporte"
 import type { SessaoAnotacoes } from "./contratos"
 import { PUBLICACAO_EQUIPE } from "../../../compartilhado/publicacaoEquipe"
 import { sairDoAccess } from "../../../api/saidaAccess"
+import { consultarSessaoSite, encerrarSessaoSite, entrarNoSite, estadoSessaoSite, observarSessaoSite } from "../../../api/sessaoSite"
 
 export { firebaseConfigurado, obterAuthAnotacoes } from "../../../api/firebaseAuth"
 
@@ -54,6 +55,7 @@ export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null
   const auth = obterAuthAnotacoes()
   let cancelado = false
   let cancelarAccess = () => {}
+  let cancelarSite = () => {}
   let confirmado = (_user: User | null) => !PUBLICACAO_EQUIPE
   const atualizar = (user: User | null) => {
     if (cancelado || user && !confirmado(user)) return
@@ -69,6 +71,9 @@ export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null
       if (cancelado) return
       confirmado = (user) => sso.contaAccessConfirmada(auth, user)
       cancelarAccess = sso.observarEstadoAccess(() => atualizar(confirmado(auth.currentUser) ? auth.currentUser : null))
+      cancelarSite = observarSessaoSite(() => {
+        if (estadoSessaoSite() !== "autenticado") atualizar(null)
+      })
       await sso.conectarContaAccess(auth)
       atualizar(auth.currentUser)
     }).catch(() => atualizar(null))
@@ -78,21 +83,24 @@ export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null
   return () => {
     cancelado = true
     cancelarAccess()
+    cancelarSite()
     cancelar()
     window.removeEventListener("maestro-api-config", configurar)
   }
 }
 export async function entrarAnotacoes() {
-  const auth = obterAuthAnotacoes()
   if (PUBLICACAO_EQUIPE) {
+    if (!await consultarSessaoSite()) { entrarNoSite(); return }
     const { conectarContaAccess } = await import("../../../api/sessaoAccess")
-    return conectarContaAccess(auth)
+    return conectarContaAccess(obterAuthAnotacoes())
   }
+  const auth = obterAuthAnotacoes()
   await setPersistence(auth, browserLocalPersistence)
   await signInWithPopup(auth, new GoogleAuthProvider())
 }
 export const sairAnotacoes = async () => {
   if (PUBLICACAO_EQUIPE) {
+    encerrarSessaoSite()
     try {
       definirContaSincronizacao(null)
       if (firebaseConfigurado) {

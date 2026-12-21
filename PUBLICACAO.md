@@ -98,6 +98,13 @@ recusada. Rascunhos continuam separados por UID, projeto e ambiente. A validade
 maxima permanece 8 h, inclusive apos refresh Firebase. Sair em producao encerra
 Firebase e Access. O login Google local permanece disponivel fora do perfil de equipe.
 
+O botao Sair fica no cabecalho da Home e da Mochila no perfil de equipe, inclusive
+quando a API esta indisponivel ou a sessao Firebase ainda nao foi iniciada.
+Ele suspende a sincronizacao, encerra Firebase quando disponivel e navega para
+`/cdn-cgi/access/logout`. Falhas locais no Firebase nao impedem a saida do Access.
+Rascunhos e envios locais nao sao apagados. O controle informa Saindo e bloqueia
+cliques repetidos enquanto a saida esta em andamento.
+
 O instalador do back requer `AccessTeamDomain` e `AccessAppAud` no arquivo privado;
 devem coincidir com ACCESS_TEAM_DOMAIN e ACCESS_APP_AUD do Pages. Esses campos
 identificam a aplicacao do site, enquanto Protect with Access usa o AUD da origem.

@@ -1,4 +1,5 @@
 import { type Auth, type User, browserLocalPersistence, setPersistence, signInWithCustomToken, signOut } from "firebase/auth"
+import { consultarSessaoSite, estadoSessaoSite } from "./sessaoSite"
 
 type Estado = "inativo" | "conectando" | "autenticado" | "indisponivel" | "saindo"
 let estado: Estado = "inativo"
@@ -16,13 +17,16 @@ export function encerrarSessaoAccess(auth: Auth) { sessions.delete(auth); public
 
 export function conectarContaAccess(auth: Auth): Promise<void> {
   if (estado === "saindo") return Promise.reject(new Error("Sessao encerrada."))
-  if (contaAccessConfirmada(auth, auth.currentUser)) return Promise.resolve()
+  if (contaAccessConfirmada(auth, auth.currentUser) && estadoSessaoSite() === "autenticado") return Promise.resolve()
   const flight = flights.get(auth)
   if (flight) return flight
   const task = (async () => {
+    let semConta = false
     publicar("conectando")
     try {
       await auth.authStateReady()
+      if (!await consultarSessaoSite()) { semConta = true; throw new Error() }
+      if (estadoSessaoAccess() === "saindo") throw new Error()
       const response = await fetch("/api/v1/autenticacao/access", {
         method: "POST", headers: { Accept: "application/json" }, credentials: "same-origin",
         cache: "no-store", redirect: "error", signal: AbortSignal.timeout(15000),
@@ -44,7 +48,7 @@ export function conectarContaAccess(auth: Auth): Promise<void> {
       sessions.delete(auth)
       // Nao reutilizar uma conta persistida sem conferir a identidade atual do Access.
       try { await signOut(auth) } catch { /* O transporte e a UI continuam sem sessao. */ }
-      if (estadoSessaoAccess() !== "saindo") publicar("indisponivel")
+      if (estadoSessaoAccess() !== "saindo") publicar(semConta ? "inativo" : "indisponivel")
       throw new Error("Nao foi possivel conectar sua conta ao servico de estudos.")
     }
   })().finally(() => { flights.delete(auth) })

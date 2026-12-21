@@ -2,6 +2,7 @@ import { beforeEach, afterEach, describe, expect, it, vi } from "vitest"
 import type { Auth } from "firebase/auth"
 
 const sdk = vi.hoisted(() => ({ signIn: vi.fn(), signOut: vi.fn(), persist: vi.fn() }))
+vi.mock("../src/api/sessaoSite", () => ({ consultarSessaoSite: async () => true, estadoSessaoSite: () => "autenticado" }))
 vi.mock("firebase/auth", () => ({
   browserLocalPersistence: "local", setPersistence: sdk.persist,
   signInWithCustomToken: sdk.signIn, signOut: sdk.signOut,

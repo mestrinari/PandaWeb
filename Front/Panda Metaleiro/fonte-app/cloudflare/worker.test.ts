@@ -29,13 +29,13 @@ describe("fronteira Pages", () => {
   })
   it("nega terceiro usuario antes de entregar interface ou executar proxy", async () => {
     const e = env(); const upstream = vi.fn()
-    const response = await createPagesHandler(async () => ({ email: "fora@example.test" }), upstream)(req(), e)
+    const response = await createPagesHandler(async () => ({ email: "fora@example.test" }), upstream)(req("/api/v1/notas"), e)
     expect(response.status).toBe(403); expect(e.ASSETS.fetch).not.toHaveBeenCalled(); expect(upstream).not.toHaveBeenCalled()
   })
   it("nega assercao ausente ou invalida", async () => {
-    const e = env(); const request = req(); request.headers.delete("CF-Access-Jwt-Assertion")
+    const e = env(); const request = req("/api/v1/notas"); request.headers.delete("CF-Access-Jwt-Assertion")
     expect((await createPagesHandler(member)(request, e)).status).toBe(403)
-    expect((await createPagesHandler(async () => { throw new Error("invalid") })(req(), e)).status).toBe(403)
+    expect((await createPagesHandler(async () => { throw new Error("invalid") })(req("/api/v1/notas"), e)).status).toBe(403)
     expect(e.ASSETS.fetch).not.toHaveBeenCalled()
   })
   it.each(["panda.pages.dev", "preview.panda.pages.dev", "antigo.pandametaleiro.com.br"])("nega host alternativo %s", async (host) => {
@@ -50,7 +50,7 @@ describe("fronteira Pages", () => {
   })
   it("falha fechado sem secrets de Access", async () => {
     const e = env(); e.ACCESS_TEAM_EMAILS = ""
-    expect((await createPagesHandler(member)(req(), e)).status).toBe(503)
+    expect((await createPagesHandler(member)(req("/api/v1/notas"), e)).status).toBe(503)
     expect(e.ASSETS.fetch).not.toHaveBeenCalled()
   })
   it("nega outra origem e arquivos operacionais", async () => {
@@ -58,6 +58,56 @@ describe("fronteira Pages", () => {
     expect((await handler(req("/", { headers: { Origin: "https://outro.invalid" } }), env())).status).toBe(403)
     expect((await handler(req("/_worker.js"), env())).status).toBe(404)
     expect((await handler(req("/.git/config"), env())).status).toBe(404)
+  })
+})
+
+describe("navegacao publica e sessao opcional", () => {
+  const claims = () => ({ email: emails[0], iat: Math.floor(Date.now() / 1000), exp: Math.floor(Date.now() / 1000) + 3600 })
+  it.each(["/", "/maestro/exercicios", "/assets/app.js"])("entrega a interface sem login em %s sem chamar API ou verificador", async (path) => {
+    const e = env(), verifier = vi.fn(), upstream = vi.fn()
+    const response = await createPagesHandler(verifier, upstream)(new Request(`https://${e.PUBLIC_HOST}${path}`), e)
+    expect(response.status).toBe(200); expect(e.ASSETS.fetch).toHaveBeenCalledOnce()
+    expect(verifier).not.toHaveBeenCalled(); expect(upstream).not.toHaveBeenCalled()
+  })
+  it("informa anonimato sem expor cookies, claims ou credenciais e sem consultar a origem", async () => {
+    const verifier = vi.fn(), upstream = vi.fn(), e = env()
+    const response = await createPagesHandler(verifier, upstream)(new Request(`https://${e.PUBLIC_HOST}/auth/sessao`), e)
+    expect(await response.json()).toEqual({ autenticado: false })
+    expect(response.headers.get("Cache-Control")).toBe("private, no-store")
+    expect(verifier).not.toHaveBeenCalled(); expect(upstream).not.toHaveBeenCalled()
+  })
+  it("reconhece cookie somente apos verifica-lo e devolve apenas estado e validade", async () => {
+    const verifier = vi.fn(async () => claims()), upstream = vi.fn(), e = env()
+    const request = new Request(`https://${e.PUBLIC_HOST}/auth/sessao`, { headers: { Cookie: "outro=1; CF_Authorization=fixture-signed-cookie" } })
+    const response = await createPagesHandler(verifier, upstream)(request, e)
+    expect(verifier).toHaveBeenCalledWith("fixture-signed-cookie", e)
+    expect(await response.json()).toEqual({ autenticado: true, expiraEm: claims().exp })
+    expect(upstream).not.toHaveBeenCalled(); expect(e.ASSETS.fetch).not.toHaveBeenCalled()
+  })
+  it.each(["invalido", "terceiro", "expirado", "sem-validade"])("nao libera equipe com cookie %s", async (tipo) => {
+    const verifier = async () => {
+      if (tipo === "invalido") throw new Error()
+      return { ...claims(), ...(tipo === "terceiro" ? { email: "fora@example.test" } : {}),
+        ...(tipo === "expirado" ? { exp: 1 } : {}), ...(tipo === "sem-validade" ? { exp: undefined } : {}) }
+    }
+    const request = req("/auth/sessao"); request.headers.delete("CF-Access-Jwt-Assertion"); request.headers.set("Cookie", "CF_Authorization=fixture")
+    const response = await createPagesHandler(verifier)(request, env())
+    expect(await response.json()).toEqual({ autenticado: false })
+  })
+  it("rejeita cookies duplicados e headers longos sem confiar no conteudo", async () => {
+    const e = env(), verifier = vi.fn(), handler = createPagesHandler(verifier)
+    for (const headers of [{ Cookie: "CF_Authorization=a; CF_Authorization=b" }, { "CF-Access-Jwt-Assertion": "a".repeat(16385) }]) {
+      const response = await handler(new Request(`https://${e.PUBLIC_HOST}/auth/sessao`, { headers }), e)
+      expect(await response.json()).toEqual({ autenticado: false })
+    }
+    expect(verifier).not.toHaveBeenCalled()
+  })
+  it("o retorno do login e fixo e exige membro validado", async () => {
+    const handler = createPagesHandler(member)
+    const response = await handler(req("/auth/entrar?retorno=https://fora.invalid"), env())
+    expect(response.status).toBe(303); expect(response.headers.get("Location")).toBe("https://www.pandametaleiro.com.br/")
+    expect((await createPagesHandler(async () => ({ email: "fora@example.test" }))(req("/auth/entrar"), env())).status).toBe(403)
+    expect((await handler(req("/auth/sessao", { method: "POST" }), env())).status).toBe(405)
   })
 })
 

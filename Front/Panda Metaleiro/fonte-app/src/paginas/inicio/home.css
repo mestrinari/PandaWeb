@@ -31,7 +31,10 @@
     radial-gradient(ellipse at 80% 85%, #58784b 0 7%, transparent 7.3%);
 }
 .home-topbar {
-  height: 74px;
+  min-height: 74px;
+  height: auto;
+  gap: 12px;
+  flex-wrap: wrap;
   padding: 0 42px;
   position: relative;
   z-index: 5;

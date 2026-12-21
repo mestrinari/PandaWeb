@@ -1,5 +1,6 @@
 import { useState } from "react"
-import BotaoSairConta from "../../compartilhado/BotaoSairConta"
+import ContaEquipe from "../../compartilhado/ContaEquipe"
+import { useSessaoSite } from "../../compartilhado/useSessaoSite"
 
 import { type Aba, Abas, Icon, useFocoDoModulo } from "../../compartilhado/ui"
 import ForestArt from "./ForestArt"
@@ -27,6 +28,7 @@ const ABAS_MOCHILA: readonly Aba[] = [
 ]
 
 export default function Mochila({ onClose }: { onClose: () => void }) {
+  const estadoConta = useSessaoSite()
   const focoRef = useFocoDoModulo()
   const [abaAtiva, setAbaAtiva] = useState<string>(() => window.location.pathname.startsWith("/maestro/exercicios") ? "Exercícios" : "Treino")
   const [treinoPreset, setTreinoPreset] = useState<PresetTreinoMochila | null>(null)
@@ -90,7 +92,7 @@ export default function Mochila({ onClose }: { onClose: () => void }) {
             >
               ← Voltar à clareira
             </button>
-            <BotaoSairConta />
+            <ContaEquipe estado={estadoConta} />
           </div>
         </div>
       </header>
