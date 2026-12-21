@@ -1,6 +1,8 @@
 # Publicacao Cloudflare — etapa 1
 
-O destino e producao restrita a equipe, com banco isolado local e IA web desativada.
+O destino tem navegacao publica opcional e API restrita a equipe, com banco isolado
+local e IA web desativada. Esta separacao foi solicitada em 21/12/2026: Mochila e
+Partitura abrem sem conta; os demais modulos aparecem apos confirmar a equipe.
 Este arquivo nao contem identidades pessoais, secrets ou credenciais. A etapa 2
 nao faz parte desta entrega.
 
@@ -50,10 +52,34 @@ senha, connection string ou token Cloudflare.
 
 ## Access e secrets
 
-Criar uma aplicacao Self-hosted para `www.pandametaleiro.com.br`, sem limitar o path,
-Google como provedor e sessao de 8 h. A politica Allow deve conter apenas os e-mails
+Manter a aplicacao Self-hosted do site, Google como provedor e sessao de 8 h.
+Para a navegacao opcional, limitar seus hostnames/caminhos aos seguintes destinos:
+
+| Hostname | Path |
+|---|---|
+| `www.pandametaleiro.com.br` | `api` |
+| `www.pandametaleiro.com.br` | `api/*` |
+| `www.pandametaleiro.com.br` | `auth/entrar` |
+
+`api/*` nao cobre o caminho `/api` sem barra; cadastrar ambos. Remover as entradas
+sem path que protegem todo o www ou todo o apex somente depois do novo Worker estar
+publicado. Preservar a aplicacao e seu AUD, deixando apenas os tres destinos acima.
+O apex deve redirecionar para www sem exigir login.
+Nao proteger `/`, `/assets/*` ou `/auth/sessao` nessa aplicacao. Nao criar Bypass
+amplo nem alterar a aplicacao separada da origem tecnica.
+
+Preservar a mesma aplicacao/AUD e a politica Allow com apenas os e-mails
 individuais autorizados, sem Everyone, Bypass ou dominio de e-mail inteiro. Habilitar
 MFA nas contas; registrar a verificacao do provedor antes do aceite.
+Em Advanced settings > Cookie settings, habilitar HttpOnly e manter Cookie Path
+Attribute desativado: a sessao do dominio precisa acompanhar tambem `/auth/sessao`.
+O cliente nao le o cookie; somente o Worker o recebe e valida com a biblioteca jose.
+Consultar [paths do Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/)
+e [cookies](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/).
+
+Esta alteracao torna HTML, JavaScript e demais assets compilados acessiveis sem
+login. Ocultar um modulo na Home e uma escolha de navegacao, nao protecao de seu
+JavaScript. Dados pessoais e rotas da API continuam exigindo autorizacao no servidor.
 
 Criar service token exclusivo para o Pages e outra aplicacao Self-hosted para
 `sai-fora-mane.pandametaleiro.com.br`, politica **Service Auth** limitada a esse token.
@@ -72,10 +98,28 @@ com o nome real da equipe e o AUD da origem. O token do conector fica no armazen
 protegido do Windows e nao deve ir para o Pages. Nunca encaminhar o tunel para 5080,
 8787, SQL, Swagger, WSL ou um servidor Vite.
 
-Access autentica a entrada no site. Firebase autentica a pessoa na API. O proxy
+Access autentica a entrada opcional na conta. Firebase autentica a pessoa na API. O proxy
 preserva `Authorization: Bearer <Firebase ID token>` e injeta a credencial de servico
 somente na chamada entre servidores. A sessao Firebase passa a ser iniciada
-automaticamente a partir da identidade Access validada, sem outro popup Google.
+automaticamente ao usar uma funcao protegida, a partir da identidade Access
+validada, sem outro popup Google. Navegar na Home nao cria uma sessao Firebase.
+
+## Estado da conta e navegacao
+
+A Home e o cabecalho da Mochila consultam GET `/auth/sessao`, com credenciais de
+mesma origem, no-store e sem seguir redirects. O Worker confere assinatura,
+emissor, AUD e e-mail autorizado do JWT recebido no header Access ou no cookie
+CF_Authorization. Devolve somente `{autenticado:false}` ou
+`{autenticado:true,expiraEm:<epoch>}`; nao devolve JWT, UID, e-mail ou secrets.
+Sem conta, Mochila e Partitura continuam acessiveis e ha um link Entrar na conta.
+A confirmacao libera todos os cards da Home e o catalogo, mesmo antes do Firebase.
+Pet exibe IA DESATIVADA; mostrar o modulo nao reativa rotas de IA nem audio no Worker.
+
+O link abre `/auth/entrar`, protegido pelo Access. Apos conferir o membro, o Worker
+retorna para a Home por URL fixa, sem aceitar destinos externos no querystring.
+A consulta e compartilhada entre componentes, revalidada no foco/retorno a aba e
+expira automaticamente. Sessao Firebase persistida nao libera modulos por si so.
+Falha nessa consulta permite continuar navegando e oferece nova tentativa.
 
 ## Login unico da Mochila
 
@@ -98,12 +142,27 @@ recusada. Rascunhos continuam separados por UID, projeto e ambiente. A validade
 maxima permanece 8 h, inclusive apos refresh Firebase. Sair em producao encerra
 Firebase e Access. O login Google local permanece disponivel fora do perfil de equipe.
 
-O botao Sair fica no cabecalho da Home e da Mochila no perfil de equipe, inclusive
-quando a API esta indisponivel ou a sessao Firebase ainda nao foi iniciada.
+O botao Sair fica no cabecalho da Home e da Mochila quando a equipe foi confirmada,
+inclusive quando a API esta indisponivel ou a sessao Firebase ainda nao foi iniciada.
 Ele suspende a sincronizacao, encerra Firebase quando disponivel e navega para
-`/cdn-cgi/access/logout`. Falhas locais no Firebase nao impedem a saida do Access.
+`/cdn-cgi/access/logout?returnTo=https%3A%2F%2Fwww.pandametaleiro.com.br%2F`.
+O destino e fixo na Home publica; nao e obtido do querystring da pagina atual.
+Falhas locais no Firebase nao impedem a saida do Access.
 Rascunhos e envios locais nao sao apagados. O controle informa Saindo e bloqueia
 cliques repetidos enquanto a saida esta em andamento.
+O logout nao navega para `/auth/entrar` e nao deve provocar novo login. A Home
+publica oferece a escolha de entrar novamente ou continuar sem conta. Para isso,
+o Access precisa estar limitado aos caminhos protegidos descritos acima: se a
+raiz do site continuar protegida, ate o retorno correto a Home exigira login.
+O fluxo usa o parametro returnTo documentado em
+[logout Access](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#log-out-as-a-user).
+
+Aceite manual apos publicar e ajustar o painel: janela anonima abre tanto apex
+quanto www na Home, sem tela Access; Mochila e Partitura abrem sem bootstrap
+Firebase; Entrar na conta inicia Access somente por escolha do visitante; membro
+ve os demais modulos; Sair retorna a raiz do www, exibe Entrar na conta e conserva
+os recursos reduzidos sem reabrir /auth/entrar. Chamadas protegidas continuam
+recusadas para anonimos e terceiros e usam Firebase Bearer para o membro.
 
 O instalador do back requer `AccessTeamDomain` e `AccessAppAud` no arquivo privado;
 devem coincidir com ACCESS_TEAM_DOMAIN e ACCESS_APP_AUD do Pages. Esses campos
@@ -111,7 +170,9 @@ identificam a aplicacao do site, enquanto Protect with Access usa o AUD da orige
 Preparar a API e a origem antes de publicar o front com SSO. Sem a API conectada,
 a Mochila mostra indisponibilidade e preservacao de rascunhos, sem pedir outro login.
 
-Homologar depois da ativacao: entrar uma vez no Access, abrir Mochila sem popup,
+Homologar depois da ativacao: abrir a Home, Mochila e Partitura em janela anonima
+sem login e sem POST de bootstrap; entrar uma vez no Access, confirmar todos os
+modulos na Home, abrir uma funcao protegida da Mochila sem outro popup,
 confirmar autoria dos dados anteriores e inspecionar a presenca de Bearer nas
 chamadas de dados, sem compartilhar seu valor. Repetir com o outro integrante,
 troca de conta, expiracao e terceiro nao autorizado.
@@ -148,8 +209,9 @@ testes de interface, testes Cloudflare e o build protegido. A raiz tambem oferec
 `npm run validate:publication`, depois de instalar as dependencias da aplicacao.
 
 Executar ainda `npm run validate:external` na raiz para os testes HTTP sem sessao.
-Esse comando nao faz login nem altera o ambiente; falha se a interface estiver
-publica, se a API cair no HTML da SPA ou se o apex nao redirecionar para www.
+Esse comando nao faz login nem altera o ambiente; exige Home e rota de exercicios
+publicas, consulta de sessao anonima e API/login protegidos. Falha se a API cair no
+HTML da SPA, se o Access ainda exigir login para navegar ou se o apex nao redirecionar.
 Um 401/403 comprova recusa, mas nao comprova login positivo ou integracao completa.
 
 Antes da liberacao, registrar: login real dos integrantes; negativa de uma conta
@@ -162,6 +224,12 @@ porque o build ou os testes locais passaram.
 Os ajustes do repositorio nao mudam DNS, Access, GitHub Pages, secrets ou a publicacao
 em execucao. A liberacao depende da aplicacao dessas configuracoes e da homologacao
 externa. Para reverter codigo, usar uma release anterior homologada; nao alterar NS.
+
+Ordem para a transicao manual: revisar/commitar e publicar o novo front/Worker ainda
+com o Access protegendo o site inteiro; em seguida ajustar os paths acima na mesma
+aplicacao, preservar os dois e-mails e testar janela anonima + membro + terceiro.
+Manter ORIGIN_ACCESS_CLIENT_ID/SECRET com o par que passou no teste local da origem.
+A assistencia nao publica nem modifica o painel como parte desta entrega.
 
 Referencias: [Pages advanced mode](https://developers.cloudflare.com/pages/functions/advanced-mode/),
 [secrets](https://developers.cloudflare.com/pages/functions/bindings/#secrets),

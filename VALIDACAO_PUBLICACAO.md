@@ -1,5 +1,87 @@
 # Validacao da publicacao — 20/12/2026
 
+## Complemento: escolha de login na Home e retorno apos sair
+
+O logout passa a usar o endpoint Access com returnTo fixo na raiz HTTPS do www.
+Nao usa o path atual, querystring ou um destino externo; nao chama /auth/entrar
+automaticamente. Preservados o encerramento Firebase/Access e os rascunhos locais.
+A Home publica continua oferecendo Mochila/Partitura e a opcao Entrar na conta;
+apenas a confirmacao da equipe libera os demais cards.
+
+Validacao desta revisao: 289/289 testes de interface em 50 arquivos, 48/48 Worker,
+TypeScript e build Cloudflare aprovados. Dois novos testes conferem a navegacao
+real da funcao de logout com window simulado e a recusa de destinos da URL atual.
+O teste de navegacao lazy real teve seu limite de espera ajustado localmente para
+compilacao fria do grafo; sua primeira execucao excedeu a espera padrao de 1 s.
+A suite completa passou com as verificacoes funcionais preservadas. Permanece o
+aviso conhecido de chunk grande da partitura, sem erro de build.
+
+Consulta HTTP externa sem cookies: Home e /auth/sessao ainda retornaram 302 para
+o dominio da equipe Access. A protecao integral no painel ainda precisa ser
+substituida pelos caminhos api, api/* e auth/entrar na mesma aplicacao. Retirar
+as entradas sem path do www e do apex; manter a origem totalmente protegida.
+Sem isso, retornar a Home apos logout continuara exigindo login antes do Worker.
+PUBLICACAO.md contem os valores e o roteiro de aceite anonimo/conta/saida.
+
+Nenhuma publicacao, mudanca no painel, commit, reinicio de servico ou acesso a
+cookies/credenciais reais pela assistencia. O logout real da sessao do usuario
+nao foi disparado; a homologacao desse percurso permanece manual no site publicado.
+
+## Estado atual em 21/12/2026: navegacao opcional e Bearer
+
+Esta secao substitui os requisitos de site inteiramente privado dos registros
+historicos abaixo, conforme a orientacao mais recente do responsavel.
+
+- Visitante abre Home, Mochila e Partitura sem conta. A Home consulta somente
+  GET /auth/sessao e nao inicia Firebase nem chama o bootstrap antecipadamente.
+- O Worker valida o JWT Access no servidor (header ou cookie), incluindo audiencia
+  e lista exata da equipe. O endpoint publico retorna apenas autenticado/expiraEm.
+  A presenca de Firebase persistido no navegador nao libera os modulos adicionais.
+- Membro confirmado ve Pet, Tutor, Laboratorio Kubb e catalogo. As rotas de IA
+  continuam bloqueadas no proxy e Pet informa IA DESATIVADA no perfil publicado.
+- A primeira funcao protegida confirma Access e troca o custom token com Firebase.
+  POST /api/v1/autenticacao/access nao envia Bearer anterior; a chamada de dados
+  posterior envia Authorization: Bearer com o ID token Firebase, nunca o custom token.
+  A credencial Service Auth permanece exclusiva da comunicacao Worker -> origem.
+- Anonimo, falha de Firebase/configuracao ou troca de conta durante getIdToken nao
+  resultam em envio silencioso de dados sem Bearer ou com credencial da conta antiga.
+- Expiracao, retorno a aba, falha/reconexao e logout durante consulta sao cobertos;
+  API e paginas continuam utilizaveis conforme suas permissoes e nao ha retry de escrita.
+
+Validacao local automatizada concluida:
+
+| Verificacao | Resultado |
+|---|---|
+| Interface e navegacao, incluindo 16 novos cenarios | 287/287 em 49 arquivos |
+| Worker/Access/proxy e configuracao de build | 48/48 |
+| Classificador do validador externo | 8/8 |
+| TypeScript da aplicacao e do Worker | Aprovado |
+| Build Cloudflare da pasta oficial, incluindo Worker e filtro de arquivos | Aprovado |
+
+Permanece o aviso conhecido de chunk grande do componente de partitura. Os testes
+de navegacao usam React/jsdom com SDK/rede simulados; nao constituem observacao de
+login real em producao. A API de aplicacao e o banco nao precisaram de alteracoes.
+
+O responsavel informou teste real da origem: sem credenciais 403 e com o novo par
+200, aprovado=true (CREDENCIAL_ACEITA_ORIGEM_OK). Nao foram recebidos/reutilizados
+secrets ou cookies para esse teste pela assistencia. Ainda confirmar esse mesmo par
+nos secrets Production do Pages e homologar a Mochila pelo dominio publicado.
+
+Pendente de acao manual: publicar o front/Worker revisado e restringir a aplicacao
+Access do site aos paths api, api/* e auth/entrar, mantendo os dois e-mails. Deixar
+/auth/sessao e a navegacao publicos; Cookie Path Attribute desativado e HttpOnly
+habilitado. O PUBLICACAO.md detalha ordem e valores. Isso torna os assets publicos;
+nao protege JavaScript por esconder cards. Manter a origem totalmente Service Auth.
+
+Nenhum commit, push, deploy, alteracao do painel ou reinicio de servico pela
+assistencia. Durante esta execucao o commit externo d8dc794 absorveu parte dos
+fontes e testes em andamento e foi preservado; revisar tambem as alteracoes seguintes.
+Nao se declara o novo comportamento implantado nem a homologacao externa concluida.
+Consulta HTTP externa sem cookies ao fim desta validacao: www/, /auth/sessao e
+/api/v1/notas retornaram 302 para restless-mud-d54b.cloudflareaccess.com.
+Isso confirma que o Access ainda exige login antes de entregar a Home e a consulta
+de sessao; ajustar os paths manualmente apos a publicacao revisada.
+
 ## Entrega local de 21/12/2026: botao Sair
 
 Adicionado Sair no cabecalho da Home e da Mochila no ambiente de equipe. O botao

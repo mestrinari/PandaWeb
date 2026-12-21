@@ -2,8 +2,10 @@ import { classificarAcesso } from "./classificar-acesso.mjs"
 
 const site = "https://www.pandametaleiro.com.br"
 const tests = [
-  [site + "/", "restrito"],
-  [site + "/maestro/exercicios", "restrito"],
+  [site + "/", "publico"],
+  [site + "/maestro/exercicios", "publico"],
+  [site + "/auth/sessao", "sessao-anonima"],
+  [site + "/auth/entrar", "restrito"],
   [site + "/api/health/live", "restrito"],
   [site + "/api/rota-inexistente", "restrito"],
   ["https://sai-fora-mane.pandametaleiro.com.br/api/health/live", "restrito"],

@@ -96,7 +96,8 @@ describe("navegacao publica e sessao opcional", () => {
   })
   it("rejeita cookies duplicados e headers longos sem confiar no conteudo", async () => {
     const e = env(), verifier = vi.fn(), handler = createPagesHandler(verifier)
-    for (const headers of [{ Cookie: "CF_Authorization=a; CF_Authorization=b" }, { "CF-Access-Jwt-Assertion": "a".repeat(16385) }]) {
+    const entradas: Record<string, string>[] = [{ Cookie: "CF_Authorization=a; CF_Authorization=b" }, { "CF-Access-Jwt-Assertion": "a".repeat(16385) }]
+    for (const headers of entradas) {
       const response = await handler(new Request(`https://${e.PUBLIC_HOST}/auth/sessao`, { headers }), e)
       expect(await response.json()).toEqual({ autenticado: false })
     }
