@@ -1,3 +1,5 @@
+import { classificarAcesso } from "./classificar-acesso.mjs"
+
 const site = "https://www.pandametaleiro.com.br"
 const tests = [
   [site + "/", "restrito"],
@@ -11,15 +13,9 @@ const results = []
 for (const [url, expected] of tests) {
   try {
     const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(10000), cache: "no-store" })
-    const location = response.headers.get("location")
-    const target = location ? new URL(location, url) : null
-    const redirect = [301, 302, 303, 307, 308].includes(response.status)
-    const access = redirect && target?.protocol === "https:" && target.hostname.endsWith(".cloudflareaccess.com")
-    const approved = expected === "canonico"
-      ? redirect && target?.origin === site
-      : access || [401, 403].includes(response.status)
-    results.push({ url, status: response.status, aprovado: !!approved, redirecionaParaAccess: !!access })
-    await response.body?.cancel()
+    const classification = classificarAcesso({ url, expected, status: response.status,
+      contentType: response.headers.get("content-type") || "", location: response.headers.get("location"), body: await response.text() })
+    results.push({ url, status: response.status, ...classification })
   } catch {
     results.push({ url, aprovado: false, erro: "Endereco indisponivel; verificar DNS, certificado e servico." })
   }
