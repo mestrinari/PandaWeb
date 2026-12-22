@@ -7,8 +7,8 @@ const AfinadorEstudio = lazy(() => import("../../../componentes/afinador/Afinado
 const MetronomoEstudio = lazy(() => import("../../../componentes/Metronomo.tsx"))
 
 export default function TreinoTab({ preset }: { preset?: PresetTreinoMochila | null }) {
-  const [modoAfinador, setModoAfinador] = useState<"compacto" | "estudio">("compacto")
-  const [modoMetronomo, setModoMetronomo] = useState<"compacto" | "estudio">("compacto")
+  const [modoAfinador, setModoAfinador] = useState<"compacto" | "estudio">("estudio")
+  const [modoMetronomo, setModoMetronomo] = useState<"compacto" | "estudio">("estudio")
 
   return (
     <div className="mochila-grid-2">
@@ -18,16 +18,7 @@ export default function TreinoTab({ preset }: { preset?: PresetTreinoMochila | n
           role="group"
           aria-label="Modo do afinador"
         >
-          <button
-            type="button"
-            aria-pressed={modoAfinador === "compacto"}
-            className={`mochila-chip-modo ${
-              modoAfinador === "compacto" ? "mochila-chip-modo--ativo" : ""
-            }`}
-            onClick={() => setModoAfinador("compacto")}
-          >
-            Compacto (violão)
-          </button>
+
           <button
             type="button"
             aria-pressed={modoAfinador === "estudio"}
@@ -37,6 +28,16 @@ export default function TreinoTab({ preset }: { preset?: PresetTreinoMochila | n
             onClick={() => setModoAfinador("estudio")}
           >
             Cromático completo (Estúdio)
+          </button>
+          <button
+            type="button"
+            aria-pressed={modoAfinador === "compacto"}
+            className={`mochila-chip-modo ${
+              modoAfinador === "compacto" ? "mochila-chip-modo--ativo" : ""
+            }`}
+            onClick={() => setModoAfinador("compacto")}
+          >
+            Compacto (violão)
           </button>
         </div>
 
@@ -57,16 +58,7 @@ export default function TreinoTab({ preset }: { preset?: PresetTreinoMochila | n
           role="group"
           aria-label="Modo do metrônomo"
         >
-          <button
-            type="button"
-            aria-pressed={modoMetronomo === "compacto"}
-            className={`mochila-chip-modo ${
-              modoMetronomo === "compacto" ? "mochila-chip-modo--ativo" : ""
-            }`}
-            onClick={() => setModoMetronomo("compacto")}
-          >
-            Compacto (Mochila)
-          </button>
+         
           <button
             type="button"
             aria-pressed={modoMetronomo === "estudio"}
@@ -76,6 +68,15 @@ export default function TreinoTab({ preset }: { preset?: PresetTreinoMochila | n
             onClick={() => setModoMetronomo("estudio")}
           >
             Subdivisões (Estúdio)
+          </button> <button
+            type="button"
+            aria-pressed={modoMetronomo === "compacto"}
+            className={`mochila-chip-modo ${
+              modoMetronomo === "compacto" ? "mochila-chip-modo--ativo" : ""
+            }`}
+            onClick={() => setModoMetronomo("compacto")}
+          >
+            Compacto (Mochila)
           </button>
         </div>
 

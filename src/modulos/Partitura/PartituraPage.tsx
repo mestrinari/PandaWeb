@@ -3,7 +3,6 @@
 import { Icon } from "../../compartilhado/ui"
 import "./partituraPage.css"
 import ScoreView from "./ScoreView"
-// import type { FontePartitura } from "./dist/Partitura"
 
 
 

@@ -19,6 +19,20 @@ import {
   limitarBpm,
 } from "./metronomo.ts"
 
+function sincronizarGrade(
+  gradeAnterior: CelulaCompasso[],
+  compasso: TipoCompasso,
+  subdivisao: TipoSubdivisao,
+): CelulaCompasso[] {
+  const novaGrade = criarGradeInicial(compasso, subdivisao)
+  return novaGrade.map((novaCelula) => {
+    const antiga = gradeAnterior.find(
+      (celula) => celula.tempo === novaCelula.tempo && celula.subtempo === novaCelula.subtempo,
+    )
+    return antiga ?? novaCelula
+  })
+}
+
 export default function Metronomo(): ReactElement {
   const [bpm, setBpm] = useState(120)
   const [compasso, setCompasso] = useState<TipoCompasso>(4)
@@ -44,7 +58,10 @@ export default function Metronomo(): ReactElement {
     [grade],
   )
   const gradePorChaveRef = useRef(gradePorChave)
-  gradePorChaveRef.current = gradePorChave
+
+  useEffect(() => {
+    gradePorChaveRef.current = gradePorChave
+  }, [gradePorChave])
 
   const parar = useCallback(() => {
     if (eventoAgendado.current !== null || executandoRef.current) {
@@ -72,19 +89,6 @@ export default function Metronomo(): ReactElement {
       instrumentos.current = null
     }
   }, [parar])
-
-  useEffect(() => {
-    setGrade((gradeAnterior) => {
-      const novaGrade = criarGradeInicial(compasso, subdivisao)
-      return novaGrade.map((novaCelula) => {
-        const antiga = gradeAnterior.find(
-          (celula) => celula.tempo === novaCelula.tempo && celula.subtempo === novaCelula.subtempo,
-        )
-        return antiga ?? novaCelula
-      })
-    })
-    indiceAgendado.current = 0
-  }, [compasso, subdivisao])
 
   useEffect(() => {
     if (!executando) return
@@ -151,9 +155,16 @@ export default function Metronomo(): ReactElement {
     )
   }
 
+  const atualizarCompasso = (valor: TipoCompasso) => {
+    setCompasso(valor)
+    setGrade((gradeAnterior) => sincronizarGrade(gradeAnterior, valor, subdivisao))
+    indiceAgendado.current = 0
+  }
+
   const atualizarSubdivisao = (valor: TipoSubdivisao) => {
     parar()
     setSubdivisao(valor)
+    setGrade((gradeAnterior) => sincronizarGrade(gradeAnterior, compasso, valor))
   }
 
   const tocarTap = () => {
@@ -183,18 +194,61 @@ export default function Metronomo(): ReactElement {
       aria-label="Metrônomo"
     >
       <header className="metronomo-cabecalho">
-        <div>
-          <span className="metronomo-sobretitulo">RITMO</span>
+        <div className="metronomo-titulo">
           <h2>Metrônomo</h2>
+          <span className={`indicador-status ${executando ? "executando" : ""}`}>
+            {executando ? "Executando" : "Parado"}
+          </span>
         </div>
-        <span className={`indicador-status ${executando ? "executando" : ""}`}>
-          {executando ? "Executando" : "Parado"}
-        </span>
+        <button
+          type="button"
+          className={`botao-execucao ${executando ? "parar" : ""}`}
+          onClick={executando ? parar : iniciar}
+        >
+          {executando ? (
+            <>
+              <Square size={15} /> Parar
+            </>
+          ) : (
+            <>
+              <Play size={15} /> Iniciar
+            </>
+          )}
+        </button>
       </header>
 
       <div className="painel-bpm">
-        <span>BPM</span>
-        <strong>{bpm}</strong>
+        <div className="bpm-topo">
+          <div className="bpm-leitura">
+            <strong>{bpm}</strong>
+            <span>BPM</span>
+          </div>
+          <div className="controles-bpm">
+            <button
+              type="button"
+              className="botao-icone"
+              onClick={() => setBpm(limitarBpm(bpm - 1))}
+              aria-label="Diminuir BPM"
+            >
+              <Minus size={15} />
+            </button>
+            <button
+              type="button"
+              className="botao-secundario"
+              onClick={tocarTap}
+            >
+              Tap tempo
+            </button>
+            <button
+              type="button"
+              className="botao-icone"
+              onClick={() => setBpm(limitarBpm(bpm + 1))}
+              aria-label="Aumentar BPM"
+            >
+              <Plus size={15} />
+            </button>
+          </div>
+        </div>
         <input
           aria-label="BPM"
           type="range"
@@ -203,39 +257,14 @@ export default function Metronomo(): ReactElement {
           value={bpm}
           onChange={(evento) => setBpm(limitarBpm(Number(evento.target.value)))}
         />
-        <div className="controles-bpm">
-          <button
-            type="button"
-            className="botao-icone"
-            onClick={() => setBpm(limitarBpm(bpm - 1))}
-            aria-label="Diminuir BPM"
-          >
-            <Minus size={16} />
-          </button>
-          <button
-            type="button"
-            className="botao-secundario"
-            onClick={tocarTap}
-          >
-            Tap tempo
-          </button>
-          <button
-            type="button"
-            className="botao-icone"
-            onClick={() => setBpm(limitarBpm(bpm + 1))}
-            aria-label="Aumentar BPM"
-          >
-            <Plus size={16} />
-          </button>
-        </div>
       </div>
 
       <div className="linha-controles">
-        <label>
-          Compasso
+        <label className="campo-controle">
+          <span>Compasso</span>
           <select
             value={compasso}
-            onChange={(evento) => setCompasso(Number(evento.target.value) as TipoCompasso)}
+            onChange={(evento) => atualizarCompasso(Number(evento.target.value) as TipoCompasso)}
           >
             <option value={2}>2/4</option>
             <option value={3}>3/4</option>
@@ -243,114 +272,107 @@ export default function Metronomo(): ReactElement {
             <option value={6}>6/8</option>
           </select>
         </label>
-        <label className="controle-subdivisao">
-          <span>Subdivisão</span>
-          <button
-            type="button"
-            className={`interruptor ${subdivisaoAtiva ? "ligado" : ""}`}
-            onClick={() => {
-              parar()
-              setSubdivisaoAtiva(!subdivisaoAtiva)
-            }}
-            aria-pressed={subdivisaoAtiva}
+
+        <div className="campo-controle">
+          <div className="campo-rotulo-linha">
+            <span>Subdivisão</span>
+            <button
+              type="button"
+              className={`interruptor ${subdivisaoAtiva ? "ligado" : ""}`}
+              onClick={() => {
+                parar()
+                setSubdivisaoAtiva(!subdivisaoAtiva)
+              }}
+              aria-pressed={subdivisaoAtiva}
+              aria-label="Ativar subdivisão"
+            >
+              <span />
+            </button>
+          </div>
+          <select
+            value={subdivisao}
+            onChange={(evento) => atualizarSubdivisao(evento.target.value as TipoSubdivisao)}
+            disabled={!subdivisaoAtiva}
+            aria-label="Tipo de subdivisão"
           >
-            <span />
-          </button>
-        </label>
-        <select
-          value={subdivisao}
-          onChange={(evento) => atualizarSubdivisao(evento.target.value as TipoSubdivisao)}
-          disabled={!subdivisaoAtiva}
-          aria-label="Tipo de subdivisão"
-        >
-          <option value="1/4">1/4</option>
-          <option value="1/8">1/8</option>
-          <option value="tercinas">Tercinas</option>
-          <option value="1/16">1/16</option>
-        </select>
+            <option value="1/4">1/4</option>
+            <option value="1/8">1/8</option>
+            <option value="tercinas">Tercinas</option>
+            <option value="1/16">1/16</option>
+          </select>
+        </div>
       </div>
 
-      <div className="legenda">
-        <span>Selecione os sons em cada tempo e subtempo</span>
+      <div className="grade-barra">
+        <div className="legenda-referencias">
+          {REFERENCIAS_AUDIO.map((referencia) => (
+            <span key={referencia.tipo}>
+              <i style={{ background: referencia.cor }} />
+              <strong>{referencia.atalho}</strong> {referencia.nome}
+            </span>
+          ))}
+        </div>
         <button
           type="button"
           className="botao-restaurar"
           onClick={restaurarGrade}
         >
-          <RotateCcw size={14} /> Restaurar
+          <RotateCcw size={13} /> Restaurar
         </button>
-      </div>
-      <div
-        className="grade-compasso"
-        style={{ "--colunas": quantidadePorTempo } as CSSProperties}
-      >
-        {Array.from({ length: compasso }, (_, tempo) => (
-          <div
-            className="grupo-tempo"
-            key={tempo}
-          >
-            <div className="rotulo-tempo">Tempo {tempo + 1}</div>
-            <div className="celulas-tempo">
-              {Array.from({ length: quantidadePorTempo }, (_, subtempo) => {
-                const chave = chaveDaCelula(tempo, subtempo)
-                const celula = gradePorChave.get(chave)
-                return (
-                  <div
-                    className={`celula-audio ${celulaAtiva === chave ? "ativa" : ""}`}
-                    key={chave}
-                  >
-                    <span className="rotulo-subtempo">
-                      {quantidadePorTempo > 1 ? `+${subtempo + 1}` : "batida"}
-                    </span>
-                    <div className="seletor-referencias">
-                      {REFERENCIAS_AUDIO.map((referencia) => (
-                        <button
-                          type="button"
-                          key={referencia.tipo}
-                          className={
-                            celula?.referencias.includes(referencia.tipo) ? "selecionada" : ""
-                          }
-                          style={{ "--cor": referencia.cor } as CSSProperties}
-                          onClick={() => alternarReferencia(tempo, subtempo, referencia.tipo)}
-                          aria-label={`${referencia.nome} no tempo ${tempo + 1}`}
-                          aria-pressed={celula?.referencias.includes(referencia.tipo)}
-                        >
-                          {referencia.atalho}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        ))}
       </div>
 
-      <div className="legenda-referencias">
-        {REFERENCIAS_AUDIO.map((referencia) => (
-          <span key={referencia.tipo}>
-            <i style={{ background: referencia.cor }} />
-            {referencia.nome}
-          </span>
-        ))}
-      </div>
-      <div className="acoes-principais">
-        <button
-          type="button"
-          className={`botao-execucao ${executando ? "parar" : ""}`}
-          onClick={executando ? parar : iniciar}
-        >
-          {executando ? (
-            <>
-              <Square size={17} /> Parar
-            </>
-          ) : (
-            <>
-              <Play size={17} /> Iniciar
-            </>
-          )}
-        </button>
+      <div
+        className="grade-compasso"
+        data-compasso={compasso}
+        style={{ "--tempos": compasso } as CSSProperties}
+      >
+        {Array.from({ length: compasso }, (_, tempo) => {
+          const tempoAtivo = celulaAtiva?.startsWith(`${tempo}-`) ?? false
+          return (
+            <div
+              className={`grupo-tempo ${tempoAtivo ? "ativo" : ""}`}
+              key={tempo}
+            >
+              <div className="rotulo-tempo">
+                <span>Tempo {tempo + 1}</span>
+              </div>
+              <div className="celulas-tempo">
+                {Array.from({ length: quantidadePorTempo }, (_, subtempo) => {
+                  const chave = chaveDaCelula(tempo, subtempo)
+                  const celula = gradePorChave.get(chave)
+                  return (
+                    <div
+                      className={`celula-audio ${celulaAtiva === chave ? "ativa" : ""}`}
+                      key={chave}
+                    >
+                      {quantidadePorTempo > 1 && (
+                        <span className="rotulo-subtempo">+{subtempo + 1}</span>
+                      )}
+                      <div className="seletor-referencias">
+                        {REFERENCIAS_AUDIO.map((referencia) => (
+                          <button
+                            type="button"
+                            key={referencia.tipo}
+                            className={
+                              celula?.referencias.includes(referencia.tipo) ? "selecionada" : ""
+                            }
+                            style={{ "--cor": referencia.cor } as CSSProperties}
+                            onClick={() => alternarReferencia(tempo, subtempo, referencia.tipo)}
+                            title={referencia.nome}
+                            aria-label={`${referencia.nome} no tempo ${tempo + 1}${quantidadePorTempo > 1 ? `, subdivisão ${subtempo + 1}` : ""}`}
+                            aria-pressed={celula?.referencias.includes(referencia.tipo)}
+                          >
+                            {referencia.atalho}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          )
+        })}
       </div>
     </section>
   )

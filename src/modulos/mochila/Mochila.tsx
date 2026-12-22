@@ -1,164 +1,115 @@
-import { useState } from "react"
-import ContaEquipe from "../../compartilhado/ContaEquipe/ContaEquipe"
-import { useSessaoSite } from "../../compartilhado/useSessaoSite"
-
-import { type Aba, Abas, Icon, useFocoDoModulo } from "../../compartilhado/ui"
-import ForestArt from "./ForestArt"
+import { useState, type ReactNode } from "react"
+import { Abas, useFocoDoModulo } from "../../compartilhado/ui"
 import AnotacaoTab from "./abas/AnotacaoTab"
 import ExerciciosTab from "./abas/ExerciciosTab"
-import type { PresetTreinoMochila } from "./abas/MetronomoMochila"
 import PlanoEstudoTab from "./abas/PlanoEstudoTab"
 import TeoriaTab from "./abas/TeoriaTab"
 import TreinoTab from "./abas/TreinoTab"
-import type { ExercicioMochila } from "./dados/exercicios"
 import ContaEstudo from "./integracao/ContaEstudo"
+import { Cabecalho, Hero, type SlotsMochila } from "./MochilaLayout"
+import {
+  abasPadrao, listarAbas, selecionar, textosPadrao,
+  type ItemMochila, type PreferenciasMochila,
+} from "./mochilaConfig"
+import { useAcoesMochila, type ContextoMochila } from "./useAcoesMochila"
 import "./mochila.css"
-import { PLANO_ESTUDO_INICIAL, esquemaPlanoEstudoMochila } from "./persistencia/esquemas"
-import { usePersistenciaMochila } from "./persistencia/usePersistenciaMochila"
 
-const ABAS_MOCHILA: readonly Aba[] = [
-  { nome: "Conta", icon: "file", meta: "Perfil pessoal" },
-  { nome: "Prática diária", icon: "list", meta: "Calendário e checklist" },
-  { nome: "Histórico", icon: "list", meta: "Execuções anteriores" },
-  { nome: "Treino", icon: "tuner", meta: "Afinador e metrônomo" },
-  { nome: "Anotação", icon: "file", meta: "Rascunho de sessão" },
-  { nome: "Livro de teoria", icon: "notes", meta: "Escalas, acordes e intervalos" },
-  { nome: "Exercícios", icon: "lab", meta: "Fichas e PDF" },
-  { nome: "Plano de estudo", icon: "list", meta: "Checklist de treino" },
-]
+type RenderPainel = (ctx: ContextoMochila) => ReactNode
+const padrao = new Map<string, RenderPainel>([
+  ["conta", () => <ContaEstudo />],
+  ["pratica", () => <ContaEstudo modo="pratica" />],
+  ["historico", () => <ContaEstudo modo="historico" />],
+  ["treino", ctx => <TreinoTab preset={ctx.preset} />],
+  ["anotacao", () => <AnotacaoTab />],
+  ["teoria", () => <TeoriaTab />],
+  ["exercicios", ctx => <ExerciciosTab {...ctx.exerciciosProps} />],
+  ["plano", ctx => <PlanoEstudoTab {...ctx.planoProps} />],
+])
 
-export default function Mochila({ onClose }: { onClose: () => void }) {
-  const estadoConta = useSessaoSite()
+export interface MochilaProps {
+  onClose: () => void
+  preferencias?: PreferenciasMochila
+  itens?: readonly ItemMochila[]
+  paineis?: Record<string, RenderPainel>
+  slots?: SlotsMochila
+  abaInicial?: string
+  abaAtiva?: string
+  onAbaChange?: (id: string) => void
+  className?: string
+  idAbas?: string
+  renderNavegacao?: (itens: readonly ItemMochila[], ativa: string, mudar: (id: string) => void) => ReactNode
+  renderAviso?: (texto: string, fechar: () => void) => ReactNode
+}
+
+export default function Mochila({
+  onClose, preferencias = {}, itens = abasPadrao, paineis = {}, slots = {},
+  abaInicial, abaAtiva, onAbaChange, className = "", idAbas = "mochila-abas",
+  renderNavegacao, renderAviso,
+}: MochilaProps) {
   const focoRef = useFocoDoModulo()
-  const [abaAtiva, setAbaAtiva] = useState<string>(() => window.location.pathname.startsWith("/maestro/exercicios") ? "Exercícios" : "Treino")
-  const [treinoPreset, setTreinoPreset] = useState<PresetTreinoMochila | null>(null)
-  const [avisoAcao, setAvisoAcao] = useState("")
+  const [local, setLocal] = useState(() => abaInicial ?? (
+    typeof window !== "undefined" && window.location.pathname.startsWith("/maestro/exercicios")
+      ? "exercicios" : "treino"
+  ))
+  const mostrar = preferencias.mostrar ?? {}
+  const textos = { ...textosPadrao, ...preferencias.textos }
+  const layout = { mostrar, textos, slots }
+  const personalizados = new Map(Object.entries(paineis))
+  const painel = (id: string) => personalizados.get(id) ?? padrao.get(id)
+  const visiveis = listarAbas(itens, preferencias).filter(item => painel(item.id))
+  const ativa = selecionar(visiveis, abaAtiva ?? local)
+  const render = ativa && painel(ativa.id)
 
-  const {
-    valor: plano,
-    atualizar: atualizarPlano,
-    statusTexto: statusPlano,
-  } = usePersistenciaMochila("mochila/plano", esquemaPlanoEstudoMochila, PLANO_ESTUDO_INICIAL)
-
-  function handleEnviarParaTreino(ex: ExercicioMochila) {
-    setTreinoPreset({
-      bpm: ex.bpmSugerido,
-      compasso: ex.compassoSugerido,
-      origem: ex.title,
-      seq: Date.now(),
-    })
-    setAvisoAcao(`Metrônomo ajustado para ${ex.bpmSugerido} BPM (${ex.title}).`)
-    setAbaAtiva("Treino")
+  function disponivel(id: string) {
+    return mostrar.painel !== false && visiveis.some(item => item.id === id) && !!painel(id)
   }
 
-  function handleAdicionarAoPlano(ex: ExercicioMochila) {
-    const label = `${ex.title} · ${ex.time} (${ex.bpmSugerido} BPM)`
-    atualizarPlano((old) => ({
-      itens: [...old.itens, { id: Date.now(), name: label, done: false }],
-    }))
-    setAvisoAcao(`"${ex.title}" adicionado ao Plano de estudo.`)
+  function abrir(id: string) {
+    if (!disponivel(id) || (abaAtiva !== undefined && !onAbaChange)) return false
+    if (abaAtiva === undefined) setLocal(id)
+    onAbaChange?.(id)
+    return true
+  }
+
+  const ctx = useAcoesMochila(abrir, disponivel)
+  function mudar(id: string) {
+    if (abrir(id)) ctx.avisar("")
   }
 
   return (
-    <main
-      ref={focoRef}
-      className="mochila-shell"
-      aria-label="Mochila"
-      tabIndex={-1}
-    >
-      <header className="mochila-header">
-        <div className="mochila-header-inner">
-          <div className="mochila-brand">
-            <div
-              className="mochila-brand-icon"
-              aria-hidden
-            >
-              <Icon
-                name="folder"
-                size={22}
-              />
-            </div>
-            <div>
-              <strong>Mochila</strong>
-              <span>Estudo musical</span>
-            </div>
-          </div>
-          <div className="mochila-header-actions">
-            <button
-              type="button"
-              className="mochila-btn"
-              aria-label="Voltar à clareira"
-              onClick={onClose}
-            >
-              ← Voltar à clareira
-            </button>
-            <ContaEquipe estado={estadoConta} />
-          </div>
-        </div>
-      </header>
-
+    <main ref={focoRef} className={`mochila-shell ${className}`.trim()} aria-label={textos.titulo} tabIndex={-1}>
+      <Cabecalho {...layout} onClose={onClose} />
       <div className="mochila-container">
-        <section className="mochila-hero">
-          <div className="mochila-hero-copy">
-            <span className="mochila-hero-kicker">◆ &nbsp; Clareira de estudo</span>
-            <h1>Mochila</h1>
-            <p>Monte seu plano de estudo e organize seus material de estudo.</p>
-          </div>
-          <div className="mochila-hero-art">
-            <ForestArt />
-          </div>
-        </section>
-
-        <Abas
-          id="mochila-abas"
-          nome="Ferramentas da Mochila"
-          classe="mochila-abas"
-          ativa={abaAtiva}
-          mudar={(aba) => {
-            setAvisoAcao("")
-            setAbaAtiva(aba)
-          }}
-          itens={ABAS_MOCHILA}
-        />
-
-        {avisoAcao && (
-          <p
-            role="status"
-            className="mochila-aviso-banner"
-          >
-            {avisoAcao}
-          </p>
-        )}
-
-        <section
-          role="tabpanel"
-          aria-label={abaAtiva}
-        >
-          {abaAtiva === "Conta" && <ContaEstudo />}
-          {abaAtiva === "Prática diária" && <ContaEstudo modo="pratica" />}
-          {abaAtiva === "Histórico" && <ContaEstudo modo="historico" />}
-          {abaAtiva === "Treino" && <TreinoTab preset={treinoPreset} />}
-          {abaAtiva === "Anotação" && <AnotacaoTab />}
-          {abaAtiva === "Livro de teoria" && <TeoriaTab />}
-          {abaAtiva === "Exercícios" && (
-            <ExerciciosTab
-              onEnviarParaTreino={handleEnviarParaTreino}
-              onEnviarBpm={(bpm, titulo) => {
-                setTreinoPreset({ bpm, origem: titulo, seq: Date.now() })
-                setAvisoAcao(`Metrônomo ajustado para ${bpm} BPM (${titulo}).`)
-                setAbaAtiva("Treino")
+        <Hero {...layout} />
+        {mostrar.painel !== false && mostrar.navegacao !== false && ativa && (
+          renderNavegacao ? renderNavegacao(visiveis, ativa.id, mudar) : (
+            <Abas
+              id={idAbas}
+              nome={textos.navegacao}
+              classe="mochila-abas"
+              ativa={ativa.nome}
+              itens={visiveis}
+              mudar={nome => {
+                const item = visiveis.find(aba => aba.nome === nome)
+                if (item) mudar(item.id)
               }}
-              onAdicionarAoPlano={handleAdicionarAoPlano}
             />
-          )}
-          {abaAtiva === "Plano de estudo" && (
-            <PlanoEstudoTab
-              plano={plano}
-              atualizarPlano={atualizarPlano}
-              statusTexto={statusPlano}
-            />
-          )}
-        </section>
+          )
+        )}
+        {mostrar.avisos !== false && ctx.aviso && (
+          renderAviso ? renderAviso(ctx.aviso, () => ctx.avisar("")) : (
+            <p role="status" className="mochila-aviso-banner">{ctx.aviso}</p>
+          )
+        )}
+        {slots.antesPainel}
+        {mostrar.painel !== false && (
+          ativa && render ? (
+            <section key={ativa.id} role={mostrar.navegacao === false ? "region" : "tabpanel"} aria-label={ativa.nome}>
+              {render(ctx)}
+            </section>
+          ) : slots.vazio === undefined ? <p role="status">{textos.vazio}</p> : slots.vazio
+        )}
+        {slots.rodape}
       </div>
     </main>
   )

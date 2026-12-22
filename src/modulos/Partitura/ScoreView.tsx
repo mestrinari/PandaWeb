@@ -1,7 +1,4 @@
 import {  useEffect, useRef, useState } from "react"
-
-// import { type FontePartitura, Partitura } from "maestro-partitura"
-
 import BarraControlesPartitura from "./BarraControlesPartitura"
 import ControlesAudioPartitura from "./audio/ControlesAudioPartitura"
 import { aplicarDestaqueSvg, limparDestaqueSvg } from "./audio/sincronizadorSvg"

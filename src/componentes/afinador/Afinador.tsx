@@ -71,8 +71,8 @@ export default function Afinador(): ReactElement {
   const [corteInferior, setCorteInferior] = useState(-55)
   const [corteSuperior, setCorteSuperior] = useState(-1)
   const [sensibilidadeAcorde, setSensibilidadeAcorde] = useState(-58)
-  const [mostrarConfiguracoes, setMostrarConfiguracoes] = useState(false)
-  const [modoMaestro, setModoMaestro] = useState(false)
+  const [mostrarConfiguracoes, setMostrarConfiguracoes] = useState(true)
+  const [modoMaestro, setModoMaestro] = useState(true)
   const [erro, setErro] = useState<string | null>(null)
 
   const maestro = useAfinadorMaestro({
@@ -99,6 +99,7 @@ export default function Afinador(): ReactElement {
   const corteInferiorRef = useRef(corteInferior)
   const corteSuperiorRef = useRef(corteSuperior)
   const sensibilidadeAcordeRef = useRef(sensibilidadeAcorde)
+  const centsVisual = Math.max(-50, Math.min(50, leitura.cents))
 
   useEffect(() => {
     referenciaLaRef.current = referenciaLa
@@ -140,9 +141,8 @@ export default function Afinador(): ReactElement {
     setAcorde({ nome: "Aguardando sinal", notas: [], confianca: 0, detectado: false })
   }, [])
 
-  useEffect(() => () => parar(), [parar])
 
-  const processar = useCallback((tempoAtual: number) => {
+  function processar(tempoAtual: number) {
     const audio = contexto.current
     const analisadorAtual = analisador.current
     const buffer = amostras.current
@@ -220,7 +220,7 @@ export default function Afinador(): ReactElement {
       setAcorde(detectarAcorde(picos))
     }
     frame.current = requestAnimationFrame(processar)
-  }, [])
+  } 
 
   const iniciar = async () => {
     try {
@@ -273,8 +273,8 @@ export default function Afinador(): ReactElement {
     setCorteSuperior(-1)
     setSensibilidadeAcorde(-58)
   }
+  useEffect(() => () => parar(), [parar])
 
-  const centsVisual = Math.max(-50, Math.min(50, leitura.cents))
   const corEstado =
     leitura.estado === "afinado"
       ? "afinado"
