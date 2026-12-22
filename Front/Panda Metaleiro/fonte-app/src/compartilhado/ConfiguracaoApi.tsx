@@ -17,7 +17,7 @@ function ConfiguracaoApiLocal() {
   const [aviso, setAviso] = useState("")
   const consultas = useQueryClient()
   return (
-    <form aria-label="Configura??o da API" className="flex flex-wrap items-end gap-3 border-b bg-white p-3 text-black" onSubmit={(e) => {
+    <form aria-label="Configura??o da API" className="flex flex-wrap items-end gap-3 bg-white p-3 border-b text-black" onSubmit={(e) => {
       e.preventDefault()
       try {
         const normalizada = normalizarBaseUrlMaestro(uri)
@@ -34,12 +34,12 @@ function ConfiguracaoApiLocal() {
       }
     }}>
       <label className="flex flex-col gap-1">URI da API
-        <input className="rounded border px-2 py-1" type="url" required value={uri} onChange={(e) => setUri(e.target.value)} />
+        <input className="px-2 py-1 border rounded" type="url" required value={uri} onChange={(e) => setUri(e.target.value)} />
       </label>
       <label className="flex flex-col gap-1">Token Bearer (opcional)
-        <input className="rounded border px-2 py-1" type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder="Usar token do login Google" />
+        <input className="px-2 py-1 border rounded" type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder="Usar token do login Google" />
       </label>
-      <button className="rounded border px-3 py-1" type="submit">Aplicar</button>
+      <button className="px-3 py-1 border rounded" type="submit">Aplicar</button>
       <span role="status">{aviso}</span>
     </form>
   )

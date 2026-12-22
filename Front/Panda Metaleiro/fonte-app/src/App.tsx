@@ -65,7 +65,7 @@ export default function App() {
     <QueryClientProvider client={cliente}>
       <Tema nome={modulo === "pet" ? "urbano" : "bambu"}>
         <RedimensionamentoGlobal />
-        <ConfiguracaoApi />
+        {/* <ConfiguracaoApi /> */}
         {modulo === "home" ? (
           <Home openModule={setModulo} />
         ) : (

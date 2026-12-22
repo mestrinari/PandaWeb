@@ -79,7 +79,7 @@ export default function Home({
           <p>{PUBLICACAO_EQUIPE ? "Bem vindo à clareira! Encontre suas ferramentas de estudo, se achar no meio da minha bagunça." : "Ferramentas locais, bambu fresquinho, uma bagunça da porra e nenhum instrumento desafinado."}</p>
           <div className="module-list">
             {mostrarTodos && <>
-            <button
+            {/* <button
               id="abrir-pet"
               className="module-card voice-module"
               onClick={() => openModule("pet")}
@@ -107,7 +107,7 @@ export default function Home({
                 />{" "}
                 {PUBLICACAO_EQUIPE ? "IA DESATIVADA" : "PRONTO"}
               </span>
-            </button>
+            </button> */}
             <button
               id="abrir-tutor"
               className="module-card guitar-module"
@@ -129,7 +129,7 @@ export default function Home({
               </span>
               <span className="module-status new">NOVO BROTO</span>
             </button>
-            <button
+            {/* <button
               id="abrir-kubb"
               type="button"
               className="module-card"
@@ -146,7 +146,7 @@ export default function Home({
                 <strong>Laboratório Kubb</strong>
                 <em>Status das 12 libs, mocks Faker, Zod e Fetch.</em>
               </span>
-            </button>
+            </button> */}
 
             </>}
             <button
@@ -191,7 +191,7 @@ export default function Home({
           </div>
         </div>
       </section>
-      {mostrarTodos && <Catalogo />}
+      {/* {mostrarTodos && <Catalogo />} */}
       <footer className="home-footer">
         <span>{PUBLICACAO_EQUIPE ? "Panda Metaleiro · Bora fumar um?" : "Panda Metaleiro tá preparando coisas..."}</span>
       </footer>
