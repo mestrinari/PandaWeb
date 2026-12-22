@@ -1,0 +1,110 @@
+.modal-ferramenta-acoes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.modal-ferramenta-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+}
+
+.modal-ferramenta-tabs button {
+  width: auto;
+  height: auto;
+  min-height: 24px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.modal-ferramenta-tabs button:hover {
+  color: var(--text);
+}
+
+.modal-ferramenta-tabs button.ativo {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.modal-ferramenta-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: auto;
+  height: auto;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.modal-ferramenta-cta:hover {
+  background: var(--accent-hover);
+}
+
+.modal-ferramenta-cta.ativo {
+  background: var(--error-bg);
+  color: var(--red);
+  border: 1px solid var(--error-line);
+}
+
+@container janela (max-width: 390px) {
+  .janela-cabecalho {
+    padding: 7px 9px;
+    gap: 6px;
+  }
+
+  .janela-titulo-wrap {
+    margin-right: auto;
+  }
+
+  .modal-ferramenta-acoes {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+}
+
+@container janela (max-width: 320px) {
+  .janela-icone {
+    display: none;
+  }
+}
+
+@container janela (max-width: 260px) {
+  .modal-ferramenta-tabs button {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  .modal-ferramenta-cta {
+    padding: 0 7px;
+    min-height: 26px;
+    font-size: 10px;
+  }
+}

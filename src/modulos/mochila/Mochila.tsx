@@ -104,7 +104,7 @@ export default function Mochila({
         {slots.antesPainel}
         {mostrar.painel !== false && (
           ativa && render ? (
-            <section key={ativa.id} role={mostrar.navegacao === false ? "region" : "tabpanel"} aria-label={ativa.nome}>
+            <section key={ativa.id} className="mochila-tabpanel" role={mostrar.navegacao === false ? "region" : "tabpanel"} aria-label={ativa.nome}>
               {render(ctx)}
             </section>
           ) : slots.vazio === undefined ? <p role="status">{textos.vazio}</p> : slots.vazio

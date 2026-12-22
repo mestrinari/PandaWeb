@@ -11,20 +11,33 @@ export interface PresetTreinoMochila {
 
 const COMPASSOS_VALIDOS = [2, 3, 4, 6]
 
-export default function MetronomoMochila({ preset }: { preset?: PresetTreinoMochila | null }) {
-  const [bpm, setBpm] = useState(88)
-  const [meter, setMeter] = useState(4)
+export default function MetronomoMochila({
+  preset,
+  semPainel = false,
+}: {
+  preset?: PresetTreinoMochila | null
+  semPainel?: boolean
+}) {
+  const [bpm, setBpm] = useState(() =>
+    preset ? Math.max(35, Math.min(220, Math.round(preset.bpm))) : 88,
+  )
+  const [meter, setMeter] = useState(() =>
+    preset?.compasso !== undefined && COMPASSOS_VALIDOS.includes(preset.compasso)
+      ? preset.compasso
+      : 4,
+  )
+  const [prevSeq, setPrevSeq] = useState<number | undefined>(preset?.seq)
   const [beat, setBeat] = useState(-1)
   const [playing, setPlaying] = useState(false)
   const audio = useRef<AudioContext | null>(null)
   const lastTap = useRef(0)
 
-  useEffect(() => {
-    if (!preset) return
+  if (preset && preset.seq !== prevSeq) {
+    setPrevSeq(preset.seq)
     setBpm(Math.max(35, Math.min(220, Math.round(preset.bpm))))
     if (preset.compasso !== undefined)
       setMeter(COMPASSOS_VALIDOS.includes(preset.compasso) ? preset.compasso : 4)
-  }, [preset?.seq])
+  }
 
   useEffect(
     () => () => {
@@ -87,12 +100,8 @@ export default function MetronomoMochila({ preset }: { preset?: PresetTreinoMoch
 
   const change = (n: number) => setBpm(Math.max(35, Math.min(220, n)))
 
-  return (
-    <PainelMochila
-      title="Metrônomo"
-      detail="Um clique de cada vez. Até o bambu entra no ritmo."
-      icon="rhythm"
-    >
+  const conteudo = (
+    <>
       {preset?.origem && (
         <p
           className="mochila-preset-badge"
@@ -208,6 +217,17 @@ export default function MetronomoMochila({ preset }: { preset?: PresetTreinoMoch
       >
         {playing ? "■ Parar metrônomo" : "▶ Iniciar metrônomo"}
       </button>
+    </>
+  )
+
+  if (semPainel) return conteudo
+  return (
+    <PainelMochila
+      title="Metrônomo"
+      detail="Um clique de cada vez. Até o bambu entra no ritmo."
+      icon="rhythm"
+    >
+      {conteudo}
     </PainelMochila>
   )
 }

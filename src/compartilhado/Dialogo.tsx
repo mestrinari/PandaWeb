@@ -3,7 +3,7 @@ import { type ReactNode, useId, useLayoutEffect, useRef } from "react"
 import { MotionConfig, motion, useReducedMotion } from "motion/react"
 import styled from "styled-components"
 
-import { Icon } from "./ui"
+import { Icon, type IconName } from "./ui"
 import "./dialogo.css"
 
 const Caixa = styled.dialog`
@@ -26,15 +26,21 @@ export function Dialogo({
   subtitle,
   children,
   footer,
+  headerActions,
   onClose,
   wide = false,
+  icon = "settings",
+  className = "",
 }: {
   title: string
-  subtitle: string
+  subtitle?: string
   children: ReactNode
   footer?: ReactNode
+  headerActions?: ReactNode
   onClose: () => void
   wide?: boolean
+  icon?: IconName
+  className?: string
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const tituloId = useId()
@@ -57,7 +63,7 @@ export function Dialogo({
       tabIndex={-1}
       aria-labelledby={tituloId}
       aria-modal="true"
-      className={`t-modal ${wide ? "wide" : ""}`}
+      className={`t-modal ${wide ? "wide" : ""} ${className}`.trim()}
       onCancel={(e) => {
         e.preventDefault()
         onClose()
@@ -88,12 +94,13 @@ export function Dialogo({
           transition={{ duration: reduzir ? 0 : 0.16 }}
         >
           <span className="t-modal-icon">
-            <Icon name="settings" />
+            <Icon name={icon} />
           </span>
           <div>
             <h2 id={tituloId}>{title}</h2>
-            <p>{subtitle}</p>
+            {subtitle && <p>{subtitle}</p>}
           </div>
+          {headerActions}
           <button
             type="button"
             data-foco-inicial

@@ -1,6 +1,7 @@
 import EntradaConta from "./EntradaConta"
 import { useEffect, useState } from "react"
 
+import PainelMochila from "../PainelMochila"
 import { type SessaoAnotacoes, particaoSessao } from "../anotacoes/contratos"
 import {
   firebaseConfigurado,
@@ -25,47 +26,67 @@ export default function ContaEstudo({
       setPronto(true)
     })
   }, [])
-  if (!firebaseConfigurado)
-    return <p>Configure o acesso da conta neste ambiente para usar os estudos pessoais.</p>
-  if (!pronto) return <p role="status">Recuperando sessão…</p>
+
+  const titulo =
+    modo === "perfil" ? "Conta" : modo === "pratica" ? "Prática diária" : "Histórico"
+  const detalhe =
+    modo === "perfil"
+      ? "Perfil pessoal e sincronização da conta."
+      : modo === "pratica"
+        ? "Calendário e checklist de execuções."
+        : "Execuções anteriores registradas."
+
   return (
-    <section
-      aria-label={
-        modo === "perfil"
-          ? "Conta de estudo"
-          : modo === "pratica"
-            ? "Prática diária"
-            : "Histórico pessoal"
-      }
+    <PainelMochila
+      title={titulo}
+      detail={detalhe}
+      icon={modo === "perfil" ? "file" : "list"}
     >
-      {!sessao ? (
-        <EntradaConta descricao="Entre para acessar seus estudos pessoais." />
+      {!firebaseConfigurado ? (
+        <p>Configure o acesso da conta neste ambiente para usar os estudos pessoais.</p>
+      ) : !pronto ? (
+        <p role="status">Recuperando sessão…</p>
       ) : (
-        <>
-          <button
-            type="button"
-            onClick={() =>
-              void sairAnotacoes().catch(() => setAviso("Não foi possível sair da conta."))
-            }
-          >
-            Sair da conta
-          </button>
-          {modo === "perfil" ? (
-            <PerfilEstudo
-              key={particaoSessao(sessao)}
-              sessao={sessao}
-            />
+        <section
+          aria-label={
+            modo === "perfil"
+              ? "Conta de estudo"
+              : modo === "pratica"
+                ? "Prática diária"
+                : "Histórico pessoal"
+          }
+        >
+          {!sessao ? (
+            <EntradaConta descricao="Entre para acessar seus estudos pessoais." />
           ) : (
-            <ExecucoesEstudo
-              key={particaoSessao(sessao) + modo}
-              sessao={sessao}
-              plano={null}
-              somenteHistorico={modo === "historico"}
-            />
+            <>
+              <button
+                type="button"
+                className="mochila-btn"
+                onClick={() =>
+                  void sairAnotacoes().catch(() => setAviso("Não foi possível sair da conta."))
+                }
+              >
+                Sair da conta
+              </button>
+              {modo === "perfil" ? (
+                <PerfilEstudo
+                  key={particaoSessao(sessao)}
+                  sessao={sessao}
+                />
+              ) : (
+                <ExecucoesEstudo
+                  key={particaoSessao(sessao) + modo}
+                  sessao={sessao}
+                  plano={null}
+                  somenteHistorico={modo === "historico"}
+                />
+              )}
+            </>
           )}
-        </>
+          {aviso && <p role="alert">{aviso}</p>}
+        </section>
       )}
-      {aviso && <p role="alert">{aviso}</p>}
-    </section>
+    </PainelMochila>
   )
 }

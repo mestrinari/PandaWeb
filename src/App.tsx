@@ -10,9 +10,13 @@ import {
 } from "react"
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { Moon, Sun } from "lucide-react"
 
+import BotoesFlutuantes, { type BotaoFlutuanteItem } from "./compartilhado/BotoesFlutuantes"
+import CamadaFerramentasGlobais from "./compartilhado/CamadaFerramentasGlobais"
 import RedimensionamentoGlobal from "./compartilhado/RedimensionamentoGlobal"
 import { Tema } from "./compartilhado/tema"
+import { useFerramentasGlobais } from "./compartilhado/useFerramentasGlobais"
 import Home from "./paginas/Home/Home"
 
 type Modulo = "home" | "tutor" | "mochila" | "partitura"
@@ -61,17 +65,58 @@ export default function App() {
       document.getElementById(`abrir-${anterior.current}`)?.focus()
     anterior.current = modulo
   }, [modulo])
+  const metronomoAberto = useFerramentasGlobais((s) => s.metronomo.aberto)
+  const afinadorAberto = useFerramentasGlobais((s) => s.afinador.aberto)
+  const partituraAberto = useFerramentasGlobais((s) => s.partitura.aberto)
+  const alternarMetronomo = useFerramentasGlobais((s) => s.alternarMetronomo)
+  const alternarAfinador = useFerramentasGlobais((s) => s.alternarAfinador)
+  const alternarPartitura = useFerramentasGlobais((s) => s.alternarPartitura)
+
+  const botoesFlutuantes: BotaoFlutuanteItem[] = [
+    {
+      id: "tema",
+      rotulo: tema === "bambu" ? "Bambu" : "Urbano",
+      icone: tema === "bambu" ? <Sun size={15} /> : <Moon size={15} />,
+      titulo: `Ativar tema ${tema === "bambu" ? "urbano" : "bambu"}`,
+      onClick: () => setTema(tema === "bambu" ? "urbano" : "bambu"),
+    },
+    {
+      id: "partitura",
+      rotulo: "Partitura",
+      icone: "notes",
+      ativo: partituraAberto,
+      indicador: partituraAberto,
+      titulo: "Abrir ou fechar modal de partitura",
+      onClick: alternarPartitura,
+    },
+    {
+      id: "metronomo",
+      rotulo: "Metrônomo",
+      icone: "rhythm",
+      ativo: metronomoAberto,
+      indicador: metronomoAberto,
+      titulo: "Abrir ou fechar modal de metrônomo",
+      onClick: () => alternarMetronomo(),
+    },
+    {
+      id: "afinador",
+      rotulo: "Afinador",
+      icone: "tuner",
+      ativo: afinadorAberto,
+      indicador: afinadorAberto,
+      titulo: "Abrir ou fechar modal de afinador",
+      onClick: () => alternarAfinador(),
+    },
+  ]
+
   return (
     <QueryClientProvider client={cliente}>
       <Tema nome={tema}>
-        <button
-          type="button"
-          className="alternar-tema"
-          aria-label={`Ativar tema ${tema === "bambu" ? "urbano" : "bambu"}`}
-          onClick={() => setTema(tema === "bambu" ? "urbano" : "bambu")}
-        >
-          Tema: {tema === "bambu" ? "Bambu" : "Urbano"}
-        </button>
+        <BotoesFlutuantes
+          botoes={botoesFlutuantes}
+          chavePersistencia="panda:botoes-flutuantes"
+        />
+        <CamadaFerramentasGlobais />
         <RedimensionamentoGlobal />
         {/* <ConfiguracaoApi /> */}
         {modulo === "home" ? (

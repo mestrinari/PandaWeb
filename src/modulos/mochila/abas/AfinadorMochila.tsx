@@ -14,7 +14,7 @@ const CORDAS = [
   ["E4", 329.63],
 ] as const
 
-export default function AfinadorMochila() {
+export default function AfinadorMochila({ semPainel = false }: { semPainel?: boolean } = {}) {
   const [target, setTarget] = useState("Auto")
   const [listening, setListening] = useState(false)
   const [hz, setHz] = useState<number | null>(null)
@@ -88,12 +88,8 @@ export default function AfinadorMochila() {
       : null)
   const cents = hz && closest ? Math.round(1200 * Math.log2(hz / closest[1])) : null
 
-  return (
-    <PainelMochila
-      title="Afinador"
-      detail="Afinação padrão do violão · E A D G B E"
-      icon="tuner"
-    >
+  const conteudo = (
+    <>
       <div className="mochila-tuner-box">
         <span className="mochila-eyebrow">
           {listening ? "Microfone solicitado" : "Afinador em espera"}
@@ -299,6 +295,17 @@ export default function AfinadorMochila() {
           )}
         </section>
       )}
+    </>
+  )
+
+  if (semPainel) return conteudo
+  return (
+    <PainelMochila
+      title="Afinador"
+      detail="Afinação padrão do violão · E A D G B E"
+      icon="tuner"
+    >
+      {conteudo}
     </PainelMochila>
   )
 }

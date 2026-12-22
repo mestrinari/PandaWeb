@@ -1,0 +1,3337 @@
+{
+  "lockfileVersion": 1,
+  "inputs": {
+    "src/api/kubb": {
+      "hash": "744fe80eab756e7d250fb16d762e3bac52c6a90ed7e41f25ac835cdac19a92db",
+      "sources": [
+        "v1.json"
+      ]
+    }
+  },
+  "files": {
+    "src/api/kubb/.kubb/auth.ts": {
+      "source": "5a9f613ef5bbef0606396a92a0b95daf125e7f5330a01d3652c9cb2b5dd8a1c9",
+      "output": "5c6028d46a485a3879bfb45bb16a3b9ff98b2a7f59e3fa1917542562a0425b34"
+    },
+    "src/api/kubb/.kubb/client.ts": {
+      "source": "2a3c0946dfbbfc7ce4d2c765a4603e51911436c476d211f03263279ae3a9771a",
+      "output": "d6c6657ee7016e9303cefe36e9eb1ae006bffcbd32700401f69e7107d1c325bc"
+    },
+    "src/api/kubb/.kubb/config.ts": {
+      "source": "b53e1d11a62c0e259c08337a452861d27b20e15d2c134544c795be9473cba4aa",
+      "output": "40120dcc4821bf11f73d4b4c16011386b6736d08928b0560e6b7266cac984d5d"
+    },
+    "src/api/kubb/.kubb/core.ts": {
+      "source": "e33c9661cda9c73cde7747fcce78c7181dd248db7211dfb9129b6b0152e99017",
+      "output": "a51983a6a922e41f26fd82e4e341748812fb93a1ad4ee091f21811d1e47fc934"
+    },
+    "src/api/kubb/.kubb/mediaTypes.ts": {
+      "source": "ed4fdd9e186fd29aec0cc3593907b3078ee272ab2e2359fa541353df5b200fb8",
+      "output": "9f8a79be36149d25306b1826e4d63a286120cd01738df97c9de6a7126e45be1c"
+    },
+    "src/api/kubb/.kubb/retry.ts": {
+      "source": "be0328b82225593af47ba7bced5f6689b346cdbd3201187c830df6749fafeee0",
+      "output": "d254e8dd621ac53233cb1c41fa0c1b17cc7276e8756437a4d313cc123ba0f2b4"
+    },
+    "src/api/kubb/.kubb/serializers.ts": {
+      "source": "cadd8471b1434c93978ae30987f3115be4d78b7d33a031cea9a71305b0baf2dd",
+      "output": "5efa7d998d67f19662c72c12fdeff527231133f0cbebdea8050df3de7f1c245e"
+    },
+    "src/api/kubb/.kubb/serializers/headers.ts": {
+      "source": "96f94b8825ff8192a632bfe4e994f41eca5999bfc0e2ad6db2cd43b6dab71d23",
+      "output": "8ce0bbe27a9b69f4e7afa165537b71294663f18aff70aad202a6665551596c92"
+    },
+    "src/api/kubb/.kubb/serializers/path.ts": {
+      "source": "a4b22f7235c3d86fe456a1c22b9c1bb498a550ee365c7485e4ee5edb950b0a86",
+      "output": "ce589bf98bc43a94632bea3f2f43e8db650ffcda2e6e2fa33d6a1415d677a020"
+    },
+    "src/api/kubb/.kubb/serializers/query.ts": {
+      "source": "51854b1abd847bd77f1554ff7015ee6b636ffe03bb0f3629cb715b9caa500d27",
+      "output": "ca92fba814bc63ce7331c5a3cfba01cd987b46c22f70c849d60a710a7d8f859a"
+    },
+    "src/api/kubb/.kubb/standardSchema.ts": {
+      "source": "54dc00c98eff1279aae087236d94e8389737176a3b655d0548ca58f90b20ddda",
+      "output": "ad30140d6ca9f564ef43d83ab2a03b797e3b1b173c403b62bd31a0b180123f95"
+    },
+    "src/api/kubb/.kubb/types.ts": {
+      "source": "327041caaea90170027f100bd7ab000566175ce3a2dd80592beea507807c500d",
+      "output": "4706b48f38a2472b43f6b43d3b1277f1be063dc831e5c0e25b87a264050042cf"
+    },
+    "src/api/kubb/clients/UEA01ListarAnotacoes.ts": {
+      "source": "da96da4fca4cd720676cc3cb291d98331bd5398bff2e67eff636ae2dd6590b20",
+      "output": "24a27ffc680ff07f023d2f6aebf0d30684df4bf0784e79d6abee681fafd4ba9f"
+    },
+    "src/api/kubb/clients/UEA02ObterAnotacao.ts": {
+      "source": "5b76fefa517867c3d72c1a02d5d93d91379a180f75e853dbee25cd8a6ef11337",
+      "output": "d3276ba0666a55e2b8272318fb1270e8e96ae8d15fbb3cc1d5f243f31c9e3c90"
+    },
+    "src/api/kubb/clients/UEA03CriarAnotacao.ts": {
+      "source": "47c5891508144cea4617a081350860c81c2cbefa39e5d2b4d0104172507badc0",
+      "output": "89bde8d57c36207282db0bfc21d3cafe706dac2b5d7d13e81f58c410d3b2b992"
+    },
+    "src/api/kubb/clients/UEA04EditarAnotacao.ts": {
+      "source": "a5b1e4ad82333cfa1127c25214c0409980f39eaefcde101eac3886db37b0d56e",
+      "output": "dfcc65a628fc9012fe43b862db355164ae032c3994e530e60278c455e35c3f85"
+    },
+    "src/api/kubb/clients/UEA05ArquivarAnotacao.ts": {
+      "source": "896d4e1beeb6f01b9fdc5e86e9600f5998ef84ef9ba122911745076ea50e1618",
+      "output": "5143a291baee23a0070f54071b8bcc108a7af9e20f96b6b1fe51311750df6148"
+    },
+    "src/api/kubb/clients/UEA06ExcluirAnotacao.ts": {
+      "source": "2c5767d887870a9e9f417350f689c4b6b8075a5c051696fff18f3cff43ff143b",
+      "output": "558fefff5ae4e4e7067d8788304fbce77150f505be4bd4b05c0d6f321ab8114e"
+    },
+    "src/api/kubb/clients/UEC01ListarInstrumentos.ts": {
+      "source": "f3e6078009d443806d686d4d2220b14188ad05cbe5e77d37ed872646df8193f1",
+      "output": "6f01974b21560c28f88bd797386d87110cec4eb348dd267fca8369c57c5622b7"
+    },
+    "src/api/kubb/clients/UEC02ListarEstilosMusicais.ts": {
+      "source": "8d6f09adabaa2261812dc742bedd74566d44a88e7e53eb38bb2265794759a8d7",
+      "output": "c41a2521a0834335c0fcfa99113da5bcf01e6499ccbfcee92b8468e4286576da"
+    },
+    "src/api/kubb/clients/UEC03ListarCategoriasExercicio.ts": {
+      "source": "f8d2a45ecee0ee5731ce6e9d89fc77f0bcc8ce22c81c73b6a0e259fc149b8771",
+      "output": "3ff0541e74538617c51d088e47a8c497f8c4a7ecdf30ab1e6fbb6ded8aece016"
+    },
+    "src/api/kubb/clients/UEC04ListarTiposConteudo.ts": {
+      "source": "dea800a0546d8f96963d55bc68c2b448e99b007b100f75c394999842f7a5cdf0",
+      "output": "8b0d9c552b48faa93219abaf60e4e96b7c1c61134cc2e2c31518254efa595c10"
+    },
+    "src/api/kubb/clients/UEC05ListarTiposPlano.ts": {
+      "source": "0bb34500293456c8bb214e3fbfbc3ef2236e7c4c9618cd43630e575f636a13a5",
+      "output": "e9a28bd49b3c82abef5ca7d5ecbc5b44319f015cff9b3ef77ef880481ca8326a"
+    },
+    "src/api/kubb/clients/UEE01ListarExercicios.ts": {
+      "source": "0b41522561a926102f07875045438b1946e333c771c48611c16d5861c37a03d5",
+      "output": "4e002dbfc43b7307a6ed94a45b1321d5e7e174a74a7c451c14a86d2f6653425a"
+    },
+    "src/api/kubb/clients/UEE02ObterExercicio.ts": {
+      "source": "99febf2a6681a794b9fe5c2b8c2826ca7710086751893d1192e00dc209e60101",
+      "output": "683898f6ba59246c82d8a4d9e716cb9158fcd0b9fe8701f8204fccb8d3b1c09f"
+    },
+    "src/api/kubb/clients/UEE03ListarConteudos.ts": {
+      "source": "f0acd354ce55c88597b46300d5d42036de0d7c6c567231373b787ac62d6c33bd",
+      "output": "c3d506f2b65450f5f568f21f3eb4a2eecb2dc23064757d817ce353e0d7912376"
+    },
+    "src/api/kubb/clients/UEE04ObterConteudo.ts": {
+      "source": "5f3ded3a4452d6fbd6ba14adfea407cecf341fa4994e1cad830b65e6c7521a28",
+      "output": "cd268e5d024dead465d51efe7ba7018a861336f6250e4856b789a1bbb8f1c0d4"
+    },
+    "src/api/kubb/clients/UEE05CriarExercicio.ts": {
+      "source": "c0cb750916199163b45264b802e7d0084bcdf38d8aba61bd877041049c164292",
+      "output": "a3a6c7d294fb7ab88cf147ca7fcb1e6059ff928bc2b517389a6d58f45d7e4ada"
+    },
+    "src/api/kubb/clients/UEE06EditarExercicio.ts": {
+      "source": "774e9b43a928c9e363bd29a481d359ec741f90ff9673a43171252c1194b5b5fe",
+      "output": "3d00a12038e5dc1130bc5b18a97e7f5245085a29eba90c6125fb0c8feec8b5b6"
+    },
+    "src/api/kubb/clients/UEE07CopiarExercicio.ts": {
+      "source": "768a34e3cae625e1226085136b3128fb7cc2c6e7212debf1b3c5d2f2b85385b3",
+      "output": "1ad917515dbb3c502054761b5761aca766c4d04b8ec860fdc93262a47da0735f"
+    },
+    "src/api/kubb/clients/UEE08DisponibilidadeExercicio.ts": {
+      "source": "fa251a64f952ffd594d0dd277c306e90085f33e9977e8f2fa57c566a508427ad",
+      "output": "d343010ee7ddfe961b340e6de64b93e0038da31d09ce84881f65427e5200ab30"
+    },
+    "src/api/kubb/clients/UEE09ExcluirExercicio.ts": {
+      "source": "9459695d6f9dafc67867b85f5b7e540362f0fb6e0630b269b27366d544afe1db",
+      "output": "5fe06f083f8941f072271d23da05d42ff74e18891b6c643cb04010ee08e17a46"
+    },
+    "src/api/kubb/clients/UEE10AdicionarConteudo.ts": {
+      "source": "9e6816632a2428bdec56a940594a5709f99efa1c470f472ad1c3208c940bf347",
+      "output": "25bfac61af86bebd9d5997bfedf4ba4ce8369f4dce28a3a25b6c71c1e7bcfb55"
+    },
+    "src/api/kubb/clients/UEE11EditarConteudo.ts": {
+      "source": "f0acf8874d28cd3c8c25a573028da8ead755c6b4e930d1b5d26888466f3d3b44",
+      "output": "508de993d4a5b0a2a9d54e9db2f6a9079efb491db2b52bb0b1e6a146f69bf2ff"
+    },
+    "src/api/kubb/clients/UEE12ExcluirConteudo.ts": {
+      "source": "b76705e199695c691da48d9483dc19414320cb5022251f7bbb2e0e1545b5c2f2",
+      "output": "68a3d0df0f8404d5b5d8e2a5b4a4e3b070a82aad829adbdc97fdb4c4e86c6856"
+    },
+    "src/api/kubb/clients/UEE13OrdenarConteudos.ts": {
+      "source": "abcf22ffe6461c22dda5c6b23824b006d368b83a569ba31d4466c1536a4343f4",
+      "output": "5dc348485902bf7aea92f9320c14126751b3189ededf9b6012fa9348ffce0148"
+    },
+    "src/api/kubb/clients/UEE14SubstituirInstrumentos.ts": {
+      "source": "1dc18446f2a6798adfb7122cb189b0f4e7e68df48aecfc09682aef3a7db39b36",
+      "output": "f912acc7687179b5854aff37f859dfd7b8c2bc1b3ce530733f25368e652c149b"
+    },
+    "src/api/kubb/clients/UEE15SubstituirEstilos.ts": {
+      "source": "cd8818b627b421d2ff38b9f6046ec922bf2ab665f8c175ba64ff7eae8b9073c9",
+      "output": "80599260d29a27e3c36e9501c3c3507d07bbdec92f201f0d2806414acde3bf03"
+    },
+    "src/api/kubb/clients/UEE16CriarExercicioOficial.ts": {
+      "source": "4d0dd50b76d823f0c8ce4d83487a7f8eb102db33dd922c0ad6cf874868475aa5",
+      "output": "59aae4bd35f335079531b493a195e7cda307e8a3a8932b3e14e31d1fc9f6ab25"
+    },
+    "src/api/kubb/clients/UEP01ListarPlanos.ts": {
+      "source": "b77ec88b2efdb2135c99bcc413807c979fa85f4bf6818e3795c1a67a7ade163b",
+      "output": "bd1d9f3f755eccb5c17388f03ec072b5f889a116951c08fce3ab45efffb6cbc5"
+    },
+    "src/api/kubb/clients/UEP02ObterPlano.ts": {
+      "source": "6d4fa96745b166b80b30d957ed8438cbe94cf3afea4376a6bd68de54e9ce539f",
+      "output": "f9085301bfd88e89e7a40e4c8a05973be0341a171405efd0db35b3cbbd1035fb"
+    },
+    "src/api/kubb/clients/UEP03Criar.ts": {
+      "source": "982a1fd433ca8ab41dd33e9e2c431cfa5fee9f61db2490071a43c4c7c8ae20e3",
+      "output": "b85c9cfff1e09d6c59764c15d847830bc561ddfc187c6a97efaf43f374f6518d"
+    },
+    "src/api/kubb/clients/UEP04Editar.ts": {
+      "source": "ed27d9317c7b10a688f4957e04e492a25d6ff528568ba8324e5630f67457a19d",
+      "output": "867e60d8cacc20585633a656d0413238001eca199e10aaf79eb2d9d5f4557099"
+    },
+    "src/api/kubb/clients/UEP05Disponibilidade.ts": {
+      "source": "be8f5c00ff02a3a7eb17c3d4bee6ecab62cb264c09eee922e608bc623a6d4279",
+      "output": "4c40f0c3d86a17e7199daf3ec94724d29d52a31432c69b161d8f8b067513cac6"
+    },
+    "src/api/kubb/clients/UEP06Arquivar.ts": {
+      "source": "58446a2773da8e678763334ca68e10874767d4145cfa6bfec2763e83f2c77157",
+      "output": "2532e59790bb79036b8fb4ff97bcab672091a675a0212382563da24791720a34"
+    },
+    "src/api/kubb/clients/UEP07Excluir.ts": {
+      "source": "ec8437e3695e6410b18c863c366e1106457a8f2dbaec8106bce8a66867b6617d",
+      "output": "e896c561c68d6b5d474a8e87398da6e8fe1e4bddaa52b20e43167ab1c775cc9b"
+    },
+    "src/api/kubb/clients/UEP08ListarAtividades.ts": {
+      "source": "e4d4b51f36846e133f53af21c617cd9a787fedd661e277c5823ab06141f74b02",
+      "output": "6dd7a4ef186dffe362242e65b67218f96bbfdbb0283ac5a4dfb171eceb7d3e6a"
+    },
+    "src/api/kubb/clients/UEP09ObterAtividade.ts": {
+      "source": "0f2fafc279ae9cc68d8e0800447c76b607bc0a84b24189e53ec37451bc6529f3",
+      "output": "dc17525b80d7133e496bb6c98510610eaecb296ebcdad06e6ab25a09391dead3"
+    },
+    "src/api/kubb/clients/UEP10AdicionarAtividade.ts": {
+      "source": "1f1a5364ed3cc8a07f67af4adb66b4c2134f06de85acc07ed29a103ddabfb880",
+      "output": "7c532685b8c69c78c24f7c5fff2dcbf4b3e3de8080c2970d1011f5a733543b28"
+    },
+    "src/api/kubb/clients/UEP11EditarAtividade.ts": {
+      "source": "1f0458888552795b4a255edade252285cd74f67f6f1bb7813c7b20843f1ea740",
+      "output": "19c4f4f6ffcc4958019cd0e48fea8a190b203d797a8bed265ee2130551aee873"
+    },
+    "src/api/kubb/clients/UEP12ExcluirAtividade.ts": {
+      "source": "0d2d4d54d72df9e25631aedb1cfa5084f3abaa342c1bf5366c3340350ecf6dd0",
+      "output": "e9afe367c3e95459c69103ec78744a50b2773cca8bcc892d92c0dead8dfbe624"
+    },
+    "src/api/kubb/clients/UEP13Ordenar.ts": {
+      "source": "81aedee4f7824e624d2e409e043d44fb25ca5e7999292c2efffe01310ebfc416",
+      "output": "2bd88d326f967430cc7885025a643b8bed59369008da5b6cab39f067746a484c"
+    },
+    "src/api/kubb/clients/UEP14Instrumentos.ts": {
+      "source": "9aaebd1dd1dc36060c8a3d16b954632fdf7b5aaa504a4960b9ba579b50cd0cae",
+      "output": "034fb8d1d72f6dae658ef29e8fb3db6d23f6be3054e7cfb45b17d620198a914b"
+    },
+    "src/api/kubb/clients/UEP15Estilos.ts": {
+      "source": "9169f71be8870a4c057c423bb27e6872b1bed90650aea62c093b72d35d673eca",
+      "output": "f234907e05d1be62bd8153ee35a82baf2b812ed2f36f0ecf2f982a1acdfd8c68"
+    },
+    "src/api/kubb/clients/UEP16ListarAgenda.ts": {
+      "source": "c4ad387f50c31eed575ae62df8937e5887fb3032ee152506510f445915cd9745",
+      "output": "cc419e4fb7cdbe37168cc77592481ff59e56cc5f22934b3f1964c2098fbf4d76"
+    },
+    "src/api/kubb/clients/UEP17AdicionarAgenda.ts": {
+      "source": "10f76c14a4dec2f33956cf369ad56292a46eee90dd23c95d8bf183f03020eee4",
+      "output": "5b4eb02ba22b6f99bb5112caf8f82710cc772fe27ece0de013199b34ca0af8f1"
+    },
+    "src/api/kubb/clients/UEP18EditarAgenda.ts": {
+      "source": "45cfdd5eca8fa85fad0acdf90f84cc71206d9c3cf2e33c5320f1587924411035",
+      "output": "35b179b43dbe5aff7011de077241cbe249521d089b554f3f9245c9011a1a5e2c"
+    },
+    "src/api/kubb/clients/UEP19ExcluirAgenda.ts": {
+      "source": "10aaa10e9191e512b5407648c54091871c25ce20b78da642523bef62a96049ac",
+      "output": "fb96b12f3b961a61cd7b47e67a0df22555769a756a02fc74a97da95bae702338"
+    },
+    "src/api/kubb/clients/UES01Calendario.ts": {
+      "source": "feddcfaedae3c1377d37f18fc188da0b05ab6d12e1df35daf99ff89aaf02cb1e",
+      "output": "c24bc2d2d4f6b76b7c617f352cb636e7d63cc9409df7bba759d08e219b63770f"
+    },
+    "src/api/kubb/clients/UES02HistoricoPlano.ts": {
+      "source": "2a15652e05e3c4bf2c27a686058c9fd4c10d1d0c58826f919d271802e350cf01",
+      "output": "79064377e97f3a04459efc0fc99b81a9ca86fc37a85c3145b06aeb4cd4764b09"
+    },
+    "src/api/kubb/clients/UES03HistoricoGeral.ts": {
+      "source": "b7224431d33f658868ef0ce4b864e097864217616e9a4e959151ad9de7479e37",
+      "output": "e2037942b769fb4f6486df8cf7fa43adfe8c84c0ba139f92eaf40b59a92ab967"
+    },
+    "src/api/kubb/clients/UES04Materializar.ts": {
+      "source": "7596cebfe298fdba100d68f36a4fc1f782e87afd94818becf74fdcda25febc0f",
+      "output": "846973f85ab80cd60b400de7da00107bb31b6dc05224692ca5d9acc830b2486c"
+    },
+    "src/api/kubb/clients/UES05ObterSessao.ts": {
+      "source": "860df567fb5aaee795481ef402ba6a56af90e41ff3cd1bf7e661c8845eefb5b6",
+      "output": "42ea8b7c08fba450ac847b83cbece5606140295a5c3c8cd55c1a0aefc4a852d0"
+    },
+    "src/api/kubb/clients/UES06IniciarSessao.ts": {
+      "source": "3b8a9f7c848c002e4add2b2fc20b0f6a00f42efd11a759240ca937491ce201e6",
+      "output": "9e21061c13d81a2c90aa4e06346542c03b58e03833baf291a7f5275909fea2f8"
+    },
+    "src/api/kubb/clients/UES07Checklist.ts": {
+      "source": "7e3533da0b8fe136b8a4259df965c64e460111749cc5ffb0da3c3fa67169d44c",
+      "output": "6148bc21abf2672a6b5b0e8108605a9215fdbd2dd72f3afe0b163c4875c9e9a3"
+    },
+    "src/api/kubb/clients/UES08Conclusao.ts": {
+      "source": "86459a270c2bfd7c7ea5e99502432941d1e182b4f45e9946d263bdfa605827d1",
+      "output": "02c2e80418e41368074bc5ce2a7c195e156fd52274f0a1e7c411aeb197379186"
+    },
+    "src/api/kubb/clients/UES09Medicao.ts": {
+      "source": "be235e055bfca2463d5aa1bcea554905fac3459b323637c9e72f72a9fcc6c2b7",
+      "output": "2dda081843ca059a818fceeac925f026519365c647e7812b1d60d3da18c53316"
+    },
+    "src/api/kubb/clients/UES10Progresso.ts": {
+      "source": "16ed52d8b0394a551981652f49096a649cd2e92fc86f7815650be940c4e57ec6",
+      "output": "fd52421be7e78fa4c01df5c6424339d9f332014d0992326dc382761defecc72b"
+    },
+    "src/api/kubb/clients/UEU01ProvisionarPerfil.ts": {
+      "source": "b925de8ed8047989d3ecbfd271ce152e709f97e5d029a66814907e6308ef9fdb",
+      "output": "54dbafa2d633cc4e7a11b6f1bf28c647a689fa3e90bd1378b663b1336c3bf23f"
+    },
+    "src/api/kubb/clients/UEU02ObterPerfil.ts": {
+      "source": "39eba3f709ae587e078a579d66e1a354983141e69464dac5a1403abe38c447f6",
+      "output": "c1ce46ff6512cc8855950c54b25d8a3e49a69955ed1a3a675a436678773e336a"
+    },
+    "src/api/kubb/clients/UEU03AtualizarPerfil.ts": {
+      "source": "ee0efa27a0cd9aa4a0d5d6215d5221958d410a030c645dba5f79f934d0af3456",
+      "output": "ebff9b6ce65b602660eae5d62b651b1fca7fb597aab014443a5cd48f2f3ad801"
+    },
+    "src/api/kubb/clients/getApiV1CatalogosCardinalidadesEscalares.ts": {
+      "source": "059ffaed3655fd89f7691d1e740e47a9566ba2740c360e3666754212b55ede30",
+      "output": "6ce35adbee6e73271e5506b9ba81f0ba1ac4d302f99f1e6cf3fc7051f559fa85"
+    },
+    "src/api/kubb/clients/getApiV1CatalogosCardinalidadesEscalaresId.ts": {
+      "source": "b7883a379f63d1c99e8e29050d774c5809f3438f0754d545b534e03a223ec5be",
+      "output": "3ca76a5838241b04394faf3d71f4fe009015e2656057be8eb801f23bece19c73"
+    },
+    "src/api/kubb/clients/getApiV1CatalogosClassificacoesEscalares.ts": {
+      "source": "1971dcd97d74879f0b2c8743d4f938293232b0f38ca907d82deb77fa3a3ef9a1",
+      "output": "c58aae3d127d3bfecca6acdf3d3b74084a77c3c5edf0495d27941865414ce8ab"
+    },
+    "src/api/kubb/clients/getApiV1CatalogosClassificacoesEscalaresId.ts": {
+      "source": "a4863ec631245fff7fde9e8dfe76746ae47c820f927b7b73e7a7cc75ceb533fe",
+      "output": "92c4976ca9b8d17152e73f953343414e43ea041d537d3e013e4c6cae7240e2dd"
+    },
+    "src/api/kubb/clients/getApiV1CatalogosDirecoesIntervalares.ts": {
+      "source": "5547713978fb4017ae00ea893bd6bec9246d3e4ff789d7b4f6addd928013606b",
+      "output": "0b1bf565feddcc30ed3e59441bef1107822fce972b8b049d35eaa3d0f9761f2f"
+    },
+    "src/api/kubb/clients/getApiV1CatalogosDirecoesIntervalaresId.ts": {
+      "source": "c2bc16f6930e658770c9a1e244649e21abd483397c344638c5b32e74eefbbe28",
+      "output": "6c95b56f4922dd0436b875ef93966ea6b1581f240020093c5205c3e5df2565fe"
+    },
+    "src/api/kubb/clients/getApiV1CatalogosExtensoesIntervalares.ts": {
+      "source": "b9d43beb7fe698ccc12d131f7d0b81aeb9566b3f8ec7d034a6fa7f4b85760b0f",
+      "output": "7901d8c1d86c64dc274c9626d65b86d77880537e26c3b8cfa38e719739eeb354"
+    },
+    "src/api/kubb/clients/getApiV1CatalogosExtensoesIntervalaresId.ts": {
+      "source": "7b5dea48eaeeb9fd689da19c965fc73ba18c8e9c80e8de0f7030c8f8b7a3b387",
+      "output": "1ff50a3ddea0c270cd646b82b1e6486ac971c58e819cce805c976a8c2e5c66f2"
+    },
+    "src/api/kubb/clients/getApiV1CatalogosGraus.ts": {
+      "source": "cf39d228d0e26ac41c7bfb157ffd3fd4ef2f929779fb764dd5644a34f9efcc8b",
+      "output": "e114bb3a044f670aa613a0189e6acc2d5fcf672cafbab3ce3d08c1325ec78fcc"
+    },
+    "src/api/kubb/clients/getApiV1CatalogosGrausId.ts": {
+      "source": "461eb3e5b43e11ba855dd5f755c9004c9f8f154c05ef75f67c0854b0b3919a1f",
+      "output": "d0bfa21515ed4980eae8e9fcb09a968e7f012bb1ca00249ed7878732ea2f25a6"
+    },
+    "src/api/kubb/clients/getApiV1Escalas.ts": {
+      "source": "7cc5437b9130f10b0731b360f6222935c2f052205572f2b110f7b2458e9a2208",
+      "output": "c6013f92caa5eea8ee3d7b49fa05917a755584cb3c14a7a16cdc80421174791a"
+    },
+    "src/api/kubb/clients/getApiV1EscalasFormas.ts": {
+      "source": "d4535d7833b8583e21376a7471dc73c359e1784e9318a2120937bef8871e8e35",
+      "output": "6b011953441fc3ce094d8117e632fe7c53dc6b02decfda17c626ed2ae61785c0"
+    },
+    "src/api/kubb/clients/getApiV1EscalasFormasFormaid.ts": {
+      "source": "693f1e0892ab26f30b7d052c825abfd6b23789f0f977fcf88254b50db43af413",
+      "output": "edc866c0544dbe54c2de2bb251a3d6104924c72b5276e0c361099623ec1374d8"
+    },
+    "src/api/kubb/clients/getApiV1EscalasFormasFormaidCardinalidade.ts": {
+      "source": "1a22f9594126a46bd46ee92d7dded5fb9e2b22d225bc6e8632b474766c66d488",
+      "output": "28a4ace0196ad949c68c298c9021bd110183e7694671901f01f9f572365badb9"
+    },
+    "src/api/kubb/clients/getApiV1EscalasFormasFormaidClassificacoes.ts": {
+      "source": "20ed5fafde672dafc8f6e22103a6df6f79adade2dd419f950602bd1bcc85dca1",
+      "output": "fc9f2be248d5da8651d7c0d165c5020818c134bbb0837cfb113be8437f86405f"
+    },
+    "src/api/kubb/clients/getApiV1EscalasFormasFormaidDistancias.ts": {
+      "source": "b0ce58bebfde690e49439cf7dcf6af0c6be30ddd308609f21b2722c3d6951442",
+      "output": "8f1baeef37b94a5a54723cddb3459be3190b69132c7ca4bd60f26d892ad91c22"
+    },
+    "src/api/kubb/clients/getApiV1EscalasFormasFormaidEstrutura.ts": {
+      "source": "615ed202d20f083c6ac8394ddb2895b52ef07b9ccda63e8eef5bf2faf3eab6a0",
+      "output": "fb71050b60bdd5da4ae4141cc02c064176493c30b96857f51726b3e1d5bca365"
+    },
+    "src/api/kubb/clients/getApiV1EscalasFormasFormaidFormula.ts": {
+      "source": "8910d3d4c77cb30f363d4d05653c634b72d9cd0b5503b488bae185f33bc36e39",
+      "output": "bdc44dd520d500b5b35976e64f654bc21112d569401483eea08fc3a325123709"
+    },
+    "src/api/kubb/clients/getApiV1EscalasFormasFormaidGerar.ts": {
+      "source": "9bcb63d728d60bf6e033a99794dc570e20d8962447ec22fd4e2255ecbdaf1883",
+      "output": "3415c367f77418d9dae919d07a8ac9547b08e51d8525a08c5c2ed5c8e6268e25"
+    },
+    "src/api/kubb/clients/getApiV1EscalasFormasFormaidIntervalos.ts": {
+      "source": "59b38738d079edd755e02939aac04e0bd30f39d8e22f2c939b3fd52bc1b60374",
+      "output": "9e57a0cdce647185ce90cc6f1deb0124051cf802b9c29d0a159942077a6c0763"
+    },
+    "src/api/kubb/clients/getApiV1EscalasFormasFormaidPertence.ts": {
+      "source": "7105023b8b9267fc437545609576c5ca740ce622b74cf0dc825bd2939dde043a",
+      "output": "4e7fdfef94dfeeeafdd4c007399ef414014cc2aea3f4bd0eba54b52559d8a062"
+    },
+    "src/api/kubb/clients/getApiV1EscalasFormasFormaidPosicaoNota.ts": {
+      "source": "895e1ba5fd99dd1d44263b1ecf554b5ba99c6a56fcddd2fa3e40f33e3f43491e",
+      "output": "45c32964bb435300b6ccfb1d732c5ce9fde8c28ef0ff03ac85ae8381c28bda05"
+    },
+    "src/api/kubb/clients/getApiV1EscalasId.ts": {
+      "source": "4febe3291b27954ff3339f6aac86cf73cc84126f3a8ef6140d0010e3e2ae4bba",
+      "output": "924ab296d15e15acbb97b7ae436765285e1937597dbcf102f0f2f819ff944f16"
+    },
+    "src/api/kubb/clients/getApiV1EscalasIdFormas.ts": {
+      "source": "f102d63d330c076973c67f98c18f42c58c29ebe8bbc05128eb377ce56326df02",
+      "output": "870ecce06c250affda1c66c483ead2e1a9a874eb137adbf4d4f924ef8a3ac527"
+    },
+    "src/api/kubb/clients/getApiV1EscalasIdGerar.ts": {
+      "source": "621b07b9b6e388d9e1513a954598ab502998f93572a6f15be1d0c855d1e8482b",
+      "output": "10657e7a1bdc7f6304d7312e32f0887d6056e46e4f627ee0676648dacd331b88"
+    },
+    "src/api/kubb/clients/getApiV1Intervalos.ts": {
+      "source": "2d9a8600174a42af74b4e9b51654e2b4132df1482aaffc8d8afdef5a156fc348",
+      "output": "1c936d7522f8f84033f7ad428f735de6a6c954baf077771a2436e4b224b9a5ef"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosComparar.ts": {
+      "source": "2d1f200d0273035762623ebb3cf7cb0ed568043117541307253fd96a2f7f7129",
+      "output": "3350f0e7c57b7144c9999a50f91813a879170cb5e7e59f9a4248ab0c6ff28138"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosCompostos.ts": {
+      "source": "072b55d5df3f4b52430555acb32a0bcd31000276c770b2b4ac4e1fd9a89c0495",
+      "output": "98b275e802535faf70f629f200d1d2768102f0d66407247c66e286440976c87a"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosId.ts": {
+      "source": "d7003ac571277dfb9dff545198dc0d25b39db7f97a9a7b161b046a8bccf13c20",
+      "output": "1f222c9313a0ba3fb3b32a4368c27af60cc55b5624e712be4844c2f130906560"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosIdAplicar.ts": {
+      "source": "2c798dc315cf2acf8eae5c754a577a702c49ad39f95c9db15b86e4c3939e90ac",
+      "output": "48b6c0d12b80ee98444cf803da2293110daf6bff8e889c291fb1fc23a1709621"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosIdClassificacao.ts": {
+      "source": "5d1f00ae819eba8ed0c575aa450a53291be18d3608f5655503c00a43feb3cb76",
+      "output": "542280f5ada2ead0e44ff1623d58096216c64342f4bd463eca6cf48e0c293a4b"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosIdEquivalentesSonoros.ts": {
+      "source": "bb2ad9c2f480107b62039447510895c710a79948f433835aa3b8bb120cc3c695",
+      "output": "5a725ce3568bb5ca1b1ca48f24b40a2329910a39453770de9ff1ee12cd2b0ea0"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosIdExpandir.ts": {
+      "source": "7caa8e9f027c8b07dc874050a68b00f5d3b411bf68035836c461e59d4a3edd86",
+      "output": "deb555514eea95ae007600669da3b3daf0d7a3a14c008f23f9b094338848db9c"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosIdInversao.ts": {
+      "source": "63c69e729650165ab1447e0014ade6aae7690463f014ff6df09b29604212b3a8",
+      "output": "e9c10954440ee83d8700168766b039be48a0ab0f72f09cd4f4e5053675a561a9"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosIdReduzir.ts": {
+      "source": "14e576a92ffaff08de7e1677301ddb5ab327e94e2cbde4779ca755dee3983765",
+      "output": "230332ddf6a67f37adbb612bbd532a718c7203228a3da2a1d27fe99b9fcf2cd3"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosPorGrauGrau.ts": {
+      "source": "a14ae540d3a8c0b5e16ccbf959401fd73bda1806d0f090bed2abe9c4071075d2",
+      "output": "2ad02dd3ca3f2b36319ac386984496d809e1a93b2bfbeec93500c50e70b5bce4"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosPorSemitonsSemitons.ts": {
+      "source": "d284a27a4337633afe60b3d5b5164bc08cfc21cc2670d84229995eb7c5d92ad5",
+      "output": "6d500168ecfe605cfb517ac3946d0696f14692c41a03908d78fa057b036b0022"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosPorSimbolo.ts": {
+      "source": "c6818d16872fe8d58142452a5cb460a2ce8d78b60aec37b0a084c9a9bf62551e",
+      "output": "c1173fc93ea0773009757a67623313de23c5675ce36836f29f0dd7e4a5ceab62"
+    },
+    "src/api/kubb/clients/getApiV1IntervalosSimples.ts": {
+      "source": "cc4e5257b46fb44d15e5856a5c1a7da43e0d4f4ca9444ad59b20c38babab00d1",
+      "output": "811accf0873bbf52a1718aa5867d77ada291ac0d67e5f1b5d13546d9ab7ca0e3"
+    },
+    "src/api/kubb/clients/getApiV1Notas.ts": {
+      "source": "387820d474459f6f5c19be08b4bc799a31c874bf9cdc8347ac1854f24b558d29",
+      "output": "5ce810fa241f2a604800d0e18522051a1f09faa517971af6a0cb22ee8d4cb885"
+    },
+    "src/api/kubb/clients/getApiV1NotasClassesSonoras.ts": {
+      "source": "3077631e36d4ed19fefa266611780d7ac79416639446a787f972eb1f9f612b73",
+      "output": "08d3e9c7cac467a2633eb662639a646e6c7319a34cbf27a13859e8510e700079"
+    },
+    "src/api/kubb/clients/getApiV1NotasComparar.ts": {
+      "source": "cf1b07b94e012c85556c56ff16c8c159b32b3819d9632b34b4393466ea55c5e8",
+      "output": "e4e523d4f32f6993bf9e71d769cc58ddc148e73399cde47f04eef4efe0f6c915"
+    },
+    "src/api/kubb/clients/getApiV1NotasEnarmonicas.ts": {
+      "source": "3f7ba0124aaa031f1c856e2257ab35b689f3f6801f8d20572dac16d8a5c22d05",
+      "output": "d98f729dda62aab39d4ab17e14cf0a25323b46ab8c6dd9d1755087439fa55799"
+    },
+    "src/api/kubb/clients/getApiV1NotasId.ts": {
+      "source": "97a39502e489408da20b738c7e6824ec00b6754b2a00b8f4735af89f9587d022",
+      "output": "6fa6992bb1d70a12d502b6ee87cc5f594f0c5dc92d7cbc9eecbe9d4bffd0a9d7"
+    },
+    "src/api/kubb/clients/getApiV1NotasIdDeslocamento.ts": {
+      "source": "317d70d3b517cd5e37d9aab4c5082d7f4c4a719639243a7e0c104887a2d99658",
+      "output": "82e4b56a63404520d3451f245cee21a65bceb68382d7e87bf3a4ef3a2fba8409"
+    },
+    "src/api/kubb/clients/getApiV1NotasIdEnarmonias.ts": {
+      "source": "142209ad846e47bc328f326678f85147827c44820374ddf7f399cbbded146fca",
+      "output": "37ea2a3789b28a0d12843a8f2d3dff0fbacdd3961321269e6f03addffaf2bda7"
+    },
+    "src/api/kubb/clients/getApiV1NotasIdFrequencia.ts": {
+      "source": "8c20393d7e935fd9b599cfbbf9c5ac16dc5a4189186095cdc44090fcc04697bf",
+      "output": "4aae05228dd3ee06151673aa0606e269ed163662ab7d860ab30c75cedfade9db"
+    },
+    "src/api/kubb/clients/getApiV1NotasIdOutrasOitavas.ts": {
+      "source": "4fe6c2d4ebacafe0452240e75597d02fc187ed790a99e198911f04057a0a42b9",
+      "output": "6be17a3cea9d1342391262059ac2edfba6e80cb8dcf491623d17e415adffdfab"
+    },
+    "src/api/kubb/clients/getApiV1NotasIdVizinhas.ts": {
+      "source": "aa0ccf443aeaec2fbe720d1bc80fb6c20496008d658350d37ba30671e68d08c9",
+      "output": "9e09ee6f5dc1ad69ad58fdb72757de2be219432c6f0552901e11c9a9d69d2daa"
+    },
+    "src/api/kubb/clients/getApiV1NotasMidiMidi.ts": {
+      "source": "1031583907b567f3fcafa55a5113f8356d30b07e6990ecdd02705cc09d0d6599",
+      "output": "00b2eaffcbf0b5af6424c83ae29c266704eb8205bcecd140a9f6341af7d6d078"
+    },
+    "src/api/kubb/clients/getApiV1NotasMidiMidiPrincipal.ts": {
+      "source": "3f754dc2002d59b3315d855a393eba3531a90c933f6e1780458f52eb87fbfbf6",
+      "output": "0a9fa78d0ec18a3d035b6d9cad2c841cbc553ea6d00a772797e6cf01441f76c8"
+    },
+    "src/api/kubb/clients/getApiV1NotasOitavaOitava.ts": {
+      "source": "4dfa3f2a5a4e350ca3bd7f2d728820b71dcda83f3af205eb6997cc52000c7b32",
+      "output": "b6bb04d921cd227681ba79d5cef75cec49830e7c20db4cbefc060da916c6e9c4"
+    },
+    "src/api/kubb/clients/getApiV1NotasOitavas.ts": {
+      "source": "f645e84e5b03c97a4fde9737369e8b61e0ba54141d76444a8bb3926e85b88224",
+      "output": "2ebeb580d5ae7bec7c752209ed99a508d914920b7b2d510f337534e720d1551c"
+    },
+    "src/api/kubb/clients/getApiV1NotasPorCifra.ts": {
+      "source": "5b4436148a72541aaf22bf200bc18fad2140e1a9d313d62326660939942fa143",
+      "output": "a1798c43d91e1188b88a4b454657ff0a7d041250d09d9912e628a4f5e62716a0"
+    },
+    "src/api/kubb/clients/getApiV1NotasPorFrequencia.ts": {
+      "source": "8a88104d5daf02cc95eb30a0290a21005fe07faf14a1feb4fa1c52ff0644fb12",
+      "output": "60fd99c3850fc0d7cdcda9f9682f8b2ab2f9e17fa09756c9fe598e21f99f7cce"
+    },
+    "src/api/kubb/clients/getApiV1NotasPorNome.ts": {
+      "source": "cc3b57cef5730f601bcd3497efd081748f6adc28440a08ec523aeacd0691e2fd",
+      "output": "05906542c41fd048b0a61de9b9f59961a1f18755e6a390aeb5edfa6e2c46f5b9"
+    },
+    "src/api/kubb/clients/getApiV1NotasPrincipais.ts": {
+      "source": "476c0710adeae6531f5128378a70d59e870a8d468e53ea58b61bfed3c7f98f06",
+      "output": "4e708946b931bb0bb840ca987f24d0884059ad0442ebd944c8d920852e1bf47b"
+    },
+    "src/api/kubb/clients/getApiV1TeoriaMusicalCatalogos.ts": {
+      "source": "6969de1925026dcac52cb8d230fdc5f4241726acaecf971021e9e856cc972e5c",
+      "output": "2cae14400cb665b0dde183e930f20dfcd74451688a7f0857574962b2d0f54381"
+    },
+    "src/api/kubb/clients/getApiV1TeoriaMusicalInicializacao.ts": {
+      "source": "f8b301dee235fb79c55976e9a5dff9f1d986d14bf58175d9eb97ae68a093cf28",
+      "output": "6c38de65d6c307fdca890c5359c43c9807df448450395a3d0f96bc0c18b64f4a"
+    },
+    "src/api/kubb/clients/getApiV1TeoriaMusicalMapaCromatico.ts": {
+      "source": "9da3488bac9507dc6b005a7ff98e4b21c15ae96e8e9d0830632f9505e7b1c45d",
+      "output": "92795781fa4b1cfd6b59ddefd952495dd35c4786f9cb7141039e461ae776af5e"
+    },
+    "src/api/kubb/clients/getApiV1TeoriaMusicalResumo.ts": {
+      "source": "73dd90feb60a6914d3e601e7b67b39f636a4c8dc6cbcd51f41cf7c6c0f51b0d1",
+      "output": "0ba4b33a24f08a5e296d6f9141e02b524e4515ff803a50b9f1e32b3da50d7e17"
+    },
+    "src/api/kubb/clients/getApiV1TeoriaMusicalTeclado.ts": {
+      "source": "9a183e467e60d0d6d0aad56f0768616d15ad52b8b93789c01086bf1858959151",
+      "output": "55ee23bdc961c3e71e14c2f534b42a060713c3d1069fda71d59cda32ac9de7b5"
+    },
+    "src/api/kubb/clients/index.ts": {
+      "source": "6ae30b66d7b88d0b1a35e2e306faec21db603f0ad7cb076bf3ab2b08ee0b0d3f",
+      "output": "5908b6daf21e056ceea65fcc4f729661a838e1ec1c9e5ea51fe1cc0366c4f8fb"
+    },
+    "src/api/kubb/clients/postApiV1EscalasComparar.ts": {
+      "source": "111afd6df02275f6a397a353fb2fcc7a4a657268f92d84c3f901c9d7080eaa39",
+      "output": "1e58aaf2bfab63bd82add982e2f4b86149e96c00bc4e14aabc80909a36d7372b"
+    },
+    "src/api/kubb/clients/postApiV1IntervalosCompararLote.ts": {
+      "source": "1309f2aba3e3ec6e673eb7b34856e473467bf29c26563c4ffb319b21cda8a510",
+      "output": "9daffaaaab6add10530fb7589c6a0e78a4ed57eab09b37b86a7ba9070623a58a"
+    },
+    "src/api/kubb/clients/postApiV1NotasLote.ts": {
+      "source": "6fe273518899b30713ff5bb9588cd10894dbc48e96af4c361e1ebaf2c5a17561",
+      "output": "5d348c3f07733aa5f286051d2474b2253de63a1b59c896ce9537554ebac42654"
+    },
+    "src/api/kubb/hooks/index.ts": {
+      "source": "f9ab5bdfc5eea730718d9b4a2ae3031e69a6788d891d853ec3a32958d5b98bce",
+      "output": "6afb714c123dfc08a6b339a13b80ce3a8ed3a3f68fcb8baf4220367e837e1966"
+    },
+    "src/api/kubb/hooks/useGetApiV1CatalogosCardinalidadesEscalares.ts": {
+      "source": "7fc0cc9679353067ea3ab9f5a0a217045608039c766d03d9418ddbc522fbc6a0",
+      "output": "54d0ceb6da51fbac9c499d1c03f33063673e4d865d4450626d09c1afb352dbc7"
+    },
+    "src/api/kubb/hooks/useGetApiV1CatalogosCardinalidadesEscalaresId.ts": {
+      "source": "d27544f4eff5a4d207671cc36ce057cb355a79f68dfeded929a6d6531c4f2fdf",
+      "output": "3aa00ef6e96c51f1a6cac3bc61627befad9273f43db848c5f013ac1a19dead7d"
+    },
+    "src/api/kubb/hooks/useGetApiV1CatalogosClassificacoesEscalares.ts": {
+      "source": "18714c387a28d4ac4fe4dcde22b31b77b2b56df316c8c485a4e87f0b74e0a329",
+      "output": "2e8e7d901f382efcddd1804d8ac792b31fc958a5a0cf9ee4f952b8984ec7bcc0"
+    },
+    "src/api/kubb/hooks/useGetApiV1CatalogosClassificacoesEscalaresId.ts": {
+      "source": "6461c248dfaf7cf8296fc61d1fe2e6f3cfcc14421ed3a05c667618b22d702947",
+      "output": "9e464302ee9d76ebd05d4f1fe6613e864b6e5bdc91817ae90f0197c8af86b566"
+    },
+    "src/api/kubb/hooks/useGetApiV1CatalogosDirecoesIntervalares.ts": {
+      "source": "97cb35766505636df867a4d28bf9cafb53db4d833dfb268447f263d96d74d9d7",
+      "output": "601b2acc2538c39b2999fb4ced7bbb80c94055f70917608c13e7710d10992323"
+    },
+    "src/api/kubb/hooks/useGetApiV1CatalogosDirecoesIntervalaresId.ts": {
+      "source": "2573fec96d4a1c60e3a66e445f81dfbdcd47d3d3b12a17110399df9426294eaa",
+      "output": "99e16411b649ab148a1bdbecde86a37cb7e6bd9d7a78bccbdea9157b3ce51769"
+    },
+    "src/api/kubb/hooks/useGetApiV1CatalogosExtensoesIntervalares.ts": {
+      "source": "f30aeb2e010298fb546a4bb693a86e139ea59f9b328075cde10db59d1f0df589",
+      "output": "a8ec9a58f3fdff981f4c4970aa5979d067b9b2fed330723e179fc0ca0b734fe1"
+    },
+    "src/api/kubb/hooks/useGetApiV1CatalogosExtensoesIntervalaresId.ts": {
+      "source": "7ef82a0b11745797bb8e8134c1b56dfa4e9f634550be1a506028c5a82310335b",
+      "output": "9d47c038fc1105bd83f89a7cc306b986d7eca6acfe6cd02d80b6b49a71b76e26"
+    },
+    "src/api/kubb/hooks/useGetApiV1CatalogosGraus.ts": {
+      "source": "f483e2a9d7782465b3f6054799da7bb517be8b18d2a8fc856a84c9f5a8b6b2ba",
+      "output": "4c05ede730bc0149789431b2fae54066c9eb82406fe145e299375ac54818562c"
+    },
+    "src/api/kubb/hooks/useGetApiV1CatalogosGrausId.ts": {
+      "source": "1eafdac0828511d6d1bc6abd93892a89def92a6d9bd2b7a0a541f7d15499a3fe",
+      "output": "241afe0af5cdc08de71e6d7df3360142b5d81b3b2104dc6d966fe4e1b6f047a2"
+    },
+    "src/api/kubb/hooks/useGetApiV1Escalas.ts": {
+      "source": "635ebed66503f9c9d80ee2782d18724d0e096761dde23ee67d4450ee5869820a",
+      "output": "daef773a71fa7c408314341c3a244e5ae771a5f3b2b2039384e6856402f86a9b"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasFormas.ts": {
+      "source": "9476f3a02bb4499b6346e58e3a81517cb5b85daebed27e01492121814dc48998",
+      "output": "caa24adb0909f1c8d25ce22733dcbb230003bca01fcdd44446760999d0262ba9"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasFormasFormaid.ts": {
+      "source": "89ce6e38376989bb655e5e4218aa1d99b9b0e0075cdd14b44fbae91cae0c0449",
+      "output": "04fd94e1131c5abba24099710ce94771eb621d56f45b45dfb32ceaeb9e9e6c7b"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasFormasFormaidCardinalidade.ts": {
+      "source": "99c883014953cad8f46b06f14faacbe98b01e844cb71ff5d81eed4943915a24d",
+      "output": "0e73819b88e71aa66dd03207defea8d874f0acc083b55d62593f0e61affc4f90"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasFormasFormaidClassificacoes.ts": {
+      "source": "7c03bdcaa2f7fcb213dad632cb768856a9972689c8dc5559fa6da8770080a0c3",
+      "output": "5b83a77c525c8ef13d17150d05d6a871622ba2089bf09a7e656cba4e72b4f757"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasFormasFormaidDistancias.ts": {
+      "source": "0241782f4e66b891deb0510c0e67fb3f8759922469d413a43843e8071c306652",
+      "output": "c74a439b3591c20a29c267f54ba620e14037284465a588ba95b8af4cf7fc63b4"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasFormasFormaidEstrutura.ts": {
+      "source": "fc395f8b98ab4baaaa98b730dc822921bff268e2fe719d48e7474194abecdde2",
+      "output": "5ba4b114ef4492d9209fae6fd08bc13702b37fe93498370f8fa2097b52502c4c"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasFormasFormaidFormula.ts": {
+      "source": "d4d483e8b654f5b535adaa249d4c520cfa73c46da3e89ecf88df69390e2deb93",
+      "output": "af59865623de980fdd84c775172a146ba7a6d06ad648966175cf32d665f98894"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasFormasFormaidGerar.ts": {
+      "source": "1c477210dcf88f399a22495fc4ff8e3b662b299c2a412e7411e790919b410aaf",
+      "output": "cc7233d6aa1d413d335e6baba72509a2e5acd6c13854c04bb59338840d9e9d0f"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasFormasFormaidIntervalos.ts": {
+      "source": "3f9e5e867499fb8c8d32167cfcb0b127e9f4208a3dc7a5adc7923e6e00d45626",
+      "output": "807f9b4b5a020dafe840c467ef020573b0b5399d6443915df5bf0c4d8ecdbf36"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasFormasFormaidPertence.ts": {
+      "source": "412618e7580ef5d7dff8d84454f18a1a57e40fd8463fd483efd9833f6d4ac692",
+      "output": "b1132ac8f6c962d9185f63637a7c4ea19630071f8e68a96def19841a8955e893"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasFormasFormaidPosicaoNota.ts": {
+      "source": "54f41bfddc1d45410f6a5e4676f7054ae4fe505795e36826606b80a62857c8e5",
+      "output": "b368d6548238a07c318bcc342cb5c758e3b95418d9587b9851ef977dcfae50c5"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasId.ts": {
+      "source": "1cd83b94a58bb8bf51764cc1cae843e6485d5db714ca824c207fa1de55948a9b",
+      "output": "172dd5d7cce5284043b72acc50d94e429a433c65683eeda9061746dd509076d9"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasIdFormas.ts": {
+      "source": "d0eb9ced2484c607282919cbcf97a7786183678d053c5ae5fbe080595e9cbd01",
+      "output": "86cf32454145dc029febb523543249ce1f1563000a5884cb2be9bad8a8f90824"
+    },
+    "src/api/kubb/hooks/useGetApiV1EscalasIdGerar.ts": {
+      "source": "37508363ec74d0f3c24b6904734a45ada993c073a8033f4f9b5c6c9b4dae0879",
+      "output": "c9343c5326dc4369901f316a6379e7de931c8f1998215160022f6caa888cd8b7"
+    },
+    "src/api/kubb/hooks/useGetApiV1Intervalos.ts": {
+      "source": "b12ceb2115f9ace64c94d180aba1d748560c39e586b4942925be55d551f464d9",
+      "output": "605a344d7632f3c19cbb92a46ff6127a5ca5f89db7af305a539917a56a9bdec2"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosComparar.ts": {
+      "source": "db04ab7f8193b64bc1317de86fb8ba925af5c47027d24c98a771174997d2aba5",
+      "output": "8a92cf3eebf5dd8c1b4f1b8519f02b6d25a0de43a9b455128b4d5963797bd942"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosCompostos.ts": {
+      "source": "f4a012e414b0cf3f6651edcb6d627112eb7585d16be0878bfffee4885d773f09",
+      "output": "2e696cf4a499100fc1789d4285c1c1f5ffdeb493d6b17df939d3f7fdde1ece2d"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosId.ts": {
+      "source": "fa31673cc3f3f55165097ed25144b3d193dac68bc3eb9eda5418d13709951350",
+      "output": "ea0f1aba5cf8ada067710cf6c865c378b85b85c1e553422bd1eb84a1a774cd4a"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosIdAplicar.ts": {
+      "source": "ae5136a762dd33ee8e7ffaebbcb78c8e973928298bdea828101be9c9449175a6",
+      "output": "49c7abf2b67a721efd9b4a97bbdc4e3413d92076e60055b7246112c3882151f3"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosIdClassificacao.ts": {
+      "source": "191b688c69359d9cb72e3924d4cd4918050cf654754743fc51355631cb72c55f",
+      "output": "846b2209217d8cecd20e0f227b7fc8d43ca0161381dec2d3951e6ecd2f950ed4"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosIdEquivalentesSonoros.ts": {
+      "source": "64e702bbf72706bc42a02e812ed704ad39bab20fd23d4f46ca2e07c50153c577",
+      "output": "b0771a0c93ab24608eeb1804309ba11e6435c0871252c317b0682f90eb66f628"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosIdExpandir.ts": {
+      "source": "604a16725d5c48108fe32f7bef3c505b9480b11aca494c193e3777dbbb9078cd",
+      "output": "f2ef804b7969c8e978c9fb4c1ba9a4f6ff30abeaf06e1640cff5e5bfc20422ec"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosIdInversao.ts": {
+      "source": "18bc7e9b095b4968b68ceef6ed780741e480baa6221c2f7e1fcdaafa74164f0f",
+      "output": "fe8be42a83181e53183e0e0ae5103f9d401c76e83fe358188937cadc937e6d7f"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosIdReduzir.ts": {
+      "source": "d1140a85c92933ee9e754f378f86224a6e5c6952325880fd57b7196b3cc6a2cd",
+      "output": "a49780041a202e49b7b2998e0ccf9f06714881e702987c84a4a0ad16b72ac721"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosPorGrauGrau.ts": {
+      "source": "0b052e99a0eaa7f7c89ed6de97fd9db66a639169f2a343805c3c1aec2c7689fd",
+      "output": "826f539bd7a8f3691a8b2ec268bf6395e0aa137d7dd4820cc7c219ce64477db2"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosPorSemitonsSemitons.ts": {
+      "source": "995f775767ab0117f025f016479f144aca1f9203704021cfe9868a0335ab3b14",
+      "output": "329abc421097080efb5d936e2fee70fb7f97b92c4b5b51e3d6709fbc98de0bf1"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosPorSimbolo.ts": {
+      "source": "2ed2a192c511b91739603560f5a2418060bbc457e5c8de8c36f0967d4957437d",
+      "output": "19623f99684590cb82e8c9db9ea4105cf57a56eb5b2507f13ab135dbbdcbc145"
+    },
+    "src/api/kubb/hooks/useGetApiV1IntervalosSimples.ts": {
+      "source": "f44d4873d45e5e2e012712401042ebb380a75b5172391dfde4ce37fe7c8c34dd",
+      "output": "ac9f6a2c4685d69c62148fddefa2676a5ea9a12ac73ff62866958a1ff941421f"
+    },
+    "src/api/kubb/hooks/useGetApiV1Notas.ts": {
+      "source": "77b9ff43dd861efa8074284667211f0c694bd6f2c2dfa97195593d9b1f33918c",
+      "output": "74e57a48a8f6abdbc8622620a156a4f8c9855fe94372745589dbf6ca402c8b5c"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasClassesSonoras.ts": {
+      "source": "285484ed09de7cf3dfe6f65d0b3cbb9bef3b66257ef24dbd007c27f579032419",
+      "output": "77023d3cafaa56937ef196f3da86b0d7ef5c4e0f92c74f0d8db99fbddb12a51e"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasComparar.ts": {
+      "source": "a13496ccae80e2371a39bfc4881fe99c38414035e6b7ae4ef84d6f1df261adc2",
+      "output": "f42d981b3496a8e1643eaf68059da5d57df88819abcd82351ef21820160bb7cf"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasEnarmonicas.ts": {
+      "source": "5648c5d75af97019538aa0b8e975ee77ce9c05674e3c0b6c470418e830bc200e",
+      "output": "d5949df04a549d36f9b63de2f1ee5beb12e505e7a85d90f37b8fa74844d61885"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasId.ts": {
+      "source": "79f31bfcc055e95bf8dc6a8d6210de66d4e75fc10da2f9dd4fd67960c018f420",
+      "output": "cdcdbb5048b8e1e3cab4c10de811bee6af465a03152a5606ea0a62a6e32f48eb"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasIdDeslocamento.ts": {
+      "source": "e39577d00a3eb834e685c094fa51a8ff3b11b57f7b650a27b0caae30a5b5ac6d",
+      "output": "9413f4678f04a8416dc7d37d8992d8cdc5cbf57a1ef2c50464a053b7833303f5"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasIdEnarmonias.ts": {
+      "source": "2baf463b6f984c9a8e664adc5aca41e956f0722153226331f19df508d224f81f",
+      "output": "4362e7cc3770684b4589bc15c805a1869c66fdad2f11a665df57fcaf314fc1e8"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasIdFrequencia.ts": {
+      "source": "0f2b4ea811b0e2eaec77e331928d67999405a5ad0d072f96ee824a144c6df41d",
+      "output": "ce729c93cbf113158e823bf4be7d916444f81a9ae7b5c938b16bfa570673f3cb"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasIdOutrasOitavas.ts": {
+      "source": "eb1448861d99b753a25f1dc63afe9c9711d1c8e8fb0c01b58a26b19cd4c288e1",
+      "output": "221ba5a38f537d56a0ede6851f7b57f1bb00b27650d4ce0d14960cdaa4d2c88c"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasIdVizinhas.ts": {
+      "source": "6c2b383809999644364d8c2061c4410159e3208ea69ad06a7efdddb74ba172de",
+      "output": "126691441f3dc6f651f031440e557d9379e0d3de637ce060fe5c6b8649d99845"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasMidiMidi.ts": {
+      "source": "26b84bce684796d4a4a561166bcf4c53e1a6978093590f5e7ebd1accb591a432",
+      "output": "67338526a06d4129c53d6a104d7a5ad537ff7b38fed97592570d4bfab389cc05"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasMidiMidiPrincipal.ts": {
+      "source": "ed4fb27c45e8a047bb3ae2b2767db1ff50e6a25624dad65c59c3fab1cb114425",
+      "output": "ad8dc5ea04c89b5ba9e1208e81b0125904b785ff9ac2f1ffff638eaae07685ef"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasOitavaOitava.ts": {
+      "source": "603b845530a2be9d3fe1e38771c470c40c3d389c418185a380d2acc8b332d831",
+      "output": "b42c8c443c50d2e12a64b0271d7b7b09d8c071132b9cdb95c111c8e3c0461b5e"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasOitavas.ts": {
+      "source": "5bc44551923271ff25646629d6f1a973c088b60d9bc2d8d6421e46c4e759dff1",
+      "output": "4ba403cb2abc3f7c682482c800942c2af684a35fcfeda02a3e999686666cd96f"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasPorCifra.ts": {
+      "source": "62a18f511f9eab0f883054148c4bafbc5a91960244c0ebf69ba54ade1dfd7469",
+      "output": "60152f8cceb9493eaf2a9c51c6ad192601ecc35042819609ff99823f902b1649"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasPorFrequencia.ts": {
+      "source": "fd9cf89113342145a7564a6c5b2f7058302b6c4fa111cea2cc884796d681f400",
+      "output": "18411292e863718099174f151d06c5de6253727aae39f3ad1ed1690df7ffd204"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasPorNome.ts": {
+      "source": "5aa6d06d3a1fef647d7753b6e1ff06c7ffea185a3be36d28d60cea26e1c050ab",
+      "output": "6aab7ad25993505e37c96662989ae28134f4a0e31e4f0e85e4a45de5440a0a63"
+    },
+    "src/api/kubb/hooks/useGetApiV1NotasPrincipais.ts": {
+      "source": "faaf24ebf529f669adb3b012d021ff1275f47674fbfe584b6ba44e210d6eae31",
+      "output": "1a150eeb64298b0a87ee80d91cac489718027ef6e6df13ac27f51dbdb6239933"
+    },
+    "src/api/kubb/hooks/useGetApiV1TeoriaMusicalCatalogos.ts": {
+      "source": "7434f00e31dd09452dd8cb43f31283d0c81d47c793a806754d73041be9930baf",
+      "output": "93054fe175f3575455dc8dd72787740eab4fe89d342c1e37b55d7fb980a019a1"
+    },
+    "src/api/kubb/hooks/useGetApiV1TeoriaMusicalInicializacao.ts": {
+      "source": "f57d73f4713cbee6b7f86e16806d0ede562648c2b0be3228c77540198ae21fe9",
+      "output": "8049e035dce119e49937bd2eec688716e73bc2523b3d100d2f6a9a72b29b8f18"
+    },
+    "src/api/kubb/hooks/useGetApiV1TeoriaMusicalMapaCromatico.ts": {
+      "source": "60eb7f53ba41964d57336da30e64385a0d434e1a735f5adab63ad8049dc16ae6",
+      "output": "8072f786edda896871f216d7abf627fd062d1d285e97cf2d48234b234a80acda"
+    },
+    "src/api/kubb/hooks/useGetApiV1TeoriaMusicalResumo.ts": {
+      "source": "4f2bc8b45dfd9280b8d53e85456aa03f22d5ba6034d9c9281b2071e751ce3f78",
+      "output": "7e0723cfc65c43d128df0321873ede05c1973292a715159fc9499812a7b49f04"
+    },
+    "src/api/kubb/hooks/useGetApiV1TeoriaMusicalTeclado.ts": {
+      "source": "7584d01331f6d4482be02481138cdd3a70f767cdff5117d978e541479a923e40",
+      "output": "332a5831a465c861888556db567d8afa5eb7ae7e46f801ac1ebea2c56c41aac9"
+    },
+    "src/api/kubb/hooks/usePostApiV1EscalasComparar.ts": {
+      "source": "cd47e0da2771f2c831c98fbd5d0967c1e887efbd9e295287cd8c28f0e422719f",
+      "output": "c12b7222771a85e05fb72f8233a133ffb964aa3a339704a6800abd7602639689"
+    },
+    "src/api/kubb/hooks/usePostApiV1IntervalosCompararLote.ts": {
+      "source": "2905f004b49ec3e49414f219df93d0b0ecdfdddbebb52ffefff9f2d3201cffe8",
+      "output": "90aa8ce22fed329f0f7cd0a718c29442401b625205745984f2676ae5d135e84b"
+    },
+    "src/api/kubb/hooks/usePostApiV1NotasLote.ts": {
+      "source": "7a36251a4182353bb211b4c4de16e6ae416e3f742834848a8328122e66e7b581",
+      "output": "2229cf3d563639a3f22db2f4bf43955be5d61d671cf0382e488a3682974ddcc3"
+    },
+    "src/api/kubb/hooks/useUEA01ListarAnotacoes.ts": {
+      "source": "e78fc01d407b0d912147319fe71add319b9453d68338f42481ed16dbb5cda5ee",
+      "output": "acd8007f7e7550c0d8b6503e69fb4451b4ce95b6a073e8686b80e6208d9ea28e"
+    },
+    "src/api/kubb/hooks/useUEA02ObterAnotacao.ts": {
+      "source": "d9751d1cf98af5e34cafc507ec19aa36914d10adb3631ed4533cf39400d06c9c",
+      "output": "3510cdd136e43da484498c333ef9662a69606356b179fb8a1ac318927b7dded0"
+    },
+    "src/api/kubb/hooks/useUEA03CriarAnotacao.ts": {
+      "source": "a0a0044e2848a676c22e1a1cdc18a3bfe9c7ef42a7ddb552e59c2fdb087d4579",
+      "output": "714cc003ad819d50c5a05e317c047c8168847d9cb711f49e859f2ba673906b90"
+    },
+    "src/api/kubb/hooks/useUEA04EditarAnotacao.ts": {
+      "source": "d39e9fb01fda1d80e742cd531b455ab81673846582ced14823a84fb8ee9ccaaa",
+      "output": "e34333d05f98092eee2611a394c8aee1de82bdcffe3c2a000ec3223a59e311e3"
+    },
+    "src/api/kubb/hooks/useUEA05ArquivarAnotacao.ts": {
+      "source": "9e14a0a6986b9e74a32249d774af3a79a5825115bf4957973ad41d488002eb90",
+      "output": "a437187730832e78617025d58e45198a4c7962dc41e51ca469fc5aadd478728a"
+    },
+    "src/api/kubb/hooks/useUEA06ExcluirAnotacao.ts": {
+      "source": "11a4a5c753da40116875db2d39ffac7fd65b6d6edbe6dffe5e31c8fd95c797b1",
+      "output": "014f530f7b654498defaef148b29a8b62881216588d4f19e49d60261ce823554"
+    },
+    "src/api/kubb/hooks/useUEC01ListarInstrumentos.ts": {
+      "source": "be2ed105a4657bfe673c14951b4f51a53d9a6ea4ae4886dc66a34e2e342d11ea",
+      "output": "d43c0a80ad4b564f70e2f0d2a2610d3d1c4b5ba02856b96ad39ff64752c47190"
+    },
+    "src/api/kubb/hooks/useUEC02ListarEstilosMusicais.ts": {
+      "source": "b7ae2ee6bfcb490e4a4d6843d06f833c4768a9b95e641c91fa3caee79310fa29",
+      "output": "73bee580e7f16ec62fb6e6ab4aec7307ebf0e8839bdb2c3b3f8b1ffcf80cd421"
+    },
+    "src/api/kubb/hooks/useUEC03ListarCategoriasExercicio.ts": {
+      "source": "c2b7145c44f49eac673875bdbbfd44d5986506e4f76f019e46bb8beb15912fc8",
+      "output": "7c83a351b0d68985152256c6be573a5bf6ae73429d7f8e0acfbc2cb00cc4673e"
+    },
+    "src/api/kubb/hooks/useUEC04ListarTiposConteudo.ts": {
+      "source": "caea3c1e77ffed8363e167f884b94869209583f4c45b40977c73b6e40ca82123",
+      "output": "60bf62fb1ebeb8f6d121452968204d0d6f389711a82c83f2e085d311da0f1fbf"
+    },
+    "src/api/kubb/hooks/useUEC05ListarTiposPlano.ts": {
+      "source": "4b09c6ac855222ba1ef47bfae257a893337b02744a18815222114465a6ea5e89",
+      "output": "472fabe29ebf9d2ea5febc7a384111efe4524d0258819d732bddda09c428c8d3"
+    },
+    "src/api/kubb/hooks/useUEE01ListarExercicios.ts": {
+      "source": "22cbdb357a9f2892636e462d0097b1dc397d3220e83c6a6b05048f00b66d4c63",
+      "output": "e50909dcd3e334f8cb670b6819df80a95862d8040ca1362e145176f3f9b0b3e9"
+    },
+    "src/api/kubb/hooks/useUEE02ObterExercicio.ts": {
+      "source": "08325d63ed928e8d002e426503b7ecf0f44f0a65f1dbd592c82ec3a1e41de8ac",
+      "output": "db839184ef9ac8877bc045ef5aa49f75a0469186b6f83a2cad372135cc59cb85"
+    },
+    "src/api/kubb/hooks/useUEE03ListarConteudos.ts": {
+      "source": "3e782a7f61df01fe049eea68ccf77654318e8346adda508518de74ccc971efed",
+      "output": "22c3f137bebd5de0a406ed68be8364a63eae56ce632df031f5752a8607b32738"
+    },
+    "src/api/kubb/hooks/useUEE04ObterConteudo.ts": {
+      "source": "13452dc009e88ab7e0ddba9963145fb6f6a00f91d135624d4e5889c139a07776",
+      "output": "1597fe7525e2852fb4e1f5444d917c3701e08db24bff9383aa74105fd76ce87b"
+    },
+    "src/api/kubb/hooks/useUEE05CriarExercicio.ts": {
+      "source": "8a728f821df2a3164f47b62c3f5a7af6f1e2dc0aaade47e13d5d5ea8074c26a9",
+      "output": "b04b1fa6a4bbdaac17f69f999ad0daf6c9c4396a952cf1570f6206ebd9297842"
+    },
+    "src/api/kubb/hooks/useUEE06EditarExercicio.ts": {
+      "source": "993fac08074fd8393550085471fc5425ad52577902b438901fdda87442431ad8",
+      "output": "665bd74c47fd24454a60e049a7fdd71ce4f851044aa2bff62789015db4a52e78"
+    },
+    "src/api/kubb/hooks/useUEE07CopiarExercicio.ts": {
+      "source": "86214b9c02a57cfabdd54fc3cc03947ac175862638ad62084bf8045e9eb829cb",
+      "output": "70d4e3343f2bcd5568381dd94e28ac8f31d8b0730659296fee6d1f3b74a8dc77"
+    },
+    "src/api/kubb/hooks/useUEE08DisponibilidadeExercicio.ts": {
+      "source": "b95736179888042273c2a6091bc892640b6f04a0e5b8a315bb1c36bf1c51cc05",
+      "output": "d20e80ca6a34975a47c8159200ecf5cbef12f14406c95df076f46eacb9d2a957"
+    },
+    "src/api/kubb/hooks/useUEE09ExcluirExercicio.ts": {
+      "source": "4a2701f98872dae91a2eeff06faa2821670e8444490b06b50255eae28868546d",
+      "output": "ae98c0d7d300fb5d1750375c5be8caba54fdde7a7a1d463460614ca18e8b41d3"
+    },
+    "src/api/kubb/hooks/useUEE10AdicionarConteudo.ts": {
+      "source": "bd3f2568e27ca86e346995991c97155e52e09e029dc82e03d0aea7fef87e60cc",
+      "output": "697be35b2b13e6214918549b6269294d256c3115e2913d9c8ecee3d0420e01e6"
+    },
+    "src/api/kubb/hooks/useUEE11EditarConteudo.ts": {
+      "source": "5411aff402ab5ae966911521bba9af92c546d06ef9b463b2df9ec37788d4a0b1",
+      "output": "30ce5c5c38b901dcd122a2bb2aafb664b579b9f8068139c3a1dd44f46f5708a6"
+    },
+    "src/api/kubb/hooks/useUEE12ExcluirConteudo.ts": {
+      "source": "b0d62e4c880712687ec1b85a1d6ef5ac15305e0ff4b42efc400fefc0542fafa3",
+      "output": "3a08e82dfded8faec2361baa6a79598f0f4ba9e953cbbbc91db0ffd14a376ea1"
+    },
+    "src/api/kubb/hooks/useUEE13OrdenarConteudos.ts": {
+      "source": "7c1aacdee6b891dc89bd3eb0a6e0d3264c199b2793795d19c0727583235bca8e",
+      "output": "13206b7233fbca7f3ec7ad20570b0867ff9dc6d9d0f7b8e5c05cb7d37cf24300"
+    },
+    "src/api/kubb/hooks/useUEE14SubstituirInstrumentos.ts": {
+      "source": "547b8282095c497a2323e16359d09435fcbf7cb81fa81ec98de72296969ef108",
+      "output": "06c19fe077d0b1cd570f2fd7274b0d70bc22ce6012f33d3cd060f637ec1ec4b7"
+    },
+    "src/api/kubb/hooks/useUEE15SubstituirEstilos.ts": {
+      "source": "9b7fa8b49e2c3f4b3d5674bff65a654a590d9405edd77d589f0acc8a5119f112",
+      "output": "bb838a5842998d4d5e9b1a2114b58ef6f5bf567d55a4320ffa18a91db114cc98"
+    },
+    "src/api/kubb/hooks/useUEE16CriarExercicioOficial.ts": {
+      "source": "17aae262c6ebc3d47755e0b24b2892b2ef86fe27f71730533e27a6d0dc4d613d",
+      "output": "b23eeffe9371ebe5e77478bc5681969c0af86cde7b50a050724cc38a3f37fb7f"
+    },
+    "src/api/kubb/hooks/useUEP01ListarPlanos.ts": {
+      "source": "0f1c3f4e8c50bbe2c0c8380ad973597ab36afea5050bb6c76e3f032b1dd18712",
+      "output": "11334463a1353bccd334804bc662f77f8fccd8ccfcbecf600e1759763c39b04a"
+    },
+    "src/api/kubb/hooks/useUEP02ObterPlano.ts": {
+      "source": "c512dbf7d5f4a42ea8b392d1b2b3faa80d57cb4eccb27808df0c2fd0567a3990",
+      "output": "1800ee84474d992f6540190519bb6489106468e99a64a04508039d3a1e1fc72b"
+    },
+    "src/api/kubb/hooks/useUEP03Criar.ts": {
+      "source": "1011928897dd6a14f6c14310f978165969cd0d92f52a630e2da9dacd1562118f",
+      "output": "c2780e71a055094934755aee21885668e01cab73c3d0322862cad13fb80a63b9"
+    },
+    "src/api/kubb/hooks/useUEP04Editar.ts": {
+      "source": "9122bf7244f7d7f8287c8d57ead618229b06922e8c2b26965e91380a40275e1d",
+      "output": "55c2551991c0a6d120b989a9573ae9ab72d04ea7a2db11f99b306005f777089a"
+    },
+    "src/api/kubb/hooks/useUEP05Disponibilidade.ts": {
+      "source": "a0e2d47becd871a629a09c9dbe2a3e7ac1b41484e7f5c7b92ca09bcedee4bda7",
+      "output": "6d6911b741d752b9b983407b07a464d790c507ea4b3866156045d05ee166aa71"
+    },
+    "src/api/kubb/hooks/useUEP06Arquivar.ts": {
+      "source": "eaecb84df8ec542be04bb4bbc991682f3f50e124b0cccef36e731fdeea4d6cce",
+      "output": "03cbdc7eb5080445a77206ac3c197dac9d81d588b85bd995295bcfc685989a08"
+    },
+    "src/api/kubb/hooks/useUEP07Excluir.ts": {
+      "source": "e37f7d4ce8795ebcbcf3d0e2e75a7b0801173ed7acfc405c4cdaee0d30da3891",
+      "output": "c3c0b62c84f12fdfd2e29e9bbcaa4a4df09140859d7d0e6ee20438ea66a6bc97"
+    },
+    "src/api/kubb/hooks/useUEP08ListarAtividades.ts": {
+      "source": "8964270545ab4072b4f97942ea51d74c31b9b33ce7b5211c494e6c9461857640",
+      "output": "c4fa75f2a9328cea30f54d4c76c0d3483487f7966f73728aee983f00e45c0df0"
+    },
+    "src/api/kubb/hooks/useUEP09ObterAtividade.ts": {
+      "source": "4a33178dc6ab70b494dfa30ed8519c2283acdbd9d3036cbe179ab73b7b1eb56f",
+      "output": "8f9ec2a11a58a3db7e51bff5ea4aa4e102406e344831f6da914e9c900d6cb4c0"
+    },
+    "src/api/kubb/hooks/useUEP10AdicionarAtividade.ts": {
+      "source": "36f73a52bd1eb625cdcb07618827145c30c66f9f8430870c245e5c0bf0333c46",
+      "output": "402922302a6b5ecf849f3d047ddc72d06c7318c68f4fbddc11680722895a7b3a"
+    },
+    "src/api/kubb/hooks/useUEP11EditarAtividade.ts": {
+      "source": "4c167574f6ca70ca426f262ab86d5c8b3b173fe2285975c2c08cfa9c4bc63abe",
+      "output": "9b5b20c3bbf3ab00f78f646d8d41c3ddf39440a3816f614e1509a442fab98b39"
+    },
+    "src/api/kubb/hooks/useUEP12ExcluirAtividade.ts": {
+      "source": "37728acc9176c5e010c2eda0b52f41eaf8e00ee89a40808e06d06262856ba1c5",
+      "output": "f3eb3c968e33635dcdaefd41ef0f277aaa1c5ebc1d8679f0053d567fd003c005"
+    },
+    "src/api/kubb/hooks/useUEP13Ordenar.ts": {
+      "source": "38c0c056860a2bf6510692eaa5748def35b17402c15faf76c2f9ac54b4630599",
+      "output": "13fd5ea253d0a62bf1ecdbfe31caa2f9ca16d73fcaa072cce9d460655368d458"
+    },
+    "src/api/kubb/hooks/useUEP14Instrumentos.ts": {
+      "source": "49a2d61284f89264fd3abf9e9d3e7abb4fe5399919d05ed34a600cf7fa7211df",
+      "output": "62fa62e379710bc4f5eb2d18bd371823102a1d2ffc48d062ae7dd269f89d6e9b"
+    },
+    "src/api/kubb/hooks/useUEP15Estilos.ts": {
+      "source": "0bf5273ad28214dbdff0fcfda6f7184696dce483c06f28a0747da01885526279",
+      "output": "46143b4c255c2bc0cf8fc7c1fed5370050f564dcb6b83c7a2704fef426846f76"
+    },
+    "src/api/kubb/hooks/useUEP16ListarAgenda.ts": {
+      "source": "e321765c3bb558120c0cac0ea5166d0034530e74cb343cf3870598a51782dddc",
+      "output": "7ba59031d566d0f085693062118e50ffad9c60523682414c19a3e2a5f482ee9d"
+    },
+    "src/api/kubb/hooks/useUEP17AdicionarAgenda.ts": {
+      "source": "212bfa2eca17a92626252940325fae4b69c734ffd6dc9642b12a64781ade7df8",
+      "output": "758391502216d2c344e127c943a3187010e410073ef9fe46ffead464c7788f66"
+    },
+    "src/api/kubb/hooks/useUEP18EditarAgenda.ts": {
+      "source": "75d9458844941fb460a3e2303f42f003e30807f6b0926e3276d1777942a42fb9",
+      "output": "f883f36c1ff8ee9bb736a81066afad2b85756da589b780bcba23caade85f5d99"
+    },
+    "src/api/kubb/hooks/useUEP19ExcluirAgenda.ts": {
+      "source": "8191d26fdbc17464b35400c6e0f63e14f5a1ef25973482b622af05608560805b",
+      "output": "ab6d490784cc8ddd214e74fe998f1043896c066b959e073914c8a5f56ff8e4db"
+    },
+    "src/api/kubb/hooks/useUES01Calendario.ts": {
+      "source": "ddb02d127dcfd3e7ee975a9cc8f8f45e796026078f234c7ad9a094476a83dbf2",
+      "output": "5e70666c62a6b8791e3bd2f8105c461090ee1ed9aa05332d53f0fd5b8d8e3076"
+    },
+    "src/api/kubb/hooks/useUES02HistoricoPlano.ts": {
+      "source": "43b46e9b7b01a34a98030b06512227b3397b3e0d9ac99899af3deea52715fb48",
+      "output": "31990eb141b613e6e2a78bb5f3d39041143703c1f5b010e83bff401ca22a4e3b"
+    },
+    "src/api/kubb/hooks/useUES03HistoricoGeral.ts": {
+      "source": "ea7cb2161a976d32ab6a9b0ecc7e74041739ec3e7df5638559122b04bc9f66c9",
+      "output": "5eb3b9b3c8b0eea3b100adb9cc13260bf82a3e412b84ccf7c8b39e019ba881e2"
+    },
+    "src/api/kubb/hooks/useUES04Materializar.ts": {
+      "source": "2d0f240ae5df338280526b33cdea741091e67eed5c4053e6a2b294f4d1ec2fb3",
+      "output": "7fae56168e11caf23dfdb3ce09e1574c7f5e1cf38c47d7e5bc503a1f90c49a8f"
+    },
+    "src/api/kubb/hooks/useUES05ObterSessao.ts": {
+      "source": "5c58dff201c4c2a2599631207cbf05b41464736deeb03e92f251a309380a8995",
+      "output": "e3a2f43692c644745b8f77babca3d4ae999aa892284ca24cc6a902a1a2345dda"
+    },
+    "src/api/kubb/hooks/useUES06IniciarSessao.ts": {
+      "source": "f618c7cb44aa0b77dbbcefc10f67c11d937423e6f6a248dbd51869da51c62d0c",
+      "output": "e310598e8b154f2fb2710ee26b7a1ba3f71c93c4a092f438d3ef240deccd91fb"
+    },
+    "src/api/kubb/hooks/useUES07Checklist.ts": {
+      "source": "e65acae2b29a5a3f5559b75a519fa0b35d4b0e4bc76d79a9a7e6ae14c8676341",
+      "output": "66b7186c521ced41c7295a26bd6513cb724d5f9cd3ff35b7e9e7233f93decd4b"
+    },
+    "src/api/kubb/hooks/useUES08Conclusao.ts": {
+      "source": "a7e113624e400ea2b9140af486db8b1a419ac5a697393220eb7b291363c62bbd",
+      "output": "900d79ba492ca21f1342c2823dfffac074bb15e33f2c2245c750340cd82cbb21"
+    },
+    "src/api/kubb/hooks/useUES09Medicao.ts": {
+      "source": "6d0fb3487d4e2445e869c3b10dc8e9f3e289df22559e48ac05af50587af4db84",
+      "output": "d43ab5f8ce2afb172c1682a06fc729a083b08a6ccb6cee02f30170b0c07df992"
+    },
+    "src/api/kubb/hooks/useUES10Progresso.ts": {
+      "source": "050fa8bf8748387c7268863510f4c859f67663afd75b0446d192d3736c319e68",
+      "output": "cee7022de72380295d29a62d59f0bebdd8cf7b464cef8c87675c45fafa378243"
+    },
+    "src/api/kubb/hooks/useUEU01ProvisionarPerfil.ts": {
+      "source": "0eacbcf49253ebca10a2e0339201669fdee6a924e608ae7789c1a5b09c054f4b",
+      "output": "09d60fc97cc733b6f1f46af651ce20fd736d38551752198beb86338b9a3e58b0"
+    },
+    "src/api/kubb/hooks/useUEU02ObterPerfil.ts": {
+      "source": "ba5c2bc95165a95fbd088165e74d3c1dcfa79e17eb6d2bbe2561c882817ee0e0",
+      "output": "3697c5058fad0d5525122c0f42f7fec03e9a667b58a867db201a0f193d0f9064"
+    },
+    "src/api/kubb/hooks/useUEU03AtualizarPerfil.ts": {
+      "source": "9d67e4d387b86cc0f9b5bd499546558db65cfedb2c8333f9555868dc07e03cc8",
+      "output": "35749acaa33c4e404d71589a4c273fe48711e94b96a6fbd697f8f729af878ec9"
+    },
+    "src/api/kubb/mocks/createAfinacaoDto.ts": {
+      "source": "54618e4c1a3b91b45ed63af3773daa7714479fc22a416fc9c70671ba8f18fe75",
+      "output": "3a168e70825eb99559b0faa13eaa607e298dad0fde0d6785c16f8966ec39bccd"
+    },
+    "src/api/kubb/mocks/createAnotacaoDto.ts": {
+      "source": "58f754b30671d36c2a26988e0361f7dbec5666ddc975244a938f52fd174af4d9",
+      "output": "2be8eda322a3a80b028bd17d155aa0b79567394746257ef4a6e3ab5a2d70d823"
+    },
+    "src/api/kubb/mocks/createAnotacaoResumoDto.ts": {
+      "source": "8bd3a099f435319ca26a51e2fc4c50a6b36fcfa1bef9fecc0f6958ed497b36ef",
+      "output": "8f7ae44ef533dc4dad6abca8cf3cab1bd360c0519a463220a744223daeb82ebb"
+    },
+    "src/api/kubb/mocks/createApiErroDto.ts": {
+      "source": "6561bebf77b29bbcf211587c6d4bf2c61ff80383b021a40dbc5b32e39583b3f2",
+      "output": "f04b4971bca0029dc2ce593650bd1471f3fdc6f829630e88bb4933a4d759e558"
+    },
+    "src/api/kubb/mocks/createAtualizarPerfilRequest.ts": {
+      "source": "5a970eb15f8c61cedbab4aa42726922906b0dd0a993a31ac69a7e68f1bd3d6d6",
+      "output": "178e0087d7772d219c0cdeca1e4c8668bc223fde821fd80c36714a67f0e7ba6d"
+    },
+    "src/api/kubb/mocks/createCalendarioEstudoDto.ts": {
+      "source": "d090da4b061258e7ed09516882b63d0f00efb5b37a26188415a347c47f2e31b2",
+      "output": "7b72a7ff9a2a9628202a1ab650aa2ade4c284a914c9a6db43aef5221913079fd"
+    },
+    "src/api/kubb/mocks/createCardinalidadeDto.ts": {
+      "source": "20e25198ca19ba33caf99f208e2b805cc7296395b3d7fb5f3a653a7a6d4d2c7c",
+      "output": "ba02725a6506741c2ba113c40a4e47e50e3fbf17efdd62e82a327d18f1b8c327"
+    },
+    "src/api/kubb/mocks/createCatalogosTeoriaDto.ts": {
+      "source": "fb68cc64a9c0b2c9b9c6b94e2c1bba05d2e928930e69a62fc07cb611c2964e91",
+      "output": "a7c1d17a060e8ce065eafa0e9a4a61a4152606bd2c143b0da3c4f5dee2759446"
+    },
+    "src/api/kubb/mocks/createClasseSonoraDto.ts": {
+      "source": "fe44463fb0db2a0d6147120d84d637fc1521ed859bd9e1bff3f8804b807f6a0e",
+      "output": "f46defb41106e9b4981d3d02a8844776c31d12886b5b2a5153cb30c34c5957ce"
+    },
+    "src/api/kubb/mocks/createClassificacaoIntervalarDto.ts": {
+      "source": "0891d78e864e147eb2b63d8b04940e67ed8c6f5fe09c45e28bf0e3c48367d3ad",
+      "output": "24185b4f9f49c18b28c0785b67f3585307bf7526f2f444f57b84f8e1ff90819c"
+    },
+    "src/api/kubb/mocks/createComparacaoClassesDto.ts": {
+      "source": "4ccd364377f4caebb0f046302f3d8644e623e442653ae48feab602be040d4710",
+      "output": "b81ac96a065ab9b74f7a88e50472b46616dfa8b034d44c48d499a9f451d4671d"
+    },
+    "src/api/kubb/mocks/createCompararEscalasRequisicao.ts": {
+      "source": "93bf29b2673bc24c82b6ab8aafc3b89363f871d920bbfb61aa7566903007c70a",
+      "output": "49923d2944dedc53c3ecfdbf637e89a6d81c8b2b31d9e2c2a1053814e99d3576"
+    },
+    "src/api/kubb/mocks/createConclusaoSessaoRequest.ts": {
+      "source": "36239d5a941963bb25638bdc404791c59ac013b63d0f92118cdc7851aae963db",
+      "output": "d6752e9173d9f8f565f7f12666754d1c15fc7a3e4959a6b92d64e96b09176211"
+    },
+    "src/api/kubb/mocks/createConfirmacaoAnotacaoDto.ts": {
+      "source": "357563dd62d1440cb7a2e2e3747ae33a87eeaaca7d3ba7d0bfeba74378f8c967",
+      "output": "879bd24ab0d8f72d35db5ff63db3b14e3e64068c8839fc95409a7344869c57e5"
+    },
+    "src/api/kubb/mocks/createConfirmacaoExercicioDto.ts": {
+      "source": "db8b6d7e427f3b1840e2842d62c960be37dbefe4613d7536db341df6a5f08114",
+      "output": "b8c19217cdc1bcc2968f0372e171d21f8c3aca5317f415abe12b9a80d91cc521"
+    },
+    "src/api/kubb/mocks/createConfirmacaoPerfilDto.ts": {
+      "source": "02971899e389f9d7a2cb4232b2b0d1cd61e09a5adb9846f9d45dc0dcf3fe8572",
+      "output": "4a1138fc93fa3337ba806c8c30d9fce2a46f8002783d7c81ce85e13a8207440d"
+    },
+    "src/api/kubb/mocks/createConfirmacaoPlanoDto.ts": {
+      "source": "e41aab8e4d061ff2a375723d7943c29d8cafdcddbc4db31be3ea7a6af46173e5",
+      "output": "d7a75ed26f8981af68b270714a4e7cfed52d5b212995381411a93ac64d39e47d"
+    },
+    "src/api/kubb/mocks/createConfirmacaoSessaoDto.ts": {
+      "source": "2356f051a1aaa25b788f6bc6cf9855e7dbe6e5240d8e8be65bf00bd78cdcc588",
+      "output": "ec5ec247a49fa98f3d8df1d66cccd4b7535fef1fb76c8cab9e0fd0db374f2cdc"
+    },
+    "src/api/kubb/mocks/createContagemTabelaDto.ts": {
+      "source": "d8a4dc2d36572693e0ec67bd2fac29c35c2b4aa56db0e2846b7cfcfc5f0d9d57",
+      "output": "9bb3c547c6f777701e9f614790636abcf2e2da016afacfc3233e401703b199fa"
+    },
+    "src/api/kubb/mocks/createConteudoExercicioDto.ts": {
+      "source": "55682028c28e4f4d890a1a75d8355f78bfd62cac7b808b7c14ec19b6e4e69cb0",
+      "output": "45b995aa96de1eebba5ac0ea79d6ee29410ad1e1849939102659ea6aeac051ed"
+    },
+    "src/api/kubb/mocks/createConteudoResumoDto.ts": {
+      "source": "8133b8eb2e1dbdb97e410a8b7748a9cf033d54e850c7d35dd0b985487e7b2556",
+      "output": "90ff5af6e655f4ad67f81812c5fccef73c058ac2cde60af05668cf615a9ac16f"
+    },
+    "src/api/kubb/mocks/createCopiarExercicioRequest.ts": {
+      "source": "35ccc354822fd87a40e183b246f0a14403a73925f46f54086262fed11daa9cfc",
+      "output": "06104b1f1817d155820caa615eb877847cadeb49fe2cff12b66f34ce65719464"
+    },
+    "src/api/kubb/mocks/createCorrespondenciaEscalaDto.ts": {
+      "source": "9bb9c200d3843e09da90ba3a9bb095b714861e71a1364a50569e821bafbc5d07",
+      "output": "f5ae526b051b07f46997dbdcc7cfc45a2e93cdd04a73070f6e19f184b75e8464"
+    },
+    "src/api/kubb/mocks/createCriarAnotacaoRequest.ts": {
+      "source": "61e02fa6913c2509148c021904379f83e9569a5cc3bde17e247ffa8d911fbff0",
+      "output": "f0e3cb083ab5612b8a79a3be784f7e44bcabaf9dc58be0826466038abb9ded37"
+    },
+    "src/api/kubb/mocks/createCriarConteudoRequest.ts": {
+      "source": "97c99ea9bcd180d283e2efe0ec326c82363fd978fe6bee33f0c0c621ddffd765",
+      "output": "5ca0da66f37787ef8d5d7257cb32769262f01dfb34d035371ebf0b59d92158e7"
+    },
+    "src/api/kubb/mocks/createCriarExercicioOficialRequest.ts": {
+      "source": "6c22bedc7046e891cdfe33282a9f55ad02ff533683aa9c2f658005db7237845a",
+      "output": "4e6e93ea0a8ca0d2270231ff150861cc49f82ecd3fbea89aab0b5c302ad2b8c6"
+    },
+    "src/api/kubb/mocks/createCriarExercicioRequest.ts": {
+      "source": "99df5b09e7e5d2bb5740313a29730046c3d3aa11cccc4301df3de38f53d81b86",
+      "output": "13014d5ebadf0b7bdb987c7d92beaa15460db97811be4eb787452cff5c0e56c5"
+    },
+    "src/api/kubb/mocks/createCriarPlanoAgendaRequest.ts": {
+      "source": "16a2dd13dfc302ff72b65d2fca73565dbef781e2aa6fa2f47e01bbc1c5017a7d",
+      "output": "8e89785ac1147ebef1da8e781f3868a337767684e30184000f0033016769d0de"
+    },
+    "src/api/kubb/mocks/createCriarPlanoAtividadeRequest.ts": {
+      "source": "9e3387c1c37278b758724878bba6689a271b0513b158e416dc3443335f425fbc",
+      "output": "58a8d373fe98c69730d55491dd6565063941a9c77f5a8b1df8ebc53bb6df74f4"
+    },
+    "src/api/kubb/mocks/createCriarPlanoRequest.ts": {
+      "source": "69ea414df24e1cdb67d57be7eb30a590d07a8514d69fcc729c1d3f02facb6040",
+      "output": "ce9f9043a2f0a042ec441247c1b618624ebef6ec40e66260766ae6c924961503"
+    },
+    "src/api/kubb/mocks/createDefinirArquivamentoRequest.ts": {
+      "source": "0a822550490f71b82acc7bb2c77f74f030c46a4074391d1dd5a0e436b9db250a",
+      "output": "baab5227b19ef7fca70f143b9d941d14de2bd36eda472e7347d87bdf27c0fcfd"
+    },
+    "src/api/kubb/mocks/createDefinirDisponibilidadeRequest.ts": {
+      "source": "aa67b96b7cd8c7af728ea3e6cb15b4b2fafee38b02736498bc4079e9dc046b28",
+      "output": "69f545ece6861f2e320705a382a1bda8dbe764e6599b61e18540c1f93fcec49a"
+    },
+    "src/api/kubb/mocks/createDeslocamentoCromaticoDto.ts": {
+      "source": "64a1d6df05c625c9d90f47c1176c857a0766ed14d4a9704cb9e37b742143d229",
+      "output": "8b0d4adcdec3654df38f30d83c67135e78289bdfe1d98b27d5f0e9916ee32ca1"
+    },
+    "src/api/kubb/mocks/createDirecaoDto.ts": {
+      "source": "b1c041d9d8605539bf509396ecf73587ac2db1e54dbe799c166a14074ea1797b",
+      "output": "8357c239ea5fb3a274972a4769abb8cd673fa22868444a546641c7f15ff2c41e"
+    },
+    "src/api/kubb/mocks/createEditarAnotacaoRequest.ts": {
+      "source": "eccf665e609b97187e94fc3cdf7da70fb4ea88d41acbd1fcf52d56eb93eba169",
+      "output": "13bc1eb4a33dc80e2f9f1d2ac9d5163ee5d980d72fddda34e7eafc4f566e8ea9"
+    },
+    "src/api/kubb/mocks/createEditarConteudoRequest.ts": {
+      "source": "e19b90344afe0b8c70108d1408cc216d51bbcccafbc931e80a2c9bda23bcca02",
+      "output": "232b551c77a51767e890922e931072a60c4dc6dd1388d9984a1bf4465f9948a7"
+    },
+    "src/api/kubb/mocks/createEditarExercicioRequest.ts": {
+      "source": "03df57e46a3ea3e4ed4f8d841684b94a3e399d0b8fb7a391fe7b824b48780bb1",
+      "output": "b781aa170426873cab73902adc80b166a5eeb269058df6be577f836ce7143b08"
+    },
+    "src/api/kubb/mocks/createEditarPlanoAgendaRequest.ts": {
+      "source": "a6f3c852d2a8cb95b572d7d1549bd371fabf90db72df3fbd30b97c491f0da050",
+      "output": "ae58737833453cf11419529b969cf5ce2f43fc5c5b74c932153983107fb3de91"
+    },
+    "src/api/kubb/mocks/createEditarPlanoAtividadeRequest.ts": {
+      "source": "1869f8af8b6c6e1d3b2cf280a4ea644d4c8b16a9d77ad6f7d27f439a66798f33",
+      "output": "15bea5af100060b063ba704c38ea8c33e918cfb4b165a3562fc18dbd45b03aa2"
+    },
+    "src/api/kubb/mocks/createEditarPlanoRequest.ts": {
+      "source": "80fef34b19f58afddbd8b5bef9f97c3ed99f3a49a4a72065693ab15f07f6a435",
+      "output": "dce7f4b46af0a6f83a2fb1bd646ae20ae915ef522c0d1b18532a86483bcaa77a"
+    },
+    "src/api/kubb/mocks/createElementoEscalaDto.ts": {
+      "source": "0fa8bb006bd42a6749fad30bb8149c0b1accc0de3a6a5411c829fc1f298461d2",
+      "output": "94a5bd2f822ed6543cc2eef6ba9c923e90be6cc6323a348969ebb5fa5c678e02"
+    },
+    "src/api/kubb/mocks/createEscalaCardinalidadeDto.ts": {
+      "source": "3b0dff170d56dafa66d56314864a3e972a4be0bbdfd1cc1ab7631da6ba20f349",
+      "output": "5bd428695bb860b708fea7c20da604ded84084f0d53ceb9e3d9fa9f642de4e5c"
+    },
+    "src/api/kubb/mocks/createEscalaClassificacaoDto.ts": {
+      "source": "7aecc4590df874edb27cc2c6a4d52ebf98e5758dc039df0d91834df452c3955f",
+      "output": "f5904fd66d6db0af7fb6dec0b0d909abcffa7a1a16f419cd7d054b3420783950"
+    },
+    "src/api/kubb/mocks/createEscalaComparacaoDto.ts": {
+      "source": "d671ca5780316a6ea706bbf7884f9b2f4c9ff3e0fbb8f0a20b5e07dace9e33c9",
+      "output": "f5fc3efb425673006ee64261cc61389d81fc652180efb23295cdaa02bd6547ab"
+    },
+    "src/api/kubb/mocks/createEscalaDto.ts": {
+      "source": "200e947de0a105c73688983372606eb3a3f2d82bb80b46aeadc608ea2e67ef5c",
+      "output": "394dae523f44c509b4eafb29d6a00d624d7bca22090fba16a0697367ce80a31f"
+    },
+    "src/api/kubb/mocks/createEscalaEstruturaDto.ts": {
+      "source": "afafcac28bf71bab1da168c04eb2ba43081fd8da928e13622cf50940e531056a",
+      "output": "0768c860c5524b9367d8349cd41d0ba8c9aef928d355a5a378745d45efa14620"
+    },
+    "src/api/kubb/mocks/createEscalaFormaDto.ts": {
+      "source": "604e4f61ed048de2d2e56a4d82cd22b776ec5c9ffca272b3582d9e0c886717bf",
+      "output": "3c4b2868813a59f122d5ba014f8cbbf86adfc9f7bc12e26ec097f71b97d8a44a"
+    },
+    "src/api/kubb/mocks/createEscalaFormulaDto.ts": {
+      "source": "55ac77a9f5d402140969b825ab6c4c600db239dd516b20b434c015f451feb87a",
+      "output": "e7094aaea3a816b69d6c8a7ae459f90c80edfb7cf2aec34a78f5109be79d1294"
+    },
+    "src/api/kubb/mocks/createEscalaInicializacaoDto.ts": {
+      "source": "13cab6be3ff4d719b5125dd086dd284b5d9933a400e1be5124ec5cdc3f58bb6d",
+      "output": "db6e8f6ddfe97c814c823b3e74bdce1de66b82011f566771108d5bd1bebbbe41"
+    },
+    "src/api/kubb/mocks/createEscalaMaterializadaDto.ts": {
+      "source": "6ab80cec1dc8a4b8c3b03f49bffc0d8199d205c84cb63ba5d28b2d2099c69f06",
+      "output": "fcd759b22623e5a40ff081b3c42daa037e4433d56954542d6ce81907e4fd3e9f"
+    },
+    "src/api/kubb/mocks/createExcluirRecursoRequest.ts": {
+      "source": "9f09d551cdf6248cabff04f02f533b14f222d10bda5e81581591ea8b331d07f9",
+      "output": "38a3945367e81be3b83aa727f2e4c3eb2051079d6596babf1c012d091284703d"
+    },
+    "src/api/kubb/mocks/createExercicioDto.ts": {
+      "source": "ad5c6cfc7bfa93226bd6911fb8d623a722487235b9ce5dacd039abfce16b3eba",
+      "output": "db2017130a322910351a9d238c2d6b43e075076f913abe59b4968934864f45c0"
+    },
+    "src/api/kubb/mocks/createExercicioResumoDto.ts": {
+      "source": "cfa5d139021baab6461b733246da6bfd6ca8a3f9bd987d21ee24eb94925c6ab4",
+      "output": "c0749fa413e28480cefe52c406d6a77c54e1e10331fbfe996322e72115913ca6"
+    },
+    "src/api/kubb/mocks/createExtensaoDto.ts": {
+      "source": "cf03a2b00d1f4c126a9ee36922990e7209ee72da946baa8a8f51c380977a3f19",
+      "output": "483e4a35e85d3086d1ec9a1908e0559fc1e0236fcc9c23c558eb09d44d835547"
+    },
+    "src/api/kubb/mocks/createFormaComparadaDto.ts": {
+      "source": "ccfafb012e41c039eccebfb3eed9eeaf634af489c4a4c323e125a51b253e7b01",
+      "output": "c6b6984585cdaef09993195af83cd144304429229095167bb63a51dfa582a12f"
+    },
+    "src/api/kubb/mocks/createFormaInicializacaoDto.ts": {
+      "source": "04926df19114e806185d0c7922264b5c715aa7b8f7c7e5cb70b6624fdacc0cbd",
+      "output": "69d1dfaa5cd709af0b778e06467964f424442a78e4bbd03ecc012cd6b1d207ed"
+    },
+    "src/api/kubb/mocks/createFrequenciaDto.ts": {
+      "source": "6c1720bc16a238c9e9b38732435a328d03d02454ceab01564c0af9898bcab9f3",
+      "output": "dfef3c10880ca7f0587bef6c06adf56337a8219d5ee378685944c52a71ebb217"
+    },
+    "src/api/kubb/mocks/createGetApiV1CatalogosCardinalidadesEscalares.ts": {
+      "source": "d9d0e6b3efe31a43a5a6ba3bb1c9f1744046e22e2a21812e7c2d6742cd05cfb3",
+      "output": "a1be6d65fda7b2063a71010168b0d5e12e8af92e7dc0504f541b0a60df292fe6"
+    },
+    "src/api/kubb/mocks/createGetApiV1CatalogosCardinalidadesEscalaresId.ts": {
+      "source": "7e6c40d1b0b56dfdc379102eaa323be673f4373b143460686b1f2d7c1e3f2f11",
+      "output": "82b23aa02b01b212a7c98487c94627b6e7c7fcea627b025684b5cfeb3a7de2e5"
+    },
+    "src/api/kubb/mocks/createGetApiV1CatalogosClassificacoesEscalares.ts": {
+      "source": "400690dbe2312e7b7e3c5acdf1af958ae8704d1f464409e7c7a9a41521d137e3",
+      "output": "8bf750c5553c11a40bd2b0fceba516344939bcb23cae85486c15f1862b624c61"
+    },
+    "src/api/kubb/mocks/createGetApiV1CatalogosClassificacoesEscalaresId.ts": {
+      "source": "c8fc8faffe698d1520694cfda5e6087de000f30183b3d84001cffab5d18bef1e",
+      "output": "6e6ffa7def2cdc655b74b60d3cf37147c6348908c39e770983479c66cc5ddd2a"
+    },
+    "src/api/kubb/mocks/createGetApiV1CatalogosDirecoesIntervalares.ts": {
+      "source": "bb45a9fe9c1093358c1dbbf589d8f24f265ab9874b77c1f9012973f54026780f",
+      "output": "c9d39db39c10ddd6ac09c4db6143b4e001063c7728f35a8bc00bb4761db66107"
+    },
+    "src/api/kubb/mocks/createGetApiV1CatalogosDirecoesIntervalaresId.ts": {
+      "source": "f455d199ceae78e585b7ad62f697162b154efdd932c6aa1d19e96d754fc7a4ad",
+      "output": "e9e5f8475ccecb0c89ebf771054d6be462de239cc4267585ae573a8c6e79d4af"
+    },
+    "src/api/kubb/mocks/createGetApiV1CatalogosExtensoesIntervalares.ts": {
+      "source": "a037a65805385516baaa542ccd5fb3493ab5da6781edd02d9452abed6422be76",
+      "output": "68fdd387f705d390c2f1c3a9753f8eea6b861a11b6f187a39ca0cac403ea2b22"
+    },
+    "src/api/kubb/mocks/createGetApiV1CatalogosExtensoesIntervalaresId.ts": {
+      "source": "1ed789683b41c4362c2f5f0b88b95fbac2f83d79a923ad4c6e4440fed9306ed5",
+      "output": "b56abe25bf9eaece63d097a72d245806f5ba0140a7ee0d8725ca9af9d2997164"
+    },
+    "src/api/kubb/mocks/createGetApiV1CatalogosGraus.ts": {
+      "source": "71cc13738dd28208daeaac3184167acb48438ec16480b4df6eb63394a8ee6dcf",
+      "output": "0020a09081ad2e268e741ede187da84e4c684416880ee7b54d1a2ce7e49e9dec"
+    },
+    "src/api/kubb/mocks/createGetApiV1CatalogosGrausId.ts": {
+      "source": "ef1411d75cf4c740736afa0bf2ee50ee7262a6d18ae678b6a50cd69c16eac5a4",
+      "output": "d8c683b60c5123e1af2f107c5dce948843033f10df4ab7971893b8407242e161"
+    },
+    "src/api/kubb/mocks/createGetApiV1Escalas.ts": {
+      "source": "d604b9b540fe1f94fcb7358238792c45a6ab1c2ff5068c603dfe69e563a7dbc8",
+      "output": "7e95eba8d3a2e8a2b116e0c90e62a964fbcb05971e9dc4f1c66916db97d608e7"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasFormas.ts": {
+      "source": "e3f85d82421a81ce668bb38e4798d107e56045a2f521c25c4bd8802ad9962b27",
+      "output": "3b24affc92098b48e96eac64d045c020b1c15be77d8971cad1715ebec67db6af"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasFormasFormaid.ts": {
+      "source": "a8f9ba91d20d84bcd3e3478736cc495ce7260c1ff0eb010bf56c842cabc140f5",
+      "output": "55211ff175a6b4688057eee293131487ff2ae9ab1a15998a445784c9f53fbf26"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasFormasFormaidCardinalidade.ts": {
+      "source": "a2278cd3477bad89b31e9ce6a7f82c6562cdb5423645cea58d5a895287f4b46d",
+      "output": "2d727b066cfa9e6a0440e9e70613326fec1cefbeced7e1a942378d46da2cb633"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasFormasFormaidClassificacoes.ts": {
+      "source": "3510adba08e9c3a182ff214df0310188e9c8957a1ddac30fd020fc6cdfa381ae",
+      "output": "f50298e02cd90d22aa0aaae3e81d38b1924c12fdd0d7110e5700f553922e863c"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasFormasFormaidDistancias.ts": {
+      "source": "1c0b9cf959cff61755d8edbef090ec39ef3b292050b4d80ed1248f8d0480842b",
+      "output": "1baefe0684b305013fc224d893e1c0bea33c9be274256c67f256fafdb9f6a866"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasFormasFormaidEstrutura.ts": {
+      "source": "85a4440be2547de79912761f7c5390eb3efd9b5dcd5f575fb56410c91780c780",
+      "output": "a41602f6b283df332c9de4ac394b508045203eb6fb59e1052298a738dc4fc10f"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasFormasFormaidFormula.ts": {
+      "source": "bd78f87fdeab9605d391cfa4bebf2662b07be4eb238b5ba7095ef666ee527aab",
+      "output": "d13ffd831eb093e77781dfee227101255a0eb8a4d935a572cc46816b56f276ca"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasFormasFormaidGerar.ts": {
+      "source": "28a17146976ee0aec9246eb58f5d794c047edaf4fdbf52aacf57bc4a83df73f5",
+      "output": "c905c055ba8e6ac69f87e10f3a3a4293262c3423d58b474e6bad37563a83d920"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasFormasFormaidIntervalos.ts": {
+      "source": "f7b7c33964aab4b191e1e85bf528d363d38e6b63fbb9e6ee73d2fdeee862c592",
+      "output": "cafe86f982b7ab992297dd1dfabf12c4ce7f05c2c835118698dcdaaf9d35987c"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasFormasFormaidPertence.ts": {
+      "source": "e0256205472dfbcda74bba85ddc6d861b6324407a741943f77e4df4c56d9c27c",
+      "output": "308c212569e99f996c190d08ee736b3af8a15d3444cb88c062fa3fd730304f21"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasFormasFormaidPosicaoNota.ts": {
+      "source": "c33250741c688831a61231c020ca63447a4ee2d1e13db6d4ca116bb2eaea58eb",
+      "output": "6dc435104a6c269125e7b879bb05ae8f33ae7c0c82d1067d5880d83289460f77"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasId.ts": {
+      "source": "c3405b2decc7c78f3e2cbf11b0472516721825351cf62e6e8678ac5b3ec6076b",
+      "output": "819d93ca75c9013e7995a8b6f3118cd2cbad7597916b93d8a663f4d787b8fb08"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasIdFormas.ts": {
+      "source": "e83f16d39102c4063c444e40267200c757b35dd76814009973d9083d7e257349",
+      "output": "d470fadc17cf0db999287537bc087ac818b1f27ff90395374ac6f1f15f65fdd8"
+    },
+    "src/api/kubb/mocks/createGetApiV1EscalasIdGerar.ts": {
+      "source": "3658e9b26f2ce223fc85e3769750107824e5cc052148c1a624660f07cad41e45",
+      "output": "b91289376e356d02843701c3d5c6d096dbd67d47379c1da46c730f3a322eb8ef"
+    },
+    "src/api/kubb/mocks/createGetApiV1Intervalos.ts": {
+      "source": "3ed7bb91127b90461521b9ce33ef838b6fd06bd6bd27d19364c14d47b5843b75",
+      "output": "8d2cc475a884dc9560c5119a568bc2fe3f47612abc0e97601b5858b12ad27bb6"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosComparar.ts": {
+      "source": "2496564d4cef0d11ae645fbf548b40659cbf5a07525c2ed7e2fda97f35706eba",
+      "output": "624ef44430f8b9987fa446ebd5f6b735dc0641101576f99293d2db30ab9eea13"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosCompostos.ts": {
+      "source": "d82b74e1c17d88765b04c31c871532c6076ad6fe915a434e958954a61f83e8b9",
+      "output": "1b7b7e366f8e683ecb7a2219ee6392ba8b025703d6d87e205af89a1bf84d5a06"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosId.ts": {
+      "source": "d3b1a12bffb06e78418e9f4263eb79f02245d6aeaadd5ccef75cdef75182e483",
+      "output": "36d3a12f7a256e4ee07110811d8a587d9ad19f6107e7adc95c295676522a60e3"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosIdAplicar.ts": {
+      "source": "1a42345993355765e887c1fdfa27fc479ec3f74ba25c9c61b9c55bb1e1e5cec3",
+      "output": "266303347fbf96eb437f32d49a9ac5c37b20cfe62d6663b50eed923cfce35595"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosIdClassificacao.ts": {
+      "source": "10d7c6cb225c6dc12f4fccb9c6481fce1db750154c7414fdd8e44be04f10b0a3",
+      "output": "8a2ebc9b9ec36bfd7150dc20ab9d173a41c1e67263f272cc2a8b520365e8e4ba"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosIdEquivalentesSonoros.ts": {
+      "source": "3c59eec7b65da90ceab8b43e8f58c10e8b35174cf0ea88da6bbf68d690b4e0e0",
+      "output": "b20ecb4b346d635b8c9d2daf6c0aeabfd03a630197fe017b3603f35b9eac0a1c"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosIdExpandir.ts": {
+      "source": "2d3c6b211e3b660fb8b457dfabf2e67b373236e143dfb9339b605c4d872990da",
+      "output": "81cf0bc489e287b0f25242fc50b30e7cb0f95520a13337e987584923fe9d4b1b"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosIdInversao.ts": {
+      "source": "40bebbe8db3f8ffccef8251c86aa15010f52b8a06355c9ebaf9068c8b2cc9129",
+      "output": "9f0c82b0ea1958895cd1f765b635587a710db404d4d6a65bc3fdefd6b6f3ac2a"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosIdReduzir.ts": {
+      "source": "58b222b90e7262ff139c97b6bdd61a5c06eb1bfc05fcc970896145b7ecacc178",
+      "output": "3698c2fccae5bef9f3598bbe830cd7d78588834094f0f38052ee80309b839007"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosPorGrauGrau.ts": {
+      "source": "54e79be5835b7229274fcab534bccdb0fd2b3ded78b7dac5083c48d53c3b181a",
+      "output": "c147a3e4a6ddbd02e9860b06de04d409b52cdd527f9c2692110824121b71e66f"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosPorSemitonsSemitons.ts": {
+      "source": "923ba147fa3b76b45f753f1d18bc0518faf383f953347dbc7f03100891389632",
+      "output": "8b6611cc39c71ecc082cdaa288a872e0c6fcf130af90a26a736c348b4b10ae66"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosPorSimbolo.ts": {
+      "source": "e5e89924b4b78ca5733f5f4a0d26f5488b16f278fef5b73235105f92451128ad",
+      "output": "5f2202894250d2d6266475a0abebecde08e4fb5a0d316888af0ee2b531a6a155"
+    },
+    "src/api/kubb/mocks/createGetApiV1IntervalosSimples.ts": {
+      "source": "98cd6b0fd00fe5fe745350ff5b17fe6d2c4097ca41f293c692404ee923825f44",
+      "output": "853dbbeee0dd315f43fd30d143f36c9b2514140c9cd872789450f8a73addebc1"
+    },
+    "src/api/kubb/mocks/createGetApiV1Notas.ts": {
+      "source": "55bfa1dc53245df963cb086526e22d794099e7c3ce88dcbe5c48e036063b996e",
+      "output": "9328f62595d2dc309a4562094b848def2931bae64475a18050924b273c1b1595"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasClassesSonoras.ts": {
+      "source": "13155bf2d3d3437502e99c33bd31b69354df6f3b8cdf60309c1800d382c215bb",
+      "output": "2498b2fe048720d0ae9c7fc5b640fd501eeb0d4702c7082070453ca484dd3486"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasComparar.ts": {
+      "source": "b4585123adb08f5965bc5eb101ea6bd20ef790604f47d8e3a69d6d6e4c5c0184",
+      "output": "8207d934031b307f3f2896f86b25f61823a9f740e410d4e1b88a59ea843fe65f"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasEnarmonicas.ts": {
+      "source": "111f70d813f65551e378947fdc63925d289ec3f17f314f9dd71083772cc1807b",
+      "output": "6fb176ddee6e847a6589b8be9c98e8fd70386329dd3d270309e56d3cba8d6610"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasId.ts": {
+      "source": "78165bfea2cc969544374bb99ac2c385b2fb5b992fd5afa8397f5da2cc6a3df8",
+      "output": "1e918b46cd9619a79d981ed2f9ada274cc88c9e0bd205e9b43b32a3f0707772f"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasIdDeslocamento.ts": {
+      "source": "5a80541b503491b8b7b0aabe1c9d574187613504115ff871f9083708ddb7d390",
+      "output": "491362ec54b65dda2c24ad218adf88440c48b2b747c42dbb9fa5c3958a114c50"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasIdEnarmonias.ts": {
+      "source": "e767c336961633b47e1437e952f7a9d680813225cb5e9c8d13c548f1b49feff8",
+      "output": "a6896f58cb73f6b094c58a46c16ebdcc9fcd024ea22da333367c3f67b964c4ae"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasIdFrequencia.ts": {
+      "source": "c2be24917ebfceba232012224c33390f11c94c29a9eb78248be89ac5957fc02d",
+      "output": "40f42c4781c338cb2d9ace6bc09b212b8b355175b647948d4159c7a86012df14"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasIdOutrasOitavas.ts": {
+      "source": "1b4e854c423585caa764b6d737a7a3fcff66c6f20453903856ff3e7957fc6ebd",
+      "output": "7ec8d49798ab6cadf4f6124e82358c0ac40bc67564d5854a236940f0df579f54"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasIdVizinhas.ts": {
+      "source": "59b2f8699013210942b0b17ff7a311c606984f721db6026cf6a0bf5a64a88d57",
+      "output": "651e01a0ceedc04124e5d6c0bf073d34d3f6225f6a3b5a4952e7dc064fb0b6b3"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasMidiMidi.ts": {
+      "source": "22864c39b316f3552014b075dd4ffd1fa0255b2829654a7c5ef62c1925397ec6",
+      "output": "b384b1659312893a219c66c5ea1c7a98004080ce76ae44d1e7a97e3f09793c61"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasMidiMidiPrincipal.ts": {
+      "source": "7ef29654efe6b74d9e3e37806b5d770a1af157908fd1e6a383ab56572fcb6ead",
+      "output": "029d4478ac60a156d5d59af8fbefefff989d34ed3febb107ecc08b1c4aee82bf"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasOitavaOitava.ts": {
+      "source": "0215450560c81b44767522f66384ae9b902ff4284acb12ceee609cc71dfd54e5",
+      "output": "04346b8f900a999282fa201e8a1efaec63a5c153d10991a7c41c9b880dd67751"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasOitavas.ts": {
+      "source": "fcd9efe191a779d28d76474ee6a086b4b6eb46f3f6c964134d62fed9a72617f6",
+      "output": "6386c35b84f4df976f03beb52bf1673ee9c6b6dbbaca5217d716ef3d7d76a756"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasPorCifra.ts": {
+      "source": "416197290dd8dd7bcf72db9847f988b1c585ccbc75de1a5ee038ff06532d1cf0",
+      "output": "26ac5cd3389e1ab695a01759ae42714845894ab5e2ce84209dcc755e91d16039"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasPorFrequencia.ts": {
+      "source": "e59103430a9d4775ea1e6551642dc2976cb4374c2325a6eba07069c53b86c8b9",
+      "output": "824a25a38f7d31af6b4345bd52336eee3c827eebccba55ef8aa0f66b2fac8bd7"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasPorNome.ts": {
+      "source": "5ab4852bfc4d514b9015d88ffb089320a679eee958c1d14a36b1f6ff68f4f59e",
+      "output": "96419c6d70dffb9d1deff0e868f28aa357931ec9c238499605f3844ba16272f1"
+    },
+    "src/api/kubb/mocks/createGetApiV1NotasPrincipais.ts": {
+      "source": "b35e33e4ae6a5eda84fe89ff4b4cfec15466bc58312f31b70d958a79649eef6a",
+      "output": "c7062f3cf346e9ea69e9ef0b8826b95338880bf981932b707e17ab1b0f166f39"
+    },
+    "src/api/kubb/mocks/createGetApiV1TeoriaMusicalCatalogos.ts": {
+      "source": "1bae00d446ec268f494e99bbc0045cae09d0f6c8ba7b7c820365859074243edc",
+      "output": "c26ebacf031e38f771e7dd0f92a232605a7ee8c5b62293268435e43705d8f4f0"
+    },
+    "src/api/kubb/mocks/createGetApiV1TeoriaMusicalInicializacao.ts": {
+      "source": "b66f5ff9b147189dda1d4b04ab3cc155ed352cb6e025b19201e4f81ff9dcf7db",
+      "output": "a50d1c0fb832ba37925144579dfe4d3c128df19313b4281e69bc578aff8bf7b2"
+    },
+    "src/api/kubb/mocks/createGetApiV1TeoriaMusicalMapaCromatico.ts": {
+      "source": "d567e71738b662a3460f9a0b21563fbab43d55b825e4f5d455d317c16674d0f8",
+      "output": "c3b742e39caa0cf74c4dd40f9f1976ea322cca1a026fbe12cb4484bdf26df766"
+    },
+    "src/api/kubb/mocks/createGetApiV1TeoriaMusicalResumo.ts": {
+      "source": "d383852880141ae2c54d71a4d43ea9f1a49b976c9f9b95acb849b2416b47125f",
+      "output": "e01de9fc566115fa429e8a0a254cc72c2fb3080de8c3169fe1a0a93824c2f516"
+    },
+    "src/api/kubb/mocks/createGetApiV1TeoriaMusicalTeclado.ts": {
+      "source": "73106f6c8d9ca2539a84ad87a4e7f2e6df1d96638a5a9df04c208476b3f299b6",
+      "output": "1ccfb7785dafedc1cc4f6d67902663548fe82f5de32e87703d6552ce4756c6ea"
+    },
+    "src/api/kubb/mocks/createGrauDto.ts": {
+      "source": "ee01be2a2a0e21fe0bc1d987b60ef79c0848940f1a129d6d876153b7a6eff391",
+      "output": "a8c1b2f3e2d338d419d83e01adac818f5b0c44adbba51ed5b03790be379beff0"
+    },
+    "src/api/kubb/mocks/createInicializacaoTeoriaDto.ts": {
+      "source": "bed664c4c4aeed5cb9659c41bf4a300d200d5dc5d2a4e13f6fe8f1dbd12f6af6",
+      "output": "716b8ab22502b514346a23b6fb5d3360bed54262f40188c09374e0627900b9d6"
+    },
+    "src/api/kubb/mocks/createInicioSessaoRequest.ts": {
+      "source": "696e7f8264235470ff34677a398dde558bc665fe32b783039f00bfe4a5bd747b",
+      "output": "203997ab52038b189b47d8c71d9fcfca709b075bc02bf660f51ef09e3f692948"
+    },
+    "src/api/kubb/mocks/createIntervaloAplicacaoDto.ts": {
+      "source": "82418f7d9c1f652da25327aa1e68373bc5f27eebb6cf0f4149bd7f77a71e068d",
+      "output": "175d2fc71afd7324e4656c42341f7edf374e6b65b5bc141ceff36cd995250011"
+    },
+    "src/api/kubb/mocks/createIntervaloComparacaoDto.ts": {
+      "source": "a412473f4ae6a3e7c2708e57fd26993fcba3cb276125654fe0065d06cf55ce2e",
+      "output": "4c4d080b79511cec53f17b0c0a9b72861aee53a6f7558004e7152eabdd7c8b55"
+    },
+    "src/api/kubb/mocks/createIntervaloDto.ts": {
+      "source": "4394d82fba6db134d9fa195443d16c9d207553856f810cf60a0620aeb1844f07",
+      "output": "5d5a12399f2981ee31795024de69ca48f2af7c3e8cbe6edbfff6f11414cf149a"
+    },
+    "src/api/kubb/mocks/createIntervaloTransformacaoDto.ts": {
+      "source": "e85565312d2a6f7f66936b8b733d6a691d9665a76e7eac05a24eaf1e0c24ddbd",
+      "output": "edb77d3a03c20604ee72daacb4cb4601d4a23073bab44a65127324c850e19859"
+    },
+    "src/api/kubb/mocks/createItemLoteIntervaloDto.ts": {
+      "source": "7a844ec15c05a2b7a5698bbb16b1d6f299f993629dfd11fce2d702bb34bc6954",
+      "output": "5db73ae1fefa442febe563bb7a22c4b35753d1d6d632a931823afdd3d2beb281"
+    },
+    "src/api/kubb/mocks/createItemLoteNotaDto.ts": {
+      "source": "2856d926ecb8033db6694afca08ea6210c51a7689fb2162fe892a623dc900121",
+      "output": "22bf050be578ebfa88fbcede46d96ab61330d31767e50c6d95e47f1d46022688"
+    },
+    "src/api/kubb/mocks/createListaAnotacoesDto.ts": {
+      "source": "efb85dbc14e9445e5a2c77dd813ddbf7d0b0a250208944c3073cc19ffe21a57b",
+      "output": "e7f5096e1c70d3195d6cfc2e315664579a51c349e9f98c2950dc493c154ade45"
+    },
+    "src/api/kubb/mocks/createListaExerciciosDto.ts": {
+      "source": "7e016bff8d5dc1f3a3624968d8764671bb2c0e842e26f0cf6bcaf70e4ce59a3b",
+      "output": "6106eb2e7b6de8e7d176fd48941cfe1a10c6d587f72072075b995f3cb4a81f82"
+    },
+    "src/api/kubb/mocks/createListaPlanosDto.ts": {
+      "source": "eadd0fa9a89d590cc5e1b6ecfbbe1021d8c25aa4a58584df0b7692c3582f6c87",
+      "output": "f85eb92b35d2d4c00fbfa611447a8a960a2b4c3a9edbd60b486b7e217f204fc7"
+    },
+    "src/api/kubb/mocks/createListaSessoesDto.ts": {
+      "source": "7f431c310841560cc49f410e7c7ed23767eff4f3e597fb5a910fabdf50181102",
+      "output": "3ae7e981a27e6350f1d5670480a23cdb07afb08d037e8c2dd10f0b61fbe862b9"
+    },
+    "src/api/kubb/mocks/createMaterializarSessaoRequest.ts": {
+      "source": "dba1f7095fbad32d589b94b3fe90d1641d25eb7d7f0826df517286122c209c76",
+      "output": "4e66b0f8230b5dd68d1698d1f7a704dbada594da2e3c89773630150ea97491a7"
+    },
+    "src/api/kubb/mocks/createMedicaoSessaoRequest.ts": {
+      "source": "0b67bbf1184c3ee6bbbb1d96269ddca1ac1ad4409ffbd9c95a0d5151393f49a8",
+      "output": "a2381baa7db0a09f1e6a24b14443c3b3d0e01785a9dcf414367f3ff8a3979c2c"
+    },
+    "src/api/kubb/mocks/createNotaComparacaoDto.ts": {
+      "source": "a02e4ef091c8912ca2877563e599876a11e49e88780d6a60a6b7512bf29b1300",
+      "output": "4dc89d49275162a6087c41e4aa5012031d2c2d95668c14d582b75ad6ae763695"
+    },
+    "src/api/kubb/mocks/createNotaDto.ts": {
+      "source": "43e1e2e72d145cea6a3705d98ca72b6840d1fae384b22c78dec41056b8989523",
+      "output": "24d60568473a6abf70c6d15cd5a402f043a18b6e36d7e424ec2531af2fc56ad6"
+    },
+    "src/api/kubb/mocks/createNotaPorFrequenciaDto.ts": {
+      "source": "d24628e6e7e0ace86c5f2d2d685bb6341d55b2ac0a8b111a5a3b0ff95a5eeddd",
+      "output": "6bd89d5b3db68f729397f33059e6ea9602cfb76595bbb100ab006e279e4efdec"
+    },
+    "src/api/kubb/mocks/createNotasPorMidiDto.ts": {
+      "source": "f16fc137fe6e0fb384f76c4cc02d499e9cb39b9771c0f48aab068218014b9448",
+      "output": "88e21e9ccdc9223770e94011646b30d8d357fe582958a376ea30c881b71ea81f"
+    },
+    "src/api/kubb/mocks/createNotasVizinhasDto.ts": {
+      "source": "bd7447ceea31fd2e21a71405b34bd9d14a4bba46520b5a7fb0ef699d08826625",
+      "output": "59e4bbd027a134187982d29cd6fe45e380ad42a1daaafafe742d8f795c79394d"
+    },
+    "src/api/kubb/mocks/createOcorrenciaEstudoDto.ts": {
+      "source": "6746c5ea66498e02063a398332000d0f360643209eef63d4c529322807d5e279",
+      "output": "ff56aa54079ff31bb1f667d38ab3109e87fe551496ff449e3a33f3b8a837ddad"
+    },
+    "src/api/kubb/mocks/createOrdemItemRequest.ts": {
+      "source": "688ee8018d471af37a7e3aa68e806ae9c3e39042edb091b1639dd113804e7f85",
+      "output": "e579fd4b3c2597ca0770b977715186dc0b07867b2c8146acab0879f9c434f12a"
+    },
+    "src/api/kubb/mocks/createOrdenarConteudosRequest.ts": {
+      "source": "7a49e022dab7f0df2b80a49b47d83b7021fef4c64287167f874db3523c5d9ffc",
+      "output": "17d6dff517596e1cd5d72cf8bb33fef2a36faad4cf9430ae7318acea188c6512"
+    },
+    "src/api/kubb/mocks/createOrdenarPlanoAtividadesRequest.ts": {
+      "source": "77aa24739f121542055ffb26bfa4ba0401dc292e67cc8acac0719e2cdd3751a9",
+      "output": "c191e06cc5e58f2a5c50cbe5a8dc86e69e86334f146196f779650d6044511cde"
+    },
+    "src/api/kubb/mocks/createParNotasIntervaloDto.ts": {
+      "source": "c73216bd5ef84ff17aedfeb493128703cc916e71e770266df8cf2eed6af54322",
+      "output": "5c779282ab5152a9c396a25e904f26065966fb62ae685ce95aeb65dc976ed1a2"
+    },
+    "src/api/kubb/mocks/createPertencimentoDto.ts": {
+      "source": "23ab77a8076144525419082c5daf0988d1cf588ab395cd0ff80f43ed8a987176",
+      "output": "e280033f7a7ee13f508788b30818bef544b5dd31953256fe675c2ef0b3ce368a"
+    },
+    "src/api/kubb/mocks/createPlanoAgendaDto.ts": {
+      "source": "d257428fa7c7f10e8c26bd4f5bc59b0e9106e63c26b0611474ce8d281c3a2f86",
+      "output": "4ca9178c8d6b565ed40d8a00f6b42aad50b51091b94b0a0ae57093c4d8f66613"
+    },
+    "src/api/kubb/mocks/createPlanoAtividadeDto.ts": {
+      "source": "ee5e3db51eef0efe6ed4c710df2bc63486ed85a69b3ef257f4e5d86cb0c657d2",
+      "output": "843815c34d24a902e8182a00ea352faf2f5f04bf039c61687c946da6968ba583"
+    },
+    "src/api/kubb/mocks/createPlanoDto.ts": {
+      "source": "3294d34bd300607f4cd6c9e4f6244ee3dac8ed1ddacd0a7ac310eb4573b0df02",
+      "output": "d2b2b86bb084bafa7c4345db6dd7cfcb4f0339ac7f72e48c95dbf53f757630ba"
+    },
+    "src/api/kubb/mocks/createPlanoResumoDto.ts": {
+      "source": "5364ad209abe6381c66ce8f50be8f2db18018970342cd1adcb02bd11e1d7441c",
+      "output": "e325f19956d9fe97b8b837af31b01daec484b6ebf022f67a13acb8121eafb24b"
+    },
+    "src/api/kubb/mocks/createPosicaoNotaDto.ts": {
+      "source": "549e309d09e6e1c09c5541e1063b22fcf423038784ea5b7fa48f0f8e9a8d11bb",
+      "output": "089a95fd437c5c48a43126c33150817261cf9fc1751b31e88c5718a782836dfa"
+    },
+    "src/api/kubb/mocks/createPostApiV1EscalasComparar.ts": {
+      "source": "82df4c4208a9b0c0ac02dfb337cf0b65ca8fd047a9953d8a345011ce47fd2d58",
+      "output": "e856732739d2f727101223bbe2ee87c6f8c427a2531dbfc2bf3109c9215e98a7"
+    },
+    "src/api/kubb/mocks/createPostApiV1IntervalosCompararLote.ts": {
+      "source": "99ed74fc305b8a623b3c6f2780133cb9b3760a9fa525f81e5de2c27f79cf29c7",
+      "output": "9803a229d35527e135ce72b3dcdc40fcfb2266dd0c293b593ada622f0866ceb3"
+    },
+    "src/api/kubb/mocks/createPostApiV1NotasLote.ts": {
+      "source": "2e96c0f46fa98b01049c903f566ef52c2d21541407b0e41281ab7407b6cd3671",
+      "output": "c05fdba283dd2433695233edd887c5bf2ab614c6b2dacb62d2ae2448855d80ba"
+    },
+    "src/api/kubb/mocks/createProgressoSessaoDto.ts": {
+      "source": "0ae7024fe55d7bf4f4c031706e563f79f31ef879dcee53751ffdd5fa7df9f3bb",
+      "output": "99e6100e1f98fb03ddeba69c2a78bcf10f78ba10d27eb7bf60648f5f21d27990"
+    },
+    "src/api/kubb/mocks/createProvisionarUsuarioRequest.ts": {
+      "source": "b069e25945d385eae695d62528e765f38a004882923b3a14741fb0829305cccc",
+      "output": "ef3e01148d814c4c275f01e5c4bc2ecfef76ff7199e692f26c8202063d35d60d"
+    },
+    "src/api/kubb/mocks/createReferenciaEstudoDto.ts": {
+      "source": "fc13981f391bde925908341875ac195af9e6d416a3afa85e7acb3049bafd0f98",
+      "output": "c0f72190979bf753ae16eedf782c9294e215c55787f3dbf8bc26b8ada5ee5c66"
+    },
+    "src/api/kubb/mocks/createRequisicaoLoteIntervalosDto.ts": {
+      "source": "c98329db1d7a853f7d249e6e65e13367493ab81692a55d01fd371912787bdce3",
+      "output": "1de4678275a748faeae976f0b3ebbf517f5abe8b3ad6620138634692db982f75"
+    },
+    "src/api/kubb/mocks/createRequisicaoLoteNotasDto.ts": {
+      "source": "e1807bfa1338ee7cea3a1d990c0ee55bebce3100b883e950fd4770c80b2fbf25",
+      "output": "e74fe8366ebd3a3bc5889827cee3468af4d88f2721b8f4f544a9497e409ec33b"
+    },
+    "src/api/kubb/mocks/createRespostaListaNotasDto.ts": {
+      "source": "0b2e8e3c9fc1bb8d0d570d1a32b105962a39cf6f61fc2a225d3a2639aa9bfcdc",
+      "output": "94a6bca00f1747206ae28a2f89fc1b7f671fb37ed97ff70dc3e278576469a553"
+    },
+    "src/api/kubb/mocks/createRespostaLoteIntervalosDto.ts": {
+      "source": "aec222c75ae12814918260f66e66b10594a5a63a08f5f4e4f7cc0e018d7825a3",
+      "output": "ded79ca552d2cc3648bce87c196829b111129012db909f3520857f7c84f56c08"
+    },
+    "src/api/kubb/mocks/createRespostaLoteNotasDto.ts": {
+      "source": "32ce76b03f4d2699db8f9d0e1dcedf20a73c919c372894fdc1249390ab4f75a4",
+      "output": "cdd711e6d37c41a2a769c206d3a7eccceb87e327e8ae840aec44c574aadfe59b"
+    },
+    "src/api/kubb/mocks/createRespostaNotaDto.ts": {
+      "source": "314d9ef9f96afc51c042e09838a1ef32dfbd38729504b9f08b82b4c442d84441",
+      "output": "e5e4c5d606141d154eb042f9956b957bd376d8ae1e66db9d2bdd8058eb91f830"
+    },
+    "src/api/kubb/mocks/createResumoTeoriaDto.ts": {
+      "source": "d0f0fd8ddd0ef3588f37059f5bddd02d7271ffd9303ce80c3f439d8d86bff2d5",
+      "output": "c83473ffba41ab7a8cb7d45acce7b55f93ca3653dfc23d82af124ddcfff22aad"
+    },
+    "src/api/kubb/mocks/createSessaoAtividadeDto.ts": {
+      "source": "50990ba6ae99ff5188745b7413f19d1d2815e24f269f420a82b4b7f02933b0d1",
+      "output": "b0bc1a2bfaac7418ddd330a45667ecc57b6f761c36d55ec741fe5ac5156a6ed6"
+    },
+    "src/api/kubb/mocks/createSessaoDto.ts": {
+      "source": "a65a2bb471972f2f709dbe8cf8b37882dab50c045490a30489ebf02385d951de",
+      "output": "0a2808c2c35b3420ba05c507096ae2669fcfa852cb3f7b0ef4ac13e6e3a471fe"
+    },
+    "src/api/kubb/mocks/createSessaoResumoDto.ts": {
+      "source": "478a00892800ce9adf5b476d707b059884b686b2d1872af8324eed25530245a6",
+      "output": "ee861337b06378085b4de1b2386a4fc0a861f748944e1551a204a329e0a28d12"
+    },
+    "src/api/kubb/mocks/createSubstituirVinculosRequest.ts": {
+      "source": "6de6ac2056bd68e45f1edf1e2b1b38c603dae512cc4065a3ff72ea921a200a5c",
+      "output": "5fc5265d0296e24ac029617ac18e5ac302ac5b1e651d634a548c614bc2a24952"
+    },
+    "src/api/kubb/mocks/createTeclaDto.ts": {
+      "source": "f71f7ebe7664aa6d7d74eb626f63af65385ece129ff90c1471612513eb3734f7",
+      "output": "92e7327db3ffc5d988cedc43deb4a7e8dd9242bde7646b25203da93d67e754f0"
+    },
+    "src/api/kubb/mocks/createTecladoDto.ts": {
+      "source": "08339271ed77c0017b01a0ffba81ba0af9d792b718725ba855d4014ea7df3c15",
+      "output": "85bbf89e5f05be5c3e45e8f10092dd9532bd1a5bc0d5e88c428391e435d72603"
+    },
+    "src/api/kubb/mocks/createUEA01ListarAnotacoes.ts": {
+      "source": "805cb641896c5bcd855d716b44dd2fb9d92cdacaf60c929c6df97db0f0839d61",
+      "output": "06ec65999366c68dc54d583902f7d71a8f6d0dbc2e0978b5210a497113cba874"
+    },
+    "src/api/kubb/mocks/createUEA02ObterAnotacao.ts": {
+      "source": "e161c0adf793c4fe99892fd864e06749e8ecafd3588a07065d65bbc7194185b3",
+      "output": "41592f2ecfd6f801b93fbcc4bdc62e26d8e8630bcd8733603699dcf3fbe63c65"
+    },
+    "src/api/kubb/mocks/createUEA03CriarAnotacao.ts": {
+      "source": "5aaf3544f210e5339af616a7eb44536e525e6acdc9ce36f1d0e97efd172db18b",
+      "output": "fd9e938b8f2e15e3ccc4d4b5107bdb49b8fd9acfac24cdf23b81c926c793287d"
+    },
+    "src/api/kubb/mocks/createUEA04EditarAnotacao.ts": {
+      "source": "b1dd34ad40a5d9df609b755c242b968cb51fd1d20c32e7cbcdbcb83c529bab30",
+      "output": "73e712211835c0a45c0c282c6ca37071d0f20b775fa8c9c9f29a28f0ec81631c"
+    },
+    "src/api/kubb/mocks/createUEA05ArquivarAnotacao.ts": {
+      "source": "e7db561f23959a213474780918e7257882ea3e67bc501936b1932e8372f08002",
+      "output": "a090d2ca9fe24e699d069a6f9c9be978d0df718c7e21714164fc815a1b91ad90"
+    },
+    "src/api/kubb/mocks/createUEA06ExcluirAnotacao.ts": {
+      "source": "fe9d8c37b6d90cb4522c8e9e22c308090e8be9b3b2f8df8ecf40081b40ecb2e6",
+      "output": "bbf4c84f85b9c58f044b6e77a9f3230379c8c164fac959b062e86d33eb8926fe"
+    },
+    "src/api/kubb/mocks/createUEC01ListarInstrumentos.ts": {
+      "source": "8bb3442760b5a588218fb377c38bfdbcdc9cbad1cf19be983d2ad1647f7acc8c",
+      "output": "898f229879be26739d22fc50c5d00358b6b3739b112cff8db96f396d9ff493be"
+    },
+    "src/api/kubb/mocks/createUEC02ListarEstilosMusicais.ts": {
+      "source": "d0bd473b88b4e12ca6bf149e23b9aa083733c7bb5f588f75fc0c4b070db84c26",
+      "output": "671df0f69c4ec447e3062a43bd8a167e31960c9d59e4cfc0d530419d37a9247b"
+    },
+    "src/api/kubb/mocks/createUEC03ListarCategoriasExercicio.ts": {
+      "source": "bc27fbf3879f3cd24493e4e9d2e9ed132cb5c756b9f00e1a786aba6c6a7f610c",
+      "output": "c52165079f6675987513304dc7f735483218af0338f93c0c0a26224bd6463960"
+    },
+    "src/api/kubb/mocks/createUEC04ListarTiposConteudo.ts": {
+      "source": "67c12a2809c74c5379035ea25e88e4ca02f729f97ea3307be3b0674fae3e9474",
+      "output": "46766d308707f6d4deb4cf680ab1b37103adc540cb7aa243eca39207505e6ab3"
+    },
+    "src/api/kubb/mocks/createUEC05ListarTiposPlano.ts": {
+      "source": "1899667c88ec1a46cf2f9d77690c4b7330163ec84b904c37e9ac4eed45c57ae2",
+      "output": "16c174c626885e15033fee474a7cfe600b3f78d763d5e4cc0c37cd1adf131b61"
+    },
+    "src/api/kubb/mocks/createUEE01ListarExercicios.ts": {
+      "source": "3fdf497c3867f602a58161ffb9b0b9e9c09e5c331ac5c7579d790b9ba08172f3",
+      "output": "1d69ad2d2b9b12cae3250ace56c153f5440ff1c068348199ff23b4516cf6e66a"
+    },
+    "src/api/kubb/mocks/createUEE02ObterExercicio.ts": {
+      "source": "c5747a762dbf4b72e289f4e1f833be53fd42ff868a9a10c300e3d4fb876f854a",
+      "output": "e3f38f59541dbb3f15c980a490d424ea63642d0787e096e4950428ce1fa0f809"
+    },
+    "src/api/kubb/mocks/createUEE03ListarConteudos.ts": {
+      "source": "0f26dbb735db32386dcb7b05163632fd9376b6f597673de106e36778c786d209",
+      "output": "6bf5853e1ae6fd41ef6e81c461179ada1b2ad19785bc8a93776ceaa044f06f7b"
+    },
+    "src/api/kubb/mocks/createUEE04ObterConteudo.ts": {
+      "source": "61b0e070d4c3d1d1a61d7d3a52acaf32c61e556f2b68fddccc70e3ffb61978ca",
+      "output": "10a50b147c8a94a866b8b50ebaf76e176020ebf27d664d2ff2da9851913deed1"
+    },
+    "src/api/kubb/mocks/createUEE05CriarExercicio.ts": {
+      "source": "3eca504484e1daf67278e6017c91f907e1854afb4ad9db198091e6a0b3dbe618",
+      "output": "17ee9dd8671b9529fb16d825eb79e53fbe42ccbcf32e01bc4b6662d56dc4ae24"
+    },
+    "src/api/kubb/mocks/createUEE06EditarExercicio.ts": {
+      "source": "b30feabc8a76452693608a8d74d81c446f339620bc318d6f5b4bb522fc82ffa5",
+      "output": "3a24c638b5957ea3efe30f0a5be0ebbfc7eb9ef18f978e1582876c2b0ffa117c"
+    },
+    "src/api/kubb/mocks/createUEE07CopiarExercicio.ts": {
+      "source": "587f0299cd68ad9e95f95b3395c9e0bdc6e70454ad6005b892ccc84b5a605633",
+      "output": "55295f146da402da2ede6a091785c08d2ece666bc5c9a13e83a3028c2523c65f"
+    },
+    "src/api/kubb/mocks/createUEE08DisponibilidadeExercicio.ts": {
+      "source": "f5779221a156130af96708e569e0d7a5e8d3fc39eebb1e07d1310c5cb2945adc",
+      "output": "c60ab56988dc9515fa82da3b173fdfba1007f07cea5cc898ab9f8844f82fbf1a"
+    },
+    "src/api/kubb/mocks/createUEE09ExcluirExercicio.ts": {
+      "source": "4ecb48fbf30369ae84add6c8ba85bef012d843b0384988fcc37129237ab1b3c7",
+      "output": "598be5c053cd18fe14adab66abcb9ddaf4f42954330b676b5ebb512db9f43753"
+    },
+    "src/api/kubb/mocks/createUEE10AdicionarConteudo.ts": {
+      "source": "f3fe9c6e60faab2aff3f990ef0c5be23ee1ae38f20eb54150010a482d55577a0",
+      "output": "6de8f1c0672dc0d8bd365ac9b9b2ebebd32cc61396dfb4126412f1fbe8ca4a78"
+    },
+    "src/api/kubb/mocks/createUEE11EditarConteudo.ts": {
+      "source": "bcd9b39e35dc9b89d02ba144cdb34d9219b98a9f47987f0b9189862cedf194e0",
+      "output": "49084daae45c7f16335e4502947635a7f6c8487820618b358ff3098aebdd91b6"
+    },
+    "src/api/kubb/mocks/createUEE12ExcluirConteudo.ts": {
+      "source": "774bf6199ba810b22e3716da4883beddaaeeec198bda7e04f4a46a582ed9b473",
+      "output": "35eb52b71c5752a70480fd481d1286873dfcdaefc81c9afbd30228da17c3db7d"
+    },
+    "src/api/kubb/mocks/createUEE13OrdenarConteudos.ts": {
+      "source": "36e581c0f9b22f27c83faf579716cec4553327abd910b75338dc05152c61fca2",
+      "output": "1394f2b9c1149d408436717e88dd59e3d33e25b83b45de984c349c098f0b83dd"
+    },
+    "src/api/kubb/mocks/createUEE14SubstituirInstrumentos.ts": {
+      "source": "a09a66c57bc08090c384ab8682e75afc6dd554b5a1658f692fa09bf75f627bdb",
+      "output": "f073f58111294552ca685dc6b6cb9de24ead1e06b76f453dada59005613826aa"
+    },
+    "src/api/kubb/mocks/createUEE15SubstituirEstilos.ts": {
+      "source": "f1258d0aadcc1bc6b8136182051b1537d1ef5a5568b6b9e83d7c0a009486c2ba",
+      "output": "450e72f841950d594a4655c1810f744930ceb8ebdccccdc31aea63484bc78b9c"
+    },
+    "src/api/kubb/mocks/createUEE16CriarExercicioOficial.ts": {
+      "source": "732768b377b396356eb04ac5302c0ab2579614ec934a63d10ed59b2e2f0dab74",
+      "output": "1fb18dc708c055c2ebcfe85435b19fdd773f93195d8b2c0585d5da637f238255"
+    },
+    "src/api/kubb/mocks/createUEP01ListarPlanos.ts": {
+      "source": "67bd8818ae7059cf6b6a87be982dd28248a71e927c09fef6e65b73476678477b",
+      "output": "eeb01e453dc05eb11523eb5ab4c58686e3b4054e3fede000d146112c384ec9dd"
+    },
+    "src/api/kubb/mocks/createUEP02ObterPlano.ts": {
+      "source": "1dfb716202ce9f167c171a17852e64c9939c449be8b7f62727fedc4700e71d9a",
+      "output": "ad32e36390385ce4cf159f809c00919cb37a12c24fde97a598b63357318e7ab6"
+    },
+    "src/api/kubb/mocks/createUEP03Criar.ts": {
+      "source": "c835d1f478eaf4f5bea41addb4bb4d22ce7bf88e434ebbe7c8bc6c21f9df8904",
+      "output": "8b1356fabad9d3c9e15bea30838e1961512d709cb45266b3e82511d263529383"
+    },
+    "src/api/kubb/mocks/createUEP04Editar.ts": {
+      "source": "0d665b35e38d323758037e7e2baf0f31f9071c6efced05a5727b1b18fb48aef4",
+      "output": "d738282745eb2e1d69550f1cadbda557e6d3d6b37375fd174085cfc6400c5afa"
+    },
+    "src/api/kubb/mocks/createUEP05Disponibilidade.ts": {
+      "source": "6e6f98eda4e10524c04af145498e5351f0a73ebcdcc37a6e0e64781299650977",
+      "output": "ca6495990b5393c17c12281c9acc5d7a82a661f8dde15999828592e9ee261495"
+    },
+    "src/api/kubb/mocks/createUEP06Arquivar.ts": {
+      "source": "4c84bbb8c686b96d7576af35e95dfab1f11c88a8903bca157c8e0b6332ead639",
+      "output": "70e91857b9a01928f1392013ca780a0cad843e54725f0500eca68e7c17733b53"
+    },
+    "src/api/kubb/mocks/createUEP07Excluir.ts": {
+      "source": "fedb0e78bd8abc3dd37ed48a598392a98feb95a2317c6296d2277ab1dd91abaa",
+      "output": "762115170657050000157ac3bbbf99a356158d946b8954d7fede7a6f8fe35aa1"
+    },
+    "src/api/kubb/mocks/createUEP08ListarAtividades.ts": {
+      "source": "db0a0dddf3b715587b9984ed1d1af7e4385f627f0dfc4160ac55707cbd5d02cb",
+      "output": "a77baaa967bd39c899402e8ebb4c57c44fda4185080a6eef9f7fab8b8ce64b29"
+    },
+    "src/api/kubb/mocks/createUEP09ObterAtividade.ts": {
+      "source": "b3be9d2b4ab19c6b88dec07b9b47d48faf8756a039b6efb7d9ad906c32c39ce9",
+      "output": "28bb1021f511491db40a803bdb1f1b946ff9859622f9a7232cf9fa1d7cc3ced4"
+    },
+    "src/api/kubb/mocks/createUEP10AdicionarAtividade.ts": {
+      "source": "ab908ff1ce57bb4fb82bb9e48988a45356f60f11d8b151f8564c7b89f3a7e37c",
+      "output": "c17ae96a73f364954f4bb2af1b33fceda8e39685aadcd9c8737eb57b9bf98a70"
+    },
+    "src/api/kubb/mocks/createUEP11EditarAtividade.ts": {
+      "source": "bbc361b4fcc5293a300bda9d4be28f676460337c474b2befa388a74d34fdd9f9",
+      "output": "d558cc12a6447b0787292f07bb1733861e6c80eed3bd3ff4eaa522215db0b96d"
+    },
+    "src/api/kubb/mocks/createUEP12ExcluirAtividade.ts": {
+      "source": "adbccd960a8a6f7d79121d898ac95d09e679ada165aecfea4dc0418efde1fae2",
+      "output": "711b58bedc66407b579955f830f2b9d15e4b2dabc9fc5e76d843df02fa427a8e"
+    },
+    "src/api/kubb/mocks/createUEP13Ordenar.ts": {
+      "source": "31a44bf14772a9f15309b18b3a04ee058af16490be4a91c2f1bb517172827715",
+      "output": "368bf170ac9b9f031aabda486fbdd7fc1add4db5fd283527809011d369c2ad88"
+    },
+    "src/api/kubb/mocks/createUEP14Instrumentos.ts": {
+      "source": "63caa44fdb75936e197c6e19a0e040138712313ea32060a5fabf9498f6d00c21",
+      "output": "4944f8adf55d3305c4e696b177492b4c27fb47f132b75e66b3500bae002a44f6"
+    },
+    "src/api/kubb/mocks/createUEP15Estilos.ts": {
+      "source": "fe02e9af481fd0fb2e4462f50126280ebeb38a9be90ecee6703c7b740861faec",
+      "output": "1cf14d7fd72ce4591eaae613045077cdf0d78588216c9a5e907ffa7c61a3f823"
+    },
+    "src/api/kubb/mocks/createUEP16ListarAgenda.ts": {
+      "source": "4f77b6c8b38b498b15d9fea3e9c156aead4bd94961db65c1db038c1e3cdf0829",
+      "output": "817b2aaa57248812c5bfdbd43513da02978de6d45b341a3ba7fe9872a1e4c66c"
+    },
+    "src/api/kubb/mocks/createUEP17AdicionarAgenda.ts": {
+      "source": "fd8bebcf9d9cfef97aaa66dd49d5904d41c221c77f2aeb4a693ae48b870e2ff4",
+      "output": "e4a06729fd9f9c92f589e5724a355ede8245095cc1dccb8d91dee69ef4ea696a"
+    },
+    "src/api/kubb/mocks/createUEP18EditarAgenda.ts": {
+      "source": "e2fb6734a07ece02b6d5ff1c533dc7b61a17b9432c4479133b0070e5305228f4",
+      "output": "e2e5bed6e187d7de2de38e383cff244d915675d70cf85c51896bc5c345a19d32"
+    },
+    "src/api/kubb/mocks/createUEP19ExcluirAgenda.ts": {
+      "source": "0abc9ace97fa7dc8367212d3ab0b3ae0462b0440a6f1dd4346f82c0bdb92b3dc",
+      "output": "62c8aebb02570def87c42af5a56f9637b0fb3ae819e6d969634efe16cf32e429"
+    },
+    "src/api/kubb/mocks/createUES01Calendario.ts": {
+      "source": "c6eed3290109af61df8081bf93de8615ce33881adfbc8eb5540fdebdd1df1889",
+      "output": "2cdd532a4a13a410e8c202533dab3522fdc83ff0899942e4dee65e5695cf64f0"
+    },
+    "src/api/kubb/mocks/createUES02HistoricoPlano.ts": {
+      "source": "bf571d69c799b904065d26c418e631cd7d879ff12320484cb99603c58aab6757",
+      "output": "8ce0dfb9f0738d21c4bcc4b87f1bed01696d695f8bfcd75bfe4062995cd58212"
+    },
+    "src/api/kubb/mocks/createUES03HistoricoGeral.ts": {
+      "source": "0d5f66ed6ee65296e5931a111039cf6acd25169bbb34b21148d9c9489e66fbae",
+      "output": "a991947c768d32b6981c351e4fd67f5f65e68f0792f470407a3de050b11ab551"
+    },
+    "src/api/kubb/mocks/createUES04Materializar.ts": {
+      "source": "76fdc63fa02bcc3fba88fdc544981cb76643d2a2ba4334f7b3796d3e5140a357",
+      "output": "5700bf583bd7b444c27a7a81851ffc4a2c029685063b066f35605d617d68efeb"
+    },
+    "src/api/kubb/mocks/createUES05ObterSessao.ts": {
+      "source": "3b37ee33734aa34be6e482e7bc55c421e2b66210d0d2d2ec6aa6685fec80f3df",
+      "output": "629740e3d6036f6c0857e167d9a78cff813958964060d7130f598837f31fa3e3"
+    },
+    "src/api/kubb/mocks/createUES06IniciarSessao.ts": {
+      "source": "a07019f70c2cf132163ecdc808d8a38bbf5b13d3e43bee060ce3bad11e75eb95",
+      "output": "83e9936573a3445bfe24cdb978dfac6c37e871980517284f6e5d5acb02c240c9"
+    },
+    "src/api/kubb/mocks/createUES07Checklist.ts": {
+      "source": "3542a46a7f31eb545553a5d04944786a664b938eea780239adb3b5c68b4890cb",
+      "output": "60b3f35dd738663d3e343f0fe38c57864b24b58cdae37322c93c5bcc45b0f8b5"
+    },
+    "src/api/kubb/mocks/createUES08Conclusao.ts": {
+      "source": "ee35223052f1fd0480e251f5bd84824042332d48f41f093379ed7f71c002a7b7",
+      "output": "f2115294d3028b39ae1f4d22ab8296068c4c044c0bb0b190b33386687ad80129"
+    },
+    "src/api/kubb/mocks/createUES09Medicao.ts": {
+      "source": "93d26e203417a1cda18bd9f77acd1aed8fd03d619cdea655e3ccf65239847c1c",
+      "output": "3f236f0898038ebfb9a06856b08fefdd78b4d7eed5ea2d8725618a38bd479d05"
+    },
+    "src/api/kubb/mocks/createUES10Progresso.ts": {
+      "source": "e4823f62b88d9528a67de0ca0d3c78961ab7f38741c4f6d471f426c83d1aecc7",
+      "output": "c20af8ba4fdf952bdee1ee7625fb4212ed7347db1f9b6443cfe666ffec547f7d"
+    },
+    "src/api/kubb/mocks/createUEU01ProvisionarPerfil.ts": {
+      "source": "edba3e251ebbc9a3a74eab1493746ed00eed99175fa5c7dd66abb06ffb2468dc",
+      "output": "baba76280c74db1267b3e5cd7acb0b06067e89480eeed5a8b66a26bb7cc82845"
+    },
+    "src/api/kubb/mocks/createUEU02ObterPerfil.ts": {
+      "source": "55f64c01acd19461cdff881ed124f16b45941b9eef0c5a28af475d53318235b8",
+      "output": "ff8cbce99dcdd1568070e7320235214455ce2381c3d93e2dbd2c790944e142e6"
+    },
+    "src/api/kubb/mocks/createUEU03AtualizarPerfil.ts": {
+      "source": "0e82d03a51718d784d0214f8e6642588f9d0acf1d7b47133afdfb3aad4da1315",
+      "output": "a542987184963050947212c005a5fd09203d41d533642ee92f1af12fc8a4900a"
+    },
+    "src/api/kubb/mocks/createUsuarioDto.ts": {
+      "source": "00d2db25687c4640e1094c6312b0cfe93ecb91fcea709efeb14b0f017429e2f2",
+      "output": "e7c2f90508e136067d029c245b020cf53d04cfddea54becc16cd8a2937b2737c"
+    },
+    "src/api/kubb/mocks/createVizinhaAlturaDto.ts": {
+      "source": "daf8ebe3eb556037e5553a5c5d69cf82fa08a0268125460cd4eae8cd883b4934",
+      "output": "6e128f80113e4eb311185d92e54699380f8cc836817ffd123fc345c9233baedd"
+    },
+    "src/api/kubb/mocks/index.ts": {
+      "source": "f5217b612a93af6845b35b2b6759d487139ba78e43e12a39b4765295185c9808",
+      "output": "54e30035211a54756744d58f80461f7c6c8f7ffce97db43ad56812f9bbc04990"
+    },
+    "src/api/kubb/types/AfinacaoDto.ts": {
+      "source": "bef66574c4d309cb13e0bc7a5cc61c816ab2d1ed5e8296b2a2aa864ba100e613",
+      "output": "9be748a5b6f1ee42a4587fe202ec71a8589107934e376aedc7771117b59aafb3"
+    },
+    "src/api/kubb/types/AnotacaoDto.ts": {
+      "source": "cebf76cbdc1d8339ea693caab77333d2c1537681829ba43e7e914503a85779f6",
+      "output": "8f7f32b8208fa1efffeb9fc5fca451dd4eed1602db2bf5b5fe173483883f112b"
+    },
+    "src/api/kubb/types/AnotacaoResumoDto.ts": {
+      "source": "f13f60ebfe006857698e7e3a2a43094c43a518800a68007271fbe15c3b4928f2",
+      "output": "e5923875138a95adb351c3013837dfbd420af3a58db5324ce7b14bd7425ab2aa"
+    },
+    "src/api/kubb/types/ApiErroDto.ts": {
+      "source": "ccfc075188f61a497f1ef496b4606ef2bd8a2a2c6af199fc262e99a7800dd97f",
+      "output": "74de85e35f467ab5d2cfd83bef11221fc9c652cbc9fedc7983cab8fdabe783df"
+    },
+    "src/api/kubb/types/AtualizarPerfilRequest.ts": {
+      "source": "8214a02eac76dea01d3d71d6e1657b5f9d3201ea8db5d4fda3fab151c0c7cc2b",
+      "output": "350c7b60a5e96deb6ff4979c1dff948363686cbf77d0a34e30d440ca7fd44021"
+    },
+    "src/api/kubb/types/CalendarioEstudoDto.ts": {
+      "source": "5651392e43eefd806d8c7e5c7a2ffec6ab7774aafa33804c290640327e608f37",
+      "output": "ea0192a8eb8ad51ac223b340d574bc113e253e1b52d502b01da1d3b37b2e774e"
+    },
+    "src/api/kubb/types/CardinalidadeDto.ts": {
+      "source": "42d4ec065fa86d352365e8de8e503901dcb9456618e6db1c9d35c9642e860672",
+      "output": "6f4d279b590bf82d9d326fa6cbb701275774ffb1c61d5fc73d47761bfbac3744"
+    },
+    "src/api/kubb/types/CatalogosTeoriaDto.ts": {
+      "source": "6b13b25d107fd8cac222134f31eb05e9078ce34da9abef3ef2684db64dee986a",
+      "output": "c311b8efa1c8d392aa4647d9549d922271ce4b64de89b669f026b906dece7864"
+    },
+    "src/api/kubb/types/ClasseSonoraDto.ts": {
+      "source": "a16fa82fc31303b383fa080157f5ad761862092f707826647e5e00c405cf60ea",
+      "output": "35ec5ee59842d887987eb189dca4bb56d9292fe6d5b0d1bb0291ef166fc8e9f3"
+    },
+    "src/api/kubb/types/ClassificacaoIntervalarDto.ts": {
+      "source": "7b85f2282f1b4b45a0ec1e05ece4625e6a0e9fc017b7a6e7a5a7ac3997f8c05f",
+      "output": "b4f71fe643c0fea5c01e3efccb969daf09c1606ff1705794bce0c4af4e748389"
+    },
+    "src/api/kubb/types/ComparacaoClassesDto.ts": {
+      "source": "8b3817962a6ee6fe800fbcc670e018c83d0e77bd8ba2d2a58e8377c4007c666e",
+      "output": "66b150ebe0f47139138f40d2a38e1d968d48bd958638510bddd7fb4efc7329d6"
+    },
+    "src/api/kubb/types/CompararEscalasRequisicao.ts": {
+      "source": "27bc4c976dfa0c3f69669094497e99ac9ebe9981d7d4d2f41e86ec5059980ef9",
+      "output": "a30b8cee78910644190322641f0c0348324e706d0798725f9a2a7e8e99634e48"
+    },
+    "src/api/kubb/types/ConclusaoSessaoRequest.ts": {
+      "source": "f005b31e1c1a077aa686908e07d90463ac89c6966073a27f210379784904139f",
+      "output": "3574557e04cb55a01d497c34980b0c42f094fcc4a1a610c882f7d42b896dd842"
+    },
+    "src/api/kubb/types/ConfirmacaoAnotacaoDto.ts": {
+      "source": "71a93fa1be11f7616e50ed0e02fa6da258ea30164d66c5d5da5742fa06f4c092",
+      "output": "3c096e71d138caf00be5318fb27fe1cdb38fc275cbb81f671da691bb954f6e2d"
+    },
+    "src/api/kubb/types/ConfirmacaoExercicioDto.ts": {
+      "source": "f7976b8d7d9c7ad15e11560ae3ef83c0b4b26384050f8ab06d049e752e7a3396",
+      "output": "ef2c0553f5a1af3e9553188339fa1d49c849c252d17b7c01e882971e2db5c69b"
+    },
+    "src/api/kubb/types/ConfirmacaoPerfilDto.ts": {
+      "source": "eafc4c33a6c425cff07ff6d18c30c816d7308e54a6880c622a5932aaf75e7bb4",
+      "output": "8b2277d2a977f3aef5212c5d39bcb8418e513be50a350d44373f4d533cf6a52b"
+    },
+    "src/api/kubb/types/ConfirmacaoPlanoDto.ts": {
+      "source": "4d14f4a5e319fe528a064e0bf65b2a4e5cda24b424b2b9775ae8bd715fd43397",
+      "output": "1a86b1b1c4136f734f08301a116169d00c7b13c84d5777106c6aff2402360c3c"
+    },
+    "src/api/kubb/types/ConfirmacaoSessaoDto.ts": {
+      "source": "f93114fc5f2b02b223b8f22020ceee9ae5b988df00561b9f0785f17b43283b6e",
+      "output": "ee2141621b5be99d4cc22c31a4ea243f7122310de53edfa8380b4d92870153b7"
+    },
+    "src/api/kubb/types/ContagemTabelaDto.ts": {
+      "source": "68f69ebcf5579da23507e2b5d94eb939ca35266d0a073ee95437ff3c470583da",
+      "output": "316293ff2734549ad3c98941dbf0d5d5877abc79d27eec3cdf1b1866810671f0"
+    },
+    "src/api/kubb/types/ConteudoExercicioDto.ts": {
+      "source": "41b5a1c337130b7a36c46bc45f17d8c5e76e5972b0b87eaecd1275e8c7593366",
+      "output": "adc78275f20a496ab053f5ea3f634b4f19f1ae844b64f3e18a99d36b0e3e54cb"
+    },
+    "src/api/kubb/types/ConteudoResumoDto.ts": {
+      "source": "5d97767149e4a4f6d7b26e1e7d38f39c062ba9a725a8a104fc351cdd29a9c17e",
+      "output": "31ea355ff6da95230339cb126ee63b1e27a70e731755474f3180d899128f5f66"
+    },
+    "src/api/kubb/types/CopiarExercicioRequest.ts": {
+      "source": "dbe22667305e969a4cd493763f1561bd0a01cbe6a1d471eb2d48ec609ca39877",
+      "output": "5b66964b602c9ed05c8abc7be064f73b23ce40857055433906a4a5f77dddd1d1"
+    },
+    "src/api/kubb/types/CorrespondenciaEscalaDto.ts": {
+      "source": "3ceacc17e14b0336d1b359e9b2ca020c1b284dbab21d8415d3748a9c9e04402f",
+      "output": "2595a4331e399ceff71242ba44b1d1149e097bcc36a8f56785bf873f4ea27cc6"
+    },
+    "src/api/kubb/types/CriarAnotacaoRequest.ts": {
+      "source": "4a0ae842b5937bb4f3d23e631bcc20f85d81a909ceb8b2526c36e76e8671ff0d",
+      "output": "97b881900e83e09350e22ec7480199a3405f3c1ad46ad86488c302219636b1bd"
+    },
+    "src/api/kubb/types/CriarConteudoRequest.ts": {
+      "source": "336a7d3a3e515a25382440667cf1fab035fc6322dee7a504a4269a38d63c9f93",
+      "output": "c4c5de1672e955dacc648b8fd7ae80581937e92786cbcfda01360358eabc35fa"
+    },
+    "src/api/kubb/types/CriarExercicioOficialRequest.ts": {
+      "source": "943494e376801910d2a511d43b2514dce141054e5e658160085f0dc5aff7630a",
+      "output": "148514aff8f7ec6fff220ca20a39fcac1908e1254e51c70be2f7fe31676d18e9"
+    },
+    "src/api/kubb/types/CriarExercicioRequest.ts": {
+      "source": "51ff5e1980e9a0294a6dc32af01d69539d1368b6f73b269e0f29ea0deda71cda",
+      "output": "8439a20e683f2dbfde73258da1dba0a25a4e81c64ea7b6f718683d11229cf5eb"
+    },
+    "src/api/kubb/types/CriarPlanoAgendaRequest.ts": {
+      "source": "e28d5bf844af4f7b59ff1474e2df950d9ddb556286d97b23a90464e07cbfa5ad",
+      "output": "63e3133a43fe20589de283d6a9338b64c66bb44fe5aaa1fd5719b1f3c5b2265e"
+    },
+    "src/api/kubb/types/CriarPlanoAtividadeRequest.ts": {
+      "source": "fb77c07061d5261bd8cdc93766624465b4f46bb32f276ba2f456a57c7b849757",
+      "output": "ca3bb41f85dbb2c85ed54a44c97a4b6f18da2d6cae0f261d501481b186e445e8"
+    },
+    "src/api/kubb/types/CriarPlanoRequest.ts": {
+      "source": "85d329e4c13ddd850dae547f85b186b9a22b0852d2f650d32b98400529c87259",
+      "output": "e74ca1e07cbb55ea1471f7f9178acc70b9a4aef40610b74cf3abb0950259a74e"
+    },
+    "src/api/kubb/types/DefinirArquivamentoRequest.ts": {
+      "source": "f32a76e85be28f9aea9549c6b71de539728c8129b6467b625ec4c00507eb9614",
+      "output": "0e0b43372ea5b286037cb3d5166559ca1e631a19f0034d640e2f428f6b14f7a1"
+    },
+    "src/api/kubb/types/DefinirDisponibilidadeRequest.ts": {
+      "source": "147eb516d9e43368cc154818798ecec85a8ad9656d83656e969b1193ea0d0d59",
+      "output": "fec68d9db1d8ccd2b4af797409c0ec53ca86734de19869cb3f21dec49d8db677"
+    },
+    "src/api/kubb/types/DeslocamentoCromaticoDto.ts": {
+      "source": "779573a41c0c06efa2f76fc1aea593b56f2657865c91394c9048f9ec954d9025",
+      "output": "6b5fd5693318b3052628bb46f7f6c2aad3944b39f998173dacce658526cad966"
+    },
+    "src/api/kubb/types/DirecaoDto.ts": {
+      "source": "c534c9dc63207614a36b8536042b5143faba7ea3db6156256b7ba02f33fbdb4f",
+      "output": "2725b82af6e7513697cbf01c9df28699ff98b50f396fed7b33e8cadae4dbb94b"
+    },
+    "src/api/kubb/types/EditarAnotacaoRequest.ts": {
+      "source": "e46ef089696c48defa870c9daaced8fd563849308bc16d76c8c473b23de6a588",
+      "output": "bbfa8a8353b6effbcdd76404877766d08a242df36a6cfcf6995503b25136df47"
+    },
+    "src/api/kubb/types/EditarConteudoRequest.ts": {
+      "source": "3812b2a1386d7a609aad1c683e51db5f740ca7a1b6132d8c8ca734c5ae099f43",
+      "output": "b66f9e2e52e2d170517334ddcdd2c21ca7bfe41c3cac969cb2551797a4d19213"
+    },
+    "src/api/kubb/types/EditarExercicioRequest.ts": {
+      "source": "5e00284bf3aab631d5ebe34281999637d92c49510caa00f3db47867802e718ed",
+      "output": "857b59093563a450eddde37ccde9839b857b131619307ae4ace72d40beba4aba"
+    },
+    "src/api/kubb/types/EditarPlanoAgendaRequest.ts": {
+      "source": "6f5d04611d74277ccad4a0d50555fed15c3c1bc525f4e7a7b3ddebc4ecc7a450",
+      "output": "852f036e107b89a09572e3474545dccb4c0dabd31eb6deb62e233acb82f77425"
+    },
+    "src/api/kubb/types/EditarPlanoAtividadeRequest.ts": {
+      "source": "00828595fd15e9fe77fe1d291cdc52843e9c27534ba0801d40a58b11de5f7bb6",
+      "output": "20f88e3719307b736ca94ea841239a6da2754fb2af4edf6098170e1c462f0c2e"
+    },
+    "src/api/kubb/types/EditarPlanoRequest.ts": {
+      "source": "ae71e3d05e49ae218203743b5001c62ba58f99f8dc3bb34f7e3dc8fbf105aaaa",
+      "output": "a953e3f612ad6a09f18b1559cf52670383913a4966a38e39dbf3dc42add25f2e"
+    },
+    "src/api/kubb/types/ElementoEscalaDto.ts": {
+      "source": "347d43c207e97833f0340ec906da0eb4f546844029f6a7de46c3d84c8607defa",
+      "output": "0745930fd5827d9865457b75256d34335629191238c64dd17b71e68523a3cc63"
+    },
+    "src/api/kubb/types/EscalaCardinalidadeDto.ts": {
+      "source": "3cb8cb130a42f9ed57f7e9a45343dbf622d0582fb1afe35fb5a9c67bc78b9bd6",
+      "output": "176f01ebb6706a26dc93cba5335aa9b1b71dc86373b8a1f0a9d324d75ad54e6e"
+    },
+    "src/api/kubb/types/EscalaClassificacaoDto.ts": {
+      "source": "ec1df22b3b421dbe13650fc75715ce78fa162d5c0cfb67378e6f184430ef0c0a",
+      "output": "363adf44b065fba861d29ddc443186356b6025e72715797c86aafc4023670a53"
+    },
+    "src/api/kubb/types/EscalaComparacaoDto.ts": {
+      "source": "95772c69b57876894d9aee96281e56f460c60e86c2c80b160542cf1901b470a5",
+      "output": "8cf46011bd8a200f0f4131104d2c09a7bbeda2ad7fc3d1ddaba4e879c2ee5825"
+    },
+    "src/api/kubb/types/EscalaDto.ts": {
+      "source": "c50ffbc117b326d9db2921ca91e21bc4fcb4b507397476d3bb8e0447ef22d079",
+      "output": "e75ac56c519e1318005beaf33f670328e4641f400eb9091c17f5a5a96727dbe5"
+    },
+    "src/api/kubb/types/EscalaEstruturaDto.ts": {
+      "source": "4adf5bf38f93b968eab88b81ba3bc321cc4df95edfe9851046bec804c64d4eb3",
+      "output": "aaf9c493962d1cb6f2d877826220d76ea5a75597dda3c619258892b9d51d1832"
+    },
+    "src/api/kubb/types/EscalaFormaDto.ts": {
+      "source": "807ccb7ed75af4e055f3796ce5ededd343665bd850698c044f1b5550f92355ea",
+      "output": "7341b8a8a1eebb7ec9c3b08cef0863d89523e824ed982e8b8e271127aef6c071"
+    },
+    "src/api/kubb/types/EscalaFormulaDto.ts": {
+      "source": "020c17d828849b5169a4f0a37229088e42b97c991137070286062c014047d2b1",
+      "output": "3b5962cc444b8cb6de3633151293be05b697f9ac295b68380c30bfd4b28d0293"
+    },
+    "src/api/kubb/types/EscalaInicializacaoDto.ts": {
+      "source": "40580689a0968d99588d9c0b0fd3aec3c3ce671930c9e081f6efa9a06a10b54c",
+      "output": "f290498bf03640d6bc0c4f30c9937caaf671efeb7753e86d5c8a785b46beb2c1"
+    },
+    "src/api/kubb/types/EscalaMaterializadaDto.ts": {
+      "source": "91e1980e459d98bb4bc041e2b42581ed507679ba90a980419ef2946cafb79655",
+      "output": "7e0089d412409989249af728c52288f60cacd56ae70a7d9beef5fac57b3bb521"
+    },
+    "src/api/kubb/types/ExcluirRecursoRequest.ts": {
+      "source": "caf329a3783ab8fe2ce9035981fdc1954c2c6e15de4b7f41ad46f3a536b79c4d",
+      "output": "967dac053af9013765389b936ba9aa7236a71ce61b0a929e8b484b8017605883"
+    },
+    "src/api/kubb/types/ExercicioDto.ts": {
+      "source": "612510c4cac0da9cb78c6825125da8c5819ed3b4e8fe789e092739820db453a2",
+      "output": "eec42c622eba7d1f5e746d4c812e6ccc83cbd4c605531c934f9270402bfab8ce"
+    },
+    "src/api/kubb/types/ExercicioResumoDto.ts": {
+      "source": "9e4ee4d83ca4ef9559c6eebb12b36a63986e9c5cfae7327875c6767169569258",
+      "output": "6e24d8ec880bdfcb6a554183655c80cd3942a6122b5e922d302e46de54aa1dee"
+    },
+    "src/api/kubb/types/ExtensaoDto.ts": {
+      "source": "839160f950cc0575d6688b4d9a6490fe87f526d98226d7f5de953ef42913b740",
+      "output": "799dca967c1b747b360b834a11635dc1703c2779859d8c8d9188a243188d7920"
+    },
+    "src/api/kubb/types/FormaComparadaDto.ts": {
+      "source": "11aec069bfe686130c901396607b1354a03d32aeb9bd3d48af0f0c77f4707711",
+      "output": "3ca281a061fc524b31f5d4326a46e49c9312eea8b8e64b31715ab10384c21681"
+    },
+    "src/api/kubb/types/FormaInicializacaoDto.ts": {
+      "source": "a9f09891a4365cfd88a714c221f5dcf811b4bffad84e80e62a20d32f5a018bda",
+      "output": "f0bdcd23dbee5ed1580a00277ce6a0b39da19ee978c5fedfcc016fbd57a0abba"
+    },
+    "src/api/kubb/types/FrequenciaDto.ts": {
+      "source": "47c7d1be0e4da9eac1528b2c89205530c885b610179ff3a1a30db0a049513b89",
+      "output": "72c4cf819bf080c149f9b9a6f4da1f06368c44682e658e47e306dfe0af3dbe32"
+    },
+    "src/api/kubb/types/GrauDto.ts": {
+      "source": "58b44509987330d3983b6e3ce29c5b72cf8fe5471588b7cae826adcb3c8717e9",
+      "output": "f6b3fc5ecbdf9bdfeaa852c6542b2d81302a0bffd7189b4adeded20a36f401c4"
+    },
+    "src/api/kubb/types/InicializacaoTeoriaDto.ts": {
+      "source": "34ad238044cd84f7d04d63d76c0152eae656c73a024b7a1f080b894a288d2144",
+      "output": "0dfc5b0acff4bbf9196822f159e844b9d46b44a0c644a1936a5d9387f4965681"
+    },
+    "src/api/kubb/types/InicioSessaoRequest.ts": {
+      "source": "0dee730f220175d02bc7c3312145dee2be292fca81f5c1c74131155adce9614e",
+      "output": "116239419529a0cd356784c8d09cea53e51e7a5dd79d89df9277d628d14d0cd0"
+    },
+    "src/api/kubb/types/IntervaloAplicacaoDto.ts": {
+      "source": "19436c1990b23b0d60db57d79cedf268d0fdaa3823f4bd57229530824da75dc7",
+      "output": "83d0cdbe0d152444e8b60a41e083385ac89b1c9ebd9f744b3ff6f9050a547c83"
+    },
+    "src/api/kubb/types/IntervaloComparacaoDto.ts": {
+      "source": "511ada08a9fd6abe150db7d9d3332d1b208991b5a8d690791a5896a5de414e55",
+      "output": "5a9a30ef5d09e8625e48eada0de44ce5f3fca9f97c619381b0eadc0d253e9a5c"
+    },
+    "src/api/kubb/types/IntervaloDto.ts": {
+      "source": "41edfcff6ebaccbf0e2ee755f58cd3b7e20d79b63bf205e4e6408ff45cf8b7b8",
+      "output": "a1bff557bbede40dd236037aa5bfc080096120f8c92106dcd20b5989121f808f"
+    },
+    "src/api/kubb/types/IntervaloTransformacaoDto.ts": {
+      "source": "781e15924fa105e2570d82b9509f99cf3188d7552fd3335cb9a8fa1cfd54170b",
+      "output": "9cc1c8f1b4f96cf3fc5fee51197547971086b9a033e92a6f1a52659130b36c55"
+    },
+    "src/api/kubb/types/ItemLoteIntervaloDto.ts": {
+      "source": "91c407cc4f7083b528bae7de9baaa4c94c005312be8b3cf2561f961c69b533dc",
+      "output": "04ddb0c45232bd7cb2d9b8fa0b83e16f6d88fd62d411a8f463263161de48738d"
+    },
+    "src/api/kubb/types/ItemLoteNotaDto.ts": {
+      "source": "edf63be29de648062247c2665b6c2f22db8bdfb4b4642acb969c51735c1986bd",
+      "output": "23bce7742579952e07ad527116f88b514ddc4b5bb1412372ed14d902b088094d"
+    },
+    "src/api/kubb/types/ListaAnotacoesDto.ts": {
+      "source": "86210a3ce38d01e6ab8ead9fa6370ab910df81cbed966f073db41765161bd877",
+      "output": "4aceb61ccdb850a77116f23186f82f54c51e83c0437e0e7ccb64abd9c8c159bb"
+    },
+    "src/api/kubb/types/ListaExerciciosDto.ts": {
+      "source": "6a0991c0da3cd5b54b78e75a1ad44204dd162fb855a334cae0a37edfc86c5174",
+      "output": "b5e8b9a2f6dea1ed62e87d16272768a23df45728a92efccc6cdd92813b85d270"
+    },
+    "src/api/kubb/types/ListaPlanosDto.ts": {
+      "source": "e9aa495d4f621ff2648b7a724e46dba61879b0bda009fdf5bea5f881bd78a64e",
+      "output": "2669c81fb0b2f34040a4707b84cd57d3581613826924d78b15beb09a88c0ad0f"
+    },
+    "src/api/kubb/types/ListaSessoesDto.ts": {
+      "source": "85d760769718189038eac21610899e9ae5a32c24474b2247bccaa7fa080ebd7b",
+      "output": "5ee4ac39ec4ecc63bee5cb718d2cfe7ee7b78ac941a487c2078fb3fffc40e93f"
+    },
+    "src/api/kubb/types/MaterializarSessaoRequest.ts": {
+      "source": "253e8c41b639939ed03a88c03c1a316000f654b22e7ccdb5174b310f30d6c62a",
+      "output": "2147c5d9154e09deab015ff0603a8f4755b9b9d8239ff403a329abd1d88cbf2b"
+    },
+    "src/api/kubb/types/MedicaoSessaoRequest.ts": {
+      "source": "d40902383d48ba9852f35ba03cb0c57ce80057a8798dfe632aa72809f19749c4",
+      "output": "41298a09990ef4aed9b0aec04075cb0a0a2ac60357b30f96dd62c26374e01c2e"
+    },
+    "src/api/kubb/types/NotaComparacaoDto.ts": {
+      "source": "eca560f1ebeb6d95cf83b204c4113bc5d48dc29e1e689d066282d251d28aa77b",
+      "output": "72adb3652a436c2b9a8b192a07041677773c8f3087d52c0ae4cbf6f5389ade44"
+    },
+    "src/api/kubb/types/NotaDto.ts": {
+      "source": "3043dae05e6600503c47dc317cc57c9c9bf6d09e0b1046164a0a51737f74bdd8",
+      "output": "96ad89f1404faa19388fd0439512da13b3ad50aad1de8e392233c494934a4a80"
+    },
+    "src/api/kubb/types/NotaPorFrequenciaDto.ts": {
+      "source": "ff1baa30622256074b4fbcefac4e763c789f2bf3c9604323f2e0c572f490c970",
+      "output": "d5e9a492001ad572e6a63e83a45e24030d93cc25c3790a0d19f2234d2af1eb7b"
+    },
+    "src/api/kubb/types/NotasPorMidiDto.ts": {
+      "source": "1ca92fa9893bc97d171ddcf5eb233341f90db703728c26147dffb8802d23913a",
+      "output": "78bc1acb9aa4b1e0b784f32df2c34f7f368f6e12ff5f012e783d2ca79a6e80eb"
+    },
+    "src/api/kubb/types/NotasVizinhasDto.ts": {
+      "source": "cb870d5eb65ec2358af7122b8d80f41afb0c9cb3dd70a115198b46edf3874fad",
+      "output": "62c19dffa28659e0b62468c31601253ac59d7a36e80058b7f73944294a79b5d7"
+    },
+    "src/api/kubb/types/OcorrenciaEstudoDto.ts": {
+      "source": "b9936c09828ccf18dc8a2d07ff80715136185714d3c17a1096875721f70132a0",
+      "output": "e27a7e8ae83db27058e71ba36b343b0741d08771a47e8496fcfea9182b27649a"
+    },
+    "src/api/kubb/types/OrdemItemRequest.ts": {
+      "source": "b075d25c63e870fcc49a512b80cc12e16f9b8c6a71839583f8a2082b07661d28",
+      "output": "2a7d87ac9e9670b47c1b8f94989fece879b809eadba82b507f3a5c94035bd758"
+    },
+    "src/api/kubb/types/OrdenarConteudosRequest.ts": {
+      "source": "d34fee26a9cc6e970219c4d80577f9371ffd4aaec99dff000c99bbd61bf2fcc8",
+      "output": "de86d1e302ed59b6aae37189841314463e790ce2e09cf3e358aa260f34ff0248"
+    },
+    "src/api/kubb/types/OrdenarPlanoAtividadesRequest.ts": {
+      "source": "9bda933e9d2699874c96d2738496739f8f073882eeea271e66d71dea5cdb504f",
+      "output": "9ff22eb693a480aa966d343406f0f8c2d0e7242c53a69fbec86cef33980a79c1"
+    },
+    "src/api/kubb/types/ParNotasIntervaloDto.ts": {
+      "source": "715cb29515c074cb3912daae555405d4ed826b599bb861cc37e13ddba433865a",
+      "output": "f0184dfaeed4403b03e00ad942f3e58c6efc452666b0ac31dedb319d84554804"
+    },
+    "src/api/kubb/types/PertencimentoDto.ts": {
+      "source": "ebcf6cf787d34284c68853714ccf8a6f8add8c9f167b508e46ee2f8df8951b08",
+      "output": "f0e904c061002ce5602c93519c9b3c38ba94f3038dd6279c9c1ab6c126b1862c"
+    },
+    "src/api/kubb/types/PlanoAgendaDto.ts": {
+      "source": "65b50ff22216cb60e2a77fad9c744641644e70a5463b04eb0baaa1ce89e3700c",
+      "output": "1e913afa1f18e7fa9b4f0dafda20441b1976953d2fe1791f1c6b028046923d22"
+    },
+    "src/api/kubb/types/PlanoAtividadeDto.ts": {
+      "source": "b3d3879d21cab43cd40eecf8ec3ad83fad8b77ef204ce7dc710f982af64f1acf",
+      "output": "b433ef586ceb88517004324e29f1b8bd53d6674816e7ee125311127b50a2d2ce"
+    },
+    "src/api/kubb/types/PlanoDto.ts": {
+      "source": "c9fcc6cd88112c2db92739613702616b9f9f22378aa2d8cc1266667847f8b220",
+      "output": "7af759bf8c17b451eeab359c2a4a609ca145285a831cd104589ccd9984dba3bd"
+    },
+    "src/api/kubb/types/PlanoResumoDto.ts": {
+      "source": "baca3dd47d76ccc3e8abe47883ad1b5c7c3241d2aa83bd7a33b0110768c6b842",
+      "output": "5388f782adaa1d0f286ea7d7f4c5ffa644513c09c2f77637c5a04e82b0ed5a03"
+    },
+    "src/api/kubb/types/PosicaoNotaDto.ts": {
+      "source": "5dbfc8d565bd12fce747a73d4230c6b718174641d95264687b92d26965184849",
+      "output": "b9f6917bf7d73510565c4408063d597db4321e7a320e6def015416a9f154cd05"
+    },
+    "src/api/kubb/types/ProgressoSessaoDto.ts": {
+      "source": "e9f8ee074bf44051413f2ded11d7cb35c29e5c8e2e0d403a25088460f4860122",
+      "output": "9e41ecde80ff07492b831f5db5a2d1ed10adf71608e47fb9241ece2accef1afc"
+    },
+    "src/api/kubb/types/ProvisionarUsuarioRequest.ts": {
+      "source": "ae71bcef2646bc6ed6b9c181d9e377c1d41f3eb3916b07445e841f579fa910c1",
+      "output": "036a53be213031c330667e1a65128d216a66a5534f4c246166d9765c25531fde"
+    },
+    "src/api/kubb/types/ReferenciaEstudoDto.ts": {
+      "source": "0d307a896031028ec01d8271d47f04817ddce36f6b2b0310975b6b8a632d9539",
+      "output": "5649e308ffd112f0a39e2860421b03926050c2b41130b403939d86644e7ad25a"
+    },
+    "src/api/kubb/types/RequisicaoLoteIntervalosDto.ts": {
+      "source": "dfa7b8f491ae16f61c2e5832745ed19f99acea3abef3391640034bea83f0ea61",
+      "output": "7275b28d0076a2ecd57228fcaa4463cedff38e1be0c6c89deac70eb47e1c6887"
+    },
+    "src/api/kubb/types/RequisicaoLoteNotasDto.ts": {
+      "source": "a3b2b0ce733c9f3917b1c672451a91928c595f547f55fbc1a62fcbd5aa23079e",
+      "output": "a88153e88febf42fbc14cf247d64c3b48ac0ef8259df9e090af7b685d7778744"
+    },
+    "src/api/kubb/types/RespostaListaNotasDto.ts": {
+      "source": "2a628a7c0a76697c9067ea15d148c08c3eca76b26b7ce49bcbc16839df5f4401",
+      "output": "ae6fc9530c1430bbebc53f77cf11abd0b05ca48efa92e1e2ffdf1863342dcb47"
+    },
+    "src/api/kubb/types/RespostaLoteIntervalosDto.ts": {
+      "source": "b79104459f707f59e8059ca17e0f959b1295b5d14efb2ec1d6da4aa8c439cc04",
+      "output": "2ab2f0cf44e22dae00ab388bcf6db93bcd122e87f4cf86483e02b4197e8dc9f0"
+    },
+    "src/api/kubb/types/RespostaLoteNotasDto.ts": {
+      "source": "9d583c6c4ce6a71cbfaa956873f9fdec32c153158ce5da0fbcbbd083fc234a12",
+      "output": "e7e1d1d37641ffc2c3e9211640af7977c42a18e2b138956b7ef9aa2dc2ef0b76"
+    },
+    "src/api/kubb/types/RespostaNotaDto.ts": {
+      "source": "15813662a21a7aabd48f63556f2435978534a76bd72dd7ff96662feba72d61a1",
+      "output": "0890dbd51811bb3a131135b7fe2d3d90ddfd5b3f08c29ec19e064625415c42f8"
+    },
+    "src/api/kubb/types/ResumoTeoriaDto.ts": {
+      "source": "460c240ee6d109360b62f9a34fdbb68f338f0478cdc717696ba8ec91a4163c0d",
+      "output": "9cabfde1015b69e99f29dd64066ba1f3e2a197a5314edc2be226e256b3ca0c57"
+    },
+    "src/api/kubb/types/SessaoAtividadeDto.ts": {
+      "source": "b1649adef910c59baf1f52e4219b9544427e418a4fa95187a39f3463237de606",
+      "output": "ad16bec49f851fe59642b412757e23d849fd4ea647da73d82c7fcfeaceae9e70"
+    },
+    "src/api/kubb/types/SessaoDto.ts": {
+      "source": "769645383fac60f16fa96541e696bbb1f0f5f574258c912bce00c2298a6d9454",
+      "output": "6bd0b2268151b4a1119b26da889aaa369f7e00fb34bf2a4980efcbf0908e7041"
+    },
+    "src/api/kubb/types/SessaoResumoDto.ts": {
+      "source": "5564dd3b327071ce6d6a693f855d78ba9e29433e63e6a45f5437e21f2274c78c",
+      "output": "573d0a4f321e205db73bb734e1fb13875e1fa28775a5e15a9e1d8b4fac11729e"
+    },
+    "src/api/kubb/types/SubstituirVinculosRequest.ts": {
+      "source": "597ebff30c74e2f12fe29520667b31b3cda96d905105de5fcff39e05f608135c",
+      "output": "013bf468cb779f12ef4760d25fdb8f0df6d8f2a5d381c61530256d40c4cd1b65"
+    },
+    "src/api/kubb/types/TeclaDto.ts": {
+      "source": "d180eacbc31e3e94f774d04415fd1f01ed7b7082239bbc4a0d2b91ecdfb5deb9",
+      "output": "244469cfeb1524b024eda7fdb57f2653efd7139409c0e243c3afff8525d41b15"
+    },
+    "src/api/kubb/types/TecladoDto.ts": {
+      "source": "d82b48f5d5b534c289d62508c1238f6d182bc380edccb34ee79327f595ae0daf",
+      "output": "390a11fd5a71e225d749132d3130511a765394b2365f4e7290de1e4cd4a8ee9d"
+    },
+    "src/api/kubb/types/UsuarioDto.ts": {
+      "source": "1399580974d12c38bedbbb84f90ff319647005dc0173bf9a176acd2d8fe321f1",
+      "output": "06dc8d5b594cb42c9248fa837879e6c740d4b1a98b6cf887c222837cda17ffa0"
+    },
+    "src/api/kubb/types/VizinhaAlturaDto.ts": {
+      "source": "fd75a3461902318448050860c18ac2f4238bd79c00284d72ad973b325fdac100",
+      "output": "4a6b87310f995e28af5cd44afd0b34cb060e17f29d112a756caaed28420c7fcc"
+    },
+    "src/api/kubb/types/index.ts": {
+      "source": "906b2015a6aa9597f5271235656b7f6e3abaa81b04e9ca9142acb12bec744bbc",
+      "output": "3987366e3736ba035e5325eac2885c81406d249fe66c30a5546a8a8a13ff46cd"
+    },
+    "src/api/kubb/zod/UEA01ListarAnotacoesSchema.ts": {
+      "source": "4f90bb70edfb42fec5494ca4abe2880e661b82f06c550074e40264d543ff69d0",
+      "output": "228b78046e552ce3ce93c829306b43b5b452dfc4de99375ae3202db9ef087bd6"
+    },
+    "src/api/kubb/zod/UEA02ObterAnotacaoSchema.ts": {
+      "source": "4912dc4e9f3d522e1686223ce959976b0fba38fe79f2356357003989768e3b71",
+      "output": "91c53bf8db5faa90008e9f590f739916fad1695cea1f662563742ee104e3497e"
+    },
+    "src/api/kubb/zod/UEA03CriarAnotacaoSchema.ts": {
+      "source": "ff11bcf621e2e74a4afa72994acd0eca28777d462506dcbd5ed80fbc86598110",
+      "output": "a49713916c0c8487068a63dd9f2b27cb69a17c5ce2102ff6f32f4fca0ff802ee"
+    },
+    "src/api/kubb/zod/UEA04EditarAnotacaoSchema.ts": {
+      "source": "5ad16be3bfea9f9032e9c59a9673505ef39ab6890193fd05f279893770c7a7c3",
+      "output": "35dae3e1f1f2ed0fd6b6bdad3664bb9c19c0167e527bb5f382d138f0c3dd991b"
+    },
+    "src/api/kubb/zod/UEA05ArquivarAnotacaoSchema.ts": {
+      "source": "591cd41d3c45347f949133da24dabd044c1251f7eb1b7938ea7c7aedb686725f",
+      "output": "e8cf2e95dd3e08411b2ce931322194ab274bd1bf14a13d2cf73154998f438cf2"
+    },
+    "src/api/kubb/zod/UEA06ExcluirAnotacaoSchema.ts": {
+      "source": "3b1876bef0fc8ee115e746d444f509bd7f89188e13f604f748dad67b0d258aff",
+      "output": "b2c28bd49e191b1e28460d4cdb19490982feef90840a2ef72e501a7aed00830c"
+    },
+    "src/api/kubb/zod/UEC01ListarInstrumentosSchema.ts": {
+      "source": "255e0d02da2c1a2f0a91ba2c8e5968ef4923f47d628357a3fa6a9061764ae1e9",
+      "output": "48bda0a271cb4a0443904c693ebd71f051eee87c86c404668e46f05b9d96c034"
+    },
+    "src/api/kubb/zod/UEC02ListarEstilosMusicaisSchema.ts": {
+      "source": "1113e90f4682701598a5b45ae62d79149733c549a9f8e3a1dcc0b0d14b594496",
+      "output": "301bec4003a996637437521564b21e336a1771d5070999f6e261a45ee33a7fdd"
+    },
+    "src/api/kubb/zod/UEC03ListarCategoriasExercicioSchema.ts": {
+      "source": "3361efaa5558aa4cf4b644e5e06d4a50f5be960687f2a0b7bc82f1006b6887da",
+      "output": "14aaa33dc99a4879ad5e7c76f0c510b3e5d6d4a2aca92f091fbf4535f0d2f1f4"
+    },
+    "src/api/kubb/zod/UEC04ListarTiposConteudoSchema.ts": {
+      "source": "de93e96d6195fd4246e1751dc70a6bfa35de7977562851771f69442a376da55e",
+      "output": "83f53ac38296442e09d6f596de88502935dcaf95fc52ccda27e792016ec87399"
+    },
+    "src/api/kubb/zod/UEC05ListarTiposPlanoSchema.ts": {
+      "source": "40e12a2b9d84231430114c40de3397537c97bd683dddbc45217594ae1c67717a",
+      "output": "aaa988c6fd8356084fa5b65cc8fb0644ade8377d76824fb713e91474c39fb0a5"
+    },
+    "src/api/kubb/zod/UEE01ListarExerciciosSchema.ts": {
+      "source": "39ec4b0d33a76cb797d8d59660a22126bdb77a992b82c0bf00c585959b3171c9",
+      "output": "c6f9bcf056236f642d73a9743f1bc279133f00864e5e9ab5dfbcf357cffdae36"
+    },
+    "src/api/kubb/zod/UEE02ObterExercicioSchema.ts": {
+      "source": "0032a947353315e0cc6724ae11911d14812f51bb8079afa19bd71b7d2c265e2c",
+      "output": "0dc06ab6f1a868e5902db7ffde8191db0f57e58f3c6fa53dd590ffe20e416ecf"
+    },
+    "src/api/kubb/zod/UEE03ListarConteudosSchema.ts": {
+      "source": "5d6edfb03049fb6e06a630f45db8eacbe9a3eb71d50a0e45e318e578937e61bf",
+      "output": "2a9a109b4b09c4776a2627355a9652c6021004755e0efe5dfd2be714b01ff38a"
+    },
+    "src/api/kubb/zod/UEE04ObterConteudoSchema.ts": {
+      "source": "337d10ef4e206ae6eeb88bd3f22994fe04ff654f3be29191f66c3caaa3805fb5",
+      "output": "28c92b0a0cfe0fbfd798e93a3d518959cec7bfb7deef85709318a96f21687677"
+    },
+    "src/api/kubb/zod/UEE05CriarExercicioSchema.ts": {
+      "source": "a433624d4402e7b5b7cb18264151c050dedc8d9bc01a52e24fd04b30530e5b71",
+      "output": "576dfb2dd9af948d80e94b2026f9f806569dde478d7a7a7fd733fce80f7bc574"
+    },
+    "src/api/kubb/zod/UEE06EditarExercicioSchema.ts": {
+      "source": "fe1b1facc39e6215f9d1c522a57183fe1699cf9f880cffa78aa7c8686363716f",
+      "output": "ec83681110229b8e7571cae4f993e3f3599448c8d69c8c822db6d503d1cae6d0"
+    },
+    "src/api/kubb/zod/UEE07CopiarExercicioSchema.ts": {
+      "source": "88350df0596a578202a8b3082942011e3f3bc58b843830e2701fa2c303dd1382",
+      "output": "f09bdf3b8e4cf4c2a3662efc5c4717be15bd7935e937b1b3f54920223a0aff46"
+    },
+    "src/api/kubb/zod/UEE08DisponibilidadeExercicioSchema.ts": {
+      "source": "fbaa40948862857666eedebf60ef7e6ba230bce83cd9d066704dc19d69f789f2",
+      "output": "528238616651e09e8f4ea6ec3a1a72f79f2fa8dbfe73e621931ffdcfc4bcead4"
+    },
+    "src/api/kubb/zod/UEE09ExcluirExercicioSchema.ts": {
+      "source": "49fc2a246983e65badf6253151576a3c7277de205072e6c29c9347bf28e512e9",
+      "output": "80f5326621b4c52064d020f49ad3fb7d215f1cf9dbc1a73d3b026ab056987b02"
+    },
+    "src/api/kubb/zod/UEE10AdicionarConteudoSchema.ts": {
+      "source": "0ee3fd67d448f673c9a7704826342cf831dc61981ca43ba571e0b665e9f7ed3f",
+      "output": "6e8e834148b8cf9f6fb7021d815cd7ce02b0dfcdb4a1974134c136525b1a2bf8"
+    },
+    "src/api/kubb/zod/UEE11EditarConteudoSchema.ts": {
+      "source": "b7de05a9e84403aa43c12fcdaad468a76d94430edea2eca87ed8fce66eba736a",
+      "output": "76f82af4766e08992fb04305676b926cfd46698c905274f42dcb3676ab9b28d1"
+    },
+    "src/api/kubb/zod/UEE12ExcluirConteudoSchema.ts": {
+      "source": "d5b67c5a868222f649cf05b0c8bdaf46c27f3a7af2660d5a423a09527cdb00d3",
+      "output": "8c5d9cb5de148d9b4c37a8d16ad9b351bb01e5d74dfc8f2add2d8040a62180b2"
+    },
+    "src/api/kubb/zod/UEE13OrdenarConteudosSchema.ts": {
+      "source": "bef660f45e49dda05043ad5e749c0fdcc810b1ec8e94bb32e69fe6b46718611e",
+      "output": "dfc8f7bbb658d7db22876ccb2c1a9e731cef31603043431265fb081c6c8273b1"
+    },
+    "src/api/kubb/zod/UEE14SubstituirInstrumentosSchema.ts": {
+      "source": "35cadba8c155f24f3cc52956e497d5d3747c3b4959243820a2402e84ec746ad4",
+      "output": "89b7a73253bb5adaee81a370656f65364ae935fc562350575128b4b9f8cb9b7b"
+    },
+    "src/api/kubb/zod/UEE15SubstituirEstilosSchema.ts": {
+      "source": "ff4562e47ab56bb86d1c23fa02267cbb149d8ca0d564cd70affaf1c131f12e67",
+      "output": "f7d09e9fd1570fd057ebf429ac7913c37b4a5ce772b392dcdcd41e44d24178f5"
+    },
+    "src/api/kubb/zod/UEE16CriarExercicioOficialSchema.ts": {
+      "source": "bc1228345876c5e3766291fc89e99740261130605b2f67c306fde8b873927be4",
+      "output": "b97fce633717afb1e4dfa85fee870d5b7588140ca474964c66e6aa97497c07ff"
+    },
+    "src/api/kubb/zod/UEP01ListarPlanosSchema.ts": {
+      "source": "f701675896b5ff505e75e70cd04c85253a68f8f43b14ca1181b23f8857a1bee9",
+      "output": "40d5dff22751eea0f8fa96ab7485f22b0309d5c60fab36fc7e221c43153ce093"
+    },
+    "src/api/kubb/zod/UEP02ObterPlanoSchema.ts": {
+      "source": "db48db1192cf60daceb96ec3afd99549f2f1251e72b3ae243aaa325a88bbd39c",
+      "output": "c5e5d74e6a48e6cb7778fbebbd73b271f9181833ae289446ef5c0661f3a5ad45"
+    },
+    "src/api/kubb/zod/UEP03CriarSchema.ts": {
+      "source": "aa87cc1b2b4e1709b7357c79e415a19c0a23bdf81e53b5c5b0c6c4756dad470f",
+      "output": "cc92d96f21a0cda9206ad41a97ea4837af07f3725b0716f1340acb7478e239d1"
+    },
+    "src/api/kubb/zod/UEP04EditarSchema.ts": {
+      "source": "4e15eea87487e49f55599faf22156e11c9f9f3367913c79206043d25d05e8ce8",
+      "output": "2fc9daf7faa32497a8dc8c7233eeb3676996209ce2150c4b051034fca042e9d1"
+    },
+    "src/api/kubb/zod/UEP05DisponibilidadeSchema.ts": {
+      "source": "62df85d9b74622231514830fa7e500df8d34cdf6d62278fe0faa883ef60af514",
+      "output": "7b293d890e8861ad74b875a54503d6a87530f99a924752e9d1b5526fa8dbf2df"
+    },
+    "src/api/kubb/zod/UEP06ArquivarSchema.ts": {
+      "source": "fa0082f4f99eecb00b136f6e7fc28c15444813f0e849176b9eb5155123fb23df",
+      "output": "bf6244b4614006e60b20e87d036a8f52679598365e73e57fbcb3ecb13b05d2a1"
+    },
+    "src/api/kubb/zod/UEP07ExcluirSchema.ts": {
+      "source": "c8b8a5d6feecfd943da5b2d11788f4c0cb8262edf7ece8bc0ddf7ecbfde87695",
+      "output": "ab491b16d4b5a8b53288f23e5c1a6a9fffe16d8967948a7871bdb367ea8d6cc5"
+    },
+    "src/api/kubb/zod/UEP08ListarAtividadesSchema.ts": {
+      "source": "9c5de5cfd1d3fae39894e368afda3f130a107411dcbd87a0f764ba508f3cd8ad",
+      "output": "8c2016c4e102987a0c39b5763c35595ead2dba15dab86eaf274037fe41924b2f"
+    },
+    "src/api/kubb/zod/UEP09ObterAtividadeSchema.ts": {
+      "source": "cbb04a3cb973f68ab50f838f2e2e98d2ed97bb021b46cb7f13cdf69d83feae51",
+      "output": "107543af441ddd1e5b838a867baa33cd353ab4b337f1d7f71a945a13d1291ef3"
+    },
+    "src/api/kubb/zod/UEP10AdicionarAtividadeSchema.ts": {
+      "source": "820385cb8613919fad620988e4bfd93da96289d531c1bb284e97307138c891d0",
+      "output": "c431750943b9109954ff4d68da84d7259dd434b7a4634bde3c6eb9560f8ef35a"
+    },
+    "src/api/kubb/zod/UEP11EditarAtividadeSchema.ts": {
+      "source": "cfe2465f3a46b62fc9ad17bd6c4bcf5167fc66be590b1aa73da23d5906c0433b",
+      "output": "799f0c40326a45756a32416cba5a6f9b93233dae9e7aeb3dfdcb624cfb95fc56"
+    },
+    "src/api/kubb/zod/UEP12ExcluirAtividadeSchema.ts": {
+      "source": "8ee1e11315fa49cf8ee6c66199252ef4bd6727576f12c7d7270703cb67c2d6ee",
+      "output": "fa57653b4383a9d85c1aba6fb0008f53b2300a85d560f05a22b516cc676c8497"
+    },
+    "src/api/kubb/zod/UEP13OrdenarSchema.ts": {
+      "source": "f2b08a2b2729b7e4fd449983d77578f8fe6c5831f79fb47053d799bc67032126",
+      "output": "d74d443776669d8311093c4eba8ac48a6bb64dbf77d0866ff542fbe2456e2203"
+    },
+    "src/api/kubb/zod/UEP14InstrumentosSchema.ts": {
+      "source": "1d240078e2f30d038eca5e3e27cbf46b2a52620ebde23f0a30aac0fff657e937",
+      "output": "aa8dede2ea30dd074ad816c5d7281a6d87169561b39fe00e1b31a7a4cb84ecc4"
+    },
+    "src/api/kubb/zod/UEP15EstilosSchema.ts": {
+      "source": "eec3faf791f930acc94fd4083366f613f2108ac268b2e947be3ee2484712bf46",
+      "output": "2f5a1834f79c94795adf7af83fb2bd8a712db1c663070ed1342fc2425828651e"
+    },
+    "src/api/kubb/zod/UEP16ListarAgendaSchema.ts": {
+      "source": "ca4777867aea74c19e52a74a8fb819805a1092aa58fcdd714e0f28dfd25b2728",
+      "output": "07939e659a78856676f3ea8db21042e9210409611a6d7ee8708c2f9822a187de"
+    },
+    "src/api/kubb/zod/UEP17AdicionarAgendaSchema.ts": {
+      "source": "ac7788a5b68cfaa04744bd339bc90a078812775156496db19a6db85e7fb8bae9",
+      "output": "ee1002fa26639d1ed07fea7a8f876fb2eb1c29928d89dcf93477646f5dc20c99"
+    },
+    "src/api/kubb/zod/UEP18EditarAgendaSchema.ts": {
+      "source": "01bd353a231296701a51f4dbad2674e6d2a56d6ea55a44807623ccc7e395a97f",
+      "output": "aa97a64d2292c094a63bec191b4f95f206425187f9c4ae9d5782070565c07e4a"
+    },
+    "src/api/kubb/zod/UEP19ExcluirAgendaSchema.ts": {
+      "source": "d2c40043730ea209837d255dd94f2b9795bde2474b39cdbe81f808d472f5b7f3",
+      "output": "316a6d2031bad3fa4cfe836b76957c97cd7e18c5e12280975e84f2cd25f8082f"
+    },
+    "src/api/kubb/zod/UES01CalendarioSchema.ts": {
+      "source": "ec9b6cc39f789d7984eeba75d44a9a9f9856433e8b299519994c1f90a87235cc",
+      "output": "17f5b4c03ed2bb326f189c90f2642c5a97e7787cf2a88127921cb87caa5f1fba"
+    },
+    "src/api/kubb/zod/UES02HistoricoPlanoSchema.ts": {
+      "source": "12cef5b10244b2ad910600c4d658bdfa36650ebb37e1ca1308e5c63595a64c45",
+      "output": "ad1e73433b44e5401b696f7ee0c853ad08fd89d58eea1480f9c90a9f41599fc0"
+    },
+    "src/api/kubb/zod/UES03HistoricoGeralSchema.ts": {
+      "source": "5d74aebb8da21fca8a48b9d781da8502eb0a60cfd963573e2320216124f09f41",
+      "output": "08076d95a530307a64b435c94a55f01976a5b4c2adcd8bd380211c4d35fc5fc9"
+    },
+    "src/api/kubb/zod/UES04MaterializarSchema.ts": {
+      "source": "4f114ec780df261e912c31239221ecd768810fd08663c758f4cc313172a63aa9",
+      "output": "f8034b04f0d7ea4791a66209fa69795f48f3b0c3aa8d3b94807ea27b46b7f4f2"
+    },
+    "src/api/kubb/zod/UES05ObterSessaoSchema.ts": {
+      "source": "a814438864c6334e75f45f26c76fbbba024eae06553f999fd8c56be87ae80b1a",
+      "output": "cbe8641c89405b6415b9946a8d4428a070f9af737fe11ba531c29bbb185dad05"
+    },
+    "src/api/kubb/zod/UES06IniciarSessaoSchema.ts": {
+      "source": "7b99e216962088aafa5fc3f7c5b4f4930010aaac9b34f88d468153e64c1966c2",
+      "output": "f4bb2335fdc3d0beb020303d9cf3e317a95d4727ae838ffce040f6e9a8a6932d"
+    },
+    "src/api/kubb/zod/UES07ChecklistSchema.ts": {
+      "source": "c487b0d99d065f304fb385e1b976f17d91482f665e6f06ebfa94e88a4309c57c",
+      "output": "fa2e2c9813ec68d2cf79c523aaa1f7064f46de40a365ed427119df3fe0f1acee"
+    },
+    "src/api/kubb/zod/UES08ConclusaoSchema.ts": {
+      "source": "67abb8ffe401ec3c745b1972134e3ca6ce0ce80c8f985c723be4ff1b6af67523",
+      "output": "f3d82b63e15eede03617b1e43eeb2d6c67fb9bbc61ad1bd0596712b70c2ea9cf"
+    },
+    "src/api/kubb/zod/UES09MedicaoSchema.ts": {
+      "source": "eb42d90a9914d16e9007a7803310e9ef8e7ff951956019ff34e7073ffb5dd6a4",
+      "output": "7af63a55b4066e21b6afd2e996f81b5d78c2aea7962698e8da970d6a75dce76d"
+    },
+    "src/api/kubb/zod/UES10ProgressoSchema.ts": {
+      "source": "5182011f01030dc1673f489a4048dce9429ec942e89d3e50b1f75d61a6e779bc",
+      "output": "d82d6e0b0e5130f0af01b63c3df6fc6b4658820964366a8a709da74405355c37"
+    },
+    "src/api/kubb/zod/UEU01ProvisionarPerfilSchema.ts": {
+      "source": "0839dc202beae879dab253868d17dfcb9deeabdd433f41870a679c602a2148d9",
+      "output": "e161c13aa0fa116b8f07af4a4d6c36d95be55a20401154acb027b9b90401b5c7"
+    },
+    "src/api/kubb/zod/UEU02ObterPerfilSchema.ts": {
+      "source": "fb70cf225bdf2e631ba1b9de5cc8e6c7dccbb72c1e05e3ba1ed8b2ce119f9f74",
+      "output": "82ccd67c20d149b406f50bf0f78740a901d180dfe77d8f30ed556a4c326a9f2c"
+    },
+    "src/api/kubb/zod/UEU03AtualizarPerfilSchema.ts": {
+      "source": "cb0f2ad1dcec34751a580cdfff69891bece227850699dc201fc4c90161a252f9",
+      "output": "91dba893577bedc54bb90c970e3c4f43d40f35623dec73267da72e7ade132315"
+    },
+    "src/api/kubb/zod/afinacaoDtoSchema.ts": {
+      "source": "2e8d2a87142c3524f5ac617113ec817c1325ab5d8101e612aa65f6170fa7a662",
+      "output": "5700a09fe59e4c1652eb3054d863831264eee8899bed6331b101382f04243fd1"
+    },
+    "src/api/kubb/zod/anotacaoDtoSchema.ts": {
+      "source": "d75f43bc31799b7be663b3b4e080d4b93e1616732147083e5ac6a7c484baaa6b",
+      "output": "4e261d919c872d9093794a904cf3e03b91600939dbafde92cb2843cd82921058"
+    },
+    "src/api/kubb/zod/anotacaoResumoDtoSchema.ts": {
+      "source": "37d8b58ba7a3acbfb6b53540038f266258ab21a16778410ed5c1110cb90b1c8e",
+      "output": "9ccce64b91b0d745f3b25cf1914018ea4dbe288493670edcee221c57fcdd34c9"
+    },
+    "src/api/kubb/zod/apiErroDtoSchema.ts": {
+      "source": "e03c557a8e59661b4cb56d1def320266f42c081e0e44ccbf7503caa3e8eb1718",
+      "output": "be8bfa5c3615ab6889c5c9d190f197d82254e9b6f12bd1d53f7f73c474771dc8"
+    },
+    "src/api/kubb/zod/atualizarPerfilRequestSchema.ts": {
+      "source": "2b0e7268d4bd41490f162722fbf6c7ab4a9901a625a30bda53d8aded9450104c",
+      "output": "6fb4cda731c3c21c3efad967d616bc3b0f157601d86bdd5f05430a08c593c288"
+    },
+    "src/api/kubb/zod/calendarioEstudoDtoSchema.ts": {
+      "source": "9145a803ed8e18b659d807979674ec4e752d503abc1b00e164ff42edbd3f49e8",
+      "output": "5289da46ba73e033db4fbc6dff329d791bd7152e9f5787f4296a746969becef8"
+    },
+    "src/api/kubb/zod/cardinalidadeDtoSchema.ts": {
+      "source": "bef2bd552f90faa5208a35c2dd9b6ce559ef18727888f8e197ac2bbe65b367b4",
+      "output": "a770a1199a9ef871ad76e241eed070e9049828aae5dbd432bf87ce9e33dbf58a"
+    },
+    "src/api/kubb/zod/catalogosTeoriaDtoSchema.ts": {
+      "source": "6d924a652956751192bd360858bfa1caf189e5874fd4317ce41b980896867fea",
+      "output": "e560d27516b6575791a9cc9af2e0789cd5daf54a2e0bc1466a702e1522d808ac"
+    },
+    "src/api/kubb/zod/classeSonoraDtoSchema.ts": {
+      "source": "86db852237fe3ff9f0c961f0e99b41629213705e9f7212ef4bb98140b07e806c",
+      "output": "515ff3b3fa3b161318a1e80f3d2191d4fab1e449359b373f33e303d552d875be"
+    },
+    "src/api/kubb/zod/classificacaoIntervalarDtoSchema.ts": {
+      "source": "5c936bc6c7b34fa9be506003ff0849321287c72be3dcb6ec7de311bf9ccc3e7e",
+      "output": "53e95f0afa5537b87628b68cfad0825e32757d826b9d486e86b490d3687eaf1a"
+    },
+    "src/api/kubb/zod/comparacaoClassesDtoSchema.ts": {
+      "source": "b783ed8876670df1a528c51712922b21f3d27bc2d725054ff402dda86bf7f760",
+      "output": "6ce39f9aaf189687e9b6e498694ed70326f3385447a56d2eb794de29954f2f1e"
+    },
+    "src/api/kubb/zod/compararEscalasRequisicaoSchema.ts": {
+      "source": "3dc08e15bbc0876c556dd835d6372cab9b746e9f0f7146dcd92e6b50a5b10877",
+      "output": "69bb2997e2212532e74673996aef63a092ab7c106c9f3a2bb71c66611b855c9e"
+    },
+    "src/api/kubb/zod/conclusaoSessaoRequestSchema.ts": {
+      "source": "b6d218ba11e2e57e884edd03903cdc90effd2c7377d9740535ef6f4baaf38a07",
+      "output": "a368c5cafdb61a53123968e7bacd513f219ac2bc89c390a05914df06341f9a79"
+    },
+    "src/api/kubb/zod/confirmacaoAnotacaoDtoSchema.ts": {
+      "source": "0f5de1122d0af28d67b23900001d9cb40aef6e16cff0cd2668bab4837ede37b2",
+      "output": "9783c80a25f20bd75a0c3ad4de9e1cbff60eef728537253c103b2fdaea7ef78e"
+    },
+    "src/api/kubb/zod/confirmacaoExercicioDtoSchema.ts": {
+      "source": "1ebbedcc38200d53402b336a669980bf80237c2e25396dba31ca0a0279b0094b",
+      "output": "c272e096dab7be0afc67719f7ca0e8bb62e3bf29f9af7bc8603405ebc5733e10"
+    },
+    "src/api/kubb/zod/confirmacaoPerfilDtoSchema.ts": {
+      "source": "4b4a607182a4c7ef151dd439654c97dfed81709f9c1a00cb96a7982e7eeea61d",
+      "output": "a98f370e8d706bb2ff3b0b5546b9367e8836093034b481e4910f65381fa2ebae"
+    },
+    "src/api/kubb/zod/confirmacaoPlanoDtoSchema.ts": {
+      "source": "6a8536bf990245cba4534152d6f43c9ca10db231454a804870248360bca2db4c",
+      "output": "0c79783d819f7d40bca2d0b2b1141d375b6870463cba47eb70ac2b42c2c13811"
+    },
+    "src/api/kubb/zod/confirmacaoSessaoDtoSchema.ts": {
+      "source": "0235f91d764dbb67e8a106a5b0de31a7f6291f430b1aeb3cd94749e1e003ad89",
+      "output": "820936c44da4d933e452f442b677bd95e78b299d0fe6d40569f4ed2636772bab"
+    },
+    "src/api/kubb/zod/contagemTabelaDtoSchema.ts": {
+      "source": "8f95bdbab2dbc8e5777358f2a85b55beac4556166d3f0c5e7d2c31b9dac53ad6",
+      "output": "1ab53d904a636ded9b617d0bebc7bad6b2c74ae98b885db680402cadf7850378"
+    },
+    "src/api/kubb/zod/conteudoExercicioDtoSchema.ts": {
+      "source": "ea25a1799fdde6152d16a65c750b92ad26e7ee0457f42962f2ba101fc58fe75b",
+      "output": "02ce8ca46ff2d6bd921e7383f1d22255fd0a0600c365e0ad5715744b57fa5470"
+    },
+    "src/api/kubb/zod/conteudoResumoDtoSchema.ts": {
+      "source": "326fade70f580330db1ec42397225e99dc0818f8ebdeebef218944a5b2d22940",
+      "output": "d79da6d34937cad349d145dc97d7f89b7fed6beb87a3e9f78db30926c7b32166"
+    },
+    "src/api/kubb/zod/copiarExercicioRequestSchema.ts": {
+      "source": "430462b3a796f62470ac12e093f3c0c1a346606108879f3c36678198618398a6",
+      "output": "e8d8d3c3d8431c549e663bfe8125cd07af45c4449dc5f79f33c5d435eb492910"
+    },
+    "src/api/kubb/zod/correspondenciaEscalaDtoSchema.ts": {
+      "source": "93b68fca650cb06b1840b5ba25a7e9fe9d62e146f47ae292fdcca832604586d6",
+      "output": "4e52e166b0f62d3634f564b5f68330b60b5f366e5573221453858c3f5fbcc4c2"
+    },
+    "src/api/kubb/zod/criarAnotacaoRequestSchema.ts": {
+      "source": "df8bb9204ed5fba4010adc8dd0b61b38cc272e97559fcf8b8b71856bcddde063",
+      "output": "c6c1e9699e75461660809ab4a82990724a3f822b634211dfbc7b1ef7bac88722"
+    },
+    "src/api/kubb/zod/criarConteudoRequestSchema.ts": {
+      "source": "cb74467ef93758ba4b247f294242a9cba52bb04e1b0c71e51e670d39636857fe",
+      "output": "2d5f47ba7be8cf21901ec311917850063913845bbbc714b43c292e42587753b2"
+    },
+    "src/api/kubb/zod/criarExercicioOficialRequestSchema.ts": {
+      "source": "4adcd8ab81534fbe0d171cdc2b5d1e28682f7a7c787ed6cda12c6e868c747749",
+      "output": "4665ebe3ff14f3e6fc98cda1477bd99f63ffe18c11b185f6f9b9db5bc41b8c99"
+    },
+    "src/api/kubb/zod/criarExercicioRequestSchema.ts": {
+      "source": "f2da8f6ac25ecc8f2b24748ab917deec489feb444d496c468396c46fd84839ad",
+      "output": "a9c2d65f6d0b164b5ea6d27e8e07a36aec867fa13b6fb88b5609e04be744e9e3"
+    },
+    "src/api/kubb/zod/criarPlanoAgendaRequestSchema.ts": {
+      "source": "8a96947738822f97704ffe8238141504cd6af0eb6bbed4fb418ec1a54b9dcb3f",
+      "output": "9015fc5d3f02a16fc9c91a27f3e56d2353ff500339d20051ff05fefa3076af74"
+    },
+    "src/api/kubb/zod/criarPlanoAtividadeRequestSchema.ts": {
+      "source": "a49e30a30604242998d2dd4854bb8469cdd3e21c8c9805c389a2cca072337871",
+      "output": "19f7791440e67830831ce280e79f829ead873ae1878c4d75ebaedfa0e2fecac3"
+    },
+    "src/api/kubb/zod/criarPlanoRequestSchema.ts": {
+      "source": "e0734664ebbdaa694d274aa201706dd8cb319350027b14c2f7dff13880015f18",
+      "output": "766dc1de27933ea11176b52a7634dabef8b80c67b2e5d45e14c0fb34c1fb2e6d"
+    },
+    "src/api/kubb/zod/definirArquivamentoRequestSchema.ts": {
+      "source": "b745a111695212e41b424d917b927c1a8ad874114bd2372d29884b4cef25d951",
+      "output": "defc5b309868a4ba0aafccff7df79931d02e5de26dccf6e74ad640a3a8268c4f"
+    },
+    "src/api/kubb/zod/definirDisponibilidadeRequestSchema.ts": {
+      "source": "14f9f9f28c71cce25fc278254bc8ace6bd57a74ce0f7c6a8139fa24f150758b3",
+      "output": "ade7d5b6e0dcaa66a0ddd83bdb9e8e3a21076f52f1d52158460de2007de0897f"
+    },
+    "src/api/kubb/zod/deslocamentoCromaticoDtoSchema.ts": {
+      "source": "9e51855e27bcc89bccf69a96d77fb84eca81d02cf7fce80b9ddc2a1494419781",
+      "output": "c08a0f54cc5d0aabd87adff3e3a0b9a7bffdb1b4c8017701f6ab2f5f2a46224f"
+    },
+    "src/api/kubb/zod/direcaoDtoSchema.ts": {
+      "source": "8c4ec4d01fba799af6c066916ebfcea69e694e903ad977135899c5ff08bc5955",
+      "output": "28c28d2ff7668ce5956c62500f91ec19a72a1a816fcc1c732e4e5624d97df1c2"
+    },
+    "src/api/kubb/zod/editarAnotacaoRequestSchema.ts": {
+      "source": "378c782bb9c67701bd5eb073a4133eecee983923217e42f4437f796dbbf40828",
+      "output": "1f4545418cbe624d5558e9482fd80004055dd436bab269708bfeb7cbc18be3bf"
+    },
+    "src/api/kubb/zod/editarConteudoRequestSchema.ts": {
+      "source": "db94b7f816ee21145d76d5169bb2be71a52c44193fbb401c2dbe5b0afbcba68b",
+      "output": "c88e8dbd0c339958bb55665175f5e92803140c0c21f1a7763e7e1692393d8447"
+    },
+    "src/api/kubb/zod/editarExercicioRequestSchema.ts": {
+      "source": "4117b5f5e57569468e7b04c2b93d864ad290064757fab46c7f17bf2bd18db902",
+      "output": "7572eea81291e34a3d72f9d69ce84f59ff27a9e2aed05f6aa04a66d512eaf7ae"
+    },
+    "src/api/kubb/zod/editarPlanoAgendaRequestSchema.ts": {
+      "source": "dd819d5a3a0ee0e3f47bb15ed211f7bb8d81b4f73708d7d430fd2355cd92e276",
+      "output": "eda7b27ec5c1fa6606558d518588e8ccc04091d261d0964964856b2216fac7f1"
+    },
+    "src/api/kubb/zod/editarPlanoAtividadeRequestSchema.ts": {
+      "source": "d9f44da6505eb4d9dc185d02a8df4bbd6bb5000586725c634f05495a7349f8f3",
+      "output": "f17e1dd8c0cd799164d860cd2ddae1d3233b84ab552c59e8b876c7df5f0d0435"
+    },
+    "src/api/kubb/zod/editarPlanoRequestSchema.ts": {
+      "source": "4c6a61e38db86739564fdd678eb1a9fb9fca7aae13f2920bc72ce3e0af35dfcf",
+      "output": "c7408607ead759864fa7614232760270d064845432f14e7bd90dfd8736ce49cb"
+    },
+    "src/api/kubb/zod/elementoEscalaDtoSchema.ts": {
+      "source": "22d65d0c2b023cdf993afafdc56b5782c3e1902c7dd403aef747bd6133c219b1",
+      "output": "366b3ae0657884850dbfd6505a4c720fe47ae63a809be3faaa28b1ae7a3802f0"
+    },
+    "src/api/kubb/zod/escalaCardinalidadeDtoSchema.ts": {
+      "source": "f5346b68922c801b090542bc780cecc5ff20b6e01bd2f461a265524c4e74e700",
+      "output": "68a1d5a963c5d555298889cc6c77c4765bf1c6954cb2fef8bbc6b14a388c2d65"
+    },
+    "src/api/kubb/zod/escalaClassificacaoDtoSchema.ts": {
+      "source": "abd1645b39cf357ae9e3edd385515eeef05f89fe5a41d556ee55c469eaf13fe9",
+      "output": "b92647e146a3da9c7dc0b738896ab781c3d33705e0e362c07e1cc077be03acd0"
+    },
+    "src/api/kubb/zod/escalaComparacaoDtoSchema.ts": {
+      "source": "f0184434e04b179c632cefe1ff9fc2358c6b5cc19e7e38ae871aa754ddafb852",
+      "output": "90e87973bf7144e83d28d94787486fc941d2435a59774996bde85e619f724dcf"
+    },
+    "src/api/kubb/zod/escalaDtoSchema.ts": {
+      "source": "ed45650b7347d74df9dfe98d466e9a580751746d18f8a819bcbe74253633b5f0",
+      "output": "5cb3a9013d5e547f7ea701eac59363525feddff7c7fe55fc9d7abe30e8c22703"
+    },
+    "src/api/kubb/zod/escalaEstruturaDtoSchema.ts": {
+      "source": "6ceeb6ef8629fa3858e0c86562579b375c853275549bacb3409f4166dbea62f4",
+      "output": "a0c4d2fa2b260af282bca458e07b282e4282a2838a571e884833e8f915b6018b"
+    },
+    "src/api/kubb/zod/escalaFormaDtoSchema.ts": {
+      "source": "d1bc82af211c786e07ce3aaed917159596e5b1485220ef9d899138d95a641a2d",
+      "output": "1f37dcdd202224a0cffef5e6edc4a307408dae2d79b36e648ceeb201be9d750f"
+    },
+    "src/api/kubb/zod/escalaFormulaDtoSchema.ts": {
+      "source": "11d16e97c6303e22fab0b653a879f1e699b31f5a980dc225a597d4a2f98e66c7",
+      "output": "b1b453bea1fd8c7bcbf1318a3e06a8ea9d9da75205122cd3a91f7add32736e9a"
+    },
+    "src/api/kubb/zod/escalaInicializacaoDtoSchema.ts": {
+      "source": "f7313434dfd5c05fd16638370a00804bf7b4b44130af43363f8be572a24034ea",
+      "output": "0d8b87d408cfed5885c548e1a85c6b486e5ecdfaa191e4161a63ac70350e7af9"
+    },
+    "src/api/kubb/zod/escalaMaterializadaDtoSchema.ts": {
+      "source": "90d981f20457434a3f2a882bfd59bdb159e60706c436afd532aaace4b41679fe",
+      "output": "fa8d9d9273ac25d778f08b4efe4b3ae5cb55bfc188515567033adf70d5d00d19"
+    },
+    "src/api/kubb/zod/excluirRecursoRequestSchema.ts": {
+      "source": "537d4e134ffb0d948ea56fa4ce6fffce3f85a23bf0b87379b6907f199b7cca93",
+      "output": "f6608856d8cb200b8f70d4489e00c3a450e4b173414bf832e6830264a67acddd"
+    },
+    "src/api/kubb/zod/exercicioDtoSchema.ts": {
+      "source": "634559db215e15f5a943077dbe4bdf0166550287e8b16b5a7c614f4eeee32cae",
+      "output": "a02c9de467f7f48d30486d7c858c444cff27f9671763da9268200495347223f2"
+    },
+    "src/api/kubb/zod/exercicioResumoDtoSchema.ts": {
+      "source": "15f64e91c5b7aec0264e34aa1fa7b5a4b053fbbea64c8f3032a54d69fe271312",
+      "output": "331b50e98fbcf259ec8647c029d373a34b35b900167c0c5f0e2c215595d471f9"
+    },
+    "src/api/kubb/zod/extensaoDtoSchema.ts": {
+      "source": "3ee45c43bdd7233b5d395076a8118da4aa15075b7c609fc0bd89eee3d3c1bd78",
+      "output": "a54cf6d12eab35c2781471856fc18be4993a15cc6d2c4fe5b325c4855cf06476"
+    },
+    "src/api/kubb/zod/formaComparadaDtoSchema.ts": {
+      "source": "70045efdf455bd84895e0703b5221ce40d300fe5b8789b62af114f5b5255b2ad",
+      "output": "efd664b1beb9aa7e0163a4970ce80e8b625b5aca7a0abaf2da0ca9bd857cd85a"
+    },
+    "src/api/kubb/zod/formaInicializacaoDtoSchema.ts": {
+      "source": "457a34782fe582e7a16cc99428352efda2b24858e45222b30c749eb3594d669b",
+      "output": "8c85046c78932ddd84f339fb90bef8eeec1441e3d6efd61596f78dfe56b7b599"
+    },
+    "src/api/kubb/zod/frequenciaDtoSchema.ts": {
+      "source": "a96456c00cf32266b1b29c0845cca1f339bfa0e81e6eee7e07b63a316c3c1974",
+      "output": "6a90c7f8a4414d68ad53466900e79641164fd608fbedaed4bec7172e4880a91e"
+    },
+    "src/api/kubb/zod/getApiV1CatalogosCardinalidadesEscalaresIdSchema.ts": {
+      "source": "1910751c9aa68f4ad21501f2a2559a97110f0fb525c4efc0236eb78602cbade1",
+      "output": "39ba8211b417a71e80a4051f05601c2d7f106745f657065e57b4442500c1882e"
+    },
+    "src/api/kubb/zod/getApiV1CatalogosCardinalidadesEscalaresSchema.ts": {
+      "source": "6ed1716089e970bf044777bc344f2d75eea2e8dd79fc193d9ac9413a6ca07dd4",
+      "output": "622810af87e76a7677f29cc4850b6aca8ed3457ee03f10c98f4ac8de0891aa06"
+    },
+    "src/api/kubb/zod/getApiV1CatalogosClassificacoesEscalaresIdSchema.ts": {
+      "source": "cf43b45545b47aabddcf4c77cbd6a92fd585cc90a935030a08d4ab10f3b8af3a",
+      "output": "6a21f8821acb0ea8d6433d019f26d603342684e4b4fb3f49348bfa2a64180772"
+    },
+    "src/api/kubb/zod/getApiV1CatalogosClassificacoesEscalaresSchema.ts": {
+      "source": "f5b1185cedbce6946354f81e006f349105ee33b0d3040c45721837ae038fef8d",
+      "output": "f9b2286724451329c1d72ab7d98dd8361decaed447dfb144348b0a3c9dd3a8b4"
+    },
+    "src/api/kubb/zod/getApiV1CatalogosDirecoesIntervalaresIdSchema.ts": {
+      "source": "7c2fb779ebce358a1b780449e373a24f6c344719d43a94ebcdeb876820265bdd",
+      "output": "0b2961edd4978071922b586fb78d3e23f27488e613d074571e137e8edcbbc1dc"
+    },
+    "src/api/kubb/zod/getApiV1CatalogosDirecoesIntervalaresSchema.ts": {
+      "source": "835675e6d130e5178e918ee4674e9bf33d75d294d8570baa907646ba1f0fa368",
+      "output": "10027cfef507de151c9e5dddc649246fba38a4df293c924e58fa007eb62f324e"
+    },
+    "src/api/kubb/zod/getApiV1CatalogosExtensoesIntervalaresIdSchema.ts": {
+      "source": "c9940b2910f87bf5982e846ad37beea4f19d3327423a267c8c7d115f1fc4a545",
+      "output": "6456557aa088dc8b441f5945ff2d878fbe996db4a00da35e7855f01706d6b449"
+    },
+    "src/api/kubb/zod/getApiV1CatalogosExtensoesIntervalaresSchema.ts": {
+      "source": "f34e1b34e49b39e3dbc5a2a0659b98e7263d6101e1a02904ed378f293a0a38fc",
+      "output": "17802a205ddcb693f8e9d09ede256e7b751e0faa9beccd7c05807f518d4790ef"
+    },
+    "src/api/kubb/zod/getApiV1CatalogosGrausIdSchema.ts": {
+      "source": "05c0ce6c0af39dcdaf9d7b71870ff17d1fd79a328f4dff7cfd82fed744adae0d",
+      "output": "6f28ed59d0b1cef0a49b25f192a1a497ed3fe63d09effd8c61d3f1f179bfe507"
+    },
+    "src/api/kubb/zod/getApiV1CatalogosGrausSchema.ts": {
+      "source": "738c699894ad03426d4a96af9e7567bf5512b095a922c27b3fc4f84ca5d6acad",
+      "output": "94779bc686b2aeb4bbe229918191296b7cbf807ea0fe06cf0aa2621ef8d5cba2"
+    },
+    "src/api/kubb/zod/getApiV1EscalasFormasFormaidCardinalidadeSchema.ts": {
+      "source": "69c0c6983a0285239af744d549d917dc6d66a5d41fef2796ab208f7074b76baa",
+      "output": "37e51b98b18bbf4faeb7b5b262981fa3ab7917e5da4f5baff9adf6cddfa46635"
+    },
+    "src/api/kubb/zod/getApiV1EscalasFormasFormaidClassificacoesSchema.ts": {
+      "source": "787256bca63ff272841045fdb061b557e6dea9ae15545d909990998ebbe4ffc6",
+      "output": "82c36f9ffb07fb415349f45be67792e9d0232a5de64614488b858a9ff25618e7"
+    },
+    "src/api/kubb/zod/getApiV1EscalasFormasFormaidDistanciasSchema.ts": {
+      "source": "ab84b0161272ff554c6882ee61b77211eca6d13b7fc4bca5efd4c789fe705a03",
+      "output": "6ebd164d02aab669c185905c5b7d3c696b0e1afe77471507e4958266d3a0c2df"
+    },
+    "src/api/kubb/zod/getApiV1EscalasFormasFormaidEstruturaSchema.ts": {
+      "source": "d005455c205ecd00c5ea062c74426fe30e0481c6c5cd8dc2aa7ea8103c133b6a",
+      "output": "99788d132378bb5a2bf69fa6b2efde12aa8cc9892e4e7105b8dd1387591df1de"
+    },
+    "src/api/kubb/zod/getApiV1EscalasFormasFormaidFormulaSchema.ts": {
+      "source": "00bbad041ba1e1a06825e39d64a24a500dc136fa210a4ba8f5ddc389c1cf1b1a",
+      "output": "a164b37775aeca312337d36f3889117e8ec5811109597a03c6527ced61df1bc4"
+    },
+    "src/api/kubb/zod/getApiV1EscalasFormasFormaidGerarSchema.ts": {
+      "source": "2abad49d29894a9a6d52f74b2cff6382fdc55b3379a6f946fa2930a256fb12d2",
+      "output": "0fe88ea6c5a7e3895f9c3f5133a79f030c621dccd01777199d7347fd61021c41"
+    },
+    "src/api/kubb/zod/getApiV1EscalasFormasFormaidIntervalosSchema.ts": {
+      "source": "1298fa1219d6f93edcf1f2cf5e14a85e5dd7c25d0a35aa365d8a73538f21735b",
+      "output": "6e7cc85ed26352952e39b44e2bd4f2255d7ddd3d8ace2882495e79a4c9b2e7a7"
+    },
+    "src/api/kubb/zod/getApiV1EscalasFormasFormaidPertenceSchema.ts": {
+      "source": "bb72ef6de0f4b3a9c81c5081a4e591c4ae18e3e1f40fc940607df2cbaea81cc6",
+      "output": "54ac222877f4188e407e5d490ea8c45d9c33aa48a326f1380fd4253c91de7b5b"
+    },
+    "src/api/kubb/zod/getApiV1EscalasFormasFormaidPosicaoNotaSchema.ts": {
+      "source": "60c6e0b24fb59b18ba83b8626fdae5c0d0d3a88d68cf3421aeb5920cbb3b7d4a",
+      "output": "381bbdb9d13bf14b0247ff386af3139dedebd59a43e2b6ad08537ec749b2dfa8"
+    },
+    "src/api/kubb/zod/getApiV1EscalasFormasFormaidSchema.ts": {
+      "source": "62af34f8234c0020f2590f4b5229897aa66216d5ee3b3e22bb480aa75edfa6a4",
+      "output": "5210dcb8739ecd7aae363babaff58537b6f5943d8bd0ee2bb5494ff58651494f"
+    },
+    "src/api/kubb/zod/getApiV1EscalasFormasSchema.ts": {
+      "source": "b86f14c147151516438ad1d82d8c33a2fa479b752d426bc12bfe8a1eeeefe3f3",
+      "output": "0d64d99b97d78a73a6855d6277be802ee95492e42295e08946c73b9f30b35c2b"
+    },
+    "src/api/kubb/zod/getApiV1EscalasIdFormasSchema.ts": {
+      "source": "64903064adb1017f14694d187c0928b6a1080abd006f10030259304515b56ae6",
+      "output": "8cff36978e54151b54b0a577cb22ea95679f18c6a4ab236954ddabf8b9f88b05"
+    },
+    "src/api/kubb/zod/getApiV1EscalasIdGerarSchema.ts": {
+      "source": "a99ab736a728d253c0be684ab0fced1b4e59f4ac87d146e32eb4196cce603477",
+      "output": "786b92649a1262f2bd9348e55a8bcba8d70bddb3d97febdcf203dd378a78ce7f"
+    },
+    "src/api/kubb/zod/getApiV1EscalasIdSchema.ts": {
+      "source": "268a60f878c85a6095f4a32af194ccad81aa08f01765967cf3442204f31d555e",
+      "output": "d504c87e1d6962454e090ac710539dbe1d339a2d96a8cd20073590ffe9cf83bf"
+    },
+    "src/api/kubb/zod/getApiV1EscalasSchema.ts": {
+      "source": "368fbce081a8c90e1d8660f3cfab4a3f1b8ea8c9704ecbdc18b46560166bc0f8",
+      "output": "b6b3e57ba6e4b65b21c9c79fe4811c4dc42c64d1485096de25d4cd4955f736cf"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosCompararSchema.ts": {
+      "source": "4eed0f0bf90ea33a66e5651653de583a1b7d177a1d73270c035259043eb7058f",
+      "output": "adae32a3059b6200add89d434db53dd84c4b0a116986ba266af533df36b2e0a4"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosCompostosSchema.ts": {
+      "source": "24025b98fb5b3e7efd303067b161bcef7c2b0c49ebb2b07e27ee430eeeeedb6b",
+      "output": "117ef03221892d98f494ae057953b6992d7b6698294f80e2f4a30300773341a4"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosIdAplicarSchema.ts": {
+      "source": "ffccf810af085859bcd02f9a93974c19b38e26720143eb9f7f875c1e1b7194e4",
+      "output": "5c1349909ff872e59eb3d639790003b03dfdecd279efa7a165ec03fa0391c815"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosIdClassificacaoSchema.ts": {
+      "source": "0c833815b2f0452950128358bc8fa7681754f652947d183b21c572aeb2b7eb55",
+      "output": "0356504c68e8092fc6513cffe879d0c73cc056b64d858b2760e48f7e2e6c0f12"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosIdEquivalentesSonorosSchema.ts": {
+      "source": "2d1e78584b4823a53f0bdf84d7daf3fbe8d712152bd170d9d166359de1c64749",
+      "output": "f4e975f2df1dc431897896726840551eceef2908df3258aabd197024ac9c209e"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosIdExpandirSchema.ts": {
+      "source": "fe8760fc19747e77fa27496aaab11377ff0ae9d6cc87816079f10560b94b9855",
+      "output": "2a06dcbf04c969bc5da76a3e6942c01754a032b5e38dd6eb046e86fc5d798cff"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosIdInversaoSchema.ts": {
+      "source": "3b835e26aaaa46cdff4b2d356149aaefff19e5f01135a14303af310b6f27202a",
+      "output": "4dc3e7508bc0cadf717de9bf24de7cf26bfe79dcae7f78c935807e0989b14b21"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosIdReduzirSchema.ts": {
+      "source": "c0e0c883a86b218d5960cf6c008e7e4e5b8d0ef8c22e852c3a5eefab81e236d6",
+      "output": "b71aa3522f610f61dd97c72e6abdf34a64213f974f60b7cf43b2e47790b3fc1c"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosIdSchema.ts": {
+      "source": "df0ba48d492b8aa8ce68373ade4c133123605500fd64db4a6efe716bf19bbce2",
+      "output": "826751437de5d3728c3e98ba5a78e8a0ec4b6a8e43a8f19d5de4f8fabba54a6f"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosPorGrauGrauSchema.ts": {
+      "source": "4587ba09fbcd09b1601c863440c411998ec18a2d4ef04dbf5a0e56b33b3aa62c",
+      "output": "754f15d04bebd6ad25ca169b742296c0c94e945c63f046f2deb97128f7fd165d"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosPorSemitonsSemitonsSchema.ts": {
+      "source": "0b3e76aa3222840dd1540a5ca615d3c25ed6eb79716139a1b0459aca60f603e1",
+      "output": "3eb1c9a588d4f1e9c23e8fa4e58de831a21dc78712a5cba105a2d88b30de4310"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosPorSimboloSchema.ts": {
+      "source": "b224de319718154e85748943c092b2e651892b55b9e56ea9c75904231c9a9f74",
+      "output": "c7b833f2fa1acabec75dcadb2d2fe2e779a8599ab4fb0f476edfba94c6cf532c"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosSchema.ts": {
+      "source": "e4c4083544000c69b2ebf234265d96b53ef7d3466672a3594ec6521bdf7c708d",
+      "output": "d6adb025d0188839f5418643e1c2328828494fb78cc06a5c099a25761b91662b"
+    },
+    "src/api/kubb/zod/getApiV1IntervalosSimplesSchema.ts": {
+      "source": "3040bf117c50bee27e6a611e5aaddcded6249f48f17cf4494e11f26d81db55c6",
+      "output": "ee51cc799af0cfe3be5e76f3c9967b55afd864e877ea825290f1e80e4240dde2"
+    },
+    "src/api/kubb/zod/getApiV1NotasClassesSonorasSchema.ts": {
+      "source": "9a7f72f3245c73f8737e7251e0bdbd5ddecf029ea9b98e6dc8af62946bf97856",
+      "output": "75aa1e12e5f94f6fe8ce8ecb0a8633a69634c5b40ff2e5e97524b00dfa818fb7"
+    },
+    "src/api/kubb/zod/getApiV1NotasCompararSchema.ts": {
+      "source": "afc2d0b2ca77762c796173115cb059492cac765f3518e0cd42096a756c774a8f",
+      "output": "34118a2729cb87cfb6457f789e2c19b173659da8247a020149132556232d4600"
+    },
+    "src/api/kubb/zod/getApiV1NotasEnarmonicasSchema.ts": {
+      "source": "90787f0725bbe56fdbeab2026ac757d5375db0203f20f3cd2e8967ae11c4a2dc",
+      "output": "0ee892f17cf5120101b09d4596f6dfb1f5694b335ad8f61a29d459517b36a65f"
+    },
+    "src/api/kubb/zod/getApiV1NotasIdDeslocamentoSchema.ts": {
+      "source": "575938c9a08eaf57413e60c14d9102f96f0350dac118c00e2f8afa056a9d8818",
+      "output": "ce32d0b7e48fc79dc76c265d2ad1e834729d9cf6371fb4778902e0e3c2604461"
+    },
+    "src/api/kubb/zod/getApiV1NotasIdEnarmoniasSchema.ts": {
+      "source": "878fa8c8b643ae755159c68e3c3e2536c8ca62d51c1e76ae5b6adca0bcc59f93",
+      "output": "458158aa6061f033b808fe23d8721c7bbd88484393fe4b3067b917e4c1848487"
+    },
+    "src/api/kubb/zod/getApiV1NotasIdFrequenciaSchema.ts": {
+      "source": "5a1f79d41809da9f9247ff3a991760e8f10a99a5605c9d45875c5b5dc9eaf6de",
+      "output": "fe3bd5e0a2703396aaa65c34b1c17381c0d72a20e890c26b0f4d126c5b95c266"
+    },
+    "src/api/kubb/zod/getApiV1NotasIdOutrasOitavasSchema.ts": {
+      "source": "f9202bd7a4bfe6c15203de0787fcd903a13f22ae22111e29c940ac75bef36f43",
+      "output": "e57c2dd85551e53e876215e3adc411f4779836aa3e09f749f2023f1e7fc6b7c6"
+    },
+    "src/api/kubb/zod/getApiV1NotasIdSchema.ts": {
+      "source": "87152d0262d99d73b8f15943c89b0e14ada24ff2c03466387c2a6c3ddf94227a",
+      "output": "a93bd50b7438a9c23d7d12d686d955493060b7f84bada8b05408f766ed16a43e"
+    },
+    "src/api/kubb/zod/getApiV1NotasIdVizinhasSchema.ts": {
+      "source": "6762ef8c610b385c56b3577d5d082d2a0b356815b8723f4b1997e9255737fb09",
+      "output": "644ed92ee7f0bb818e2e6139c1ff619e86b855cce66c227136445a3517326336"
+    },
+    "src/api/kubb/zod/getApiV1NotasMidiMidiPrincipalSchema.ts": {
+      "source": "c2d24bd3bc0bfb26bf1b7c1571e904f0b4478f10c324ff1dc4cb6b40acf7c99a",
+      "output": "cb28060827507992ce6d838250a897690d8f24827439c3847be79b9914c81123"
+    },
+    "src/api/kubb/zod/getApiV1NotasMidiMidiSchema.ts": {
+      "source": "3afc5907766760bb4a19bcd69c8d6396d8cb34030d1d452c2e34e2a6816b38f4",
+      "output": "be44a024f7b0235050d613dbeaf261b908a2aad20d578f39d16fccf183d6034e"
+    },
+    "src/api/kubb/zod/getApiV1NotasOitavaOitavaSchema.ts": {
+      "source": "3918f99a8274e5def0d52a309833ddbc592e3b6d7c1d6e2fd4360837b69227be",
+      "output": "d2b174d8976663ad0d256d3854596be78c596e19bd408a60d3a94a095c6028bf"
+    },
+    "src/api/kubb/zod/getApiV1NotasOitavasSchema.ts": {
+      "source": "fe9dff13b479e6fa81a991d499701410d062ef3bc3c6fd41e0d29cfdbbdf66bd",
+      "output": "f011b5e3fc2b020cf8c06a13a2b8cfe722ed9eca5420bd0a994921dd51449423"
+    },
+    "src/api/kubb/zod/getApiV1NotasPorCifraSchema.ts": {
+      "source": "47c25a01418d1c82d7129dcbcc3f98118038de19d7b0971f0c908a3493562e6a",
+      "output": "a0986908afbf7e84360b8b69ae4f1d974a1705cd7e8b74f66ddf57af5793e0c3"
+    },
+    "src/api/kubb/zod/getApiV1NotasPorFrequenciaSchema.ts": {
+      "source": "2954a3943341af8a6cab9b7605d305007f7b59454e17a7f337cb3bd5a4a61dc8",
+      "output": "404bc27514b2cf4eaffb7e69d9775b9642a3d2f9d4a936c4d6f1559c17721b43"
+    },
+    "src/api/kubb/zod/getApiV1NotasPorNomeSchema.ts": {
+      "source": "a89f7e9dbea5e294a4a38fa32a0d1f104bd748a0e7a3c4174f1865a66cd0e7ae",
+      "output": "c3973e93e105fdce6f5c7cc62f20f7ad32f19ca39552159dfc7cc653929387e0"
+    },
+    "src/api/kubb/zod/getApiV1NotasPrincipaisSchema.ts": {
+      "source": "bcd510c7371ee9504ef692d05150c8d55b0181b96af8f569e85f5b9d374a8c5d",
+      "output": "4d2d45a7056c20b252d599fb3df3c202bc017374dee1772548d9dc6f8b40d1fe"
+    },
+    "src/api/kubb/zod/getApiV1NotasSchema.ts": {
+      "source": "8d06feb2e8d9afc9051e8f042ef845e24e3a795e5dadcabde62305bd86c0d3c1",
+      "output": "b0b22ffefb2ce3e24a55e025c5967569523813babd6de4579563f6c815e09904"
+    },
+    "src/api/kubb/zod/getApiV1TeoriaMusicalCatalogosSchema.ts": {
+      "source": "a518f1ce32a5c6b83a33ad3977089e9a437a3f109064b1b57c9afa5d1bd87ed2",
+      "output": "cc98f5f93c23aaa5145b102b7f936bac670d340b93fc1669489f58dac0064675"
+    },
+    "src/api/kubb/zod/getApiV1TeoriaMusicalInicializacaoSchema.ts": {
+      "source": "6f713d01a45b3a7a6f0e148e81fc1f35fcb2e88aaa8064fe5c0d23a0d26cf0c4",
+      "output": "c0ae2aa091c784acd9360cb173f48a294f0462a76f94c74d9bc778d2d1f9863b"
+    },
+    "src/api/kubb/zod/getApiV1TeoriaMusicalMapaCromaticoSchema.ts": {
+      "source": "a149704d8551b94f7da1fac4eab9e391e663dbae61bc3e1211e71b3816ec3f6f",
+      "output": "613379a3d031dc440b7b114521fdc5fd38d2432da10439cdb0544cb31681bd3e"
+    },
+    "src/api/kubb/zod/getApiV1TeoriaMusicalResumoSchema.ts": {
+      "source": "63f78bd1beafc1c592c9081def8dd61096d59779f0375413af58bdebb6145cf9",
+      "output": "da8d8b8e5e263c5f7ec5493d9796cbdf09f196ad60f0ae28d717ea4ffbbabdde"
+    },
+    "src/api/kubb/zod/getApiV1TeoriaMusicalTecladoSchema.ts": {
+      "source": "a2c9fe99e550d896956c22e8edfbde96465d2443f0250e53543945d53531ebb4",
+      "output": "c0aa7a03e39045d4ded3f9fcf65e4c8033a94346f1574a4cb4da5281b7af279a"
+    },
+    "src/api/kubb/zod/grauDtoSchema.ts": {
+      "source": "c7bd748c99079c5b2a73a10a8d741d0eb9dae68afdc5d1d10d8a91e9394f77dd",
+      "output": "6295ce80d52bc1b5f467c42ed11da2a1d8b6cb9b5e9a4f274a0fc4204b9c3278"
+    },
+    "src/api/kubb/zod/index.ts": {
+      "source": "9349fdeca7aba1dbbfd1c10ba33ec02a9a3ec980712463a9fe94abf00ad66f56",
+      "output": "52fb7a5a31e5c50beb59a87816b532fd7954f6f860cfb74294e1af9021ff5d2a"
+    },
+    "src/api/kubb/zod/inicializacaoTeoriaDtoSchema.ts": {
+      "source": "35262b8a141e499c51f39ed194692a6fae3891747e6c4c08b724ea73958d2d90",
+      "output": "a2a02bb68ee2de76055cc69a424d3452ee33b5f7f74cc7867cb879769deeaaf7"
+    },
+    "src/api/kubb/zod/inicioSessaoRequestSchema.ts": {
+      "source": "63c970395622491b75b921ffe1b11ce3e0777e6271c10a84d9594806e87bac23",
+      "output": "05da5650d05faf6d0369bf226fbf36d33b04534fd700b3e32a80ec7cc9467e2b"
+    },
+    "src/api/kubb/zod/intervaloAplicacaoDtoSchema.ts": {
+      "source": "f7b2ed346cb6cc3e077ba3bb99408153790b6d608bd86ce3cee49480b62ddd94",
+      "output": "eb2d27c1a56742b36105308da620681e84ccc02c890c7884cc372f2b9fbae2ce"
+    },
+    "src/api/kubb/zod/intervaloComparacaoDtoSchema.ts": {
+      "source": "284bb47d0f28aa1596310055c6f4b003d9209a88e73b25214fb73e393651eec8",
+      "output": "602cb6fbe754e74abd1d5c83882fdd6cd4a15c5737d54b52f848cfaa61095298"
+    },
+    "src/api/kubb/zod/intervaloDtoSchema.ts": {
+      "source": "60ca273719b83c773293db8b190bc608c8f645ff5822484f863ad79ac2449e59",
+      "output": "921f64628e8ba349a443e1e2ec17c8e6963b4231acc21e8b1a75c303b01d55b3"
+    },
+    "src/api/kubb/zod/intervaloTransformacaoDtoSchema.ts": {
+      "source": "e31eecff026113463fe1c0b15f226b46e6e5ddda08a6c6e2d12560789fd82171",
+      "output": "a47cea410de16ca44d8fb58a3790499ce0769450087b1ce96a56989c5c29f2c7"
+    },
+    "src/api/kubb/zod/itemLoteIntervaloDtoSchema.ts": {
+      "source": "e7066dc060429d0b0d34c1f6525abf767c8f38b8ef52ff2fa6b0fa9810ffb17e",
+      "output": "e6207a9a88e148c092ba7e4d4a09ad4115d285fd1d8c2951ef741a5c080834db"
+    },
+    "src/api/kubb/zod/itemLoteNotaDtoSchema.ts": {
+      "source": "4ba4042498f72975ef8efbe8ac01afcf4ff8c8f46fe9d23e15d0842887b26a77",
+      "output": "53424ea6d27b25883b331f579e7f02d83c680d6c46e3ecc1c62c2f27862c880c"
+    },
+    "src/api/kubb/zod/listaAnotacoesDtoSchema.ts": {
+      "source": "ef43569800325621ee384e48ab6d69b820d4aa2bb044ff10d7950d3f9dda9ae4",
+      "output": "c9d9710ece0bae86a58b260f3628a1a3a1edaee4dc3fe19fcbb3ecdbd9a31ce9"
+    },
+    "src/api/kubb/zod/listaExerciciosDtoSchema.ts": {
+      "source": "3a4dc4c86771e59dd02d60a2213ee05c566fd6e486e59e7b45482e98daac4d77",
+      "output": "b81bcee3292ac53a206213de80c3bdb349f38d0da4905972c1e7d1e72aecc9f9"
+    },
+    "src/api/kubb/zod/listaPlanosDtoSchema.ts": {
+      "source": "495e5de1694cbf52a4610535c73d847ec8e6dba5170aa32e3deac71410cd2612",
+      "output": "59a04ee09119ae1f9c4c5fabe73ec3f2116c16236ec602b401e315a7f2d8f21e"
+    },
+    "src/api/kubb/zod/listaSessoesDtoSchema.ts": {
+      "source": "b0f11fba7bb6b68a90679b7a2dae1e98600b34f965cf7b75be44c4f93c5880ea",
+      "output": "ca1909f8a236f10b411aab7ac7b72f1486b0bc799c02d13cc31dd10ea0d2f8a9"
+    },
+    "src/api/kubb/zod/materializarSessaoRequestSchema.ts": {
+      "source": "8a70c862a22ae188a32cb6ec36691408e1044bb20b44aa9db9efbe110a2b8ecb",
+      "output": "3aa706c677656a39e349ca535d3d27dbef6ee0938412ce5f0b340d7bf0152c3a"
+    },
+    "src/api/kubb/zod/medicaoSessaoRequestSchema.ts": {
+      "source": "bce21df237024c197f44a3cc9ee88c739d1d1691430d8a7865729ac83be2d338",
+      "output": "9ddcce0fa4db485b412d04833f14adfacb4941d4ac8f403d0a3c50798427957a"
+    },
+    "src/api/kubb/zod/notaComparacaoDtoSchema.ts": {
+      "source": "28451ea5bbb5f8752fee264732c4e4144dfb42d47c48873b81e0721f4cd67960",
+      "output": "6b808cb84d27f48f22e7c5381c9eb1769204762db31196cba51e6704613326be"
+    },
+    "src/api/kubb/zod/notaDtoSchema.ts": {
+      "source": "2deb2ef48137533e2742af221686d54935bb9a16e2572be4a4683b2429c9409a",
+      "output": "ce46a38c1682d59135fb16138343e284b2d5a387be78b4176a1b2fccb1a28649"
+    },
+    "src/api/kubb/zod/notaPorFrequenciaDtoSchema.ts": {
+      "source": "4113f7fcd574f7d9550338221f7843a23f1edaa91dbb07b9b13a3d17f29a60ff",
+      "output": "1f62f41e88028acc48502f108ff6de78828f0eec695475822cd1cf10587c8065"
+    },
+    "src/api/kubb/zod/notasPorMidiDtoSchema.ts": {
+      "source": "f9e91c9624b628c57639ab10588ce8740e859ddc38984d8287219c3c0349b18d",
+      "output": "d5bf8ef2014acf1155df4534b6e3d209a1d63b5c20a6fee5d8d1fd5127805519"
+    },
+    "src/api/kubb/zod/notasVizinhasDtoSchema.ts": {
+      "source": "75b222f184fc26d770d78b0f8370166d21bebc32519f2e00b44bd21097238378",
+      "output": "168ff042691011a3837d1e06579840add6a13f183ec84120daea3b00210f60e5"
+    },
+    "src/api/kubb/zod/ocorrenciaEstudoDtoSchema.ts": {
+      "source": "2d14137c77c1a5ccb5615e038fecee3d0d54544479fb217411004f5ce5708596",
+      "output": "69569e05ea2ac64b89a9db4fcc50d49c6636e35facc599284ba05340f6e89bd0"
+    },
+    "src/api/kubb/zod/ordemItemRequestSchema.ts": {
+      "source": "15c92c4ee63b546245f2c8b22aad4d83e408a8449836b3519cce8351b69537fa",
+      "output": "db3ddff4f103eeca0b295b2e536d7a01832737e1ea0eee6cbd78167f06963f5f"
+    },
+    "src/api/kubb/zod/ordenarConteudosRequestSchema.ts": {
+      "source": "b24c4831f7fafd4564519ee9d2b472e1b856ba76d4f4f89ad16fdf798e68c711",
+      "output": "a9093d94426f6c9ef2c23d8dc7d24db32c5d5eeb208cc0724ecbe51e66dbae7b"
+    },
+    "src/api/kubb/zod/ordenarPlanoAtividadesRequestSchema.ts": {
+      "source": "51e612cc8f3f3b905f958324459372748167941be98eda3d1c1c2d8eb7faf5a6",
+      "output": "b8946bd87991b0a9ded0bc1bad05861748a2ca644c47953d3db63462a4fec1ee"
+    },
+    "src/api/kubb/zod/parNotasIntervaloDtoSchema.ts": {
+      "source": "05502e4ad3033cd5ded97d50fd8d7e0cbebb755f339ced5dbc2ab4b908a3b69d",
+      "output": "be0a45e61df2f93240bf360a658cf3989c66bbfc067ac2d7bd9ab0b0fc0b5d3c"
+    },
+    "src/api/kubb/zod/pertencimentoDtoSchema.ts": {
+      "source": "9227c82d8e3da8e70d6f20ed20d0982f8da8892f4a8e2c2a235140e663203011",
+      "output": "6e17173e821d2280c624b3f94735ec5d5c00d16823b74aa13d3ab4a04b01d471"
+    },
+    "src/api/kubb/zod/planoAgendaDtoSchema.ts": {
+      "source": "954b7708b3d872d629235b024bdd348e7e0db065bacd06ad1ae01a9e7afeee90",
+      "output": "58c18df973f32ca3c631177916dea0a84ea06adffe80691b7257ab03593a9dc6"
+    },
+    "src/api/kubb/zod/planoAtividadeDtoSchema.ts": {
+      "source": "925589cc6168a30a64760ff93d793f49b4bab64736de27bee996bafbfd40315b",
+      "output": "1447f905beed019a89cd3cdb2d681f4aaee39c6b31b8229bec378f95e7ac7a7e"
+    },
+    "src/api/kubb/zod/planoDtoSchema.ts": {
+      "source": "e1323f10f4ec04403a3a6a88bd7563fa0b8c2d26dd97b5b59c778dac2d37293f",
+      "output": "7f18500517bcc59508fc2a53efdf8044514b3456c832c9b8b592d80edc4a84ca"
+    },
+    "src/api/kubb/zod/planoResumoDtoSchema.ts": {
+      "source": "adf29ced27c3473403a6774e719e4c5413f673298b4f50271a0bcc4f58309b92",
+      "output": "1d088ce753c13eaac8cf35b6d51ed2fa8fee95a93a96b434387c96a86e33bbc5"
+    },
+    "src/api/kubb/zod/posicaoNotaDtoSchema.ts": {
+      "source": "df3cbe28d3c6917c460a88bb716e9d962c32f743c888901c794c4d400ca468c2",
+      "output": "7d19895f5f7810fbaa93217a55f5885432cb18c12710bf4de158a3639d6d96a5"
+    },
+    "src/api/kubb/zod/postApiV1EscalasCompararSchema.ts": {
+      "source": "c56ac18decddb11e60ebe93fd6149abd41ba8dce699f802426fa1a3ecd5bafc7",
+      "output": "35cd7bba8c6e291fb128ab4f4295e4a71a780a030cf8f0c9f78327483b72653f"
+    },
+    "src/api/kubb/zod/postApiV1IntervalosCompararLoteSchema.ts": {
+      "source": "347b6d1b02135bf98b355196f62d8cf7478d4813a36db8b4b0d4d6be0d7ee77a",
+      "output": "cc62ff69b9102b24aa07316bc9fe0ca918a1e99877ac1b411b21d4769fb20443"
+    },
+    "src/api/kubb/zod/postApiV1NotasLoteSchema.ts": {
+      "source": "143547fbf4b35f9d709e7576bc60f0b70e2f19c55269ddc1b9b8c53022da7e87",
+      "output": "181a72db2198cd367770e894f61c8267f70a19a1677004a35e010bcb1cc0ab8e"
+    },
+    "src/api/kubb/zod/progressoSessaoDtoSchema.ts": {
+      "source": "9656fc1f36fb3e68941e1ee8d8936c98f6ed85c02473c0f164c74997232a3827",
+      "output": "327b95f44f07e57c2fa2ca65aa490a29aaf589fafdd36cdfe2b8fac80a945b3b"
+    },
+    "src/api/kubb/zod/provisionarUsuarioRequestSchema.ts": {
+      "source": "09757bec19eb7e1e3200b6330828a09d5959be5a8f5e6e607f10cc07bdd66cc2",
+      "output": "600e6e874fba994070bcb6fc95e2a478e98087606ce99091a9e2d6cac3a0279b"
+    },
+    "src/api/kubb/zod/referenciaEstudoDtoSchema.ts": {
+      "source": "832b5a77ad97e4e2e1ce6366591360f9d3af49afc7497030bcf264820520ff98",
+      "output": "1461a25b16f1674227c9a3547073167d3a7440f71e8056a7dee9d43d9095c0af"
+    },
+    "src/api/kubb/zod/requisicaoLoteIntervalosDtoSchema.ts": {
+      "source": "78d4a65f17334bfde0b0890fb4148ac553afb5384f677eaedecbbbd92b9d54e9",
+      "output": "ac25151ab8dfe27ff4ddcfbf6c651f482d6229ad5cbb45d3734c09166c304fa3"
+    },
+    "src/api/kubb/zod/requisicaoLoteNotasDtoSchema.ts": {
+      "source": "1d4df8530d10b592999a30e413e05cbf0e5404f499c200ad31b9bdc8c12cab5b",
+      "output": "feee669f89a5969fee5c7db5a968f32919633bc1eb14a28e234de5bf2003b6d1"
+    },
+    "src/api/kubb/zod/respostaListaNotasDtoSchema.ts": {
+      "source": "fd7d3f04b92f166360963b98c81edd2c904c1e9a08dbbe960b004ae24f1e5896",
+      "output": "239feda46b90ae0fe8c6b84f406c5995f1e5a65316f240ec76e8520dda58c606"
+    },
+    "src/api/kubb/zod/respostaLoteIntervalosDtoSchema.ts": {
+      "source": "8c8cd6ddd7ceb2671f8e5e5b4bb796b7e35491607fab297f68b7828a72f26a9d",
+      "output": "3bb95289dbc277b5a25fce13be68083800e6476007f806e9b2b0ae57919d945a"
+    },
+    "src/api/kubb/zod/respostaLoteNotasDtoSchema.ts": {
+      "source": "4e61689819c131fa6a1ac63c17faa0c0a47ff196c70413198c121936c747bd19",
+      "output": "c170107e65ae670178e941425bee6af2f7fc09c5fca7566de4bc66a671454784"
+    },
+    "src/api/kubb/zod/respostaNotaDtoSchema.ts": {
+      "source": "16b1b2dc86345b9380775dfdddf6141eca7cea7fad9eec3caed482390b6a8dbc",
+      "output": "ff52a1826e5ccc076a97ed2f45424d00bf21b9e84add2d409ff2d003303fedfa"
+    },
+    "src/api/kubb/zod/resumoTeoriaDtoSchema.ts": {
+      "source": "b75c3286616046a4f8611a343699a52b47b89af3f28e3a69440a45189aab04d0",
+      "output": "dfafe0284a6ad666c5f5575cbe5905497a95dd0db81805be2fc685aad9b26275"
+    },
+    "src/api/kubb/zod/sessaoAtividadeDtoSchema.ts": {
+      "source": "1f5554d918a43c2112c6f3ffff7473f102bfc05ecd25bd070d023e1456140f5d",
+      "output": "2b0c460b1cc74150d0a864aeb42e3248cfdeed48b28ac62107661250a38c47da"
+    },
+    "src/api/kubb/zod/sessaoDtoSchema.ts": {
+      "source": "0511ca3af3700508d3d45a1bb9b07788878a7836fb85f3ff9a7d125743ac4658",
+      "output": "357d672f199bdda2e21d1a066293952c60aca171f1c435b300b9bec011fbd87a"
+    },
+    "src/api/kubb/zod/sessaoResumoDtoSchema.ts": {
+      "source": "91a1fbbb867c4bb1b650c9345fe5780828d8c61fe229d8ce276579c7071e22aa",
+      "output": "1738a1370e40193528466dcd34a15911b512272b4ea2543d2aae359a69b82c16"
+    },
+    "src/api/kubb/zod/substituirVinculosRequestSchema.ts": {
+      "source": "9e07a623053d62fde2f09351b30c30ed46d8afce2332ce06a7dee2040501b457",
+      "output": "c46b7ea7500cec3eafdcd5f239f50313676b54329df63e7f41c89755d46ab4ee"
+    },
+    "src/api/kubb/zod/teclaDtoSchema.ts": {
+      "source": "3d32038ae436c2f925a247868c604e4074f9977521bb34a4fe03880ad420e895",
+      "output": "2154e6e8e1f0c6c88a8ae96aa73e27b9748a6a5d5abb3ef64616d55ff207ca6b"
+    },
+    "src/api/kubb/zod/tecladoDtoSchema.ts": {
+      "source": "c32ddff1b9d651b6310cf71089a301a55bcf8910bef2fc070f2955007492ee6e",
+      "output": "f40bd1026459d3de8330edd8cd288e6f73ddeb0c750d9746d4eaf8d46cc1ca3c"
+    },
+    "src/api/kubb/zod/usuarioDtoSchema.ts": {
+      "source": "9113748eb7e0c27959ac8f26bbb2051e9ea8065409d46baa56820312acf66639",
+      "output": "33da3ff89159a210ac44a7bf47a302994f57e0c8f86a88659fe852092be17444"
+    },
+    "src/api/kubb/zod/vizinhaAlturaDtoSchema.ts": {
+      "source": "ffef5528ddf7cdc8b1d5a0357758afb30500a96bbc28c89390e2a60e552c8950",
+      "output": "d794fc83453d6979406a3c6447813f38cb639ca7aa60ef3186dc6224cf338dae"
+    }
+  }
+}

@@ -2,14 +2,12 @@
  * A Standard Schema validator, such as a Zod, Valibot, or ArkType schema.
  */
 export type StandardSchemaValidator<TOutput = unknown> = {
-  readonly "~standard": {
+  readonly '~standard': {
     validate(value: unknown): StandardSchemaResult<TOutput> | Promise<StandardSchemaResult<TOutput>>
   }
 }
 
-export type StandardSchemaResult<TOutput> =
-  | { readonly value: TOutput; readonly issues?: undefined }
-  | { readonly issues: ReadonlyArray<StandardSchemaIssue> }
+export type StandardSchemaResult<TOutput> = { readonly value: TOutput; readonly issues?: undefined } | { readonly issues: ReadonlyArray<StandardSchemaIssue> }
 
 export type StandardSchemaIssue = {
   readonly message?: string
@@ -24,24 +22,16 @@ export type StandardSchemaIssue = {
 export class ValidationError extends Error {
   readonly issues: ReadonlyArray<StandardSchemaIssue>
   // Declared, so a field that is never set is not an own property and `'status' in error` stays false.
-  declare direction?: ValidationErrorContext["direction"]
-  declare source?: ValidationErrorContext["source"]
+  declare direction?: ValidationErrorContext['direction']
+  declare source?: ValidationErrorContext['source']
   declare method?: string
   declare status?: number
   // Declared here and set below, since the `cause` constructor option needs the ES2022 library.
   declare readonly cause?: unknown
 
-  constructor({
-    issues,
-    message,
-    cause,
-  }: {
-    issues: ReadonlyArray<StandardSchemaIssue>
-    message?: string
-    cause?: unknown
-  }) {
-    super(message ?? "Validation failed")
-    this.name = "ValidationError"
+  constructor({ issues, message, cause }: { issues: ReadonlyArray<StandardSchemaIssue>; message?: string; cause?: unknown }) {
+    super(message ?? 'Validation failed')
+    this.name = 'ValidationError'
     this.issues = issues
     if (cause !== undefined) this.cause = cause
   }
@@ -55,11 +45,8 @@ export type ParseError = ValidationError
 /**
  * Returns the parsed value, or throws a `ValidationError` with the schema's `issues`.
  */
-export async function validateStandardSchema<TOutput>(
-  schema: StandardSchemaValidator<TOutput>,
-  value: unknown,
-): Promise<TOutput> {
-  const result = await schema["~standard"].validate(value)
+export async function validateStandardSchema<TOutput>(schema: StandardSchemaValidator<TOutput>, value: unknown): Promise<TOutput> {
+  const result = await schema['~standard'].validate(value)
   if (result.issues) {
     throw new ValidationError({ issues: result.issues })
   }
@@ -74,17 +61,12 @@ export async function validateStandardSchema<TOutput>(
  * validator: { headers: toHeadersStandardSchema(putEventHeadersSchema, putEventHeadersSchema.shape) }
  * ```
  */
-export function toHeadersStandardSchema(
-  schema: StandardSchemaValidator,
-  entries: Record<string, unknown>,
-): StandardSchemaValidator {
+export function toHeadersStandardSchema(schema: StandardSchemaValidator, entries: Record<string, unknown>): StandardSchemaValidator {
   const declared = new Map(Object.keys(entries).map((name) => [name.toLowerCase(), name]))
 
-  function validate(
-    value: unknown,
-  ): StandardSchemaResult<unknown> | Promise<StandardSchemaResult<unknown>> {
-    if (typeof value !== "object" || value === null) {
-      return { issues: [{ message: "Expected an object" }] }
+  function validate(value: unknown): StandardSchemaResult<unknown> | Promise<StandardSchemaResult<unknown>> {
+    if (typeof value !== 'object' || value === null) {
+      return { issues: [{ message: 'Expected an object' }] }
     }
 
     const originalKeys = new Map<string, string>()
@@ -106,23 +88,19 @@ export function toHeadersStandardSchema(
         return {
           issues: result.issues.map((issue): StandardSchemaIssue => ({
             ...issue,
-            path: issue.path?.map((segment, index) =>
-              index === 0 && typeof segment === "string" ? toOriginal(segment) : segment,
-            ),
+            path: issue.path?.map((segment, index) => (index === 0 && typeof segment === 'string' ? toOriginal(segment) : segment)),
           })),
         }
       }
-      const validated = Object.entries((result.value ?? {}) as Record<string, unknown>).map(
-        ([key, entry]) => [toOriginal(key), entry],
-      )
+      const validated = Object.entries((result.value ?? {}) as Record<string, unknown>).map(([key, entry]) => [toOriginal(key), entry])
       return { value: { ...undeclaredValues, ...Object.fromEntries(validated) } }
     }
 
-    const result = schema["~standard"].validate(declaredValues)
+    const result = schema['~standard'].validate(declaredValues)
     return result instanceof Promise ? result.then(settle) : settle(result)
   }
 
-  return { "~standard": { validate } }
+  return { '~standard': { validate } }
 }
 
 /**
@@ -130,8 +108,8 @@ export function toHeadersStandardSchema(
  */
 export type ValidationErrorContext = {
   value: unknown
-  direction: "request" | "response" | "error"
-  source: "body" | "path" | "query" | "headers" | "cookies"
+  direction: 'request' | 'response' | 'error'
+  source: 'body' | 'path' | 'query' | 'headers' | 'cookies'
   method?: string | undefined
   url?: string | undefined
   status?: number | undefined
@@ -140,23 +118,16 @@ export type ValidationErrorContext = {
 /**
  * Return `{ value }` to use instead of a failed value. Return nothing to rethrow the `ValidationError`.
  */
-export type ValidationErrorHandler = (
-  error: ValidationError,
-  context: ValidationErrorContext,
-) => { value: unknown } | void | Promise<{ value: unknown } | void>
+export type ValidationErrorHandler = (error: ValidationError, context: ValidationErrorContext) => { value: unknown } | void | Promise<{ value: unknown } | void>
 
 /**
  * Turns generated validation on or off, for every direction or per direction.
  * @default true
  */
-export type ValidateOption =
-  boolean | { request?: boolean; params?: boolean; response?: boolean; error?: boolean }
+export type ValidateOption = boolean | { request?: boolean; params?: boolean; response?: boolean; error?: boolean }
 
-export function isValidationEnabled(
-  validate: ValidateOption | undefined,
-  direction: "request" | "params" | "response" | "error",
-): boolean {
-  return typeof validate === "object" ? validate[direction] !== false : validate !== false
+export function isValidationEnabled(validate: ValidateOption | undefined, direction: 'request' | 'params' | 'response' | 'error'): boolean {
+  return typeof validate === 'object' ? validate[direction] !== false : validate !== false
 }
 
 export async function runValidator<T>({
@@ -167,7 +138,7 @@ export async function runValidator<T>({
 }: {
   validator: StandardSchemaValidator<T> | undefined
   value: T
-  context: Omit<ValidationErrorContext, "value">
+  context: Omit<ValidationErrorContext, 'value'>
   onValidationError: ValidationErrorHandler | undefined
 }): Promise<T> {
   if (!validator) return value

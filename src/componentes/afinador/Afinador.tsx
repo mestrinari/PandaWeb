@@ -1,5 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from "react"
-import type { ReactElement } from "react"
+import {
+  type ReactElement,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react"
 
 import { Mic, MicOff, RotateCcw, Settings2, Volume2 } from "lucide-react"
 
@@ -56,7 +63,25 @@ const LEITURA_INICIAL: DadosLeitura = {
   estado: "silencio",
 }
 
-export default function Afinador(): ReactElement {
+export type VarianteAfinador = "estudio" | "simples"
+
+export interface ControleAfinador {
+  alternar: () => void
+}
+
+export interface AfinadorProps {
+  variante?: VarianteAfinador
+  emModal?: boolean
+  controleRef?: RefObject<ControleAfinador | null>
+  onOuvindoChange?: (ouvindo: boolean) => void
+}
+
+export default function Afinador({
+  variante = "estudio",
+  emModal = false,
+  controleRef,
+  onOuvindoChange,
+}: AfinadorProps = {}): ReactElement {
   const [ouvindo, setOuvindo] = useState(false)
   const [leitura, setLeitura] = useState<DadosLeitura>(LEITURA_INICIAL)
   const [acorde, setAcorde] = useState<ResultadoAcorde>({
@@ -76,7 +101,7 @@ export default function Afinador(): ReactElement {
   const [erro, setErro] = useState<string | null>(null)
 
   const maestro = useAfinadorMaestro({
-    ativo: modoMaestro && ouvindo,
+    ativo: variante === "estudio" && modoMaestro && ouvindo,
     hzDetectado: leitura.frequencia > 0 ? leitura.frequencia : null,
     referenciaHz: referenciaLa,
     modoSimulado: true,
@@ -87,7 +112,13 @@ export default function Afinador(): ReactElement {
   const analisador = useRef<AnalyserNode | null>(null)
   const fonte = useRef<MediaStreamAudioSourceNode | null>(null)
   const frame = useRef<number | null>(null)
+  const ouvindoRef = useRef(false)
+  const onOuvindoChangeRef = useRef(onOuvindoChange)
   const ultimoProcessamento = useRef(0)
+
+  useEffect(() => {
+    onOuvindoChangeRef.current = onOuvindoChange
+  }, [onOuvindoChange])
   const amostras = useRef<Float32Array<ArrayBuffer> | null>(null)
   const espectro = useRef<Float32Array<ArrayBuffer> | null>(null)
   const frequenciaSuave = useRef(0)
@@ -136,7 +167,9 @@ export default function Afinador(): ReactElement {
     frequenciaSuave.current = 0
     centsSuave.current = 0
     historicoCents.current = []
+    ouvindoRef.current = false
     setOuvindo(false)
+    onOuvindoChangeRef.current?.(false)
     setLeitura(LEITURA_INICIAL)
     setAcorde({ nome: "Aguardando sinal", notas: [], confianca: 0, detectado: false })
   }, [])
@@ -254,7 +287,9 @@ export default function Afinador(): ReactElement {
       amostras.current = new Float32Array(novoAnalisador.fftSize)
       espectro.current = new Float32Array(novoAnalisador.frequencyBinCount)
       ultimoProcessamento.current = 0
+      ouvindoRef.current = true
       setOuvindo(true)
+      onOuvindoChangeRef.current?.(true)
       frame.current = requestAnimationFrame(processar)
     } catch (erroCapturado) {
       setErro(
@@ -273,6 +308,14 @@ export default function Afinador(): ReactElement {
     setCorteSuperior(-1)
     setSensibilidadeAcorde(-58)
   }
+
+  useImperativeHandle(controleRef, () => ({
+    alternar: () => {
+      if (ouvindoRef.current) parar()
+      else void iniciar()
+    },
+  }))
+
   useEffect(() => () => parar(), [parar])
 
   const corEstado =
@@ -284,30 +327,34 @@ export default function Afinador(): ReactElement {
 
   return (
     <section
-      className="afinador-card"
+      className={`afinador-card ${variante === "simples" ? "simples" : ""} ${emModal ? "em-modal" : ""}`.trim()}
       aria-label="Afinador cromático"
     >
-      <header className="afinador-cabecalho">
-        <div>
-          <span className="afinador-sobretitulo">ANÁLISE DE ÁUDIO</span>
-          <h2>Afinador cromático</h2>
-        </div>
-        <button
-          className={`botao-microfone ${ouvindo ? "ativo" : ""}`}
-          type="button"
-          onClick={ouvindo ? parar : iniciar}
-        >
-          {ouvindo ? (
-            <>
-              <MicOff size={16} /> Desativar
-            </>
-          ) : (
-            <>
-              <Mic size={16} /> Ativar microfone
-            </>
-          )}
-        </button>
-      </header>
+      {!emModal && (
+        <header className="afinador-cabecalho">
+          <div>
+            {variante === "estudio" && (
+              <span className="afinador-sobretitulo">ANÁLISE DE ÁUDIO</span>
+            )}
+            <h2>{variante === "simples" ? "Afinador" : "Afinador cromático"}</h2>
+          </div>
+          <button
+            className={`botao-microfone ${ouvindo ? "ativo" : ""}`}
+            type="button"
+            onClick={ouvindo ? parar : iniciar}
+          >
+            {ouvindo ? (
+              <>
+                <MicOff size={16} /> Desativar
+              </>
+            ) : (
+              <>
+                <Mic size={16} /> Ativar microfone
+              </>
+            )}
+          </button>
+        </header>
+      )}
       {erro && (
         <div
           className="mensagem-erro"
@@ -325,18 +372,41 @@ export default function Afinador(): ReactElement {
                 : leitura.estado === "alto"
                   ? "Sinal alto"
                   : leitura.estado === "silencio"
-                    ? "Aguardando som"
+                    ? "Aguardando"
                     : leitura.estado === "afinado"
                       ? "Afinado"
-                      : "Analisando"
+                      : variante === "simples" && leitura.frequencia > 0
+                        ? leitura.cents < 0
+                          ? "↑ Subir"
+                          : "↓ Descer"
+                        : "Analisando"
               : "Desativado"}
           </span>
-          <span className="confianca">Confiança {Math.round(leitura.confianca * 100)}%</span>
+          {variante === "estudio" ? (
+            <span className="confianca">Confiança {Math.round(leitura.confianca * 100)}%</span>
+          ) : (
+            <span className="confianca">
+              {leitura.frequencia ? `${leitura.frequencia.toFixed(1)} Hz` : "-- Hz"}
+            </span>
+          )}
         </div>
-        <strong className="nota-principal">{leitura.nota.nome}</strong>
-        <div className="frequencia-principal">
-          {leitura.frequencia ? `${leitura.frequencia.toFixed(2)} Hz` : "-- Hz"}
-        </div>
+        {variante === "simples" ? (
+          <div className="simples-leitura-centro">
+            <strong className="nota-principal">{leitura.nota.nome}</strong>
+            <span className="cents-inline">
+              {leitura.frequencia
+                ? `${leitura.cents > 0 ? "+" : ""}${leitura.cents.toFixed(1)} c`
+                : "-- c"}
+            </span>
+          </div>
+        ) : (
+          <>
+            <strong className="nota-principal">{leitura.nota.nome}</strong>
+            <div className="frequencia-principal">
+              {leitura.frequencia ? `${leitura.frequencia.toFixed(2)} Hz` : "-- Hz"}
+            </div>
+          </>
+        )}
         <div className="medidor-cents">
           <span className="marcador-centro" />
           <span
@@ -345,188 +415,223 @@ export default function Afinador(): ReactElement {
           />
           <div className="marcas">
             <span>♭</span>
-            <span>−50</span>
+            {variante === "estudio" && <span>−50</span>}
             <span>0</span>
-            <span>+50</span>
+            {variante === "estudio" && <span>+50</span>}
             <span>♯</span>
           </div>
         </div>
-        <div className="cents-principal">
-          {leitura.frequencia
-            ? `${leitura.cents > 0 ? "+" : ""}${leitura.cents.toFixed(1)} cents`
-            : "-- cents"}
-        </div>
-      </div>
-
-      <div className="painel-informacoes">
-        <div>
-          <span>Estabilidade</span>
-          <strong>{Math.round(leitura.estabilidade)}%</strong>
-          <div className="barra">
-            <i style={{ width: `${leitura.estabilidade}%` }} />
+        {variante === "estudio" && (
+          <div className="cents-principal">
+            {leitura.frequencia
+              ? `${leitura.cents > 0 ? "+" : ""}${leitura.cents.toFixed(1)} cents`
+              : "-- cents"}
           </div>
-        </div>
-        <div>
-          <span>Nível RMS</span>
-          <strong>{formatarDecibeis(leitura.decibeis)}</strong>
-          <small>Pico {formatarDecibeis(leitura.decibeisPico)}</small>
-        </div>
-        <div>
-          <span>Alvo</span>
-          <strong>
-            {leitura.nota.frequenciaAlvo ? `${leitura.nota.frequenciaAlvo.toFixed(2)} Hz` : "--"}
-          </strong>
-          <small>Referência A = {referenciaLa} Hz</small>
-        </div>
+        )}
       </div>
 
-      <div className="painel-acorde">
-        <div className="titulo-painel">
+      {variante === "simples" ? (
+        <div className="afinador-simples-barra">
           <span>
-            <Volume2 size={15} /> Harmônicos / acorde
-          </span>
-          <em>{Math.round(acorde.confianca * 100)}%</em>
-        </div>
-        <strong>{ouvindo ? acorde.nome : "Aguardando sinal"}</strong>
-        <div className="notas-acorde">
-          {acorde.notas.length ? (
-            acorde.notas.map((nota) => <span key={nota}>{nota}</span>)
-          ) : (
-            <small>Toque duas ou mais notas simultaneamente para uma estimativa.</small>
-          )}
-        </div>
-      </div>
-
-      <div className="barra-configuracoes">
-        <span>
-          <Settings2 size={15} /> Ajustes de leitura
-        </span>
-        <div>
-          <button
-            type="button"
-            className="botao-texto"
-            aria-pressed={modoMaestro}
-            onClick={() => setModoMaestro((v) => !v)}
-          >
-            {modoMaestro ? "Maestro N15: Ativo" : "Precisão Maestro (N15)"}
-          </button>
-          <button
-            type="button"
-            className="botao-texto"
-            onClick={zerarConfiguracoes}
-          >
-            <RotateCcw size={13} /> Restaurar
-          </button>
-          <button
-            type="button"
-            className="botao-texto"
-            onClick={() => setMostrarConfiguracoes(!mostrarConfiguracoes)}
-          >
-            {mostrarConfiguracoes ? "Ocultar" : "Mostrar"}
-          </button>
-        </div>
-      </div>
-      {modoMaestro && (
-        <div
-          className="painel-acorde"
-          aria-label="Leitura Maestro N15"
-        >
-          <div className="titulo-painel">
-            <span>Precisão Maestro (N15)</span>
-            <em>A4 = {referenciaLa} Hz</em>
-          </div>
-          {maestro.leituraMaestro ? (
+            Alvo:{" "}
             <strong>
-              {maestro.leituraMaestro.notaPrincipal.cifra}
-              {maestro.leituraMaestro.notaPrincipal.oitava} · MIDI real{" "}
-              {Number(maestro.leituraMaestro.midiReal).toFixed(3)} ·{" "}
-              {Number(maestro.leituraMaestro.desvioCents).toFixed(1)} cents
+              {leitura.nota.frequenciaAlvo ? `${leitura.nota.frequenciaAlvo.toFixed(2)} Hz` : "--"}
             </strong>
-          ) : (
-            <small>Ative o microfone e toque uma nota para consultar o servidor Maestro.</small>
-          )}
-        </div>
-      )}
-      {mostrarConfiguracoes && (
-        <div className="configuracoes">
-          <label>
-            Referência A <output>{referenciaLa} Hz</output>
-            <input
-              type="range"
-              min="432"
-              max="446"
-              step="1"
-              value={referenciaLa}
-              onChange={(evento) => setReferenciaLa(Number(evento.target.value))}
-            />
-          </label>
-          <label>
-            Velocidade da leitura{" "}
-            <output>
-              {velocidade} ms ·{" "}
-              {LEITURAS_VELOCIDADE.find((item) => item.valor === velocidade)?.nome}
-            </output>
-            <select
-              value={velocidade}
-              onChange={(evento) =>
-                setVelocidade(Number(evento.target.value) as TipoVelocidadeLeitura)
-              }
+          </span>
+          <div className="afinador-ref-controle">
+            <span>A4</span>
+            <button
+              type="button"
+              aria-label="Diminuir referência A4"
+              onClick={() => setReferenciaLa((v) => Math.max(432, v - 1))}
             >
-              {LEITURAS_VELOCIDADE.map((item) => (
-                <option
-                  value={item.valor}
-                  key={item.valor}
-                >
-                  {item.valor} ms · {item.nome}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Estabilidade / suavização <output>{suavizacao}%</output>
-            <input
-              type="range"
-              min="0"
-              max="95"
-              value={suavizacao}
-              onChange={(evento) => setSuavizacao(Number(evento.target.value))}
-            />
-          </label>
-          <label>
-            Corte inferior do sinal <output>{corteInferior} dB</output>
-            <input
-              type="range"
-              min="-90"
-              max="-10"
-              value={corteInferior}
-              onChange={(evento) => setCorteInferior(Number(evento.target.value))}
-            />
-          </label>
-          <label>
-            Corte superior / saturação <output>{corteSuperior} dB</output>
-            <input
-              type="range"
-              min="-20"
-              max="0"
-              value={corteSuperior}
-              onChange={(evento) => setCorteSuperior(Number(evento.target.value))}
-            />
-          </label>
-          <label>
-            Sensibilidade do acorde <output>{sensibilidadeAcorde} dB</output>
-            <input
-              type="range"
-              min="-90"
-              max="-20"
-              value={sensibilidadeAcorde}
-              onChange={(evento) => setSensibilidadeAcorde(Number(evento.target.value))}
-            />
-          </label>
+              −
+            </button>
+            <strong>{referenciaLa} Hz</strong>
+            <button
+              type="button"
+              aria-label="Aumentar referência A4"
+              onClick={() => setReferenciaLa((v) => Math.min(446, v + 1))}
+            >
+              +
+            </button>
+          </div>
         </div>
+      ) : (
+        <>
+          <div className="painel-informacoes">
+            <div>
+              <span>Estabilidade</span>
+              <strong>{Math.round(leitura.estabilidade)}%</strong>
+              <div className="barra">
+                <i style={{ width: `${leitura.estabilidade}%` }} />
+              </div>
+            </div>
+            <div>
+              <span>Nível RMS</span>
+              <strong>{formatarDecibeis(leitura.decibeis)}</strong>
+              <small>Pico {formatarDecibeis(leitura.decibeisPico)}</small>
+            </div>
+            <div>
+              <span>Alvo</span>
+              <strong>
+                {leitura.nota.frequenciaAlvo
+                  ? `${leitura.nota.frequenciaAlvo.toFixed(2)} Hz`
+                  : "--"}
+              </strong>
+              <small>Referência A = {referenciaLa} Hz</small>
+            </div>
+          </div>
+
+          <div className="painel-acorde">
+            <div className="titulo-painel">
+              <span>
+                <Volume2 size={15} /> Harmônicos / acorde
+              </span>
+              <em>{Math.round(acorde.confianca * 100)}%</em>
+            </div>
+            <strong>{ouvindo ? acorde.nome : "Aguardando sinal"}</strong>
+            <div className="notas-acorde">
+              {acorde.notas.length ? (
+                acorde.notas.map((nota) => <span key={nota}>{nota}</span>)
+              ) : (
+                <small>Toque duas ou mais notas simultaneamente para uma estimativa.</small>
+              )}
+            </div>
+          </div>
+
+          <div className="barra-configuracoes">
+            <span>
+              <Settings2 size={15} /> Ajustes de leitura
+            </span>
+            <div>
+              <button
+                type="button"
+                className="botao-texto"
+                aria-pressed={modoMaestro}
+                onClick={() => setModoMaestro((v) => !v)}
+              >
+                {modoMaestro ? "Maestro N15: Ativo" : "Precisão Maestro (N15)"}
+              </button>
+              <button
+                type="button"
+                className="botao-texto"
+                onClick={zerarConfiguracoes}
+              >
+                <RotateCcw size={13} /> Restaurar
+              </button>
+              <button
+                type="button"
+                className="botao-texto"
+                onClick={() => setMostrarConfiguracoes(!mostrarConfiguracoes)}
+              >
+                {mostrarConfiguracoes ? "Ocultar" : "Mostrar"}
+              </button>
+            </div>
+          </div>
+          {modoMaestro && (
+            <div
+              className="painel-acorde"
+              aria-label="Leitura Maestro N15"
+            >
+              <div className="titulo-painel">
+                <span>Precisão Maestro (N15)</span>
+                <em>A4 = {referenciaLa} Hz</em>
+              </div>
+              {maestro.leituraMaestro ? (
+                <strong>
+                  {maestro.leituraMaestro.notaPrincipal.cifra}
+                  {maestro.leituraMaestro.notaPrincipal.oitava} · MIDI real{" "}
+                  {Number(maestro.leituraMaestro.midiReal).toFixed(3)} ·{" "}
+                  {Number(maestro.leituraMaestro.desvioCents).toFixed(1)} cents
+                </strong>
+              ) : (
+                <small>Ative o microfone e toque uma nota para consultar o servidor Maestro.</small>
+              )}
+            </div>
+          )}
+          {mostrarConfiguracoes && (
+            <div className="configuracoes">
+              <label>
+                Referência A <output>{referenciaLa} Hz</output>
+                <input
+                  type="range"
+                  min="432"
+                  max="446"
+                  step="1"
+                  value={referenciaLa}
+                  onChange={(evento) => setReferenciaLa(Number(evento.target.value))}
+                />
+              </label>
+              <label>
+                Velocidade da leitura{" "}
+                <output>
+                  {velocidade} ms ·{" "}
+                  {LEITURAS_VELOCIDADE.find((item) => item.valor === velocidade)?.nome}
+                </output>
+                <select
+                  value={velocidade}
+                  onChange={(evento) =>
+                    setVelocidade(Number(evento.target.value) as TipoVelocidadeLeitura)
+                  }
+                >
+                  {LEITURAS_VELOCIDADE.map((item) => (
+                    <option
+                      value={item.valor}
+                      key={item.valor}
+                    >
+                      {item.valor} ms · {item.nome}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Estabilidade / suavização <output>{suavizacao}%</output>
+                <input
+                  type="range"
+                  min="0"
+                  max="95"
+                  value={suavizacao}
+                  onChange={(evento) => setSuavizacao(Number(evento.target.value))}
+                />
+              </label>
+              <label>
+                Corte inferior do sinal <output>{corteInferior} dB</output>
+                <input
+                  type="range"
+                  min="-90"
+                  max="-10"
+                  value={corteInferior}
+                  onChange={(evento) => setCorteInferior(Number(evento.target.value))}
+                />
+              </label>
+              <label>
+                Corte superior / saturação <output>{corteSuperior} dB</output>
+                <input
+                  type="range"
+                  min="-20"
+                  max="0"
+                  value={corteSuperior}
+                  onChange={(evento) => setCorteSuperior(Number(evento.target.value))}
+                />
+              </label>
+              <label>
+                Sensibilidade do acorde <output>{sensibilidadeAcorde} dB</output>
+                <input
+                  type="range"
+                  min="-90"
+                  max="-20"
+                  value={sensibilidadeAcorde}
+                  onChange={(evento) => setSensibilidadeAcorde(Number(evento.target.value))}
+                />
+              </label>
+            </div>
+          )}
+          <footer className="rodape-afinador">
+            Autocorrelação + FFT · análise local no navegador · sem envio de áudio
+          </footer>
+        </>
       )}
-      <footer className="rodape-afinador">
-        Autocorrelação + FFT · análise local no navegador · sem envio de áudio
-      </footer>
     </section>
   )
 }

@@ -65,14 +65,14 @@
   color: var(--text);
   font-size: 8px;
 }
-.t-modal > header button {
+.t-modal > header > button {
   width: 34px;
   height: 34px;
   display: grid;
   place-items: center;
   border-radius: 8px;
 }
-.t-modal > header button:hover {
+.t-modal > header > button:hover {
   background: var(--error-bg);
   color: var(--red);
 }
@@ -137,7 +137,7 @@
 .t-modal > header :is(h2, p) {
   color: inherit;
 }
-.t-modal > header button {
+.t-modal > header > button {
   background: transparent;
   border: 0;
   color: inherit;

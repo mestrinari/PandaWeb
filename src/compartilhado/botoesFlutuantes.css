@@ -1,0 +1,219 @@
+.botoes-flutuantes {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  max-width: calc(100vw - 16px);
+}
+
+.botoes-flutuantes--vertical {
+  flex-direction: column;
+  border-radius: 16px;
+}
+
+.botoes-flutuantes-alca {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 28px;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.botoes-flutuantes.arrastando .botoes-flutuantes-alca {
+  cursor: grabbing;
+}
+
+.botoes-flutuantes-lista {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.botoes-flutuantes-lista::-webkit-scrollbar {
+  display: none;
+}
+
+.botoes-flutuantes--vertical .botoes-flutuantes-lista {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.botao-flutuante {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.botao-flutuante:hover:not(:disabled) {
+  background: var(--panel-2);
+  border-color: var(--line-soft);
+}
+
+.botao-flutuante.ativo {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.botao-flutuante-ponto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.botao-flutuante.ativo .botao-flutuante-ponto {
+  background: var(--on-accent);
+}
+
+.botoes-flutuantes-recolher,
+.botoes-flutuantes-acao {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.botoes-flutuantes-recolher:hover,
+.botoes-flutuantes-acao:hover {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.botoes-flutuantes-acao.ativo {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.t-modal.botoes-flutuantes-modal {
+  width: min(360px, calc(100vw - 24px));
+}
+
+.botoes-flutuantes-opcoes {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+}
+
+.botoes-flutuantes-opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botoes-flutuantes-opcao:hover {
+  border-color: var(--line);
+}
+
+.botoes-flutuantes-opcao input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.botoes-flutuantes-opcao-icone {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+}
+
+.botoes-flutuantes-modal-rodape {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.botoes-flutuantes-btn-secundario,
+.botoes-flutuantes-btn-primario {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botoes-flutuantes-btn-secundario {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.botoes-flutuantes-btn-primario {
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (max-width: 520px) {
+  .botoes-flutuantes {
+    padding: 4px;
+    gap: 2px;
+  }
+
+  .botao-flutuante {
+    min-height: 30px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+
+@media print {
+  .botoes-flutuantes {
+    display: none !important;
+  }
+}

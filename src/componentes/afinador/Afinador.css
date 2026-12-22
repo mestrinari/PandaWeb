@@ -382,3 +382,121 @@
     gap: 10px;
   }
 }
+
+.afinador-card.em-modal {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 14px 16px 18px;
+}
+
+.afinador-card.simples {
+  background: var(--panel);
+  border-color: var(--line-soft);
+  box-shadow: var(--shadow-sm);
+  padding: 10px 12px;
+}
+
+.afinador-card.simples.em-modal {
+  padding: 8px 10px 10px;
+}
+
+.afinador-card.simples .afinador-cabecalho {
+  margin-bottom: 8px;
+}
+
+.afinador-card.simples .afinador-cabecalho h2 {
+  font-size: 16px;
+}
+
+.afinador-card.simples .botao-microfone {
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.afinador-card.simples .visor-afinador {
+  background: var(--panel-2);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.simples-leitura-centro {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 2px;
+}
+
+.afinador-card.simples .nota-principal {
+  margin: 0;
+  font-size: clamp(26px, 14cqi, 36px);
+  line-height: 1;
+}
+
+.cents-inline {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.afinador-card.simples .medidor-cents {
+  height: 22px;
+  margin: 8px 2px 14px;
+}
+
+.afinador-card.simples .medidor-cents::before {
+  height: 18px;
+}
+
+.afinador-card.simples .marcas {
+  bottom: -15px;
+}
+
+.afinador-simples-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-soft);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.afinador-simples-barra strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.afinador-ref-controle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.afinador-ref-controle button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.afinador-ref-controle button:hover {
+  background: var(--panel-3);
+}
+

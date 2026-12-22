@@ -240,6 +240,22 @@ export function Abas({
   }, [])
   const coluna = vertical && !estreita
   const botoes = useRef<(HTMLButtonElement | null)[]>([])
+  const tablistRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (coluna) return
+    const lista = tablistRef.current
+    if (!lista || lista.scrollWidth <= lista.clientWidth) return
+    const indiceAtivo = itens.findIndex((item) => item.nome === ativa)
+    const botao = indiceAtivo >= 0 ? botoes.current[indiceAtivo] : null
+    if (!botao) return
+    const esquerda = botao.offsetLeft - 8
+    const direita = botao.offsetLeft + botao.offsetWidth + 8
+    if (esquerda < lista.scrollLeft) {
+      lista.scrollTo({ left: Math.max(0, esquerda), behavior: "smooth" })
+    } else if (direita > lista.scrollLeft + lista.clientWidth) {
+      lista.scrollTo({ left: direita - lista.clientWidth, behavior: "smooth" })
+    }
+  }, [ativa, coluna, itens])
   function mover(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let proximo: number
     switch (event.key) {
@@ -268,6 +284,7 @@ export function Abas({
     >
       {arte}
       <div
+        ref={tablistRef}
         role="tablist"
         aria-label={nome}
         aria-orientation={coluna ? "vertical" : "horizontal"}

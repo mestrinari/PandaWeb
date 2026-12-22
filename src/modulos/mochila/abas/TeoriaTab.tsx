@@ -7,6 +7,7 @@ import { type Transport, createFetch } from "../../../api/kubb/.kubb/client"
 import { getApiV1NotasPorCifra } from "../../../api/kubb/clients/getApiV1NotasPorCifra"
 import type { RespostaListaNotasDto } from "../../../api/kubb/types/RespostaListaNotasDto"
 import { useMaestroConfigStore } from "../../../api/maestro/useMaestroSessao"
+import CardRecolhivel from "../CardRecolhivel"
 import PainelMochila from "../PainelMochila"
 import {
   ACORDES,
@@ -29,7 +30,7 @@ import PainelTecladoEscalasMaestro from "./maestro/PainelTecladoEscalasMaestro"
 
 function criarTransporteSimuladoNotas(notaPt: string, referenciaHz: number): Transport {
   const semitom = notaParaSemitom(notaPt)
-  const cifra = NOTAS_PARA_CIFRA[notaPt] ?? "C"
+  const cifra = NOTAS_PARA_CIFRA[notaPt] ?? "Do"
   const oitavas = [3, 4, 5]
 
   return async (request) => {
@@ -203,19 +204,12 @@ export default function TeoriaTab() {
         aria-live="polite"
       >
         {cards.map((card) => (
-          <article
+          <CardRecolhivel
             key={card.type}
-            className="mochila-card"
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: 8,
-              }}
-            >
-              <span className="mochila-eyebrow">{card.type}</span>
+            sobretitulo={card.type}
+            titulo={card.title}
+            classe="mochila-card"
+            acoes={
               <button
                 type="button"
                 className="mochila-btn mochila-btn--compacto"
@@ -224,8 +218,8 @@ export default function TeoriaTab() {
               >
                 ▶ Ouvir
               </button>
-            </div>
-            <h3>{card.title}</h3>
+            }
+          >
             <div className="mochila-notes-row">
               {card.list.map((n, j) => (
                 <span
@@ -237,28 +231,27 @@ export default function TeoriaTab() {
               ))}
             </div>
             <p className="mochila-nota-rodape">{card.detail}</p>
-          </article>
+          </CardRecolhivel>
         ))}
       </div>
 
-      <section
-        className="mochila-kubb-box"
-        aria-label="Consulta de notas via Kubb"
+      <CardRecolhivel
+        sobretitulo="Integração Kubb + Zod"
+        titulo="Consulta de notas na API"
+        subtitulo={`Frequências e MIDI para ${root} (${NOTAS_PARA_CIFRA[root]}) · A4 = ${referenciaHzGlobal} Hz`}
+        classe="mochila-kubb-box"
+        ariaLabel="Consulta de notas via Kubb"
       >
         <div
           className="mochila-row-wrap"
           style={{ marginTop: 0, justifyContent: "space-between" }}
         >
-          <div>
-            <span className="mochila-eyebrow">Integração Kubb + Zod</span>
-            <p
-              className="mochila-sub"
-              style={{ marginTop: 4 }}
-            >
-              Consultar frequências e MIDI para <strong>{root}</strong> ({NOTAS_PARA_CIFRA[root]})
-              em <code>GET /api/v1/notas/por-cifra</code> (A4 = {referenciaHzGlobal} Hz)
-            </p>
-          </div>
+          <p
+            className="mochila-sub"
+            style={{ marginTop: 0 }}
+          >
+            Endpoint <code>GET /api/v1/notas/por-cifra</code>
+          </p>
           <div
             className="mochila-modo-bar"
             style={{ marginBottom: 0 }}
@@ -342,7 +335,7 @@ export default function TeoriaTab() {
             ))}
           </div>
         )}
-      </section>
+      </CardRecolhivel>
 
       {queryClientExistente ? (
         <PainelTecladoEscalasMaestro />

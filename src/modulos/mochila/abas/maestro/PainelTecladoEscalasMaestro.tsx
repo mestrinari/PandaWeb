@@ -11,6 +11,7 @@ import { pararAudioMaestro, tocarFrequenciasMaestro } from "../../../../api/maes
 import { ehIdNotaValido } from "../../../../api/maestro/cliente"
 import { MaestroError, normalizarErroMaestro } from "../../../../api/maestro/erros"
 import { criarQueryKeyMaestro, useMaestroSessao } from "../../../../api/maestro/useMaestroSessao"
+import CardRecolhivel from "../../CardRecolhivel"
 import PainelAnaliseEscalasMaestro from "./PainelAnaliseEscalasMaestro"
 import PainelIntervalosMaestro from "./PainelIntervalosMaestro"
 import { criarTransportSimuladoMaestro } from "./transportSimuladoMaestro"
@@ -142,24 +143,18 @@ export default function PainelTecladoEscalasMaestro() {
   )
 
   return (
-    <section
-      className="mochila-kubb-box"
-      aria-label="Estúdio Maestro (Teclado T04 e Escalas E12)"
+    <CardRecolhivel
+      sobretitulo="Maestro"
+      titulo="Teclado (T04) & Escalas (E12)"
+      subtitulo={`Afinação global A4 = ${sessao.referenciaHz} Hz · grafia enarmônica preservada por ID`}
+      classe="mochila-kubb-box"
+      ariaLabel="Estúdio Maestro (Teclado T04 e Escalas E12)"
+      abertoInicial={true}
     >
       <div
         className="mochila-row-wrap"
-        style={{ marginTop: 0, justifyContent: "space-between" }}
+        style={{ marginTop: 0, justifyContent: "flex-end" }}
       >
-        <div>
-          <span className="mochila-eyebrow">Maestro · Teclado (T04) &amp; Escalas (E12)</span>
-          <p
-            className="mochila-sub"
-            style={{ marginTop: 4 }}
-          >
-            Afinação global A4 = <strong>{sessao.referenciaHz} Hz</strong> · grafia enarmônica
-            preservada por ID
-          </p>
-        </div>
         <div
           className="mochila-modo-bar"
           style={{ marginBottom: 0 }}
@@ -595,6 +590,6 @@ export default function PainelTecladoEscalasMaestro() {
           )}
         </>
       )}
-    </section>
+    </CardRecolhivel>
   )
 }
