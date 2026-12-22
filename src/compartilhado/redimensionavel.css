@@ -1,0 +1,111 @@
+[data-redim-pos="relative"] {
+  position: relative;
+}
+
+[data-redimensionado="true"] {
+  overflow: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.redim-alca {
+  position: absolute;
+  z-index: 25;
+  touch-action: none;
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    background-color 0.15s ease;
+}
+
+[data-redim-alvo="true"]:hover > .redim-alca,
+[data-redim-alvo="true"]:focus-within > .redim-alca,
+.redim-alca:hover {
+  opacity: 1;
+}
+
+.redim-alca--x {
+  top: 6px;
+  right: 0;
+  bottom: 14px;
+  width: 8px;
+  cursor: ew-resize;
+  border-radius: 4px;
+}
+
+.redim-alca--x:hover {
+  background: color-mix(in srgb, var(--cyan, #3a7d44) 36%, transparent);
+}
+
+.redim-alca--y {
+  left: 6px;
+  right: 14px;
+  bottom: 0;
+  height: 8px;
+  cursor: ns-resize;
+  border-radius: 4px;
+}
+
+.redim-alca--y:hover {
+  background: color-mix(in srgb, var(--cyan, #3a7d44) 36%, transparent);
+}
+
+.redim-alca--xy {
+  right: 2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  border-radius: 4px;
+  background: linear-gradient(
+    135deg,
+    transparent 45%,
+    color-mix(in srgb, var(--cyan, #3a7d44) 65%, transparent) 46%,
+    color-mix(in srgb, var(--cyan, #3a7d44) 65%, transparent) 58%,
+    transparent 59%,
+    transparent 72%,
+    color-mix(in srgb, var(--cyan, #3a7d44) 65%, transparent) 73%,
+    color-mix(in srgb, var(--cyan, #3a7d44) 65%, transparent) 85%,
+    transparent 86%
+  );
+}
+
+body.redim-arrastando,
+body.redim-arrastando * {
+  user-select: none !important;
+}
+
+.redim-indicador {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: rgba(20, 28, 22, 0.92);
+  color: #f4faee;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.redim-reset-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9990;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(40, 60, 40, 0.28));
+  background: var(--panel, #fffdf0);
+  color: var(--text, #24351f);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+}
+
+.redim-reset-btn:hover {
+  border-color: var(--cyan, #3a7d44);
+  transform: translateY(-1px);
+}
