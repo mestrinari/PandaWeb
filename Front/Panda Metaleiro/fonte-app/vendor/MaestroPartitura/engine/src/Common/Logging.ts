@@ -1,4 +1,4 @@
-import loglevel from "loglevel";
+import loglevel from "loglevel"
 
 /**
  * OSMD's logger: loglevel's logger named "OSMD", which all of OSMD logs with, instead of loglevel's root logger, so that
@@ -7,4 +7,4 @@ import loglevel from "loglevel";
  * Until its own level is set, it has the level the root logger has when this module loads (`warn` by default, or a level
  * persisted earlier under loglevel's localStorage key), and again after `loglevel.rebuild()` on the root logger.
  */
-export const log: loglevel.Logger = loglevel.getLogger("OSMD");
+export const log: loglevel.Logger = loglevel.getLogger("OSMD")

@@ -7,24 +7,27 @@ module.exports = {
     path: path.resolve(__dirname, "dist"),
     filename: "index.js",
     library: { type: "umd", name: "MaestroOSMD" },
-    globalObject: "globalThis"
+    globalObject: "globalThis",
   },
   resolve: {
     extensions: [".ts", ".js"],
-    alias: { vexflow$: path.resolve(__dirname, "vexflow/index.js") }
+    alias: { vexflow$: path.resolve(__dirname, "vexflow/index.js") },
   },
   module: {
     rules: [
       {
         test: /\.ts$/,
         exclude: /node_modules/,
-        use: { loader: "ts-loader", options: {
-          configFile: path.resolve(__dirname, "tsconfig.json"),
-          transpileOnly: true,
-          compilerOptions: { emitDeclarationOnly: false, declaration: false }
-        } }
-      }
-    ]
+        use: {
+          loader: "ts-loader",
+          options: {
+            configFile: path.resolve(__dirname, "tsconfig.json"),
+            transpileOnly: true,
+            compilerOptions: { emitDeclarationOnly: false, declaration: false },
+          },
+        },
+      },
+    ],
   },
-  performance: { hints: false }
+  performance: { hints: false },
 }

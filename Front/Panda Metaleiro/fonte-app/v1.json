@@ -13,9 +13,7 @@
   "paths": {
     "/api/v1/catalogos/graus": {
       "get": {
-        "tags": [
-          "Catalogo"
-        ],
+        "tags": ["Catalogo"],
         "summary": "C01 — Listar graus",
         "responses": {
           "500": {
@@ -72,9 +70,7 @@
     },
     "/api/v1/catalogos/graus/{id}": {
       "get": {
-        "tags": [
-          "Catalogo"
-        ],
+        "tags": ["Catalogo"],
         "summary": "C02 — Obter grau por ID",
         "parameters": [
           {
@@ -174,9 +170,7 @@
     },
     "/api/v1/catalogos/direcoes-intervalares": {
       "get": {
-        "tags": [
-          "Catalogo"
-        ],
+        "tags": ["Catalogo"],
         "summary": "C03 — Listar direcoes-intervalares",
         "responses": {
           "500": {
@@ -233,9 +227,7 @@
     },
     "/api/v1/catalogos/direcoes-intervalares/{id}": {
       "get": {
-        "tags": [
-          "Catalogo"
-        ],
+        "tags": ["Catalogo"],
         "summary": "C04 — Obter direção intervalar por ID",
         "parameters": [
           {
@@ -335,9 +327,7 @@
     },
     "/api/v1/catalogos/extensoes-intervalares": {
       "get": {
-        "tags": [
-          "Catalogo"
-        ],
+        "tags": ["Catalogo"],
         "summary": "C05 — Listar extensoes-intervalares",
         "responses": {
           "500": {
@@ -394,9 +384,7 @@
     },
     "/api/v1/catalogos/extensoes-intervalares/{id}": {
       "get": {
-        "tags": [
-          "Catalogo"
-        ],
+        "tags": ["Catalogo"],
         "summary": "C06 — Obter extensão intervalar por ID",
         "parameters": [
           {
@@ -496,9 +484,7 @@
     },
     "/api/v1/catalogos/cardinalidades-escalares": {
       "get": {
-        "tags": [
-          "Catalogo"
-        ],
+        "tags": ["Catalogo"],
         "summary": "C07 — Listar cardinalidades-escalares",
         "responses": {
           "500": {
@@ -555,9 +541,7 @@
     },
     "/api/v1/catalogos/cardinalidades-escalares/{id}": {
       "get": {
-        "tags": [
-          "Catalogo"
-        ],
+        "tags": ["Catalogo"],
         "summary": "C08 — Obter cardinalidade escalar por ID",
         "parameters": [
           {
@@ -657,9 +641,7 @@
     },
     "/api/v1/catalogos/classificacoes-escalares": {
       "get": {
-        "tags": [
-          "Catalogo"
-        ],
+        "tags": ["Catalogo"],
         "summary": "C09 — Listar classificacoes-escalares",
         "responses": {
           "500": {
@@ -716,9 +698,7 @@
     },
     "/api/v1/catalogos/classificacoes-escalares/{id}": {
       "get": {
-        "tags": [
-          "Catalogo"
-        ],
+        "tags": ["Catalogo"],
         "summary": "C10 — Obter classificação escalar por ID",
         "parameters": [
           {
@@ -818,9 +798,7 @@
     },
     "/api/v1/escalas/formas/{formaId}/pertence": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E13 — Verificar pertencimento sonoro e escrito",
         "parameters": [
           {
@@ -838,10 +816,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -850,10 +825,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           }
@@ -944,9 +916,7 @@
     },
     "/api/v1/escalas/formas/{formaId}/posicao-nota": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E14 — Localizar correspondências estruturais de uma nota",
         "parameters": [
           {
@@ -964,10 +934,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -976,10 +943,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           }
@@ -1070,9 +1034,7 @@
     },
     "/api/v1/escalas/formas/{formaId}/distancias": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E15 — Consultar distâncias e fechamento do ciclo",
         "parameters": [
           {
@@ -1172,9 +1134,7 @@
     },
     "/api/v1/escalas/comparar": {
       "post": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E16 — Comparar estruturas e classes sonoras de escalas",
         "requestBody": {
           "content": {
@@ -1302,9 +1262,7 @@
     },
     "/api/v1/escalas": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E01 — Consultar",
         "parameters": [
           {
@@ -1319,10 +1277,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -1331,10 +1286,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -1343,10 +1295,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           }
@@ -1426,9 +1375,7 @@
     },
     "/api/v1/escalas/{id}": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E02 — ObterPorId",
         "parameters": [
           {
@@ -1528,9 +1475,7 @@
     },
     "/api/v1/escalas/{id}/formas": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E03 — ObterFormasDaEscala",
         "parameters": [
           {
@@ -1639,9 +1584,7 @@
     },
     "/api/v1/escalas/formas": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E04 — ConsultarFormas",
         "parameters": [
           {
@@ -1649,10 +1592,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -1661,10 +1601,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -1673,10 +1610,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -1685,10 +1619,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           }
@@ -1768,9 +1699,7 @@
     },
     "/api/v1/escalas/formas/{formaId}": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E05 — ObterForma",
         "parameters": [
           {
@@ -1870,9 +1799,7 @@
     },
     "/api/v1/escalas/formas/{formaId}/estrutura": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E06 — ObterEstrutura",
         "parameters": [
           {
@@ -1981,9 +1908,7 @@
     },
     "/api/v1/escalas/formas/{formaId}/intervalos": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E07 — ObterIntervalos",
         "parameters": [
           {
@@ -2092,9 +2017,7 @@
     },
     "/api/v1/escalas/formas/{formaId}/formula": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E08 — ObterFormula",
         "parameters": [
           {
@@ -2194,9 +2117,7 @@
     },
     "/api/v1/escalas/formas/{formaId}/cardinalidade": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E09 — ObterCardinalidade",
         "parameters": [
           {
@@ -2296,9 +2217,7 @@
     },
     "/api/v1/escalas/formas/{formaId}/classificacoes": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E10 — ObterClassificacoes",
         "parameters": [
           {
@@ -2407,9 +2326,7 @@
     },
     "/api/v1/escalas/{id}/gerar": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E11 — Gerar escala a partir de uma tônica escrita",
         "parameters": [
           {
@@ -2427,10 +2344,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -2439,10 +2353,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -2451,10 +2362,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           },
@@ -2572,9 +2480,7 @@
     },
     "/api/v1/escalas/formas/{formaId}/gerar": {
       "get": {
-        "tags": [
-          "Escala"
-        ],
+        "tags": ["Escala"],
         "summary": "E12 — Gerar uma forma de escala a partir de uma tônica escrita",
         "parameters": [
           {
@@ -2592,10 +2498,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -2604,10 +2507,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -2616,10 +2516,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           },
@@ -2737,9 +2634,7 @@
     },
     "/api/harmonia/v1/status": {
       "get": {
-        "tags": [
-          "Harmonia"
-        ],
+        "tags": ["Harmonia"],
         "summary": "Consultar prontidão dos motores",
         "responses": {
           "200": {
@@ -2767,9 +2662,7 @@
     },
     "/api/harmonia/v1/analises": {
       "post": {
-        "tags": [
-          "Harmonia"
-        ],
+        "tags": ["Harmonia"],
         "summary": "Reconhecer acordes e transcrever notas de um WAV",
         "description": "Envie um WAV PCM de até 128 MiB no campo audio. Chordino e BTC devolvem segmentos de acordes e Basic Pitch devolve notas ordenadas pelo início, com oitava. Os tempos são em segundos. Cada segmento inclui as notas transcritas que soam durante seu intervalo, com os tempos originais. Uma nota sustentada pode aparecer em mais de um segmento. Se só parte dos motores concluir, a resposta é parcial.",
         "requestBody": {
@@ -2953,9 +2846,7 @@
     },
     "/api/v1/intervalos": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I01 — Consultar intervalos com filtros combinados",
         "parameters": [
           {
@@ -2963,10 +2854,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -2975,10 +2863,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -3065,9 +2950,7 @@
     },
     "/api/v1/intervalos/{id}": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I02 — Obter intervalo por ID",
         "parameters": [
           {
@@ -3167,9 +3050,7 @@
     },
     "/api/v1/intervalos/por-simbolo": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I03 — Obter intervalo pelo símbolo exato",
         "parameters": [
           {
@@ -3266,9 +3147,7 @@
     },
     "/api/v1/intervalos/por-semitons/{semitons}": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I04 — Listar intervalos pela distância cromática",
         "parameters": [
           {
@@ -3357,9 +3236,7 @@
     },
     "/api/v1/intervalos/por-grau/{grau}": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I05 — Listar intervalos pelo número intervalar",
         "parameters": [
           {
@@ -3448,9 +3325,7 @@
     },
     "/api/v1/intervalos/simples": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I06 — Listar intervalos simples",
         "responses": {
           "400": {
@@ -3527,9 +3402,7 @@
     },
     "/api/v1/intervalos/compostos": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I07 — Listar intervalos compostos",
         "responses": {
           "400": {
@@ -3606,9 +3479,7 @@
     },
     "/api/v1/intervalos/{id}/equivalentes-sonoros": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I08 — Listar demais intervalos com os mesmos semitons",
         "parameters": [
           {
@@ -3717,9 +3588,7 @@
     },
     "/api/v1/intervalos/{id}/classificacao": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I09 — Consultar extensão intervalar sem direção sonora",
         "parameters": [
           {
@@ -3819,9 +3688,7 @@
     },
     "/api/v1/intervalos/comparar": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I10 — Comparar duas notas pela escrita e altura",
         "parameters": [
           {
@@ -3829,10 +3696,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -3841,10 +3705,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -3853,10 +3714,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -3947,9 +3805,7 @@
     },
     "/api/v1/intervalos/{id}/aplicar": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I11 — Aplicar intervalo preservando a escrita",
         "parameters": [
           {
@@ -3967,10 +3823,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -3979,10 +3832,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -3991,10 +3841,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -4105,9 +3952,7 @@
     },
     "/api/v1/intervalos/{id}/inversao": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I12 — Inverter intervalo simples",
         "parameters": [
           {
@@ -4207,9 +4052,7 @@
     },
     "/api/v1/intervalos/{id}/reduzir": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I13 — Reduzir intervalo à forma simples",
         "parameters": [
           {
@@ -4309,9 +4152,7 @@
     },
     "/api/v1/intervalos/{id}/expandir": {
       "get": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I14 — Expandir intervalo em oitavas",
         "parameters": [
           {
@@ -4329,10 +4170,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           }
@@ -4423,9 +4261,7 @@
     },
     "/api/v1/intervalos/comparar-lote": {
       "post": {
-        "tags": [
-          "Intervalo"
-        ],
+        "tags": ["Intervalo"],
         "summary": "I15 — Comparar pares em lote sem persistência",
         "requestBody": {
           "content": {
@@ -4533,9 +4369,7 @@
     },
     "/api/v1/notas": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N01 — Consultar notas com filtros combinados",
         "parameters": [
           {
@@ -4557,10 +4391,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -4569,10 +4400,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -4581,10 +4409,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -4593,10 +4418,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int16"
             }
           },
@@ -4626,10 +4448,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -4700,9 +4519,7 @@
     },
     "/api/v1/notas/{id}": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N02 — Obter nota por ID",
         "parameters": [
           {
@@ -4720,10 +4537,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -4814,9 +4628,7 @@
     },
     "/api/v1/notas/por-cifra": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N03 — Consultar notas pela grafia exata (cifra)",
         "parameters": [
           {
@@ -4831,10 +4643,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int16"
             }
           },
@@ -4843,10 +4652,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -4917,9 +4723,7 @@
     },
     "/api/v1/notas/por-nome": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N04 — Consultar notas pela nomenclatura exata (nome)",
         "parameters": [
           {
@@ -4934,10 +4738,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int16"
             }
           },
@@ -4946,10 +4747,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -5020,9 +4818,7 @@
     },
     "/api/v1/notas/midi/{midi}": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N05 — Obter nota principal e todas as representações de um MIDI",
         "parameters": [
           {
@@ -5040,10 +4836,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -5134,9 +4927,7 @@
     },
     "/api/v1/notas/midi/{midi}/principal": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N06 — Obter a nota principal de um MIDI",
         "parameters": [
           {
@@ -5154,10 +4945,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -5248,9 +5036,7 @@
     },
     "/api/v1/notas/oitava/{oitava}": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N07 — Consultar notas por oitava escrita",
         "parameters": [
           {
@@ -5268,10 +5054,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -5342,9 +5125,7 @@
     },
     "/api/v1/notas/principais": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N08 — Listar representações principais (ID 0–127)",
         "parameters": [
           {
@@ -5352,10 +5133,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -5364,10 +5142,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -5376,10 +5151,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -5450,9 +5222,7 @@
     },
     "/api/v1/notas/enarmonicas": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N09 — Listar grafias enarmônicas adicionais (ID >= 128)",
         "parameters": [
           {
@@ -5460,10 +5230,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -5472,10 +5239,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -5484,10 +5248,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -5558,9 +5319,7 @@
     },
     "/api/v1/notas/{id}/enarmonias": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N10 — Listar outras grafias do mesmo MIDI (excluindo o ID consultado)",
         "parameters": [
           {
@@ -5578,10 +5337,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -5672,9 +5428,7 @@
     },
     "/api/v1/notas/{id}/outras-oitavas": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N11 — Listar a mesma cifra nas demais oitavas",
         "parameters": [
           {
@@ -5692,10 +5446,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -5786,9 +5537,7 @@
     },
     "/api/v1/notas/{id}/vizinhas": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N12 — Obter alturas vizinhas abaixo e acima por distância MIDI",
         "parameters": [
           {
@@ -5806,10 +5555,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32",
               "default": 1
             }
@@ -5819,10 +5565,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -5913,9 +5656,7 @@
     },
     "/api/v1/notas/{id}/frequencia": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N13 — Calcular frequência da nota na referência solicitada",
         "parameters": [
           {
@@ -5933,10 +5674,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -6027,9 +5765,7 @@
     },
     "/api/v1/notas/{id}/deslocamento": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N14 — Calcular deslocamento cromático em semitons a partir da nota",
         "parameters": [
           {
@@ -6047,10 +5783,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -6059,10 +5792,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -6173,9 +5903,7 @@
     },
     "/api/v1/notas/por-frequencia": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N15 — Identificar nota temperada mais próxima de uma frequência",
         "parameters": [
           {
@@ -6183,10 +5911,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           },
@@ -6195,10 +5920,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -6289,9 +6011,7 @@
     },
     "/api/v1/notas/classes-sonoras": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N16 — Listar os 12 grupos de classes sonoras (0–11)",
         "responses": {
           "500": {
@@ -6348,9 +6068,7 @@
     },
     "/api/v1/notas/oitavas": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N17 — Listar oitavas escritas distintas disponíveis",
         "responses": {
           "500": {
@@ -6381,10 +6099,7 @@
                   "type": "array",
                   "items": {
                     "pattern": "^-?(?:0|[1-9]\\d*)$",
-                    "type": [
-                      "integer",
-                      "string"
-                    ],
+                    "type": ["integer", "string"],
                     "format": "int16"
                   }
                 }
@@ -6394,10 +6109,7 @@
                   "type": "array",
                   "items": {
                     "pattern": "^-?(?:0|[1-9]\\d*)$",
-                    "type": [
-                      "integer",
-                      "string"
-                    ],
+                    "type": ["integer", "string"],
                     "format": "int16"
                   }
                 }
@@ -6407,10 +6119,7 @@
                   "type": "array",
                   "items": {
                     "pattern": "^-?(?:0|[1-9]\\d*)$",
-                    "type": [
-                      "integer",
-                      "string"
-                    ],
+                    "type": ["integer", "string"],
                     "format": "int16"
                   }
                 }
@@ -6422,9 +6131,7 @@
     },
     "/api/v1/notas/comparar": {
       "get": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N18 — Comparar identidade escrita e sonora entre duas notas",
         "parameters": [
           {
@@ -6432,10 +6139,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -6444,10 +6148,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -6456,10 +6157,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           }
@@ -6550,9 +6248,7 @@
     },
     "/api/v1/notas/lote": {
       "post": {
-        "tags": [
-          "Nota"
-        ],
+        "tags": ["Nota"],
         "summary": "N19 — Consultar notas em lote preservando ordem e ausências",
         "requestBody": {
           "content": {
@@ -6660,9 +6356,7 @@
     },
     "/api/v1/teoria-musical/resumo": {
       "get": {
-        "tags": [
-          "TeoriaMusical"
-        ],
+        "tags": ["TeoriaMusical"],
         "summary": "T01 — ObterResumo",
         "responses": {
           "500": {
@@ -6710,9 +6404,7 @@
     },
     "/api/v1/teoria-musical/catalogos": {
       "get": {
-        "tags": [
-          "TeoriaMusical"
-        ],
+        "tags": ["TeoriaMusical"],
         "summary": "T02 — ObterCatalogos",
         "responses": {
           "500": {
@@ -6760,9 +6452,7 @@
     },
     "/api/v1/teoria-musical/inicializacao": {
       "get": {
-        "tags": [
-          "TeoriaMusical"
-        ],
+        "tags": ["TeoriaMusical"],
         "summary": "T03 — ObterInicializacao",
         "responses": {
           "500": {
@@ -6810,9 +6500,7 @@
     },
     "/api/v1/teoria-musical/teclado": {
       "get": {
-        "tags": [
-          "TeoriaMusical"
-        ],
+        "tags": ["TeoriaMusical"],
         "summary": "T04 — ObterTeclado",
         "parameters": [
           {
@@ -6820,10 +6508,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -6832,10 +6517,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -6844,10 +6526,7 @@
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
+              "type": ["number", "string"],
               "format": "double"
             }
           },
@@ -6926,9 +6605,7 @@
     },
     "/api/v1/teoria-musical/mapa-cromatico": {
       "get": {
-        "tags": [
-          "TeoriaMusical"
-        ],
+        "tags": ["TeoriaMusical"],
         "summary": "T05 — ObterMapaCromatico",
         "responses": {
           "500": {
@@ -6987,55 +6664,33 @@
   "components": {
     "schemas": {
       "AfinacaoDto": {
-        "required": [
-          "padraoHz",
-          "minimaHz",
-          "maximaHz"
-        ],
+        "required": ["padraoHz", "minimaHz", "maximaHz"],
         "type": "object",
         "properties": {
           "padraoHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "minimaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "maximaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
       },
       "ApiErroDto": {
-        "required": [
-          "status",
-          "codigo",
-          "mensagem",
-          "detalhes",
-          "correlacaoId"
-        ],
+        "required": ["status", "codigo", "mensagem", "detalhes", "correlacaoId"],
         "type": "object",
         "properties": {
           "status": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "codigo": {
@@ -7045,10 +6700,7 @@
             "type": "string"
           },
           "detalhes": {
-            "type": [
-              "null",
-              "object"
-            ],
+            "type": ["null", "object"],
             "additionalProperties": {
               "type": "array",
               "items": {
@@ -7062,19 +6714,12 @@
         }
       },
       "CardinalidadeDto": {
-        "required": [
-          "id",
-          "nome",
-          "quantidade"
-        ],
+        "required": ["id", "nome", "quantidade"],
         "type": "object",
         "properties": {
           "id": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "nome": {
@@ -7082,22 +6727,13 @@
           },
           "quantidade": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           }
         }
       },
       "CatalogosTeoriaDto": {
-        "required": [
-          "graus",
-          "direcoes",
-          "extensoes",
-          "cardinalidades",
-          "classificacoes"
-        ],
+        "required": ["graus", "direcoes", "extensoes", "cardinalidades", "classificacoes"],
         "type": "object",
         "properties": {
           "graus": {
@@ -7133,19 +6769,12 @@
         }
       },
       "ClasseSonoraDto": {
-        "required": [
-          "classe",
-          "cifraPrincipal",
-          "grafias"
-        ],
+        "required": ["classe", "cifraPrincipal", "grafias"],
         "type": "object",
         "properties": {
           "classe": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "cifraPrincipal": {
@@ -7160,10 +6789,7 @@
         }
       },
       "ClassificacaoIntervalarDto": {
-        "required": [
-          "direcao",
-          "extensao"
-        ],
+        "required": ["direcao", "extensao"],
         "type": "object",
         "properties": {
           "direcao": {
@@ -7197,10 +6823,7 @@
             "type": "array",
             "items": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -7208,10 +6831,7 @@
             "type": "array",
             "items": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -7219,35 +6839,23 @@
             "type": "array",
             "items": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
           "totalEmComum": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "totalExclusivosA": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "totalExclusivosB": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "mesmasClassesSonoras": {
@@ -7256,58 +6864,33 @@
         }
       },
       "CompararEscalasRequisicao": {
-        "required": [
-          "formaAId",
-          "formaBId",
-          "tonicaAId",
-          "tonicaBId"
-        ],
+        "required": ["formaAId", "formaBId", "tonicaAId", "tonicaBId"],
         "type": "object",
         "properties": {
           "formaAId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "formaBId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "tonicaAId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "tonicaBId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           }
         }
       },
       "ContagemTabelaDto": {
-        "required": [
-          "schema",
-          "tabela",
-          "quantidade"
-        ],
+        "required": ["schema", "tabela", "quantidade"],
         "type": "object",
         "properties": {
           "schema": {
@@ -7318,45 +6901,28 @@
           },
           "quantidade": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int64"
           }
         }
       },
       "CorrespondenciaEscalaDto": {
-        "required": [
-          "ordemEstrutura",
-          "intervalo",
-          "grafiaEsperada",
-          "pertenceNaEscrita"
-        ],
+        "required": ["ordemEstrutura", "intervalo", "grafiaEsperada", "pertenceNaEscrita"],
         "type": "object",
         "properties": {
           "ordemEstrutura": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "intervalo": {
             "$ref": "#/components/schemas/IntervaloDto"
           },
           "grafiaEsperada": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": ["null", "string"]
           },
           "pertenceNaEscrita": {
-            "type": [
-              "null",
-              "boolean"
-            ]
+            "type": ["null", "boolean"]
           }
         }
       },
@@ -7376,18 +6942,12 @@
           },
           "semitons": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "midiAlvo": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "uint8"
           },
           "notaPrincipal": {
@@ -7401,27 +6961,18 @@
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
       },
       "DirecaoDto": {
-        "required": [
-          "direcaoId",
-          "nomeDirecao"
-        ],
+        "required": ["direcaoId", "nomeDirecao"],
         "type": "object",
         "properties": {
           "direcaoId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "nomeDirecao": {
@@ -7444,19 +6995,12 @@
         "properties": {
           "ordem": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "ordemEstrutura": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "nota": {
@@ -7474,28 +7018,17 @@
           },
           "semitonsEstrutura": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int16"
           },
           "semitonsDaTonica": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "semitonsDaNotaAnterior": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "isFechamento": {
@@ -7504,9 +7037,7 @@
         }
       },
       "ErroMotor": {
-        "required": [
-          "codigo"
-        ],
+        "required": ["codigo"],
         "type": "object",
         "properties": {
           "codigo": {
@@ -7515,18 +7046,12 @@
         }
       },
       "EscalaCardinalidadeDto": {
-        "required": [
-          "quantidade",
-          "termo"
-        ],
+        "required": ["quantidade", "termo"],
         "type": "object",
         "properties": {
           "quantidade": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "termo": {
@@ -7542,18 +7067,12 @@
         }
       },
       "EscalaClassificacaoDto": {
-        "required": [
-          "id",
-          "nome"
-        ],
+        "required": ["id", "nome"],
         "type": "object",
         "properties": {
           "id": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "nome": {
@@ -7593,18 +7112,12 @@
           },
           "cardinalidadeA": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "cardinalidadeB": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "mesmaEstruturaCromatica": {
@@ -7617,10 +7130,7 @@
             "type": "array",
             "items": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -7628,10 +7138,7 @@
             "type": "array",
             "items": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -7639,35 +7146,23 @@
             "type": "array",
             "items": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
           "totalEmComum": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "totalExclusivosA": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "totalExclusivosB": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "tonicaA": {
@@ -7702,29 +7197,19 @@
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double",
             "default": 440
           }
         }
       },
       "EscalaDto": {
-        "required": [
-          "id",
-          "nome",
-          "formas"
-        ],
+        "required": ["id", "nome", "formas"],
         "type": "object",
         "properties": {
           "id": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "nome": {
@@ -7739,27 +7224,17 @@
         }
       },
       "EscalaEstruturaDto": {
-        "required": [
-          "escalaFormaId",
-          "ordem",
-          "intervalo"
-        ],
+        "required": ["escalaFormaId", "ordem", "intervalo"],
         "type": "object",
         "properties": {
           "escalaFormaId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "ordem": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "intervalo": {
@@ -7782,18 +7257,12 @@
         "properties": {
           "id": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "escalaId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "nomeEscala": {
@@ -7801,11 +7270,7 @@
           },
           "direcaoId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "direcao": {
@@ -7848,10 +7313,7 @@
         "properties": {
           "escalaFormaId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "intervalos": {
@@ -7862,20 +7324,14 @@
           },
           "cardinalidade": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "semitonsAcumulados": {
             "type": "array",
             "items": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int16"
             }
           },
@@ -7883,10 +7339,7 @@
             "type": "array",
             "items": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
@@ -7896,19 +7349,12 @@
         }
       },
       "EscalaInicializacaoDto": {
-        "required": [
-          "id",
-          "nome",
-          "formas"
-        ],
+        "required": ["id", "nome", "formas"],
         "type": "object",
         "properties": {
           "id": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "nome": {
@@ -7941,10 +7387,7 @@
         "properties": {
           "escalaId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "nomeEscala": {
@@ -7952,10 +7395,7 @@
           },
           "escalaFormaId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "direcao": {
@@ -7966,18 +7406,12 @@
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "cardinalidade": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "cardinalidadeTermo": {
@@ -8011,19 +7445,12 @@
         }
       },
       "ExtensaoDto": {
-        "required": [
-          "extensaoId",
-          "nomeExtensao",
-          "quantidade"
-        ],
+        "required": ["extensaoId", "nomeExtensao", "quantidade"],
         "type": "object",
         "properties": {
           "extensaoId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "nomeExtensao": {
@@ -8031,37 +7458,23 @@
           },
           "quantidade": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           }
         }
       },
       "FormaComparadaDto": {
-        "required": [
-          "id",
-          "escalaId",
-          "nomeEscala",
-          "direcaoId"
-        ],
+        "required": ["id", "escalaId", "nomeEscala", "direcaoId"],
         "type": "object",
         "properties": {
           "id": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "escalaId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "nomeEscala": {
@@ -8069,48 +7482,28 @@
           },
           "direcaoId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           }
         }
       },
       "FormaInicializacaoDto": {
-        "required": [
-          "id",
-          "escalaId",
-          "direcaoId",
-          "cardinalidade",
-          "classificacoes"
-        ],
+        "required": ["id", "escalaId", "direcaoId", "cardinalidade", "classificacoes"],
         "type": "object",
         "properties": {
           "id": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "escalaId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "direcaoId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "cardinalidade": {
@@ -8125,62 +7518,38 @@
         }
       },
       "FrequenciaDto": {
-        "required": [
-          "notaId",
-          "midi",
-          "hz",
-          "referenciaHz"
-        ],
+        "required": ["notaId", "midi", "hz", "referenciaHz"],
         "type": "object",
         "properties": {
           "notaId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "midi": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "uint8"
           },
           "hz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
       },
       "GrauDto": {
-        "required": [
-          "id",
-          "nome",
-          "posicao"
-        ],
+        "required": ["id", "nome", "posicao"],
         "type": "object",
         "properties": {
           "id": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "nome": {
@@ -8188,10 +7557,7 @@
           },
           "posicao": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           }
         }
@@ -8201,12 +7567,7 @@
         "format": "binary"
       },
       "InicializacaoTeoriaDto": {
-        "required": [
-          "escalas",
-          "intervalos",
-          "catalogos",
-          "afinacao"
-        ],
+        "required": ["escalas", "intervalos", "catalogos", "afinacao"],
         "type": "object",
         "properties": {
           "escalas": {
@@ -8254,19 +7615,12 @@
           },
           "direcaoSolicitada": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
@@ -8295,34 +7649,22 @@
           },
           "diferencaMidi": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "semitons": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int16"
           },
           "grau": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "diferencaDiatonica": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "classificacao": {
@@ -8349,30 +7691,18 @@
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
       },
       "IntervaloDto": {
-        "required": [
-          "id",
-          "nome",
-          "simbolo",
-          "semitons",
-          "grau"
-        ],
+        "required": ["id", "nome", "simbolo", "semitons", "grau"],
         "type": "object",
         "properties": {
           "id": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "nome": {
@@ -8383,18 +7713,12 @@
           },
           "semitons": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int16"
           },
           "grau": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           }
         }
@@ -8421,36 +7745,22 @@
           },
           "grauResultado": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int64"
           },
           "semitonsResultado": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int64"
           },
           "oitavasAdicionais": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "oitavasRetiradas": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "estado": {
@@ -8472,50 +7782,29 @@
         }
       },
       "ItemLoteIntervaloDto": {
-        "required": [
-          "notaInicialId",
-          "notaFinalId",
-          "status",
-          "codigo",
-          "mensagem",
-          "resultado"
-        ],
+        "required": ["notaInicialId", "notaFinalId", "status", "codigo", "mensagem", "resultado"],
         "type": "object",
         "properties": {
           "notaInicialId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "notaFinalId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "status": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "codigo": {
             "type": "string"
           },
           "mensagem": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": ["null", "string"]
           },
           "resultado": {
             "oneOf": [
@@ -8530,19 +7819,12 @@
         }
       },
       "ItemLoteNotaDto": {
-        "required": [
-          "idSolicitado",
-          "encontrada",
-          "nota"
-        ],
+        "required": ["idSolicitado", "encontrada", "nota"],
         "type": "object",
         "properties": {
           "idSolicitado": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "encontrada": {
@@ -8560,7 +7842,7 @@
           }
         }
       },
-      "JsonElement": { },
+      "JsonElement": {},
       "NotaComparacaoDto": {
         "required": [
           "notaInicial",
@@ -8599,47 +7881,28 @@
           },
           "diferencaMidi": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "distanciaSemitons": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
       },
       "NotaDto": {
-        "required": [
-          "id",
-          "nome",
-          "cifra",
-          "midi",
-          "hz",
-          "oitava"
-        ],
+        "required": ["id", "nome", "cifra", "midi", "hz", "oitava"],
         "type": "object",
         "properties": {
           "id": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "nome": {
@@ -8650,26 +7913,17 @@
           },
           "midi": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "uint8"
           },
           "hz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "oitava": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int16"
           }
         }
@@ -8690,34 +7944,22 @@
         "properties": {
           "hzInformado": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "midiReal": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "midiMaisProximo": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "uint8"
           },
           "notaPrincipal": {
@@ -8731,45 +7973,28 @@
           },
           "hzDaNota": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "desvioHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "desvioCents": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
       },
       "NotasPorMidiDto": {
-        "required": [
-          "midi",
-          "notaPrincipal",
-          "representacoes",
-          "referenciaHz"
-        ],
+        "required": ["midi", "notaPrincipal", "representacoes", "referenciaHz"],
         "type": "object",
         "properties": {
           "midi": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "uint8"
           },
           "notaPrincipal": {
@@ -8783,10 +8008,7 @@
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
@@ -8808,10 +8030,7 @@
           },
           "quantidadeSolicitada": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "limiteInferiorAtingido": {
@@ -8834,22 +8053,13 @@
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
       },
       "NotaTranscrita": {
-        "required": [
-          "notaOriginal",
-          "midi",
-          "oitava",
-          "inicio",
-          "fim"
-        ],
+        "required": ["notaOriginal", "midi", "oitava", "inicio", "fim"],
         "type": "object",
         "properties": {
           "notaOriginal": {
@@ -8857,61 +8067,38 @@
           },
           "midi": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "oitava": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "inicio": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "fim": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
       },
       "ParNotasIntervaloDto": {
-        "required": [
-          "notaInicialId",
-          "notaFinalId"
-        ],
+        "required": ["notaInicialId", "notaFinalId"],
         "type": "object",
         "properties": {
           "notaInicialId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "notaFinalId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           }
         }
@@ -8932,10 +8119,7 @@
         "properties": {
           "escalaFormaId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "tonica": {
@@ -8946,20 +8130,14 @@
           },
           "classeRelativa": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "pertenceSonoramente": {
             "type": "boolean"
           },
           "pertenceNaEscrita": {
-            "type": [
-              "null",
-              "boolean"
-            ]
+            "type": ["null", "boolean"]
           },
           "correspondencia": {
             "oneOf": [
@@ -8972,20 +8150,14 @@
             ]
           },
           "grafiaEsperada": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": ["null", "string"]
           },
           "estado": {
             "type": "string"
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double",
             "default": 440
           }
@@ -9006,10 +8178,7 @@
         "properties": {
           "escalaFormaId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "tonica": {
@@ -9020,20 +8189,14 @@
           },
           "classeRelativa": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "pertenceSonoramente": {
             "type": "boolean"
           },
           "pertenceNaEscrita": {
-            "type": [
-              "null",
-              "boolean"
-            ]
+            "type": ["null", "boolean"]
           },
           "correspondencias": {
             "type": "array",
@@ -9046,10 +8209,7 @@
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double",
             "default": 440
           }
@@ -9059,44 +8219,26 @@
         "type": "object",
         "properties": {
           "type": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": ["null", "string"]
           },
           "title": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": ["null", "string"]
           },
           "status": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
+            "type": ["null", "integer", "string"],
             "format": "int32"
           },
           "detail": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": ["null", "string"]
           },
           "instance": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": ["null", "string"]
           }
         }
       },
       "ProntidaoMotor": {
-        "required": [
-          "estado"
-        ],
+        "required": ["estado"],
         "type": "object",
         "properties": {
           "estado": {
@@ -9109,69 +8251,43 @@
         }
       },
       "RequisicaoLoteIntervalosDto": {
-        "required": [
-          "pares",
-          "referenciaHz"
-        ],
+        "required": ["pares", "referenciaHz"],
         "type": "object",
         "properties": {
           "pares": {
-            "type": [
-              "null",
-              "array"
-            ],
+            "type": ["null", "array"],
             "items": {
               "$ref": "#/components/schemas/ParNotasIntervaloDto"
             }
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
+            "type": ["null", "number", "string"],
             "format": "double"
           }
         }
       },
       "RequisicaoLoteNotasDto": {
-        "required": [
-          "ids",
-          "referenciaHz"
-        ],
+        "required": ["ids", "referenciaHz"],
         "type": "object",
         "properties": {
           "ids": {
-            "type": [
-              "null",
-              "array"
-            ],
+            "type": ["null", "array"],
             "items": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": ["integer", "string"],
               "format": "int32"
             }
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
+            "type": ["null", "number", "string"],
             "format": "double"
           }
         }
       },
       "RespostaListaNotasDto": {
-        "required": [
-          "itens",
-          "referenciaHz"
-        ],
+        "required": ["itens", "referenciaHz"],
         "type": "object",
         "properties": {
           "itens": {
@@ -9182,19 +8298,13 @@
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
       },
       "RespostaLoteIntervalosDto": {
-        "required": [
-          "itens",
-          "referenciaHz"
-        ],
+        "required": ["itens", "referenciaHz"],
         "type": "object",
         "properties": {
           "itens": {
@@ -9205,19 +8315,13 @@
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
       },
       "RespostaLoteNotasDto": {
-        "required": [
-          "itens",
-          "referenciaHz"
-        ],
+        "required": ["itens", "referenciaHz"],
         "type": "object",
         "properties": {
           "itens": {
@@ -9228,19 +8332,13 @@
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
       },
       "RespostaNotaDto": {
-        "required": [
-          "nota",
-          "referenciaHz"
-        ],
+        "required": ["nota", "referenciaHz"],
         "type": "object",
         "properties": {
           "nota": {
@@ -9248,23 +8346,13 @@
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           }
         }
       },
       "ResultadoAnalise": {
-        "required": [
-          "analiseId",
-          "estado",
-          "referencia",
-          "chordino",
-          "btc",
-          "basicPitch"
-        ],
+        "required": ["analiseId", "estado", "referencia", "chordino", "btc", "basicPitch"],
         "type": "object",
         "properties": {
           "analiseId": {
@@ -9292,12 +8380,7 @@
         }
       },
       "ResultadoMotor": {
-        "required": [
-          "estado",
-          "segmentos",
-          "bruto",
-          "erro"
-        ],
+        "required": ["estado", "segmentos", "bruto", "erro"],
         "type": "object",
         "properties": {
           "estado": {
@@ -9332,12 +8415,7 @@
         }
       },
       "ResultadoTranscricao": {
-        "required": [
-          "estado",
-          "notas",
-          "bruto",
-          "erro"
-        ],
+        "required": ["estado", "notas", "bruto", "erro"],
         "type": "object",
         "properties": {
           "estado": {
@@ -9372,10 +8450,7 @@
         }
       },
       "ResumoReferenciaHarmonica": {
-        "required": [
-          "tonalidade",
-          "versao"
-        ],
+        "required": ["tonalidade", "versao"],
         "type": "object",
         "properties": {
           "tonalidade": {
@@ -9383,20 +8458,13 @@
           },
           "versao": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           }
         }
       },
       "ResumoTeoriaDto": {
-        "required": [
-          "tabelas",
-          "totalRegistros",
-          "catalogos"
-        ],
+        "required": ["tabelas", "totalRegistros", "catalogos"],
         "type": "object",
         "properties": {
           "tabelas": {
@@ -9407,10 +8475,7 @@
           },
           "totalRegistros": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int64"
           },
           "catalogos": {
@@ -9419,27 +8484,17 @@
         }
       },
       "SegmentoAcorde": {
-        "required": [
-          "inicio",
-          "fim",
-          "rotuloOriginal"
-        ],
+        "required": ["inicio", "fim", "rotuloOriginal"],
         "type": "object",
         "properties": {
           "inicio": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "fim": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "rotuloOriginal": {
@@ -9454,12 +8509,7 @@
         }
       },
       "StatusHarmonia": {
-        "required": [
-          "referencia",
-          "chordino",
-          "btc",
-          "basicPitch"
-        ],
+        "required": ["referencia", "chordino", "btc", "basicPitch"],
         "type": "object",
         "properties": {
           "referencia": {
@@ -9477,36 +8527,22 @@
         }
       },
       "TecladoDto": {
-        "required": [
-          "midiInicial",
-          "midiFinal",
-          "referenciaHz",
-          "teclas"
-        ],
+        "required": ["midiInicial", "midiFinal", "referenciaHz", "teclas"],
         "type": "object",
         "properties": {
           "midiInicial": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "midiFinal": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "referenciaHz": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": ["number", "string"],
             "format": "double"
           },
           "teclas": {
@@ -9518,39 +8554,24 @@
         }
       },
       "TeclaDto": {
-        "required": [
-          "midi",
-          "classeSonora",
-          "notaPrincipal",
-          "enarmonias",
-          "tipo"
-        ],
+        "required": ["midi", "classeSonora", "notaPrincipal", "enarmonias", "tipo"],
         "type": "object",
         "properties": {
           "midi": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "uint8"
           },
           "classeSonora": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "notaPrincipal": {
             "$ref": "#/components/schemas/NotaDto"
           },
           "enarmonias": {
-            "type": [
-              "null",
-              "array"
-            ],
+            "type": ["null", "array"],
             "items": {
               "$ref": "#/components/schemas/NotaDto"
             }
@@ -9561,28 +8582,17 @@
         }
       },
       "VizinhaAlturaDto": {
-        "required": [
-          "midi",
-          "distanciaSemitons",
-          "notaPrincipal",
-          "representacoes"
-        ],
+        "required": ["midi", "distanciaSemitons", "notaPrincipal", "representacoes"],
         "type": "object",
         "properties": {
           "midi": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "uint8"
           },
           "distanciaSemitons": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": ["integer", "string"],
             "format": "int32"
           },
           "notaPrincipal": {

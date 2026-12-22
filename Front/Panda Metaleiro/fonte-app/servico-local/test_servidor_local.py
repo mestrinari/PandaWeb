@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import io
+import http.client
+from tempfile import TemporaryDirectory
 import json
 from pathlib import Path
 import subprocess
@@ -23,7 +25,7 @@ from executor import caminho_para_wsl, executar_script, expandir_wsl, testar_wsl
 from harmonia import carregar_base_acordes, comparar_acordes
 from harmonia.comparador import _normalizar_nota
 from posprocessamento import consolidar_afinador, consolidar_estrutura, consolidar_harmonia, consolidar_ritmo
-from servidor import Recusa, ServidorLocal, validar_url_youtube
+from servidor import MAX_BYTES_MUSICA, MAX_SEGUNDOS_MUSICA, Recusa, ServidorLocal, ler_wav_musica, validar_url_youtube
 
 
 def wav_teste(canais: int = 2, taxa: int = 44100, segundos: float = 0.5) -> bytes:
@@ -37,6 +39,57 @@ def wav_teste(canais: int = 2, taxa: int = 44100, segundos: float = 0.5) -> byte
 
 
 class TestesUnitariosGateway(unittest.TestCase):
+    def test_upload_recupera_pasta_temporaria_removida_com_gateway_ativo(self):
+        with TemporaryDirectory() as temp:
+            server = ServidorLocal(0, Path(temp), {"motores": {}}, Path(temp))
+            try:
+                pasta = Path(server.fila_musica.temp_dir.name)
+                pasta.rmdir()
+                dados = wav_teste()
+                take = server.fila_musica.registrar_take("sessao-teste", dados)
+                self.assertEqual((pasta / f"{take['takeToken']}.wav").read_bytes(), dados)
+                self.assertEqual(take["segundos"], 0.5)
+            finally:
+                server.server_close()
+                server.fila_musica.fechar()
+
+    def test_pagina_por_ip_redireciona_para_localhost_sem_redirecionar_api(self):
+        with TemporaryDirectory() as temp:
+            (Path(temp) / "index.html").write_text("Panda", encoding="utf-8")
+            server = ServidorLocal(0, Path(temp), {"motores": {}}, Path(temp))
+            worker = Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                client = http.client.HTTPConnection("127.0.0.1", server.server_port)
+                client.request("GET", "/")
+                response = client.getresponse()
+                self.assertEqual(response.status, 302)
+                self.assertEqual(response.getheader("Location"), f"http://localhost:{server.server_port}/")
+                response.read()
+                client.request("GET", "/api/musica/v1/capacidade")
+                response = client.getresponse()
+                self.assertEqual(response.status, 200)
+                self.assertEqual(json.loads(response.read())["maxSegundos"], 172800)
+                client.close()
+            finally:
+                server.shutdown()
+                server.server_close()
+                server.fila_musica.fechar()
+
+    def test_duracao_musical_aceita_novo_teto_e_rejeita_excesso(self):
+        dados = wav_teste()
+        with patch("servidor.wave.open") as abrir:
+            audio = abrir.return_value.__enter__.return_value
+            audio.getnchannels.return_value = 2
+            audio.getsampwidth.return_value = 2
+            audio.getframerate.return_value = 8000
+            audio.getnframes.return_value = MAX_SEGUNDOS_MUSICA * 8000
+            self.assertEqual(ler_wav_musica(dados)[0], 172800)
+            audio.getnframes.return_value += 8000
+            with self.assertRaises(Recusa) as erro:
+                ler_wav_musica(dados)
+            self.assertEqual((erro.exception.status, erro.exception.codigo), (413, "duracao_excedida"))
+
     def test_traducao_wsl(self):
         self.assertEqual(
             caminho_para_wsl(r"D:\Laboratorio\03-Inteligencia-Artificial\Modelos\BTC.pt"),
@@ -210,6 +263,8 @@ class TestesHttpGateway(unittest.TestCase):
         status, cap = self._req("/api/musica/v1/capacidade")
         self.assertEqual(status, 200)
         self.assertIn("chords", cap["operacoes"])
+        self.assertEqual(cap["maxBytes"], 4 * 1024 * 1024 * 1024)
+        self.assertEqual(cap["maxSegundos"], 172800)
 
         wav = wav_teste()
         status, take = self._req("/api/musica/v1/takes", method="POST", body=wav, headers={"Content-Type": "audio/wav"})

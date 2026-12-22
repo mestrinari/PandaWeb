@@ -1,0 +1,634 @@
+{
+  "configVersion": "2.0",
+  "selection": {
+    "profile": "maximum_detail",
+    "instruments": [
+      "all"
+    ],
+    "enginePresets": {
+      "swiftf0": "default",
+      "pesto": "default",
+      "chordino": "default",
+      "btc": "default",
+      "basicPitch": "default"
+    }
+  },
+  "defaults": {
+    "execution": {
+      "mode": "full",
+      "engines": [],
+      "enginesByMode": {
+        "health": [],
+        "tuner": [
+          "swiftf0",
+          "pesto"
+        ],
+        "chords": [
+          "chordino",
+          "btc"
+        ],
+        "transcribe": [
+          "basicPitch"
+        ],
+        "full": [
+          "swiftf0",
+          "pesto",
+          "chordino",
+          "btc",
+          "basicPitch"
+        ]
+      },
+      "device": "cpu",
+      "cpuThreads": null,
+      "continueOnEngineFailure": true
+    },
+    "input": {
+      "wavPath": null,
+      "maxDurationSeconds": 600,
+      "maxBytes": 1073741824,
+      "maxSampleRateHz": 192000,
+      "maxChannels": 2,
+      "readBufferBytes": 65536,
+      "tempDirectory": null,
+      "allowedFormats": [
+        "WAV",
+        "WAVEX",
+        "RF64"
+      ]
+    },
+    "preprocessing": {
+      "pitchMono": {
+        "strategy": "mean",
+        "highpass": {
+          "enabled": false,
+          "cutoffHz": 25.0,
+          "order": 4,
+          "minimumSamples": 32,
+          "minimumSampleRateFactor": 2.5
+        },
+        "resampling": {
+          "soxrQuality": "VHQ",
+          "allowScipyFallback": true
+        }
+      }
+    },
+    "pitch": {
+      "minHz": 20.0,
+      "maxHz": 5000.0,
+      "fallbackConfidence": 0.5,
+      "chunking": {
+        "enabled": true,
+        "coreSeconds": 45.0,
+        "overlapSeconds": 2.0
+      }
+    },
+    "engines": {
+      "swiftf0": {
+        "sampleRateHz": 16000,
+        "minConfidence": 0.5,
+        "constructorArguments": {}
+      },
+      "pesto": {
+        "minConfidence": 0.5,
+        "timestampUnit": "auto",
+        "timestampAutoFactor": 5.0,
+        "stepSizeMs": null,
+        "predictArguments": {}
+      },
+      "chordino": {
+        "executable": "/usr/local/bin/sonic-annotator",
+        "vampPath": "/usr/local/lib/vamp",
+        "pluginId": "vamp:nnls-chroma:chordino",
+        "outputId": "vamp:nnls-chroma:chordino:simplechord",
+        "healthTimeoutSeconds": 550,
+        "analysisTimeoutSeconds": null,
+        "chordNotesGroupingDecimals": 4
+      },
+      "btc": {
+        "repositoryPath": "/home/mestrinari/AI-LAB/repos/BTC-ISMIR19",
+        "checkpointPath": "/mnt/d/Laboratorio/03-Inteligencia-Artificial/Modelos/Audio/BTC/btc_model_large_voca.pt",
+        "yamlFilename": "run_config.yaml",
+        "vocabulary": "auto",
+        "largeVocabularyMarker": "large_voca",
+        "largeVocabularyClasses": 170,
+        "smallVocabularyClasses": 25,
+        "device": "cpu",
+        "cqtLogEpsilon": 1e-06,
+        "paddingValue": 0.0,
+        "endToleranceFrames": 0.0,
+        "yamlOverrides": {
+          "sampleRateHz": null,
+          "hopLengthSamples": null,
+          "binsPerOctave": null,
+          "nBins": null,
+          "framesPerBlock": null
+        }
+      },
+      "basicPitch": {
+        "modelPath": null,
+        "preferOnnx": true,
+        "onsetThreshold": 0.55,
+        "frameThreshold": 0.3,
+        "minNoteLengthMs": 60.0,
+        "melodiaTrick": true,
+        "minFrequencyHz": 27.5,
+        "maxFrequencyHz": 4186.01,
+        "multiplePitchBends": false,
+        "predictArguments": {}
+      }
+    },
+    "postprocessing": {
+      "chords": {
+        "noChordLabel": "N",
+        "mergeConsecutive": true,
+        "minDurationSeconds": 0.0,
+        "clipToAudioDuration": true
+      },
+      "notes": {
+        "clipToAudioDuration": true
+      }
+    },
+    "output": {
+      "schemaVersion": "1.0",
+      "maxPitchFramesPerEngine": null,
+      "maxBasicPitchNotes": null,
+      "midiNoteNames": [
+        "C",
+        "C#",
+        "D",
+        "D#",
+        "E",
+        "F",
+        "F#",
+        "G",
+        "G#",
+        "A",
+        "A#",
+        "B"
+      ],
+      "decimals": {
+        "pitchTime": 6,
+        "frequencyHz": 3,
+        "confidence": 5,
+        "segmentTime": 6,
+        "noteAmplitude": 5,
+        "audioDuration": 6,
+        "latencyMs": 2
+      },
+      "includeConfiguration": false
+    }
+  },
+  "profiles": {
+    "maximum_detail": {
+      "description": "Análise completa, sem truncar eventos; prioriza informação, não velocidade.",
+      "overrides": {}
+    },
+    "strict": {
+      "description": "Menos falsos positivos; notas e pitch mais exigentes.",
+      "overrides": {
+        "engines": {
+          "swiftf0": {
+            "minConfidence": 0.75
+          },
+          "pesto": {
+            "minConfidence": 0.75
+          },
+          "basicPitch": {
+            "onsetThreshold": 0.7,
+            "frameThreshold": 0.45,
+            "minNoteLengthMs": 100.0,
+            "melodiaTrick": false
+          }
+        },
+        "postprocessing": {
+          "chords": {
+            "minDurationSeconds": 0.12
+          }
+        }
+      }
+    },
+    "sensitive": {
+      "description": "Aumenta sensibilidade para notas fracas e curtas; pode aumentar falsos positivos.",
+      "overrides": {
+        "engines": {
+          "swiftf0": {
+            "minConfidence": 0.35
+          },
+          "pesto": {
+            "minConfidence": 0.35
+          },
+          "basicPitch": {
+            "onsetThreshold": 0.45,
+            "frameThreshold": 0.25,
+            "minNoteLengthMs": 45.0,
+            "melodiaTrick": true
+          }
+        }
+      }
+    },
+    "classical": {
+      "description": "Música clássica: não descarta acordes curtos e preserva extensão ampla.",
+      "overrides": {
+        "engines": {
+          "basicPitch": {
+            "minNoteLengthMs": 50.0,
+            "onsetThreshold": 0.55,
+            "frameThreshold": 0.3
+          }
+        }
+      }
+    },
+    "rock": {
+      "description": "Rock: ataques mais evidentes; faixa ampla, incluindo baixos graves.",
+      "overrides": {
+        "engines": {
+          "basicPitch": {
+            "minNoteLengthMs": 65.0,
+            "onsetThreshold": 0.6,
+            "frameThreshold": 0.35,
+            "melodiaTrick": false
+          }
+        }
+      }
+    },
+    "piano": {
+      "description": "Piano acústico: ponto de partida para comparar com o perfil sensível.",
+      "overrides": {
+        "engines": {
+          "basicPitch": {
+            "onsetThreshold": 0.65,
+            "frameThreshold": 0.35,
+            "minNoteLengthMs": 80.0,
+            "melodiaTrick": false,
+            "minFrequencyHz": 27.5,
+            "maxFrequencyHz": 4186.01
+          }
+        }
+      }
+    },
+    "pitch_only": {
+      "description": "Executa somente os dois estimadores monofônicos.",
+      "overrides": {
+        "execution": {
+          "mode": "tuner"
+        }
+      }
+    },
+    "chords_only": {
+      "description": "Executa somente Chordino e BTC.",
+      "overrides": {
+        "execution": {
+          "mode": "chords"
+        }
+      }
+    },
+    "notes_only": {
+      "description": "Executa somente Basic Pitch.",
+      "overrides": {
+        "execution": {
+          "mode": "transcribe"
+        }
+      }
+    },
+    "health": {
+      "description": "Verifica dependências e caminhos, sem áudio.",
+      "overrides": {
+        "execution": {
+          "mode": "health"
+        }
+      }
+    }
+  },
+  "instruments": {
+    "all": {
+      "description": "Sem restrição extra de extensão nem separação de fontes.",
+      "rangeHz": {
+        "min": 20.0,
+        "max": 5000.0
+      },
+      "overrides": {}
+    },
+    "piano": {
+      "description": "Piano de 88 teclas A0–C8.",
+      "rangeHz": {
+        "min": 27.5,
+        "max": 4186.01
+      },
+      "overrides": {}
+    },
+    "guitar": {
+      "description": "Guitarra/violão com margem para afinações e registros agudos.",
+      "rangeHz": {
+        "min": 60.0,
+        "max": 1500.0
+      },
+      "overrides": {}
+    },
+    "electric_bass": {
+      "description": "Baixo elétrico, incluindo quinta corda Si0.",
+      "rangeHz": {
+        "min": 28.0,
+        "max": 600.0
+      },
+      "overrides": {}
+    },
+    "double_bass": {
+      "description": "Contrabaixo acústico, incluindo extensões graves.",
+      "rangeHz": {
+        "min": 30.0,
+        "max": 600.0
+      },
+      "overrides": {}
+    },
+    "violin": {
+      "description": "Violino; margem para notas agudas.",
+      "rangeHz": {
+        "min": 190.0,
+        "max": 4200.0
+      },
+      "overrides": {}
+    },
+    "viola": {
+      "description": "Viola; extensão aproximada com margem.",
+      "rangeHz": {
+        "min": 125.0,
+        "max": 2500.0
+      },
+      "overrides": {}
+    },
+    "cello": {
+      "description": "Violoncelo; extensão aproximada com margem.",
+      "rangeHz": {
+        "min": 60.0,
+        "max": 1500.0
+      },
+      "overrides": {}
+    },
+    "flute": {
+      "description": "Flauta transversal; extensão aproximada com margem.",
+      "rangeHz": {
+        "min": 250.0,
+        "max": 2500.0
+      },
+      "overrides": {}
+    },
+    "piccolo": {
+      "description": "Flautim; extensão aproximada com margem.",
+      "rangeHz": {
+        "min": 500.0,
+        "max": 5000.0
+      },
+      "overrides": {}
+    },
+    "clarinet": {
+      "description": "Clarinete; frequências sonoras aproximadas, não transpostas.",
+      "rangeHz": {
+        "min": 140.0,
+        "max": 2200.0
+      },
+      "overrides": {}
+    },
+    "saxophone": {
+      "description": "Saxofones; extensão combinada aproximada.",
+      "rangeHz": {
+        "min": 60.0,
+        "max": 1800.0
+      },
+      "overrides": {}
+    },
+    "trumpet": {
+      "description": "Trompete; extensão sonora aproximada.",
+      "rangeHz": {
+        "min": 150.0,
+        "max": 1800.0
+      },
+      "overrides": {}
+    },
+    "trombone": {
+      "description": "Trombone; extensão aproximada.",
+      "rangeHz": {
+        "min": 45.0,
+        "max": 900.0
+      },
+      "overrides": {}
+    },
+    "tuba": {
+      "description": "Tuba; extensão aproximada.",
+      "rangeHz": {
+        "min": 25.0,
+        "max": 550.0
+      },
+      "overrides": {}
+    },
+    "voice_bass": {
+      "description": "Voz grave; margem para extensão individual.",
+      "rangeHz": {
+        "min": 60.0,
+        "max": 450.0
+      },
+      "overrides": {}
+    },
+    "voice_tenor": {
+      "description": "Voz tenor; margem para extensão individual.",
+      "rangeHz": {
+        "min": 100.0,
+        "max": 650.0
+      },
+      "overrides": {}
+    },
+    "voice_alto": {
+      "description": "Voz contralto; margem para extensão individual.",
+      "rangeHz": {
+        "min": 150.0,
+        "max": 850.0
+      },
+      "overrides": {}
+    },
+    "voice_soprano": {
+      "description": "Voz soprano; margem para extensão individual.",
+      "rangeHz": {
+        "min": 220.0,
+        "max": 1300.0
+      },
+      "overrides": {}
+    },
+    "organ": {
+      "description": "Órgão; extensão muito ampla; modelo pode não cobrir extremos.",
+      "rangeHz": {
+        "min": 20.0,
+        "max": 5000.0
+      },
+      "overrides": {}
+    },
+    "synth": {
+      "description": "Sintetizador; extensão ampla.",
+      "rangeHz": {
+        "min": 20.0,
+        "max": 5000.0
+      },
+      "overrides": {}
+    },
+    "mixed": {
+      "description": "Conjunto polifônico; não restringe por instrumento.",
+      "rangeHz": {
+        "min": 20.0,
+        "max": 5000.0
+      },
+      "overrides": {}
+    }
+  },
+  "enginePresets": {
+    "swiftf0": {
+      "default": {
+        "description": "Mantém o perfil global.",
+        "overrides": {}
+      },
+      "sensitive": {
+        "description": "Confiança mínima menor.",
+        "overrides": {
+          "minConfidence": 0.35
+        }
+      },
+      "strict": {
+        "description": "Confiança mínima maior.",
+        "overrides": {
+          "minConfidence": 0.75
+        }
+      },
+      "native": {
+        "description": "Parâmetros de confiança compartilhados.",
+        "overrides": {
+          "minConfidence": null,
+          "constructorArguments": {}
+        }
+      }
+    },
+    "pesto": {
+      "default": {
+        "description": "Mantém o perfil global e passo nativo.",
+        "overrides": {}
+      },
+      "sensitive": {
+        "description": "Aceita estimativas menos confiáveis.",
+        "overrides": {
+          "minConfidence": 0.35
+        }
+      },
+      "strict": {
+        "description": "Aceita apenas estimativas mais confiáveis.",
+        "overrides": {
+          "minConfidence": 0.75
+        }
+      },
+      "step_10ms": {
+        "description": "Passo explícito, se aceito pela versão instalada.",
+        "overrides": {
+          "stepSizeMs": 10.0
+        }
+      },
+      "step_5ms": {
+        "description": "Passo experimental; exige suporte na versão instalada.",
+        "overrides": {
+          "stepSizeMs": 5.0
+        }
+      },
+      "timestamps_ms": {
+        "description": "Força unidade ms quando confirmada.",
+        "overrides": {
+          "timestampUnit": "ms"
+        }
+      },
+      "timestamps_s": {
+        "description": "Força unidade s quando confirmada.",
+        "overrides": {
+          "timestampUnit": "s"
+        }
+      }
+    },
+    "chordino": {
+      "default": {
+        "description": "Mantém o perfil global.",
+        "overrides": {}
+      },
+      "chord_labels": {
+        "description": "Rótulos harmônicos.",
+        "overrides": {
+          "outputId": "vamp:nnls-chroma:chordino:simplechord"
+        }
+      },
+      "chord_notes": {
+        "description": "Agrupa notas MIDI do output, se a versão do plugin o oferecer.",
+        "overrides": {
+          "outputId": "vamp:nnls-chroma:chordino:chordnotes"
+        }
+      },
+      "bounded": {
+        "description": "Timeout de duas horas.",
+        "overrides": {
+          "analysisTimeoutSeconds": 7200
+        }
+      }
+    },
+    "btc": {
+      "default": {
+        "description": "Usa YAML e pesos originais.",
+        "overrides": {}
+      },
+      "large_170": {
+        "description": "Vocabulário 170; requer checkpoint compatível.",
+        "overrides": {
+          "vocabulary": "170"
+        }
+      },
+      "small_25": {
+        "description": "Vocabulário 25; requer alterar caminho para pesos compatíveis.",
+        "overrides": {
+          "vocabulary": "25"
+        }
+      }
+    },
+    "basicPitch": {
+      "default": {
+        "description": "Mantém o perfil global.",
+        "overrides": {}
+      },
+      "sensitive": {
+        "description": "Mais notas curtas e fracas.",
+        "overrides": {
+          "onsetThreshold": 0.45,
+          "frameThreshold": 0.25,
+          "minNoteLengthMs": 45.0,
+          "melodiaTrick": true
+        }
+      },
+      "strict": {
+        "description": "Reduz ataques espúrios, com risco de omissões.",
+        "overrides": {
+          "onsetThreshold": 0.7,
+          "frameThreshold": 0.45,
+          "minNoteLengthMs": 100.0,
+          "melodiaTrick": false
+        }
+      },
+      "piano": {
+        "description": "Preset experimental de piano do código recebido.",
+        "overrides": {
+          "onsetThreshold": 0.65,
+          "frameThreshold": 0.35,
+          "minNoteLengthMs": 80.0,
+          "melodiaTrick": false
+        }
+      },
+      "native_thresholds": {
+        "description": "Valores próximos dos limiares originais descritos no código.",
+        "overrides": {
+          "onsetThreshold": 0.5,
+          "frameThreshold": 0.3,
+          "minNoteLengthMs": 127.7,
+          "melodiaTrick": true
+        }
+      }
+    }
+  },
+  "overrides": {}
+}

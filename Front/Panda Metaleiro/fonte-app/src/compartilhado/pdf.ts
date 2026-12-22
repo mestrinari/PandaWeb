@@ -1,7 +1,7 @@
 export interface DocumentoPdfTexto {
-  titulo: string;
-  subtitulo?: string;
-  blocos: readonly string[];
+  titulo: string
+  subtitulo?: string
+  blocos: readonly string[]
 }
 
 function sanitizarWinAnsi(texto: string): string {
@@ -13,20 +13,20 @@ function sanitizarWinAnsi(texto: string): string {
     .replaceAll("♯", "#")
     .replaceAll("♭", "b")
     .replace(/[^\u0020-\u00ff]/g, "")
-    .replace(/[()\\]/g, "\\$&");
+    .replace(/[()\\]/g, "\\$&")
 }
 
 function quebrarLinha(texto: string, limite = 75): string[] {
   return texto.split(/\s+/).reduce<string[]>((linhas, palavra) => {
-    if (!palavra) return linhas;
-    const ultima = linhas.at(-1) ?? "";
+    if (!palavra) return linhas
+    const ultima = linhas.at(-1) ?? ""
     if (!linhas.length || ultima.length + 1 + palavra.length > limite) {
-      linhas.push(palavra);
+      linhas.push(palavra)
     } else {
-      linhas[linhas.length - 1] = `${ultima} ${palavra}`;
+      linhas[linhas.length - 1] = `${ultima} ${palavra}`
     }
-    return linhas;
-  }, []);
+    return linhas
+  }, [])
 }
 
 export function slugArquivoPdf(titulo: string): string {
@@ -35,33 +35,33 @@ export function slugArquivoPdf(titulo: string): string {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/gi, "-")
     .toLowerCase()
-    .replace(/^-+|-+$/g, "");
-  return `${base || "documento"}.pdf`;
+    .replace(/^-+|-+$/g, "")
+  return `${base || "documento"}.pdf`
 }
 
 export function gerarPdfTexto(doc: DocumentoPdfTexto): {
-  blob: Blob;
-  nomeArquivo: string;
-  linhas: string[];
+  blob: Blob
+  nomeArquivo: string
+  linhas: string[]
 } {
-  const linhas: string[] = [doc.titulo];
-  if (doc.subtitulo) linhas.push(doc.subtitulo);
+  const linhas: string[] = [doc.titulo]
+  if (doc.subtitulo) linhas.push(doc.subtitulo)
 
   for (const bloco of doc.blocos) {
-    linhas.push("");
-    if (!bloco.trim()) continue;
+    linhas.push("")
+    if (!bloco.trim()) continue
     for (const sublinha of bloco.split("\n")) {
       if (!sublinha.trim()) {
-        linhas.push("");
+        linhas.push("")
       } else {
-        linhas.push(...quebrarLinha(sublinha));
+        linhas.push(...quebrarLinha(sublinha))
       }
     }
   }
 
   const stream = `BT /F1 13 Tf 18 TL 50 778 Td ${linhas
     .map((s, j) => `${j ? "T* " : ""}(${sanitizarWinAnsi(s)}) Tj`)
-    .join("\n")} ET`;
+    .join("\n")} ET`
 
   const objetos = [
     "<< /Type /Catalog /Pages 2 0 R >>",
@@ -69,37 +69,37 @@ export function gerarPdfTexto(doc: DocumentoPdfTexto): {
     "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
     `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
-  ];
+  ]
 
-  let pdf = "%PDF-1.4\n";
+  let pdf = "%PDF-1.4\n"
   const offsets = objetos.map((obj, j) => {
-    const pos = pdf.length;
-    pdf += `${j + 1} 0 obj\n${obj}\nendobj\n`;
-    return pos;
-  });
-  const xrefPos = pdf.length;
+    const pos = pdf.length
+    pdf += `${j + 1} 0 obj\n${obj}\nendobj\n`
+    return pos
+  })
+  const xrefPos = pdf.length
   pdf += `xref\n0 6\n0000000000 65535 f \n${offsets
     .map((n) => `${String(n).padStart(10, "0")} 00000 n \n`)
-    .join("")}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`;
+    .join("")}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`
 
   const blob = new Blob([Uint8Array.from(pdf, (c) => c.charCodeAt(0))], {
     type: "application/pdf",
-  });
+  })
 
   return {
     blob,
     nomeArquivo: slugArquivoPdf(doc.titulo),
     linhas,
-  };
+  }
 }
 
 export function baixarPdfTexto(doc: DocumentoPdfTexto): string {
-  const { blob, nomeArquivo } = gerarPdfTexto(doc);
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = nomeArquivo;
-  a.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 5000);
-  return nomeArquivo;
+  const { blob, nomeArquivo } = gerarPdfTexto(doc)
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement("a")
+  a.href = url
+  a.download = nomeArquivo
+  a.click()
+  window.setTimeout(() => URL.revokeObjectURL(url), 5000)
+  return nomeArquivo
 }

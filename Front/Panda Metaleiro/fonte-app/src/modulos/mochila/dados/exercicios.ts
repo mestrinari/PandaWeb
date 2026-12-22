@@ -1,13 +1,13 @@
 export interface ExercicioMochila {
-  id: string;
-  title: string;
-  category: string;
-  time: string;
-  bpmSugerido: number;
-  compassoSugerido: number;
-  intro: string;
-  example: string;
-  steps: readonly string[];
+  id: string
+  title: string
+  category: string
+  time: string
+  bpmSugerido: number
+  compassoSugerido: number
+  intro: string
+  example: string
+  steps: readonly string[]
 }
 
 export const EXERCICIOS_MOCHILA: readonly ExercicioMochila[] = [
@@ -86,4 +86,4 @@ export const EXERCICIOS_MOCHILA: readonly ExercicioMochila[] = [
       "Cante a segunda nota de cada par e depois confira no violão.",
     ],
   },
-];
+]

@@ -1,25 +1,24 @@
-import {VoiceEntry} from "./VoiceEntry";
-import {SourceStaffEntry} from "./SourceStaffEntry";
+import { SourceStaffEntry } from "./SourceStaffEntry"
+import { VoiceEntry } from "./VoiceEntry"
 
 /**
  * Used for linked voices.
  */
 export class StaffEntryLink {
-    constructor(voiceEntry: VoiceEntry) {
-        this.voiceEntry = voiceEntry;
-    }
+  constructor(voiceEntry: VoiceEntry) {
+    this.voiceEntry = voiceEntry
+  }
 
-    private voiceEntry: VoiceEntry;
-    private linkStaffEntries: SourceStaffEntry[] = [];
+  private voiceEntry: VoiceEntry
+  private linkStaffEntries: SourceStaffEntry[] = []
 
-    public get GetVoiceEntry(): VoiceEntry {
-        return this.voiceEntry;
-    }
-    public get LinkStaffEntries(): SourceStaffEntry[] {
-        return this.linkStaffEntries;
-    }
-    public set LinkStaffEntries(value: SourceStaffEntry[]) {
-        this.linkStaffEntries = value;
-    }
-
+  public get GetVoiceEntry(): VoiceEntry {
+    return this.voiceEntry
+  }
+  public get LinkStaffEntries(): SourceStaffEntry[] {
+    return this.linkStaffEntries
+  }
+  public set LinkStaffEntries(value: SourceStaffEntry[]) {
+    this.linkStaffEntries = value
+  }
 }

@@ -1,34 +1,29 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"
+
 import type {
   AnaliseMusicalResponse,
   BlocoBasicPitch,
   BlocoChordino,
-} from "../../api/harmonia/contrato";
-import { Dialogo } from "../../compartilhado/Dialogo";
-import { BotaoTutor as B } from "../../compartilhado/ui";
-import { Section } from "./Paineis";
+} from "../../api/harmonia/contrato"
+import { Dialogo } from "../../compartilhado/Dialogo"
+import { BotaoTutor as B } from "../../compartilhado/ui"
+import { Section } from "./Paineis"
 
-type AbaModal = "chordino" | "btc" | "basicPitch" | "comparacao" | "json";
+type AbaModal = "chordino" | "btc" | "basicPitch" | "comparacao" | "json"
 
 function fmtTempo(segundos: number): string {
-  const mins = Math.floor(segundos / 60);
-  const secs = (segundos % 60).toFixed(2).padStart(5, "0");
-  return `${String(mins).padStart(2, "0")}:${secs}`;
+  const mins = Math.floor(segundos / 60)
+  const secs = (segundos % 60).toFixed(2).padStart(5, "0")
+  return `${String(mins).padStart(2, "0")}:${secs}`
 }
 
-function PainelSegmentos({
-  titulo,
-  bloco,
-}: {
-  titulo: string;
-  bloco?: BlocoChordino | null;
-}) {
+function PainelSegmentos({ titulo, bloco }: { titulo: string; bloco?: BlocoChordino | null }) {
   if (!bloco) {
     return (
       <Section title={titulo}>
         <p className="harmonia-api-vazio">Bloco não retornado pela API.</p>
       </Section>
-    );
+    )
   }
 
   return (
@@ -38,7 +33,10 @@ function PainelSegmentos({
         note={`${bloco.segmentos.length} segmento(s) · estado: ${bloco.estado}`}
       >
         {bloco.erro && (
-          <p role="alert" className="harmonia-api-status erro">
+          <p
+            role="alert"
+            className="harmonia-api-status erro"
+          >
             {bloco.erro}
           </p>
         )}
@@ -77,7 +75,8 @@ function PainelSegmentos({
                             >
                               <strong>{nota.notaOriginal}</strong>
                               <small>
-                                MIDI {nota.midi} · oct {nota.oitava} · {fmtTempo(nota.inicio)}–{fmtTempo(nota.fim)}
+                                MIDI {nota.midi} · oct {nota.oitava} · {fmtTempo(nota.inicio)}–
+                                {fmtTempo(nota.fim)}
                               </small>
                             </span>
                           ))}
@@ -102,7 +101,7 @@ function PainelSegmentos({
         </details>
       )}
     </>
-  );
+  )
 }
 
 function PainelBasicPitch({ bloco }: { bloco?: BlocoBasicPitch | null }) {
@@ -111,14 +110,20 @@ function PainelBasicPitch({ bloco }: { bloco?: BlocoBasicPitch | null }) {
       <Section title="Basic Pitch">
         <p className="harmonia-api-vazio">Bloco Basic Pitch não retornado pela API.</p>
       </Section>
-    );
+    )
   }
 
   return (
     <>
-      <Section title="Notas Basic Pitch" note={`${bloco.notas.length} nota(s) · estado: ${bloco.estado}`}>
+      <Section
+        title="Notas Basic Pitch"
+        note={`${bloco.notas.length} nota(s) · estado: ${bloco.estado}`}
+      >
         {bloco.erro && (
-          <p role="alert" className="harmonia-api-status erro">
+          <p
+            role="alert"
+            className="harmonia-api-status erro"
+          >
             {bloco.erro}
           </p>
         )}
@@ -166,7 +171,7 @@ function PainelBasicPitch({ bloco }: { bloco?: BlocoBasicPitch | null }) {
         </details>
       )}
     </>
-  );
+  )
 }
 
 export default function HarmoniaApiModal({
@@ -174,24 +179,24 @@ export default function HarmoniaApiModal({
   nomeTake,
   onClose,
 }: {
-  resultado: AnaliseMusicalResponse;
-  nomeTake?: string;
-  onClose: () => void;
+  resultado: AnaliseMusicalResponse
+  nomeTake?: string
+  onClose: () => void
 }) {
-  const [aba, setAba] = useState<AbaModal>("chordino");
-  const [copiado, setCopiado] = useState(false);
+  const [aba, setAba] = useState<AbaModal>("chordino")
+  const [copiado, setCopiado] = useState(false)
 
   useEffect(() => {
-    if (!copiado) return;
-    const timer = setTimeout(() => setCopiado(false), 2000);
-    return () => clearTimeout(timer);
-  }, [copiado]);
+    if (!copiado) return
+    const timer = setTimeout(() => setCopiado(false), 2000)
+    return () => clearTimeout(timer)
+  }, [copiado])
 
   async function copiarJson() {
-    if (!navigator.clipboard?.writeText) return;
+    if (!navigator.clipboard?.writeText) return
     try {
-      await navigator.clipboard.writeText(JSON.stringify(resultado, null, 2));
-      setCopiado(true);
+      await navigator.clipboard.writeText(JSON.stringify(resultado, null, 2))
+      setCopiado(true)
     } catch {
       // Clipboard indisponível no contexto atual.
     }
@@ -203,7 +208,7 @@ export default function HarmoniaApiModal({
     { id: "basicPitch", rotulo: "Basic Pitch" },
     { id: "comparacao", rotulo: "Comparação" },
     { id: "json", rotulo: "JSON" },
-  ];
+  ]
 
   return (
     <Dialogo
@@ -216,7 +221,10 @@ export default function HarmoniaApiModal({
         <>
           <B onClick={() => void copiarJson()}>{copiado ? "JSON copiado" : "Copiar JSON"}</B>
           <span />
-          <B primary onClick={onClose}>
+          <B
+            primary
+            onClick={onClose}
+          >
             Fechar
           </B>
         </>
@@ -263,7 +271,11 @@ export default function HarmoniaApiModal({
           </div>
         </div>
 
-        <div className="harmonia-api-tabs" role="tablist" aria-label="Blocos da resposta da API">
+        <div
+          className="harmonia-api-tabs"
+          role="tablist"
+          aria-label="Blocos da resposta da API"
+        >
           {abas.map((item) => (
             <button
               key={item.id}
@@ -278,26 +290,41 @@ export default function HarmoniaApiModal({
           ))}
         </div>
 
-        {aba === "chordino" && <PainelSegmentos titulo="Chordino" bloco={resultado.chordino} />}
-        {aba === "btc" && <PainelSegmentos titulo="BTC" bloco={resultado.btc} />}
+        {aba === "chordino" && (
+          <PainelSegmentos
+            titulo="Chordino"
+            bloco={resultado.chordino}
+          />
+        )}
+        {aba === "btc" && (
+          <PainelSegmentos
+            titulo="BTC"
+            bloco={resultado.btc}
+          />
+        )}
         {aba === "basicPitch" && <PainelBasicPitch bloco={resultado.basicPitch} />}
         {aba === "comparacao" && (
           <Section title="Comparação entre motores">
             {typeof resultado.comparacao === "string" && resultado.comparacao.trim() ? (
               <pre className="harmonia-api-texto">{resultado.comparacao}</pre>
             ) : resultado.comparacao && typeof resultado.comparacao === "object" ? (
-              <pre className="harmonia-api-json">{JSON.stringify(resultado.comparacao, null, 2)}</pre>
+              <pre className="harmonia-api-json">
+                {JSON.stringify(resultado.comparacao, null, 2)}
+              </pre>
             ) : (
               <p className="harmonia-api-vazio">Nenhuma comparação retornada.</p>
             )}
           </Section>
         )}
         {aba === "json" && (
-          <Section title="JSON bruto da resposta" note={resultado.analiseId}>
+          <Section
+            title="JSON bruto da resposta"
+            note={resultado.analiseId}
+          >
             <pre className="harmonia-api-json">{JSON.stringify(resultado, null, 2)}</pre>
           </Section>
         )}
       </div>
     </Dialogo>
-  );
+  )
 }

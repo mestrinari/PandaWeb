@@ -4,15 +4,13 @@
  * Support for the unique id generator.
  */
 export abstract class BaseIdClass {
+  protected instanceId: string
 
-    protected instanceId: string;
+  constructor() {
+    //this.instanceId = shortid.generate();
+  }
 
-    constructor() {
-        //this.instanceId = shortid.generate();
-    }
-
-    public toString(): string {
-        return this.instanceId;
-    }
-
+  public toString(): string {
+    return this.instanceId
+  }
 }

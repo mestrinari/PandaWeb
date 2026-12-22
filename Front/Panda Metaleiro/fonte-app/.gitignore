@@ -1,4 +1,27 @@
 node_modules/
+.env*.local
 dist/
 evidencias/
 servico-local/motores.local.json
+
+servico-local/inicializacao.local.json
+
+.wrangler/
+.dev.vars*
+cloudflare/*.secrets.json
+
+# Apenas este arquivo de ambiente contem parametros publicos do build.
+!.env.cloudflare
+.env.example
+/documentacao/
+/CONTEXTO_PROJETO.md
+/INICIAR_PANDA.md
+/ANOTACOES.md
+/EXERCICIOS.md
+/INTEGRACAO_ESTUDO.md
+/PLANOS.md
+/PLANO_AUDIO_OSMD.md
+/PLANO_KUBB.md
+/PLANO_MAESTRO.md
+/SESSOES.md
+/SINCRONIZACAO.md

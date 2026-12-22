@@ -16,42 +16,43 @@
 //
 // See `tests/formatter_tests.js` for usage examples. The helper functions included
 // here (`FormatAndDraw`, `FormatAndDrawTab`) also serve as useful usage examples.
-
-import { Vex } from './vex';
-import { Beam } from './beam';
-import { Flow } from './tables';
-import { Fraction } from './fraction';
-import { Voice } from './voice';
-import { StaveConnector } from './staveconnector';
-import { StaveNote } from './stavenote';
-import { Note } from './note';
-import { ModifierContext } from './modifiercontext';
-import { TickContext } from './tickcontext';
+import { Beam } from "./beam"
+import { Fraction } from "./fraction"
+import { ModifierContext } from "./modifiercontext"
+import { Note } from "./note"
+import { StaveConnector } from "./staveconnector"
+import { StaveNote } from "./stavenote"
+import { Flow } from "./tables"
+import { TickContext } from "./tickcontext"
+import { Vex } from "./vex"
+import { Voice } from "./voice"
 
 // To enable logging for this class. Set `Vex.Flow.Formatter.DEBUG` to `true`.
-function L(...args) { if (Formatter.DEBUG) Vex.L('Vex.Flow.Formatter', args); }
+function L(...args) {
+  if (Formatter.DEBUG) Vex.L("Vex.Flow.Formatter", args)
+}
 
 // Helper function to locate the next non-rest note(s).
 function lookAhead(notes, restLine, i, compare) {
   // If no valid next note group, nextRestLine is same as current.
-  let nextRestLine = restLine;
+  let nextRestLine = restLine
 
   // Get the rest line for next valid non-rest note group.
   for (i += 1; i < notes.length; i += 1) {
-    const note = notes[i];
+    const note = notes[i]
     if (!note.isRest() && !note.shouldIgnoreTicks()) {
-      nextRestLine = note.getLineForRest();
-      break;
+      nextRestLine = note.getLineForRest()
+      break
     }
   }
 
   // Locate the mid point between two lines.
   if (compare && restLine !== nextRestLine) {
-    const top = Math.max(restLine, nextRestLine);
-    const bot = Math.min(restLine, nextRestLine);
-    nextRestLine = Vex.MidLine(top, bot);
+    const top = Math.max(restLine, nextRestLine)
+    const bot = Math.min(restLine, nextRestLine)
+    nextRestLine = Vex.MidLine(top, bot)
   }
-  return nextRestLine;
+  return nextRestLine
 }
 
 // Take an array of `voices` and place aligned tickables in the same context. Returns
@@ -64,7 +65,7 @@ function lookAhead(notes, restLine, i, compare) {
 // * `addToContext`: Function to add tickable to context.
 function createContexts(voices, ContextType, addToContext) {
   if (!voices || !voices.length) {
-    throw new Vex.RERR('BadArgument', 'No voices to format');
+    throw new Vex.RERR("BadArgument", "No voices to format")
   }
 
   // Find out highest common multiple of resolution multipliers.
@@ -72,7 +73,7 @@ function createContexts(voices, ContextType, addToContext) {
   // for all fractional tick values in all tickables of all voices,
   // so that the values can be expanded and the numerator used
   // as an integer tick value.
-  const totalTicks = voices[0].getTotalTicks();
+  const totalTicks = voices[0].getTotalTicks()
   const resolutionMultiplier = voices.reduce((resolutionMultiplier, voice) => {
     // VexFlowPatch: this error is unnecessary, and prevents the fix to the layouting in #1187.
     // if (!voice.getTotalTicks().equals(totalTicks)) {
@@ -82,55 +83,57 @@ function createContexts(voices, ContextType, addToContext) {
     // }
 
     if (voice.getMode() === Voice.Mode.STRICT && !voice.isComplete()) {
-      throw new Vex.RERR(
-        'IncompleteVoice', 'Voice does not have enough notes.'
-      );
+      throw new Vex.RERR("IncompleteVoice", "Voice does not have enough notes.")
     }
 
     return Math.max(
       resolutionMultiplier,
-      Fraction.LCM(resolutionMultiplier, voice.getResolutionMultiplier())
-    );
-  }, 1);
+      Fraction.LCM(resolutionMultiplier, voice.getResolutionMultiplier()),
+    )
+  }, 1)
 
   // Initialize tick maps.
-  const tickToContextMap = {};
-  const tickList = [];
-  const contexts = [];
+  const tickToContextMap = {}
+  const tickList = []
+  const contexts = []
 
   // For each voice, extract notes and create a context for every
   // new tick that hasn't been seen before.
-  voices.forEach(voice => {
+  voices.forEach((voice) => {
     // Use resolution multiplier as denominator to expand ticks
     // to suitable integer values, so that no additional expansion
     // of fractional tick values is needed.
-    const ticksUsed = new Fraction(0, resolutionMultiplier);
+    const ticksUsed = new Fraction(0, resolutionMultiplier)
 
-    voice.getTickables().forEach(tickable => {
-      const integerTicks = ticksUsed.numerator;
+    voice.getTickables().forEach((tickable) => {
+      const integerTicks = ticksUsed.numerator
 
       // If we have no tick context for this tick, create one.
       if (!tickToContextMap[integerTicks]) {
-        const newContext = new ContextType();
-        contexts.push(newContext);
-        tickToContextMap[integerTicks] = newContext;
+        const newContext = new ContextType()
+        contexts.push(newContext)
+        tickToContextMap[integerTicks] = newContext
       }
 
       // Add this tickable to the TickContext.
-      addToContext(tickable, tickToContextMap[integerTicks]);
+      addToContext(tickable, tickToContextMap[integerTicks])
 
       // Maintain a sorted list of tick contexts.
-      tickList.push(integerTicks);
-      ticksUsed.add(tickable.getTicks());
-    });
-  });
+      tickList.push(integerTicks)
+      ticksUsed.add(tickable.getTicks())
+    })
+  })
 
   return {
     map: tickToContextMap,
     array: contexts,
-    list: Vex.SortAndUnique(tickList, (a, b) => a - b, (a, b) => a === b),
+    list: Vex.SortAndUnique(
+      tickList,
+      (a, b) => a - b,
+      (a, b) => a === b,
+    ),
     resolutionMultiplier,
-  };
+  }
 }
 
 export class Formatter {
@@ -138,42 +141,41 @@ export class Formatter {
   // regard for proportions. Useful for tests and debugging.
   static SimpleFormat(notes, x = 0, { paddingBetween = 10 } = {}) {
     notes.reduce((x, note) => {
-      note.addToModifierContext(new ModifierContext());
-      const tick = new TickContext().addTickable(note).preFormat();
-      const extra = tick.getExtraPx();
-      tick.setX(x + extra.left);
+      note.addToModifierContext(new ModifierContext())
+      const tick = new TickContext().addTickable(note).preFormat()
+      const extra = tick.getExtraPx()
+      tick.setX(x + extra.left)
 
-      return x + tick.getWidth() + extra.right + paddingBetween;
-    }, x);
+      return x + tick.getWidth() + extra.right + paddingBetween
+    }, x)
   }
 
   // Helper function to plot formatter debug info.
   static plotDebugging(ctx, formatter, xPos, y1, y2) {
-    const x = xPos + Note.STAVEPADDING;
-    const contextGaps = formatter.contextGaps;
+    const x = xPos + Note.STAVEPADDING
+    const contextGaps = formatter.contextGaps
     function stroke(x1, x2, color) {
-      ctx.beginPath();
-      ctx.setStrokeStyle(color);
-      ctx.setFillStyle(color);
-      ctx.setLineWidth(1);
-      ctx.fillRect(x1, y1, x2 - x1, y2 - y1);
+      ctx.beginPath()
+      ctx.setStrokeStyle(color)
+      ctx.setFillStyle(color)
+      ctx.setLineWidth(1)
+      ctx.fillRect(x1, y1, x2 - x1, y2 - y1)
     }
 
-    ctx.save();
-    ctx.setFont('Arial', 8, '');
+    ctx.save()
+    ctx.setFont("Arial", 8, "")
 
-    contextGaps.gaps.forEach(gap => {
-      stroke(x + gap.x1, x + gap.x2, '#aaa');
+    contextGaps.gaps.forEach((gap) => {
+      stroke(x + gap.x1, x + gap.x2, "#aaa")
       // Vex.drawDot(ctx, xPos + gap.x1, yPos, 'blue');
-      ctx.fillText(Math.round(gap.x2 - gap.x1), x + gap.x1, y2 + 12);
-    });
+      ctx.fillText(Math.round(gap.x2 - gap.x1), x + gap.x1, y2 + 12)
+    })
 
-    ctx.fillText(Math.round(contextGaps.total) + 'px', x - 20, y2 + 12);
-    ctx.setFillStyle('red');
+    ctx.fillText(Math.round(contextGaps.total) + "px", x - 20, y2 + 12)
+    ctx.setFillStyle("red")
 
-    ctx.fillText('Loss: ' +
-      formatter.lossHistory.map(loss => Math.round(loss)), x - 20, y2 + 22);
-    ctx.restore();
+    ctx.fillText("Loss: " + formatter.lossHistory.map((loss) => Math.round(loss)), x - 20, y2 + 22)
+    ctx.restore()
   }
 
   // Helper function to format and draw a single voice. Returns a bounding
@@ -196,33 +198,31 @@ export class Formatter {
     const options = {
       auto_beam: false,
       align_rests: false,
-    };
+    }
 
-    if (typeof params === 'object') {
-      Vex.Merge(options, params);
-    } else if (typeof params === 'boolean') {
-      options.auto_beam = params;
+    if (typeof params === "object") {
+      Vex.Merge(options, params)
+    } else if (typeof params === "boolean") {
+      options.auto_beam = params
     }
 
     // Start by creating a voice and adding all the notes to it.
-    const voice = new Voice(Flow.TIME4_4)
-      .setMode(Voice.Mode.SOFT)
-      .addTickables(notes);
+    const voice = new Voice(Flow.TIME4_4).setMode(Voice.Mode.SOFT).addTickables(notes)
 
     // Then create beams, if requested.
-    const beams = options.auto_beam ? Beam.applyAndGetBeams(voice) : [];
+    const beams = options.auto_beam ? Beam.applyAndGetBeams(voice) : []
 
     // Instantiate a `Formatter` and format the notes.
     new Formatter()
       .joinVoices([voice], { align_rests: options.align_rests })
-      .formatToStave([voice], stave, { align_rests: options.align_rests, stave });
+      .formatToStave([voice], stave, { align_rests: options.align_rests, stave })
 
     // Render the voice and beams to the stave.
-    voice.setStave(stave).draw(ctx, stave);
-    beams.forEach(beam => beam.setContext(ctx).draw());
+    voice.setStave(stave).draw(ctx, stave)
+    beams.forEach((beam) => beam.setContext(ctx).draw())
 
     // Return the bounding box of the voice.
-    return voice.getBoundingBox();
+    return voice.getBoundingBox()
   }
 
   // Helper function to format and draw aligned tab and stave notes in two
@@ -242,40 +242,36 @@ export class Formatter {
     const opts = {
       auto_beam: autobeam,
       align_rests: false,
-    };
+    }
 
-    if (typeof params === 'object') {
-      Vex.Merge(opts, params);
-    } else if (typeof params === 'boolean') {
-      opts.auto_beam = params;
+    if (typeof params === "object") {
+      Vex.Merge(opts, params)
+    } else if (typeof params === "boolean") {
+      opts.auto_beam = params
     }
 
     // Create a `4/4` voice for `notes`.
-    const notevoice = new Voice(Flow.TIME4_4)
-      .setMode(Voice.Mode.SOFT)
-      .addTickables(notes);
+    const notevoice = new Voice(Flow.TIME4_4).setMode(Voice.Mode.SOFT).addTickables(notes)
 
     // Create a `4/4` voice for `tabnotes`.
-    const tabvoice = new Voice(Flow.TIME4_4)
-      .setMode(Voice.Mode.SOFT)
-      .addTickables(tabnotes);
+    const tabvoice = new Voice(Flow.TIME4_4).setMode(Voice.Mode.SOFT).addTickables(tabnotes)
 
     // Then create beams, if requested.
-    const beams = opts.auto_beam ? Beam.applyAndGetBeams(notevoice) : [];
+    const beams = opts.auto_beam ? Beam.applyAndGetBeams(notevoice) : []
 
     // Instantiate a `Formatter` and align tab and stave notes.
     new Formatter()
       .joinVoices([notevoice], { align_rests: opts.align_rests })
       .joinVoices([tabvoice])
-      .formatToStave([notevoice, tabvoice], stave, { align_rests: opts.align_rests });
+      .formatToStave([notevoice, tabvoice], stave, { align_rests: opts.align_rests })
 
     // Render voices and beams to staves.
-    notevoice.draw(ctx, stave);
-    tabvoice.draw(ctx, tabstave);
-    beams.forEach(beam => beam.setContext(ctx).draw());
+    notevoice.draw(ctx, stave)
+    tabvoice.draw(ctx, tabstave)
+    beams.forEach((beam) => beam.setContext(ctx).draw())
 
     // Draw a connector between tab and note staves.
-    new StaveConnector(stave, tabstave).setContext(ctx).draw();
+    new StaveConnector(stave, tabstave).setContext(ctx).draw()
   }
 
   // Auto position rests based on previous/next note positions.
@@ -287,62 +283,62 @@ export class Formatter {
   static AlignRestsToNotes(notes, alignAllNotes, alignTuplets) {
     notes.forEach((note, index) => {
       if (note instanceof StaveNote && note.isRest()) {
-        if (note.tuplet && !alignTuplets) return;
+        if (note.tuplet && !alignTuplets) return
 
         // If activated rests not on default can be rendered as specified.
-        const position = note.getGlyph().position.toUpperCase();
-        if (position !== 'R/4' && position !== 'B/4') return;
+        const position = note.getGlyph().position.toUpperCase()
+        if (position !== "R/4" && position !== "B/4") return
 
         if (alignAllNotes || note.beam != null) {
           // Align rests with previous/next notes.
-          const props = note.getKeyProps()[0];
+          const props = note.getKeyProps()[0]
           if (index === 0) {
-            props.line = lookAhead(notes, props.line, index, false);
-            note.setKeyLine(0, props.line);
+            props.line = lookAhead(notes, props.line, index, false)
+            note.setKeyLine(0, props.line)
           } else if (index > 0 && index < notes.length) {
             // If previous note is a rest, use its line number.
-            let restLine;
-            const restNote = notes[index - 1];
+            let restLine
+            const restNote = notes[index - 1]
             // VexFlowPatch: Fix null error (getKeyProps doesn't exist on GhostNotes)
             if (restNote.isRest() && restNote.getKeyProps) {
-              restLine = restNote.getKeyProps()[0].line;
-              props.line = restLine;
+              restLine = restNote.getKeyProps()[0].line
+              props.line = restLine
             } else {
-              restLine = restNote.getLineForRest();
+              restLine = restNote.getLineForRest()
               // Get the rest line for next valid non-rest note group.
-              props.line = lookAhead(notes, restLine, index, true);
+              props.line = lookAhead(notes, restLine, index, true)
             }
-            note.setKeyLine(0, props.line);
+            note.setKeyLine(0, props.line)
           }
         }
       }
-    });
+    })
 
-    return this;
+    return this
   }
 
   constructor() {
     // Minimum width required to render all the notes in the voices.
-    this.minTotalWidth = 0;
+    this.minTotalWidth = 0
 
     // This is set to `true` after `minTotalWidth` is calculated.
-    this.hasMinTotalWidth = false;
+    this.hasMinTotalWidth = false
 
     // Total number of ticks in the voice.
-    this.totalTicks = new Fraction(0, 1);
+    this.totalTicks = new Fraction(0, 1)
 
     // Arrays of tick and modifier contexts.
-    this.tickContexts = null;
-    this.modiferContexts = null;
+    this.tickContexts = null
+    this.modiferContexts = null
 
     // Gaps between contexts, for free movement of notes post
     // formatting.
     this.contextGaps = {
       total: 0,
       gaps: [],
-    };
+    }
 
-    this.voices = [];
+    this.voices = []
   }
 
   // Find all the rests in each of the `voices` and align them
@@ -350,43 +346,40 @@ export class Formatter {
   // align non-beamed notes.
   alignRests(voices, alignAllNotes) {
     if (!voices || !voices.length) {
-      throw new Vex.RERR('BadArgument', 'No voices to format rests');
+      throw new Vex.RERR("BadArgument", "No voices to format rests")
     }
 
-    voices.forEach(voice =>
-      Formatter.AlignRestsToNotes(voice.getTickables(), alignAllNotes));
+    voices.forEach((voice) => Formatter.AlignRestsToNotes(voice.getTickables(), alignAllNotes))
   }
 
   // Calculate the minimum width required to align and format `voices`.
   preCalculateMinTotalWidth(voices) {
     // Cache results.
-    if (this.hasMinTotalWidth) return this.minTotalWidth;
+    if (this.hasMinTotalWidth) return this.minTotalWidth
 
     // Create tick contexts if not already created.
     if (!this.tickContexts) {
       if (!voices) {
-        throw new Vex.RERR(
-          'BadArgument', "'voices' required to run preCalculateMinTotalWidth"
-        );
+        throw new Vex.RERR("BadArgument", "'voices' required to run preCalculateMinTotalWidth")
       }
 
-      this.createTickContexts(voices);
+      this.createTickContexts(voices)
     }
 
-    const { list: contextList, map: contextMap } = this.tickContexts;
+    const { list: contextList, map: contextMap } = this.tickContexts
 
     // Go through each tick context and calculate total width.
     this.minTotalWidth = contextList
-      .map(tick => {
-        const context = contextMap[tick];
-        context.preFormat();
-        return context.getWidth();
+      .map((tick) => {
+        const context = contextMap[tick]
+        context.preFormat()
+        return context.getWidth()
       })
-      .reduce((a, b) => a + b, 0);
+      .reduce((a, b) => a + b, 0)
 
-    this.hasMinTotalWidth = true;
+    this.hasMinTotalWidth = true
 
-    return this.minTotalWidth;
+    return this.minTotalWidth
   }
 
   // Get minimum width required to render all voices. Either `format` or
@@ -394,42 +387,38 @@ export class Formatter {
   getMinTotalWidth() {
     if (!this.hasMinTotalWidth) {
       throw new Vex.RERR(
-        'NoMinTotalWidth',
-        "Call 'preCalculateMinTotalWidth' or 'preFormat' before calling 'getMinTotalWidth'"
-      );
+        "NoMinTotalWidth",
+        "Call 'preCalculateMinTotalWidth' or 'preFormat' before calling 'getMinTotalWidth'",
+      )
     }
 
-    return this.minTotalWidth;
+    return this.minTotalWidth
   }
 
   // Create `ModifierContext`s for each tick in `voices`.
   createModifierContexts(voices) {
-    const contexts = createContexts(
-      voices,
-      ModifierContext,
-      (tickable, context) => tickable.addToModifierContext(context)
-    );
+    const contexts = createContexts(voices, ModifierContext, (tickable, context) =>
+      tickable.addToModifierContext(context),
+    )
 
-    this.modiferContexts = contexts;
-    return contexts;
+    this.modiferContexts = contexts
+    return contexts
   }
 
   // Create `TickContext`s for each tick in `voices`. Also calculate the
   // total number of ticks in voices.
   createTickContexts(voices) {
-    const contexts = createContexts(
-      voices,
-      TickContext,
-      (tickable, context) => context.addTickable(tickable)
-    );
+    const contexts = createContexts(voices, TickContext, (tickable, context) =>
+      context.addTickable(tickable),
+    )
 
-    contexts.array.forEach(context => {
-      context.tContexts = contexts.array;
-    });
+    contexts.array.forEach((context) => {
+      context.tContexts = contexts.array
+    })
 
-    this.totalTicks = voices[0].getTicksUsed().clone();
-    this.tickContexts = contexts;
-    return contexts;
+    this.totalTicks = voices[0].getTicksUsed().clone()
+    this.tickContexts = contexts
+    return contexts
   }
 
   // This is the core formatter logic. Format voices and justify them
@@ -438,173 +427,171 @@ export class Formatter {
   // of all the tickables/notes in the formatter.
   preFormat(justifyWidth = 0, renderingContext, voices, stave) {
     // Initialize context maps.
-    const contexts = this.tickContexts;
-    const { list: contextList, map: contextMap, resolutionMultiplier } = contexts;
+    const contexts = this.tickContexts
+    const { list: contextList, map: contextMap, resolutionMultiplier } = contexts
 
     // If voices and a stave were provided, set the Stave for each voice
     // and preFormat to apply Y values to the notes;
     if (voices && stave) {
-      voices.forEach(voice => voice.setStave(stave).preFormat());
+      voices.forEach((voice) => voice.setStave(stave).preFormat())
     }
 
     // Now distribute the ticks to each tick context, and assign them their
     // own X positions.
-    let x = 0;
-    let shift = 0;
-    const centerX = justifyWidth / 2;
-    this.minTotalWidth = 0;
+    let x = 0
+    let shift = 0
+    const centerX = justifyWidth / 2
+    this.minTotalWidth = 0
 
     // Pass 1: Give each note maximum width requested by context.
     contextList.forEach((tick) => {
-      const context = contextMap[tick];
-      if (renderingContext) context.setContext(renderingContext);
+      const context = contextMap[tick]
+      if (renderingContext) context.setContext(renderingContext)
 
       // Make sure that all tickables in this context have calculated their
       // space requirements.
-      context.preFormat();
+      context.preFormat()
 
-      const width = context.getWidth();
-      this.minTotalWidth += width;
+      const width = context.getWidth()
+      this.minTotalWidth += width
 
-      const metrics = context.getMetrics();
-      x = x + shift + metrics.extraLeftPx;
-      context.setX(x);
+      const metrics = context.getMetrics()
+      x = x + shift + metrics.extraLeftPx
+      context.setX(x)
 
       // Calculate shift for the next tick.
-      shift = width - metrics.extraLeftPx;
-    });
+      shift = width - metrics.extraLeftPx
+    })
 
-    this.minTotalWidth = x + shift;
-    this.hasMinTotalWidth = true;
+    this.minTotalWidth = x + shift
+    this.hasMinTotalWidth = true
 
     // No justification needed. End formatting.
-    if (justifyWidth <= 0) return;
+    if (justifyWidth <= 0) return
 
     // Pass 2: Take leftover width, and distribute it to proportionately to
     // all notes.
-    const remainingX = justifyWidth - this.minTotalWidth;
-    let totalTicks = this.totalTicks.value();
+    const remainingX = justifyWidth - this.minTotalWidth
+    let totalTicks = this.totalTicks.value()
     if (totalTicks === 0) {
-      totalTicks = 1;
+      totalTicks = 1
       // VexFlowPatch: this is not supposed to happen, but does for faulty tab scores, needs fixing,
       //   so that leftoverPxPerTick doesn't become Infinity, and then x is set to NaN (via setX())
     }
-    const leftoverPxPerTick = remainingX / (totalTicks * resolutionMultiplier);
-    let spaceAccum = 0;
+    const leftoverPxPerTick = remainingX / (totalTicks * resolutionMultiplier)
+    let spaceAccum = 0
 
     contextList.forEach((tick, index) => {
-      const prevTick = contextList[index - 1] || 0;
-      const context = contextMap[tick];
-      const tickSpace = (tick - prevTick) * leftoverPxPerTick;
+      const prevTick = contextList[index - 1] || 0
+      const context = contextMap[tick]
+      const tickSpace = (tick - prevTick) * leftoverPxPerTick
 
-      spaceAccum += tickSpace;
-      context.setX(context.getX() + spaceAccum);
+      spaceAccum += tickSpace
+      context.setX(context.getX() + spaceAccum)
 
       // Move center aligned tickables to middle
-      context
-        .getCenterAlignedTickables()
-        .forEach(tickable => { // eslint-disable-line
-          tickable.center_x_shift = centerX - context.getX();
-        });
-    });
+      context.getCenterAlignedTickables().forEach((tickable) => {
+        // eslint-disable-line
+        tickable.center_x_shift = centerX - context.getX()
+      })
+    })
 
     // Just one context. Done formatting.
-    if (contextList.length === 1) return;
+    if (contextList.length === 1) return
 
-    this.justifyWidth = justifyWidth;
-    this.lossHistory = [];
-    this.evaluate();
+    this.justifyWidth = justifyWidth
+    this.lossHistory = []
+    this.evaluate()
   }
 
   // Calculate the total cost of this formatting decision.
   evaluate() {
-    const justifyWidth = this.justifyWidth;
+    const justifyWidth = this.justifyWidth
     // Calculate available slack per tick context. This works out how much freedom
     // to move a context has in either direction, without affecting other notes.
-    this.contextGaps = { total: 0, gaps: [] };
+    this.contextGaps = { total: 0, gaps: [] }
     this.tickContexts.list.forEach((tick, index) => {
-      if (index === 0) return;
-      const prevTick = this.tickContexts.list[index - 1];
-      const prevContext = this.tickContexts.map[prevTick];
-      const context = this.tickContexts.map[tick];
-      const prevMetrics = prevContext.getMetrics();
+      if (index === 0) return
+      const prevTick = this.tickContexts.list[index - 1]
+      const prevContext = this.tickContexts.map[prevTick]
+      const context = this.tickContexts.map[tick]
+      const prevMetrics = prevContext.getMetrics()
 
-      const insideRightEdge = prevContext.getX() + prevMetrics.width;
-      const insideLeftEdge = context.getX();
-      const gap = insideLeftEdge - insideRightEdge;
-      this.contextGaps.total += gap;
-      this.contextGaps.gaps.push({ x1: insideRightEdge, x2: insideLeftEdge });
+      const insideRightEdge = prevContext.getX() + prevMetrics.width
+      const insideLeftEdge = context.getX()
+      const gap = insideLeftEdge - insideRightEdge
+      this.contextGaps.total += gap
+      this.contextGaps.gaps.push({ x1: insideRightEdge, x2: insideLeftEdge })
 
       // Tell the tick contexts how much they can reposition themselves.
-      context.getFormatterMetrics().freedom.left = gap;
-      prevContext.getFormatterMetrics().freedom.right = gap;
-    });
+      context.getFormatterMetrics().freedom.left = gap
+      prevContext.getFormatterMetrics().freedom.right = gap
+    })
 
     // Calculate mean distance in each voice for each duration type, then calculate
     // how far each note is from the mean.
-    const durationStats = this.durationStats = {};
+    const durationStats = (this.durationStats = {})
 
     function updateStats(duration, space) {
-      const stats = durationStats[duration];
+      const stats = durationStats[duration]
       if (stats === undefined) {
-        durationStats[duration] = { mean: space, count: 1 };
+        durationStats[duration] = { mean: space, count: 1 }
       } else {
-        stats.count += 1;
-        stats.mean = (stats.mean + space) / 2;
+        stats.count += 1
+        stats.mean = (stats.mean + space) / 2
       }
     }
 
-    this.voices.forEach(voice => {
+    this.voices.forEach((voice) => {
       voice.getTickables().forEach((note, i, notes) => {
         // VexFlowPatch: the duration key (getTicks().clone().simplify().toString()) is a pure
         // function of the note but was recomputed in the deviation loop below - a Fraction clone +
         // simplify + string per note, twice. Compute it once and stash it on the (persistent,
         // per-Tickable) formatter metrics so the second loop can reuse it instead of recomputing.
-        const duration = note.getTicks().clone().simplify().toString();
-        const metrics = note.getMetrics();
-        const formatterMetrics = note.getFormatterMetrics();
-        formatterMetrics.duration = duration;
-        const leftNoteEdge = note.getX() + metrics.noteWidth +
-          metrics.modRightPx + metrics.extraRightPx;
-        let space = 0;
+        const duration = note.getTicks().clone().simplify().toString()
+        const metrics = note.getMetrics()
+        const formatterMetrics = note.getFormatterMetrics()
+        formatterMetrics.duration = duration
+        const leftNoteEdge =
+          note.getX() + metrics.noteWidth + metrics.modRightPx + metrics.extraRightPx
+        let space = 0
 
-        if (i < (notes.length - 1)) {
-          const rightNote = notes[i + 1];
-          const rightMetrics = rightNote.getMetrics();
-          const rightNoteEdge = rightNote.getX() -
-            rightMetrics.modLeftPx - rightMetrics.extraLeftPx;
+        if (i < notes.length - 1) {
+          const rightNote = notes[i + 1]
+          const rightMetrics = rightNote.getMetrics()
+          const rightNoteEdge = rightNote.getX() - rightMetrics.modLeftPx - rightMetrics.extraLeftPx
 
-          space = rightNoteEdge - leftNoteEdge;
-          formatterMetrics.space.used = rightNote.getX() - note.getX();
-          rightNote.getFormatterMetrics().freedom.left = space;
+          space = rightNoteEdge - leftNoteEdge
+          formatterMetrics.space.used = rightNote.getX() - note.getX()
+          rightNote.getFormatterMetrics().freedom.left = space
         } else {
-          space = justifyWidth - leftNoteEdge;
-          formatterMetrics.space.used = justifyWidth - note.getX();
+          space = justifyWidth - leftNoteEdge
+          formatterMetrics.space.used = justifyWidth - note.getX()
         }
 
-        formatterMetrics.freedom.right = space;
-        updateStats(duration, formatterMetrics.space.used);
-      });
-    });
+        formatterMetrics.freedom.right = space
+        updateStats(duration, formatterMetrics.space.used)
+      })
+    })
 
     // Calculate how much each note deviates from the mean. Loss function is square
     // root of the sum of squared deviations.
-    let totalDeviation = 0;
-    this.voices.forEach(voice => {
+    let totalDeviation = 0
+    this.voices.forEach((voice) => {
       voice.getTickables().forEach((note) => {
-        const metrics = note.getFormatterMetrics();
-        const duration = metrics.duration; // VexFlowPatch: reuse the key computed in the mean-spacing loop above
-        metrics.iterations += 1;
-        metrics.space.deviation = metrics.space.used - durationStats[duration].mean;
-        metrics.space.mean = durationStats[duration].mean;
+        const metrics = note.getFormatterMetrics()
+        const duration = metrics.duration // VexFlowPatch: reuse the key computed in the mean-spacing loop above
+        metrics.iterations += 1
+        metrics.space.deviation = metrics.space.used - durationStats[duration].mean
+        metrics.space.mean = durationStats[duration].mean
 
-        totalDeviation += Math.pow(durationStats[duration].mean, 2);
-      });
-    });
+        totalDeviation += Math.pow(durationStats[duration].mean, 2)
+      })
+    })
 
-    this.totalCost = Math.sqrt(totalDeviation);
-    this.lossHistory.push(this.totalCost);
-    return this;
+    this.totalCost = Math.sqrt(totalDeviation)
+    this.lossHistory.push(this.totalCost)
+    return this
   }
 
   // Run a single iteration of rejustification. At a high level, this method calculates
@@ -612,45 +599,44 @@ export class Formatter {
   // attempt to reduce the cost. You can call this method multiple times until it finds
   // and oscillates around a global minimum.
   tune() {
-    const sum = (means) => means.reduce((a, b) => a + b);
+    const sum = (means) => means.reduce((a, b) => a + b)
 
     // Move `current` tickcontext by `shift` pixels, and adjust the freedom
     // on adjacent tickcontexts.
     function move(current, prev, next, shift) {
-      current.setX(current.getX() + shift);
-      current.getFormatterMetrics().freedom.left += shift;
-      current.getFormatterMetrics().freedom.right -= shift;
+      current.setX(current.getX() + shift)
+      current.getFormatterMetrics().freedom.left += shift
+      current.getFormatterMetrics().freedom.right -= shift
 
-      if (prev) prev.getFormatterMetrics().freedom.right += shift;
-      if (next) next.getFormatterMetrics().freedom.left -= shift;
+      if (prev) prev.getFormatterMetrics().freedom.right += shift
+      if (next) next.getFormatterMetrics().freedom.left -= shift
     }
 
-    let shift = 0;
+    let shift = 0
     this.tickContexts.list.forEach((tick, index, list) => {
-      const context = this.tickContexts.map[tick];
-      const prevContext = (index > 0) ? this.tickContexts.map[list[index - 1]] : null;
-      const nextContext = (index < list.length - 1) ? this.tickContexts.map[list[index + 1]] : null;
+      const context = this.tickContexts.map[tick]
+      const prevContext = index > 0 ? this.tickContexts.map[list[index - 1]] : null
+      const nextContext = index < list.length - 1 ? this.tickContexts.map[list[index + 1]] : null
 
-      move(context, prevContext, nextContext, shift);
+      move(context, prevContext, nextContext, shift)
 
-      const cost = -sum(
-        context.getTickables().map(t => t.getFormatterMetrics().space.deviation));
+      const cost = -sum(context.getTickables().map((t) => t.getFormatterMetrics().space.deviation))
 
       if (cost > 0) {
-        shift = -Math.min(context.getFormatterMetrics().freedom.right, Math.abs(cost));
+        shift = -Math.min(context.getFormatterMetrics().freedom.right, Math.abs(cost))
       } else if (cost < 0) {
         if (nextContext) {
-          shift = Math.min(nextContext.getFormatterMetrics().freedom.right, Math.abs(cost));
+          shift = Math.min(nextContext.getFormatterMetrics().freedom.right, Math.abs(cost))
         } else {
-          shift = 0;
+          shift = 0
         }
       }
 
-      const minShift = Math.min(5, Math.abs(shift));
-      shift = shift > 0 ? minShift : -minShift;
-    });
+      const minShift = Math.min(5, Math.abs(shift))
+      shift = shift > 0 ? minShift : -minShift
+    })
 
-    return this.evaluate();
+    return this.evaluate()
   }
 
   // This is the top-level call for all formatting logic completed
@@ -658,20 +644,20 @@ export class Formatter {
   // in the voices.
   postFormat() {
     const postFormatContexts = (contexts) =>
-      contexts.list.forEach(tick => contexts.map[tick].postFormat());
+      contexts.list.forEach((tick) => contexts.map[tick].postFormat())
 
-    postFormatContexts(this.modiferContexts);
-    postFormatContexts(this.tickContexts);
+    postFormatContexts(this.modiferContexts)
+    postFormatContexts(this.tickContexts)
 
-    return this;
+    return this
   }
 
   // Take all `voices` and create `ModifierContext`s out of them. This tells
   // the formatters that the voices belong on a single stave.
   joinVoices(voices) {
-    this.createModifierContexts(voices);
-    this.hasMinTotalWidth = false;
-    return this;
+    this.createModifierContexts(voices)
+    this.hasMinTotalWidth = false
+    return this
   }
 
   // Align rests in voices, justify the contexts, and position the notes
@@ -687,27 +673,27 @@ export class Formatter {
       align_rests: false,
       context: null,
       stave: null,
-    };
+    }
 
-    Vex.Merge(opts, options);
-    this.voices = voices;
-    this.alignRests(voices, opts.align_rests);
-    this.createTickContexts(voices);
-    this.preFormat(justifyWidth, opts.context, voices, opts.stave);
+    Vex.Merge(opts, options)
+    this.voices = voices
+    this.alignRests(voices, opts.align_rests)
+    this.createTickContexts(voices)
+    this.preFormat(justifyWidth, opts.context, voices, opts.stave)
 
     // Only postFormat if a stave was supplied for y value formatting
-    if (opts.stave) this.postFormat();
+    if (opts.stave) this.postFormat()
 
-    return this;
+    return this
   }
 
   // This method is just like `format` except that the `justifyWidth` is inferred
   // from the `stave`.
   formatToStave(voices, stave, options) {
-    const justifyWidth = stave.getNoteEndX() - stave.getNoteStartX() - 10;
-    L('Formatting voices to width: ', justifyWidth);
-    const opts = { context: stave.getContext() };
-    Vex.Merge(opts, options);
-    return this.format(voices, justifyWidth, opts);
+    const justifyWidth = stave.getNoteEndX() - stave.getNoteStartX() - 10
+    L("Formatting voices to width: ", justifyWidth)
+    const opts = { context: stave.getContext() }
+    Vex.Merge(opts, options)
+    return this.format(voices, justifyWidth, opts)
   }
 }

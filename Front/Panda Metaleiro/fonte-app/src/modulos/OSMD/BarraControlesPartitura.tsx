@@ -1,15 +1,15 @@
 export interface BarraControlesPartituraProps {
-  zoom: number;
-  onMudarZoom: (novoZoom: number) => void;
-  backend: "svg" | "canvas";
-  onMudarBackend: (backend: "svg" | "canvas") => void;
-  compact: boolean;
-  onMudarCompact: (compact: boolean) => void;
-  pageFormat: string;
-  onMudarPageFormat: (formato: string) => void;
-  onSelecionarArquivo?: (arquivo: File) => void;
-  podeBaixarXml?: boolean;
-  onBaixarXml?: () => void;
+  zoom: number
+  onMudarZoom: (novoZoom: number) => void
+  backend: "svg" | "canvas"
+  onMudarBackend: (backend: "svg" | "canvas") => void
+  compact: boolean
+  onMudarCompact: (compact: boolean) => void
+  pageFormat: string
+  onMudarPageFormat: (formato: string) => void
+  onSelecionarArquivo?: (arquivo: File) => void
+  podeBaixarXml?: boolean
+  onBaixarXml?: () => void
 }
 
 export default function BarraControlesPartitura({
@@ -26,13 +26,20 @@ export default function BarraControlesPartitura({
   onBaixarXml,
 }: BarraControlesPartituraProps) {
   const passo = (delta: number) => {
-    const proximo = Math.round((zoom + delta) * 100) / 100;
-    onMudarZoom(Math.min(3, Math.max(0.25, proximo)));
-  };
+    const proximo = Math.round((zoom + delta) * 100) / 100
+    onMudarZoom(Math.min(3, Math.max(0.25, proximo)))
+  }
 
   return (
-    <div className="osmd-toolbar" role="toolbar" aria-label="Controles da partitura">
-      <div className="osmd-toolbar-grupo" aria-label="Zoom da partitura">
+    <div
+      className="osmd-toolbar"
+      role="toolbar"
+      aria-label="Controles da partitura"
+    >
+      <div
+        className="osmd-toolbar-grupo"
+        aria-label="Zoom da partitura"
+      >
         <button
           type="button"
           className="osmd-btn"
@@ -111,9 +118,9 @@ export default function BarraControlesPartitura({
               accept=".musicxml,.xml,.mxl"
               aria-label="Abrir arquivo MusicXML ou MXL"
               onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) onSelecionarArquivo(file);
-                e.target.value = "";
+                const file = e.target.files?.[0]
+                if (file) onSelecionarArquivo(file)
+                e.target.value = ""
               }}
             />
           </label>
@@ -130,5 +137,5 @@ export default function BarraControlesPartitura({
         )}
       </div>
     </div>
-  );
+  )
 }

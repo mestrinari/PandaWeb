@@ -1,1 +1,1 @@
-export { ScoreView, default } from "./ScoreView.tsx";
+export { ScoreView, default } from "./ScoreView.tsx"

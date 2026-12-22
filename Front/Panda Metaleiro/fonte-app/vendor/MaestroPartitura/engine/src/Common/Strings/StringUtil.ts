@@ -10,9 +10,16 @@
    * @param ignoreCase whether to match case-insensitively
    * @returns true if str contains the word or phrase as a separate word
    */
-  public static StringContainsSeparatedWord(str: string, wordRegExString: string, ignoreCase: boolean = false): boolean {
-    const regExp: RegExp = new RegExp("( |^)" + wordRegExString + "([ .]|$)", ignoreCase ? "i" : undefined);
-    return regExp.test(str);
+  public static StringContainsSeparatedWord(
+    str: string,
+    wordRegExString: string,
+    ignoreCase: boolean = false,
+  ): boolean {
+    const regExp: RegExp = new RegExp(
+      "( |^)" + wordRegExString + "([ .]|$)",
+      ignoreCase ? "i" : undefined,
+    )
+    return regExp.test(str)
   }
 
   /**
@@ -23,8 +30,15 @@
    * @param ignoreCase whether to match case-insensitively
    * @returns true if str is (only) the given word or phrase
    */
-  public static StringIsWord(str: string, wordRegExString: string, ignoreCase: boolean = false): boolean {
-    const regExp: RegExp = new RegExp("^(" + wordRegExString + ")[ .]*$", ignoreCase ? "i" : undefined);
-    return regExp.test(str);
+  public static StringIsWord(
+    str: string,
+    wordRegExString: string,
+    ignoreCase: boolean = false,
+  ): boolean {
+    const regExp: RegExp = new RegExp(
+      "^(" + wordRegExString + ")[ .]*$",
+      ignoreCase ? "i" : undefined,
+    )
+    return regExp.test(str)
   }
 }

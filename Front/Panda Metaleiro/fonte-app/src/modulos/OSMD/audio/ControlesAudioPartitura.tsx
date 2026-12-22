@@ -1,24 +1,25 @@
-import { useEffect, useState } from "react";
-import type { TimbrePartitura } from "./tipos";
-import type { ControleAudioPartitura } from "./useAudioPartitura";
+import { useEffect, useState } from "react"
 
-const VELOCIDADES = [0.5, 0.75, 1, 1.25] as const;
+import type { TimbrePartitura } from "./tipos"
+import type { ControleAudioPartitura } from "./useAudioPartitura"
+
+const VELOCIDADES = [0.5, 0.75, 1, 1.25] as const
 
 export default function ControlesAudioPartitura({ audio }: { audio: ControleAudioPartitura }) {
-  const { timeline } = audio;
-  const compassos = timeline?.compassos ?? [];
-  const primeiroCompasso = compassos[0]?.numero ?? 1;
-  const ultimoCompasso = compassos[compassos.length - 1]?.numero ?? 1;
+  const { timeline } = audio
+  const compassos = timeline?.compassos ?? []
+  const primeiroCompasso = compassos[0]?.numero ?? 1
+  const ultimoCompasso = compassos[compassos.length - 1]?.numero ?? 1
 
-  const [loopInicio, setLoopInicio] = useState(primeiroCompasso);
-  const [loopFim, setLoopFim] = useState(ultimoCompasso);
+  const [loopInicio, setLoopInicio] = useState(primeiroCompasso)
+  const [loopFim, setLoopFim] = useState(ultimoCompasso)
 
   useEffect(() => {
-    setLoopInicio(primeiroCompasso);
-    setLoopFim(ultimoCompasso);
-  }, [primeiroCompasso, ultimoCompasso]);
+    setLoopInicio(primeiroCompasso)
+    setLoopFim(ultimoCompasso)
+  }, [primeiroCompasso, ultimoCompasso])
 
-  const semEventos = !timeline || timeline.eventos.length === 0;
+  const semEventos = !timeline || timeline.eventos.length === 0
 
   return (
     <section
@@ -68,9 +69,16 @@ export default function ControlesAudioPartitura({ audio }: { audio: ControleAudi
         </span>
 
         {audio.notasAtivas.length > 0 && (
-          <div className="osmd-notas-ativas" aria-live="polite" aria-label="Notas tocando agora">
+          <div
+            className="osmd-notas-ativas"
+            aria-live="polite"
+            aria-label="Notas tocando agora"
+          >
             {audio.notasAtivas.map((ev) => (
-              <span key={ev.id} className="osmd-nota-badge">
+              <span
+                key={ev.id}
+                className="osmd-nota-badge"
+              >
                 {ev.cifra}
                 {ev.oitava}
               </span>
@@ -106,7 +114,10 @@ export default function ControlesAudioPartitura({ audio }: { audio: ControleAudi
           />
         </label>
 
-        <div className="osmd-toolbar-grupo" aria-label="Velocidade">
+        <div
+          className="osmd-toolbar-grupo"
+          aria-label="Velocidade"
+        >
           {VELOCIDADES.map((vel) => (
             <button
               key={vel}
@@ -181,7 +192,10 @@ export default function ControlesAudioPartitura({ audio }: { audio: ControleAudi
 
       {compassos.length > 0 && (
         <div className="osmd-audio-row">
-          <div className="osmd-compassos-bar" aria-label="Navegação por compassos">
+          <div
+            className="osmd-compassos-bar"
+            aria-label="Navegação por compassos"
+          >
             {compassos.map((comp) => (
               <button
                 key={comp.numero}
@@ -210,9 +224,9 @@ export default function ControlesAudioPartitura({ audio }: { audio: ControleAudi
                 max={ultimoCompasso}
                 value={loopInicio}
                 onChange={(e) => {
-                  const val = Number(e.target.value);
-                  setLoopInicio(val);
-                  if (audio.loop) audio.setLoop({ inicioCompasso: val, fimCompasso: loopFim });
+                  const val = Number(e.target.value)
+                  setLoopInicio(val)
+                  if (audio.loop) audio.setLoop({ inicioCompasso: val, fimCompasso: loopFim })
                 }}
               />
             </label>
@@ -226,9 +240,9 @@ export default function ControlesAudioPartitura({ audio }: { audio: ControleAudi
                 max={ultimoCompasso}
                 value={loopFim}
                 onChange={(e) => {
-                  const val = Number(e.target.value);
-                  setLoopFim(val);
-                  if (audio.loop) audio.setLoop({ inicioCompasso: loopInicio, fimCompasso: val });
+                  const val = Number(e.target.value)
+                  setLoopFim(val)
+                  if (audio.loop) audio.setLoop({ inicioCompasso: loopInicio, fimCompasso: val })
                 }}
               />
             </label>
@@ -249,9 +263,12 @@ export default function ControlesAudioPartitura({ audio }: { audio: ControleAudi
       )}
 
       {timeline && timeline.partes.length > 1 && (
-        <div className="osmd-audio-row" aria-label="Partes da partitura">
+        <div
+          className="osmd-audio-row"
+          aria-label="Partes da partitura"
+        >
           {timeline.partes.map((parte) => {
-            const mutada = audio.partesMutadas.includes(parte.id);
+            const mutada = audio.partesMutadas.includes(parte.id)
             return (
               <button
                 key={parte.id}
@@ -262,16 +279,19 @@ export default function ControlesAudioPartitura({ audio }: { audio: ControleAudi
               >
                 {mutada ? `🔇 ${parte.nome}` : `🔊 ${parte.nome}`}
               </button>
-            );
+            )
           })}
         </div>
       )}
 
       {audio.erroAudio && (
-        <p className="osmd-erro" role="alert">
+        <p
+          className="osmd-erro"
+          role="alert"
+        >
           {audio.erroAudio}
         </p>
       )}
     </section>
-  );
+  )
 }

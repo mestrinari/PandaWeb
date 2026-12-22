@@ -1,0 +1,5 @@
+# Apenas a camada de configuração e notebook.
+# Preserve as versões dos motores de áudio/IA já instaladas no seu ambiente.
+jsonschema>=4.18,<5
+ipywidgets>=8,<9
+ipykernel>=6

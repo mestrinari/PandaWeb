@@ -1,17 +1,19 @@
-import { useState } from "react";
-import type { FontePartitura } from "maestro-partitura";
-import type { NotaDto } from "../../api/kubb/types/NotaDto";
-import { Icon, useFocoDoModulo } from "../../compartilhado/ui";
-import ScoreView from "./ScoreView";
+import { useState } from "react"
+
+import type { FontePartitura } from "maestro-partitura"
+
+import type { NotaDto } from "../../api/kubb/types/NotaDto"
+import { Icon, useFocoDoModulo } from "../../compartilhado/ui"
+import ScoreView from "./ScoreView"
 import {
   ESCALA_DO_EXEMPLO_XML,
   intervaloMaestroParaMusicXml,
   notasParaMusicXml,
-} from "./maestroParaMusicXml";
-import "./osmd.css";
+} from "./maestroParaMusicXml"
+import "./osmd.css"
 
 function criarNota(id: number, nome: string, cifra: string, midi: number, oitava: number): NotaDto {
-  return { id, nome, cifra, midi, hz: 440, oitava };
+  return { id, nome, cifra, midi, hz: 440, oitava }
 }
 
 const EXEMPLOS_PARTITURA = [
@@ -71,32 +73,43 @@ const EXEMPLOS_PARTITURA = [
       { titulo: "Intervalo 5J · F#4 → C#5" },
     ),
   },
-] as const;
+] as const
 
 export default function PartituraPage({ onClose }: { onClose: () => void }) {
-  const focoRef = useFocoDoModulo();
-  const [fonte, setFonte] = useState<FontePartitura>(EXEMPLOS_PARTITURA[0].xml);
-  const [tituloDownload, setTituloDownload] = useState<string>(EXEMPLOS_PARTITURA[0].tituloDownload);
-  const [urlInput, setUrlInput] = useState("");
-  const [xmlDraft, setXmlDraft] = useState<string>(EXEMPLOS_PARTITURA[0].xml);
-  const [showTitle, setShowTitle] = useState(true);
-  const [showComposer, setShowComposer] = useState(true);
-  const [showPartNames, setShowPartNames] = useState(true);
-  const [showMeasureNumbers, setShowMeasureNumbers] = useState(true);
+  const focoRef = useFocoDoModulo()
+  const [fonte, setFonte] = useState<FontePartitura>(EXEMPLOS_PARTITURA[0].xml)
+  const [tituloDownload, setTituloDownload] = useState<string>(EXEMPLOS_PARTITURA[0].tituloDownload)
+  const [urlInput, setUrlInput] = useState("")
+  const [xmlDraft, setXmlDraft] = useState<string>(EXEMPLOS_PARTITURA[0].xml)
+  const [showTitle, setShowTitle] = useState(true)
+  const [showComposer, setShowComposer] = useState(true)
+  const [showPartNames, setShowPartNames] = useState(true)
+  const [showMeasureNumbers, setShowMeasureNumbers] = useState(true)
 
   function aplicarExemplo(exemplo: (typeof EXEMPLOS_PARTITURA)[number]) {
-    setFonte(exemplo.xml);
-    setXmlDraft(exemplo.xml);
-    setTituloDownload(exemplo.tituloDownload);
+    setFonte(exemplo.xml)
+    setXmlDraft(exemplo.xml)
+    setTituloDownload(exemplo.tituloDownload)
   }
 
   return (
-    <main ref={focoRef} className="osmd-page-shell" aria-label="Partitura" tabIndex={-1}>
+    <main
+      ref={focoRef}
+      className="osmd-page-shell"
+      aria-label="Partitura"
+      tabIndex={-1}
+    >
       <header className="osmd-page-header">
         <div className="osmd-page-header-inner">
           <div className="osmd-page-brand">
-            <div className="osmd-page-brand-icon" aria-hidden>
-              <Icon name="notes" size={22} />
+            <div
+              className="osmd-page-brand-icon"
+              aria-hidden
+            >
+              <Icon
+                name="notes"
+                size={22}
+              />
             </div>
             <div>
               <strong>Partitura (OSMD)</strong>
@@ -116,7 +129,10 @@ export default function PartituraPage({ onClose }: { onClose: () => void }) {
 
       <div className="osmd-page-container">
         <div className="osmd-page-grid">
-          <aside className="osmd-panel" aria-label="Fontes e opções da partitura">
+          <aside
+            className="osmd-panel"
+            aria-label="Fontes e opções da partitura"
+          >
             <h2 className="osmd-section-title">Exemplos prontos</h2>
             <div className="osmd-preset-list">
               {EXEMPLOS_PARTITURA.map((ex) => (
@@ -131,17 +147,20 @@ export default function PartituraPage({ onClose }: { onClose: () => void }) {
               ))}
             </div>
 
-            <h2 className="osmd-section-title" style={{ marginTop: 18 }}>
+            <h2
+              className="osmd-section-title"
+              style={{ marginTop: 18 }}
+            >
               Carregar por URL
             </h2>
             <form
               className="osmd-row"
               onSubmit={(e) => {
-                e.preventDefault();
-                const alvo = urlInput.trim();
-                if (!alvo) return;
-                setFonte(alvo);
-                setTituloDownload("partitura-url");
+                e.preventDefault()
+                const alvo = urlInput.trim()
+                if (!alvo) return
+                setFonte(alvo)
+                setTituloDownload("partitura-url")
               }}
             >
               <input
@@ -151,12 +170,19 @@ export default function PartituraPage({ onClose }: { onClose: () => void }) {
                 value={urlInput}
                 onChange={(e) => setUrlInput(e.target.value)}
               />
-              <button type="submit" className="osmd-btn osmd-btn--ativo" disabled={!urlInput.trim()}>
+              <button
+                type="submit"
+                className="osmd-btn osmd-btn--ativo"
+                disabled={!urlInput.trim()}
+              >
                 Carregar URL
               </button>
             </form>
 
-            <h2 className="osmd-section-title" style={{ marginTop: 18 }}>
+            <h2
+              className="osmd-section-title"
+              style={{ marginTop: 18 }}
+            >
               MusicXML bruto
             </h2>
             <textarea
@@ -166,14 +192,17 @@ export default function PartituraPage({ onClose }: { onClose: () => void }) {
               onChange={(e) => setXmlDraft(e.target.value)}
               placeholder="<score-partwise>...</score-partwise>"
             />
-            <div className="osmd-row" style={{ marginTop: 8 }}>
+            <div
+              className="osmd-row"
+              style={{ marginTop: 8 }}
+            >
               <button
                 type="button"
                 className="osmd-btn osmd-btn--ativo"
                 disabled={!xmlDraft.trim()}
                 onClick={() => {
-                  setFonte(xmlDraft);
-                  setTituloDownload("partitura-custom");
+                  setFonte(xmlDraft)
+                  setTituloDownload("partitura-custom")
                 }}
               >
                 Aplicar XML
@@ -182,15 +211,18 @@ export default function PartituraPage({ onClose }: { onClose: () => void }) {
                 type="button"
                 className="osmd-btn"
                 onClick={() => {
-                  setFonte(null);
-                  setXmlDraft("");
+                  setFonte(null)
+                  setXmlDraft("")
                 }}
               >
                 Limpar
               </button>
             </div>
 
-            <h2 className="osmd-section-title" style={{ marginTop: 18 }}>
+            <h2
+              className="osmd-section-title"
+              style={{ marginTop: 18 }}
+            >
               Opções visuais
             </h2>
             <div className="osmd-options-grid">
@@ -229,7 +261,10 @@ export default function PartituraPage({ onClose }: { onClose: () => void }) {
             </div>
           </aside>
 
-          <section className="osmd-panel" aria-label="Visualizador de partitura">
+          <section
+            className="osmd-panel"
+            aria-label="Visualizador de partitura"
+          >
             <ScoreView
               source={fonte}
               tituloDownload={tituloDownload}
@@ -242,5 +277,5 @@ export default function PartituraPage({ onClose }: { onClose: () => void }) {
         </div>
       </div>
     </main>
-  );
+  )
 }

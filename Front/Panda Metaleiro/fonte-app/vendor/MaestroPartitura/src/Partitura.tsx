@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { type CSSProperties, useEffect, useRef, useState } from "react"
+
 import type { OpenSheetMusicDisplay } from "../engine/dist"
 
 export type FontePartitura = string | Blob | Document | null
@@ -202,7 +203,16 @@ export function Partitura({
         host.replaceChildren()
       }
     }
-  }, [source, backend, showTitle, showComposer, showPartNames, showMeasureNumbers, compact, pageFormat])
+  }, [
+    source,
+    backend,
+    showTitle,
+    showComposer,
+    showPartNames,
+    showMeasureNumbers,
+    compact,
+    pageFormat,
+  ])
 
   // Alterar zoom recalcula o layout sem recarregar o XML.
   useEffect(() => {
@@ -219,7 +229,11 @@ export function Partitura({
     >
       {status === "loading" && <div role="status">Carregando partitura…</div>}
       {status === "error" && <div role="alert">Não foi possível renderizar a partitura.</div>}
-      <div ref={hostRef} data-partitura-renderer="" style={{ width: "100%", minWidth: 0, position: "relative" }} />
+      <div
+        ref={hostRef}
+        data-partitura-renderer=""
+        style={{ width: "100%", minWidth: 0, position: "relative" }}
+      />
     </div>
   )
 }

@@ -1,9 +1,10 @@
-import { useState } from "react";
-import { BotaoTutor as B, CampoTutor as F, Icon as G } from "../../compartilhado/ui";
-import type { ServicoMusica } from "../../api/musica/contrato";
-import type { SessaoAudio, Take } from "../../audio/sessao/SessaoAudio";
-import { CapturaAudio, SeletorMicrofone } from "../../audio/visualizacao/Controles";
-import { useYoutubeCaptura } from "./YoutubeCaptura";
+import { useState } from "react"
+
+import type { ServicoMusica } from "../../api/musica/contrato"
+import type { SessaoAudio, Take } from "../../audio/sessao/SessaoAudio"
+import { CapturaAudio, SeletorMicrofone } from "../../audio/visualizacao/Controles"
+import { BotaoTutor as B, CampoTutor as F, Icon as G } from "../../compartilhado/ui"
+import { useYoutubeCaptura } from "./YoutubeCaptura"
 
 export default function TutorGlobalHeader({
   audio,
@@ -14,16 +15,16 @@ export default function TutorGlobalHeader({
   take = null,
   aoCapturarParaStems,
 }: {
-  audio: SessaoAudio;
-  dispositivo: string;
-  setDispositivo: (id: string) => void;
-  openRag: () => void;
-  servicoMusica?: ServicoMusica | null;
-  take?: Take | null;
-  aoCapturarParaStems?: () => void;
+  audio: SessaoAudio
+  dispositivo: string
+  setDispositivo: (id: string) => void
+  openRag: () => void
+  servicoMusica?: ServicoMusica | null
+  take?: Take | null
+  aoCapturarParaStems?: () => void
 }) {
-  const [fonte, setFonte] = useState<"microfone" | "youtube">("microfone");
-  const yt = useYoutubeCaptura({ audio, servico: servicoMusica, take, aoCapturarParaStems });
+  const [fonte, setFonte] = useState<"microfone" | "youtube">("microfone")
+  const yt = useYoutubeCaptura({ audio, servico: servicoMusica, take, aoCapturarParaStems })
 
   return (
     <section className="tutor-global">
@@ -32,7 +33,13 @@ export default function TutorGlobalHeader({
           <G name={fonte === "youtube" ? "wave" : "mic"} />
           <span>
             <strong>Entrada de áudio</strong>
-            <small>{fonte === "youtube" ? (yt.titulo ? yt.titulo.slice(0, 26) : "YouTube Stream") : "Microfone local"}</small>
+            <small>
+              {fonte === "youtube"
+                ? yt.titulo
+                  ? yt.titulo.slice(0, 26)
+                  : "YouTube Stream"
+                : "Microfone local"}
+            </small>
           </span>
         </div>
         {servicoMusica && (
@@ -47,7 +54,10 @@ export default function TutorGlobalHeader({
           </select>
         )}
         {fonte === "microfone" ? (
-          <SeletorMicrofone id={dispositivo} selecionar={setDispositivo} />
+          <SeletorMicrofone
+            id={dispositivo}
+            selecionar={setDispositivo}
+          />
         ) : (
           <input
             type="url"
@@ -65,11 +75,19 @@ export default function TutorGlobalHeader({
           <G name="guitar" />
           <span>
             <strong>{fonte === "youtube" ? "Captura do YouTube" : "Captura de violão"}</strong>
-            <small>{fonte === "youtube" ? (yt.status || "Grava saída interna em WAV") : "Take temporário no navegador"}</small>
+            <small>
+              {fonte === "youtube"
+                ? yt.status || "Grava saída interna em WAV"
+                : "Take temporário no navegador"}
+            </small>
           </span>
         </div>
         {fonte === "microfone" ? (
-          <CapturaAudio sessao={audio} dispositivo={dispositivo} instrumento />
+          <CapturaAudio
+            sessao={audio}
+            dispositivo={dispositivo}
+            instrumento
+          />
         ) : (
           <div className="yt-capture-box">
             <div className="yt-inline-checks">
@@ -93,24 +111,45 @@ export default function TutorGlobalHeader({
             <div className="global-actions">
               {yt.fase === "parado" ? (
                 <>
-                  <B primary icon="play" disabled={!yt.url.trim() || Boolean(yt.baixandoFormato)} onClick={() => void yt.iniciar()}>
+                  <B
+                    primary
+                    icon="play"
+                    disabled={!yt.url.trim() || Boolean(yt.baixandoFormato)}
+                    onClick={() => void yt.iniciar()}
+                  >
                     Tocar e gravar
                   </B>
-                  <B icon="save" disabled={!yt.url.trim() || Boolean(yt.baixandoFormato)} onClick={() => void yt.baixarDireto("mp3")}>
+                  <B
+                    icon="save"
+                    disabled={!yt.url.trim() || Boolean(yt.baixandoFormato)}
+                    onClick={() => void yt.baixarDireto("mp3")}
+                  >
                     {yt.baixandoFormato === "mp3" ? "Baixando…" : "Direto .MP3"}
                   </B>
-                  <B icon="save" disabled={!yt.url.trim() || Boolean(yt.baixandoFormato)} onClick={() => void yt.baixarDireto("wav")}>
+                  <B
+                    icon="save"
+                    disabled={!yt.url.trim() || Boolean(yt.baixandoFormato)}
+                    onClick={() => void yt.baixarDireto("wav")}
+                  >
                     {yt.baixandoFormato === "wav" ? "Baixando…" : "Direto .WAV"}
                   </B>
                   {take && (
-                    <B disabled={yt.baixandoWav} onClick={() => void yt.baixarWav()}>
+                    <B
+                      disabled={yt.baixandoWav}
+                      onClick={() => void yt.baixarWav()}
+                    >
                       {yt.baixandoWav ? "Exportando…" : "WAV do take"}
                     </B>
                   )}
                 </>
               ) : (
                 <>
-                  <B primary icon="stop" disabled={yt.fase !== "capturando"} onClick={yt.pararEUsar}>
+                  <B
+                    primary
+                    icon="stop"
+                    disabled={yt.fase !== "capturando"}
+                    onClick={yt.pararEUsar}
+                  >
                     Parar e usar take
                   </B>
                   <B onClick={yt.cancelar}>Cancelar</B>
@@ -163,11 +202,14 @@ export default function TutorGlobalHeader({
         <div className="global-actions">
           <B icon="save">Salvar perfil</B>
           <B>Padrões IA</B>
-          <B primary onClick={openRag}>
+          <B
+            primary
+            onClick={openRag}
+          >
             Base de Conhecimento (RAG)…
           </B>
         </div>
       </div>
     </section>
-  );
+  )
 }

@@ -7,13 +7,13 @@
  * - Please do NOT modify this file.
  */
 
-const PACKAGE_VERSION = '3.0.11'
-const INTEGRITY_CHECKSUM = 'b71e2968b7bc7cd2b2b2da03bf1126f1'
-const IS_MOCKED_RESPONSE = Symbol('isMockedResponse')
+const PACKAGE_VERSION = "3.0.11"
+const INTEGRITY_CHECKSUM = "b71e2968b7bc7cd2b2b2da03bf1126f1"
+const IS_MOCKED_RESPONSE = Symbol("isMockedResponse")
 // Cache Storage is shared by the whole origin. Scope the cache name
 // to this registration so multiple workers do not overwrite each other.
 const ACTIVE_CLIENTS_CACHE_NAME = `msw:active-clients:${self.registration.scope}`
-const ACTIVE_CLIENTS_CACHE_KEY = '/__msw__/active-clients'
+const ACTIVE_CLIENTS_CACHE_KEY = "/__msw__/active-clients"
 
 const activeClientIds = new Set()
 /**
@@ -32,22 +32,22 @@ let isStoredActiveClientIdsOutdated = false
 let activeClientIdsStorePromise = Promise.resolve()
 const activeClientIdsRestorePromise = restoreActiveClientIds()
   .catch((error) => {
-    console.error('[MSW] Failed to restore the active clients:', error)
+    console.error("[MSW] Failed to restore the active clients:", error)
   })
   .finally(() => {
     hasRestoredActiveClientIds = true
   })
 
-addEventListener('install', function () {
+addEventListener("install", function () {
   self.skipWaiting()
 })
 
-addEventListener('activate', function (event) {
+addEventListener("activate", function (event) {
   event.waitUntil(self.clients.claim())
 })
 
-addEventListener('message', function (event) {
-  const clientId = Reflect.get(event.source || {}, 'id')
+addEventListener("message", function (event) {
+  const clientId = Reflect.get(event.source || {}, "id")
 
   if (!clientId || !self.clients) {
     return
@@ -59,9 +59,9 @@ addEventListener('message', function (event) {
       // otherwise storing them would persist an incomplete set.
       await activeClientIdsRestorePromise
 
-      if (event.data === 'CLIENT_CLOSE') {
+      if (event.data === "CLIENT_CLOSE") {
         const allClients = await self.clients.matchAll({
-          type: 'window',
+          type: "window",
         })
 
         activeClientIds.delete(clientId)
@@ -89,7 +89,7 @@ addEventListener('message', function (event) {
 
         if (client != null) {
           notifyClient(client, {
-            type: 'CLIENT_CLOSED',
+            type: "CLIENT_CLOSED",
           })
         }
 
@@ -109,7 +109,7 @@ addEventListener('message', function (event) {
       }
 
       switch (event.data) {
-        case 'KEEPALIVE_REQUEST': {
+        case "KEEPALIVE_REQUEST": {
           // Retry a failed store on the next keepalive so the storage
           // catches up with the in-memory state before the worker restarts.
           if (isStoredActiveClientIdsOutdated) {
@@ -117,14 +117,14 @@ addEventListener('message', function (event) {
           }
 
           notifyClient(client, {
-            type: 'KEEPALIVE_RESPONSE',
+            type: "KEEPALIVE_RESPONSE",
           })
           break
         }
 
-        case 'INTEGRITY_CHECK_REQUEST': {
+        case "INTEGRITY_CHECK_REQUEST": {
           notifyClient(client, {
-            type: 'INTEGRITY_CHECK_RESPONSE',
+            type: "INTEGRITY_CHECK_RESPONSE",
             payload: {
               packageVersion: PACKAGE_VERSION,
               checksum: INTEGRITY_CHECKSUM,
@@ -133,12 +133,12 @@ addEventListener('message', function (event) {
           break
         }
 
-        case 'MOCK_ACTIVATE': {
+        case "MOCK_ACTIVATE": {
           activeClientIds.add(clientId)
           await storeActiveClientIds()
 
           notifyClient(client, {
-            type: 'MOCKING_ENABLED',
+            type: "MOCKING_ENABLED",
             payload: {
               client: {
                 id: client.id,
@@ -153,28 +153,25 @@ addEventListener('message', function (event) {
   )
 })
 
-addEventListener('fetch', function (event) {
+addEventListener("fetch", function (event) {
   // Bypass top-level navigations that no page has initiated (e.g. opening
   // a new tab). Nothing ties such requests to any of the clients so they must
   // never be resolved against the request handlers of an unrelated client.
   if (
-    event.request.mode === 'navigate' &&
-    event.request.destination === 'document' &&
+    event.request.mode === "navigate" &&
+    event.request.destination === "document" &&
     // Safari: "clientId" is empty on every navigation.
     // Chrome: "clientId" is an empty string for navigations in a new tab.
     // In an existing tab, it points to the document being navigated away from.
-    event.clientId === '' &&
-    event.request.referrer === ''
+    event.clientId === "" &&
+    event.request.referrer === ""
   ) {
     return
   }
 
   // Opening the DevTools triggers the "only-if-cached" request
   // that cannot be handled by the worker. Bypass such requests.
-  if (
-    event.request.cache === 'only-if-cached' &&
-    event.request.mode !== 'same-origin'
-  ) {
+  if (event.request.cache === "only-if-cached" && event.request.mode !== "same-origin") {
     return
   }
 
@@ -216,7 +213,7 @@ async function restoreActiveClientIds() {
   }
 
   const windowClients = await self.clients.matchAll({
-    type: 'window',
+    type: "window",
   })
   const windowClientIds = new Set(windowClients.map((client) => client.id))
 
@@ -248,8 +245,7 @@ async function readStoredActiveClientIds() {
  * and an earlier success cannot clear the flag of a later failure.
  */
 function storeActiveClientIds() {
-  activeClientIdsStorePromise =
-    activeClientIdsStorePromise.then(writeActiveClientIds)
+  activeClientIdsStorePromise = activeClientIdsStorePromise.then(writeActiveClientIds)
   return activeClientIdsStorePromise
 }
 
@@ -263,7 +259,7 @@ async function writeActiveClientIds() {
     isStoredActiveClientIdsOutdated = false
   } catch (error) {
     isStoredActiveClientIdsOutdated = true
-    console.error('[MSW] Failed to store the active clients:', error)
+    console.error("[MSW] Failed to store the active clients:", error)
   }
 }
 
@@ -271,7 +267,7 @@ async function clearStoredActiveClientIds() {
   try {
     await caches.delete(ACTIVE_CLIENTS_CACHE_NAME)
   } catch (error) {
-    console.error('[MSW] Failed to clear the stored active clients:', error)
+    console.error("[MSW] Failed to clear the stored active clients:", error)
   }
 }
 
@@ -293,9 +289,7 @@ async function handleRequest(event) {
     }
 
     pending.add(responsePromise)
-    responsePromise
-      .finally(() => pending.delete(responsePromise))
-      .catch(() => {})
+    responsePromise.finally(() => pending.delete(responsePromise)).catch(() => {})
   }
 
   let response
@@ -308,7 +302,7 @@ async function handleRequest(event) {
     // can release the resources associated with this request.
     if (client && activeClientIds.has(client.id)) {
       notifyClient(client, {
-        type: 'REQUEST_ERROR',
+        type: "REQUEST_ERROR",
         payload: {
           request: {
             id: requestId,
@@ -333,9 +327,9 @@ async function handleRequest(event) {
     // source once both of its branches cancel) and would buffer the
     // entire stream into the unconsumed clone indefinitely.
     const isEventStreamResponse = response.headers
-      .get('content-type')
+      .get("content-type")
       ?.toLowerCase()
-      .startsWith('text/event-stream')
+      .startsWith("text/event-stream")
 
     // Clone the response so both the client and the library could consume it.
     const responseClone = isEventStreamResponse ? null : response.clone()
@@ -343,7 +337,7 @@ async function handleRequest(event) {
     notifyClient(
       client,
       {
-        type: 'RESPONSE',
+        type: "RESPONSE",
         payload: {
           isMockedResponse: IS_MOCKED_RESPONSE in response,
           request: {
@@ -359,9 +353,7 @@ async function handleRequest(event) {
           },
         },
       },
-      responseClone && responseClone.body
-        ? [serializedRequest.body, responseClone.body]
-        : [],
+      responseClone && responseClone.body ? [serializedRequest.body, responseClone.body] : [],
     )
   }
 
@@ -380,7 +372,7 @@ async function resolveMainClient(event) {
   // Navigations without a client (e.g. opening a link in a new tab, loading
   // an iframe, or any navigation in Safari) have to be traced back to the client
   // that has initiated them, never to the first available client.
-  if (event.request.mode === 'navigate' && event.clientId === '') {
+  if (event.request.mode === "navigate" && event.clientId === "") {
     return resolveNavigationClient(event)
   }
 
@@ -390,18 +382,18 @@ async function resolveMainClient(event) {
     return client
   }
 
-  if (client?.frameType === 'top-level') {
+  if (client?.frameType === "top-level") {
     return client
   }
 
   const allClients = await self.clients.matchAll({
-    type: 'window',
+    type: "window",
   })
 
   return allClients
     .filter((client) => {
       // Get only those clients that are currently visible.
-      return client.visibilityState === 'visible'
+      return client.visibilityState === "visible"
     })
     .find((client) => {
       // Find the client ID that's recorded in the
@@ -420,17 +412,17 @@ async function resolveNavigationClient(event) {
   const referrer = event.request.referrer
 
   // Navigations initiated by other origins have no client to resolve them.
-  if (referrer === '' || new URL(referrer).origin !== self.location.origin) {
+  if (referrer === "" || new URL(referrer).origin !== self.location.origin) {
     return undefined
   }
 
   const allClients = await self.clients.matchAll({
-    type: 'window',
+    type: "window",
     includeUncontrolled: true,
   })
 
   const topLevelClients = allClients.filter((client) => {
-    return client.frameType === 'top-level'
+    return client.frameType === "top-level"
   })
 
   // The referrer policy can trim the referrer down to the origin.
@@ -443,8 +435,7 @@ async function resolveNavigationClient(event) {
     ? []
     : allClients.filter((client) => {
         return (
-          (client.frameType === 'top-level' ||
-            activeClientIds.has(client.id)) &&
+          (client.frameType === "top-level" || activeClientIds.has(client.id)) &&
           getClientUrl(client) === referrer
         )
       })
@@ -452,8 +443,7 @@ async function resolveNavigationClient(event) {
   // The referrer cannot always be matched against the client
   // (e.g. the client has changed its URL via the History API).
   // In that case, any of the clients could have initiated the navigation.
-  const initiatorClients =
-    referrerClients.length > 0 ? referrerClients : topLevelClients
+  const initiatorClients = referrerClients.length > 0 ? referrerClients : topLevelClients
 
   // Never guess the initiator among multiple clients.
   // Bypass the navigation instead.
@@ -477,7 +467,7 @@ async function resolveNavigationClient(event) {
  */
 function getClientUrl(client) {
   const url = new URL(client.url)
-  url.hash = ''
+  url.hash = ""
 
   return url.href
 }
@@ -516,17 +506,15 @@ async function getResponse(event, client, requestId) {
     // Remove the "accept" header value that marked this request as passthrough.
     // This prevents request alteration and also keeps it compliant with the
     // user-defined CORS policies.
-    const acceptHeader = headers.get('accept')
+    const acceptHeader = headers.get("accept")
     if (acceptHeader) {
-      const values = acceptHeader.split(',').map((value) => value.trim())
-      const filteredValues = values.filter(
-        (value) => value !== 'msw/passthrough',
-      )
+      const values = acceptHeader.split(",").map((value) => value.trim())
+      const filteredValues = values.filter((value) => value !== "msw/passthrough")
 
       if (filteredValues.length > 0) {
-        headers.set('accept', filteredValues.join(', '))
+        headers.set("accept", filteredValues.join(", "))
       } else {
-        headers.delete('accept')
+        headers.delete("accept")
       }
     }
 
@@ -551,7 +539,7 @@ async function getResponse(event, client, requestId) {
   const clientMessage = await sendToClient(
     client,
     {
-      type: 'REQUEST',
+      type: "REQUEST",
       payload: {
         id: requestId,
         ...serializedRequest,
@@ -561,11 +549,11 @@ async function getResponse(event, client, requestId) {
   )
 
   switch (clientMessage.type) {
-    case 'MOCK_RESPONSE': {
+    case "MOCK_RESPONSE": {
       return respondWithMock(clientMessage.data, event)
     }
 
-    case 'PASSTHROUGH': {
+    case "PASSTHROUGH": {
       return passthrough(clientMessage.data)
     }
   }
@@ -586,7 +574,7 @@ function serializeError(error) {
   }
 
   return {
-    name: 'Error',
+    name: "Error",
     message: String(error),
   }
 }
@@ -609,10 +597,7 @@ function sendToClient(client, message, transferrables = []) {
       resolve(event.data)
     }
 
-    client.postMessage(message, [
-      channel.port2,
-      ...transferrables.filter(Boolean),
-    ])
+    client.postMessage(message, [channel.port2, ...transferrables.filter(Boolean)])
   })
 }
 
@@ -632,7 +617,7 @@ function notifyClient(client, message, transferrables = []) {
   } catch (error) {
     // A one-way message must never fail its caller (e.g. a transferable
     // that has already been detached must not reject a resolved request).
-    console.error('[MSW] Failed to notify the client:', error)
+    console.error("[MSW] Failed to notify the client:", error)
   }
 }
 
@@ -658,7 +643,7 @@ async function respondWithMock(response, event) {
   // and the stream will never complete, resulting in an empty document.
   // Buffering here keeps "event.respondWith()" pending (the navigation
   // cannot commit) until the entire body arrives from the client.
-  if (event.request.mode === 'navigate' && body instanceof ReadableStream) {
+  if (event.request.mode === "navigate" && body instanceof ReadableStream) {
     body = await new Response(body).arrayBuffer()
   }
 

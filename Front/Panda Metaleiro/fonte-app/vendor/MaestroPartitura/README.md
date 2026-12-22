@@ -71,23 +71,23 @@ Use esta alternativa apenas se preferir editar o código diretamente. A instala�
 
 ## 2. API pública
 
-| Propriedade | Tipo | Padrão | Uso |
-|---|---|---|---|
-| source | string / Document / Blob / null | Obrigatória | MusicXML bruto, URL de XML/MXL, Blob/File, Document. Null limpa. |
-| zoom | number | 1 | Escala do layout; intervalo 0,25–3, limitado automaticamente. |
-| backend | "svg" / "canvas" | "svg" | SVG recomendado para notação nítida; Canvas desenha pixels. |
-| showTitle | boolean | true | Exibe título e subtítulo. |
-| showComposer | boolean | true | Exibe compositor. |
-| showPartNames | boolean | true | Exibe nomes das partes/instrumentos. |
-| showMeasureNumbers | boolean | true | Exibe numeração dos compassos. |
-| compact | boolean | false | Reduz espaçamentos com a opção compact do OSMD. |
-| pageFormat | string | "Endless" | Formato de página reconhecido pelo motor, como A4 P e A4 L. |
-| ariaLabel | string | "Partitura musical" | Identificação acessível da região. |
-| className | string | — | Classe do contêiner externo. |
-| style | CSSProperties | — | Estilos do contêiner externo, incluindo o fundo. |
-| onReady | () => void | — | Primeira renderização concluída de cada carga. |
-| onRender | () => void | — | Cada renderização concluída, incluindo zoom/redimensionamento. |
-| onError | (error: Error) => void | — | Falha de importação, leitura, parsing ou desenho. |
+| Propriedade        | Tipo                            | Padrão              | Uso                                                              |
+| ------------------ | ------------------------------- | ------------------- | ---------------------------------------------------------------- |
+| source             | string / Document / Blob / null | Obrigatória         | MusicXML bruto, URL de XML/MXL, Blob/File, Document. Null limpa. |
+| zoom               | number                          | 1                   | Escala do layout; intervalo 0,25–3, limitado automaticamente.    |
+| backend            | "svg" / "canvas"                | "svg"               | SVG recomendado para notação nítida; Canvas desenha pixels.      |
+| showTitle          | boolean                         | true                | Exibe título e subtítulo.                                        |
+| showComposer       | boolean                         | true                | Exibe compositor.                                                |
+| showPartNames      | boolean                         | true                | Exibe nomes das partes/instrumentos.                             |
+| showMeasureNumbers | boolean                         | true                | Exibe numeração dos compassos.                                   |
+| compact            | boolean                         | false               | Reduz espaçamentos com a opção compact do OSMD.                  |
+| pageFormat         | string                          | "Endless"           | Formato de página reconhecido pelo motor, como A4 P e A4 L.      |
+| ariaLabel          | string                          | "Partitura musical" | Identificação acessível da região.                               |
+| className          | string                          | —                   | Classe do contêiner externo.                                     |
+| style              | CSSProperties                   | —                   | Estilos do contêiner externo, incluindo o fundo.                 |
+| onReady            | () => void                      | —                   | Primeira renderização concluída de cada carga.                   |
+| onRender           | () => void                      | —                   | Cada renderização concluída, incluindo zoom/redimensionamento.   |
+| onError            | (error: Error) => void          | —                   | Falha de importação, leitura, parsing ou desenho.                |
 
 As funções de callback não são dependências de recarga e devem terminar normalmente. O componente não controla o zoom; recebe o valor do componente pai. Não há botões, barras, seletores ou controles internos.
 

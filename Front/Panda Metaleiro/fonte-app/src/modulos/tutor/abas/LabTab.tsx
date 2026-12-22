@@ -1,6 +1,8 @@
-import { useMemo, useState } from "react";
-import { BotaoTutor as B, CampoTutor as F, Icon as G } from "../../../compartilhado/ui";
-import { Section, Waveform } from "../Paineis";
+import { useMemo, useState } from "react"
+
+import { BotaoTutor as B, CampoTutor as F, Icon as G } from "../../../compartilhado/ui"
+import { Section, Waveform } from "../Paineis"
+
 export default function LabTab() {
   return (
     <div className="lab-layout">
@@ -36,9 +38,15 @@ export default function LabTab() {
         </table>
       </Section>
       <div className="run-fusion">
-        <Section title="Runs para fusão" note="Escolha os melhores ou some a bagunça toda">
+        <Section
+          title="Runs para fusão"
+          note="Escolha os melhores ou some a bagunça toda"
+        >
           {["Afinação", "Harmonia", "Transcrição", "Ritmo", "Estrutura", "Loudness"].map((x, i) => (
-            <F label={x} key={x}>
+            <F
+              label={x}
+              key={x}
+            >
               <select>
                 <option>Run #{12 - i} · melhor score</option>
                 <option>Run #{5 + i} · anterior</option>
@@ -48,14 +56,23 @@ export default function LabTab() {
           <label className="check-line">
             <input type="checkbox" /> Somar todos os ritmos
           </label>
-          <B primary className="full">
+          <B
+            primary
+            className="full"
+          >
             Fundir Análises Selecionadas (Partitura + RAG)
           </B>
         </Section>
       </div>
-      <Section title="Execuções (Runs)" className="runs-list">
+      <Section
+        title="Execuções (Runs)"
+        className="runs-list"
+      >
         {Array.from({ length: 5 }).map((_, i) => (
-          <div className="run-row" key={i}>
+          <div
+            className="run-row"
+            key={i}
+          >
             <span>#{12 - i}</span>
             <div>
               <strong>
@@ -78,5 +95,5 @@ export default function LabTab() {
         ))}
       </Section>
     </div>
-  );
+  )
 }

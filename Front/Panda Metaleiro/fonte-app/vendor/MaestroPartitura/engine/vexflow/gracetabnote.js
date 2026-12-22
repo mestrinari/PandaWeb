@@ -7,16 +7,17 @@
 // to be rendered on a tab stave.
 //
 // See `tests/gracetabnote_tests.js` for usage examples.
-
-import { Vex } from './vex';
-import { TabNote } from './tabnote';
+import { TabNote } from "./tabnote"
+import { Vex } from "./vex"
 
 export class GraceTabNote extends TabNote {
-  static get CATEGORY() { return 'gracetabnotes'; }
+  static get CATEGORY() {
+    return "gracetabnotes"
+  }
 
   constructor(note_struct) {
-    super(note_struct, false);
-    this.setAttribute('type', 'GraceTabNote');
+    super(note_struct, false)
+    this.setAttribute("type", "GraceTabNote")
 
     Vex.Merge(this.render_options, {
       // vertical shift from stave line
@@ -24,16 +25,18 @@ export class GraceTabNote extends TabNote {
       // grace glyph scale
       scale: 0.6,
       // grace tablature font
-      font: '7.5pt Arial',
-    });
+      font: "7.5pt Arial",
+    })
 
-    this.updateWidth();
+    this.updateWidth()
   }
 
-  getCategory() { return GraceTabNote.CATEGORY; }
+  getCategory() {
+    return GraceTabNote.CATEGORY
+  }
 
   draw() {
-    super.draw();
-    this.setRendered();
+    super.draw()
+    this.setRendered()
   }
 }

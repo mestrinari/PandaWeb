@@ -1,58 +1,44 @@
-import { baixarPdfTexto } from "../../../compartilhado/pdf";
-import PainelMochila from "../PainelMochila";
-import { ANOTACAO_INICIAL, esquemaAnotacaoMochila } from "../persistencia/esquemas";
-import { usePersistenciaMochila } from "../persistencia/usePersistenciaMochila";
+import EntradaConta from "../integracao/EntradaConta"
+import { useEffect, useState } from "react"
+
+import PainelMochila from "../PainelMochila"
+import AnotacoesPessoais from "../anotacoes/AnotacoesPessoais"
+import { type SessaoAnotacoes, particaoSessao } from "../anotacoes/contratos"
+import {
+  firebaseConfigurado,
+  observarLoginAnotacoes,
+  sairAnotacoes,
+} from "../anotacoes/firebase"
+import AnotacaoLocalLegada from "./AnotacaoLocalLegada"
 
 export default function AnotacaoTab() {
-  const {
-    valor: anotacao,
-    atualizar: atualizarAnotacao,
-    statusTexto,
-  } = usePersistenciaMochila("mochila/anotacao", esquemaAnotacaoMochila, ANOTACAO_INICIAL);
-
+  const [sessao, setSessao] = useState<SessaoAnotacoes | null>(null)
+  const [pronto, setPronto] = useState(false)
+  useEffect(() => {
+    if (!firebaseConfigurado) return
+    return observarLoginAnotacoes((s) => {
+      setSessao(s)
+      setPronto(true)
+    })
+  }, [])
+  if (!firebaseConfigurado) return <AnotacaoLocalLegada />
   return (
     <PainelMochila
-      title="Anotação"
-      detail="Guarde ideias de riffs, dúvidas ou o que funcionou no último ensaio."
+      title="Anotações"
+      detail="Ideias e rascunhos pessoais, salvos no dispositivo e sincronizados com sua conta."
       icon="file"
     >
-      <label className="mochila-label" style={{ marginBottom: 16 }}>
-        Título
-        <input
-          className="mochila-input"
-          placeholder="Ex.: Ideias para o próximo ensaio"
-          value={anotacao.titulo}
-          onChange={(e) => atualizarAnotacao((ant) => ({ ...ant, titulo: e.target.value }))}
+      {!pronto ? (
+        <p role="status">Recuperando sua sessão…</p>
+      ) : sessao ? (
+        <AnotacoesPessoais
+          key={particaoSessao(sessao)}
+          sessao={sessao}
+          sair={sairAnotacoes}
         />
-      </label>
-      <label className="mochila-label">
-        Minhas anotações
-        <textarea
-          className="mochila-textarea"
-          placeholder="O que descobri hoje no violão?"
-          value={anotacao.texto}
-          onChange={(e) => atualizarAnotacao((ant) => ({ ...ant, texto: e.target.value }))}
-        />
-      </label>
-      <div className="mochila-row-wrap" style={{ justifyContent: "space-between" }}>
-        <p className="mochila-nota-rodape" style={{ marginTop: 0 }}>
-          {statusTexto}
-        </p>
-        <button
-          type="button"
-          className="mochila-btn"
-          disabled={!anotacao.titulo.trim() && !anotacao.texto.trim()}
-          onClick={() =>
-            baixarPdfTexto({
-              titulo: anotacao.titulo.trim() || "Anotacao Mochila",
-              subtitulo: "Panda Metaleiro · Mochila",
-              blocos: [anotacao.texto || "(Sem texto)"],
-            })
-          }
-        >
-          Baixar PDF ↓
-        </button>
-      </div>
+      ) : (
+        <EntradaConta descricao="Entre para acessar suas anotações pessoais neste dispositivo e em outros navegadores." />
+      )}
     </PainelMochila>
-  );
+  )
 }
