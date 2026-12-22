@@ -1,4 +1,5 @@
 import { PUBLICACAO_EQUIPE } from "../compartilhado/publicacaoEquipe"
+import { sessaoLogin } from "./sessaoLogin"
 
 let tokenManual = ""
 
@@ -8,7 +9,7 @@ export function definirTokenApi(token: string) {
 }
 
 export async function obterTokenApi(renovar = false): Promise<string | undefined> {
-  if (tokenManual && !PUBLICACAO_EQUIPE) return tokenManual
+  if (!PUBLICACAO_EQUIPE) return (await sessaoLogin.obterToken(undefined, renovar)) || tokenManual || undefined
   const { firebaseConfigurado, obterAuthAnotacoes } = await import("./firebaseAuth")
   if (!firebaseConfigurado) {
     if (PUBLICACAO_EQUIPE) throw new Error("Não foi possível conectar sua conta ao serviço de estudos.")

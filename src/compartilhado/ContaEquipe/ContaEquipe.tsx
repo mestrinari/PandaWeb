@@ -2,9 +2,10 @@ import { consultarSessaoSite, type EstadoSessaoSite, URL_ENTRADA_SITE } from "..
 import BotaoSairConta from "../BotarSairConta/BotaoSairConta"
 import { PUBLICACAO_EQUIPE } from "../publicacaoEquipe"
 import "./contaEquipe.css"
+import ContaApi from "../ContaApi/ContaApi"
 
 export default function ContaEquipe({ estado }: { estado: EstadoSessaoSite }) {
-  if (!PUBLICACAO_EQUIPE) return null
+  if (!PUBLICACAO_EQUIPE) return <ContaApi />
   return <div className="conta-equipe">
     <span role="status">{estado === "autenticado" ? "Conta da equipe conectada" :
       estado === "inativo" || estado === "verificando" ? "Verificando sua conta…" :

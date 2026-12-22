@@ -1,5 +1,5 @@
 import { obterTokenApi } from "../autenticacao"
-import { PUBLICACAO_EQUIPE, origemPublicacao } from "../../compartilhado/publicacaoEquipe"
+import { PUBLICACAO_EQUIPE } from "../../compartilhado/publicacaoEquipe"
 import {
   type ClientInstance,
   type Transport,
@@ -8,11 +8,12 @@ import {
 } from "../kubb/.kubb/client"
 import { MaestroError } from "./erros"
 
-export const MAESTRO_URL_PADRAO = PUBLICACAO_EQUIPE ? origemPublicacao() : import.meta.env.VITE_MAESTRO_API_URL || "https://localhost:7174"
+import { normalizarBaseUrlMaestro, obterUrlMaestroSalva } from "../configuracao"
+export { MAESTRO_URL_PADRAO, CHAVE_STORAGE_URL_MAESTRO, normalizarBaseUrlMaestro, obterUrlMaestroSalva, salvarUrlMaestro } from "../configuracao"
 export const MAESTRO_REFERENCIA_PADRAO = 440
 export const MAESTRO_REFERENCIA_MIN = 420
 export const MAESTRO_REFERENCIA_MAX = 460
-export const CHAVE_STORAGE_URL_MAESTRO = "panda-metaleiro:maestro-base-url"
+
 
 export const ACIDENTES_MAESTRO_VALIDOS = [
   "natural",
@@ -23,37 +24,6 @@ export const ACIDENTES_MAESTRO_VALIDOS = [
 ] as const
 
 export type AcidenteMaestro = (typeof ACIDENTES_MAESTRO_VALIDOS)[number]
-
-export function normalizarBaseUrlMaestro(url?: string): string {
-  if (PUBLICACAO_EQUIPE) return origemPublicacao()
-  const limpa = (url ?? "").trim()
-  if (!limpa) return MAESTRO_URL_PADRAO
-  return limpa.replace(/\/+$/, "").replace(/\/api\/v1$/i, "")
-}
-
-export function obterUrlMaestroSalva(): string {
-  if (PUBLICACAO_EQUIPE) return origemPublicacao()
-  if (typeof window === "undefined") return MAESTRO_URL_PADRAO
-  try {
-    const salva = window.localStorage.getItem(CHAVE_STORAGE_URL_MAESTRO)
-    return salva ? normalizarBaseUrlMaestro(salva) : MAESTRO_URL_PADRAO
-  } catch {
-    return MAESTRO_URL_PADRAO
-  }
-}
-
-export function salvarUrlMaestro(url: string): string {
-  if (PUBLICACAO_EQUIPE) return origemPublicacao()
-  const normalizada = normalizarBaseUrlMaestro(url)
-  if (typeof window !== "undefined") {
-    try {
-      window.localStorage.setItem(CHAVE_STORAGE_URL_MAESTRO, normalizada)
-    } catch {
-      /* storage indisponível */
-    }
-  }
-  return normalizada
-}
 
 export function ehIdNotaValido(id: number | null | undefined): id is number {
   return typeof id === "number" && Number.isInteger(id) && id >= 0
@@ -163,12 +133,10 @@ export function criarClienteMaestro(
     headers: {
       Accept: "application/json",
     },
+    auth: () => normalizarBaseUrlMaestro(opcoes.baseURL) === obterUrlMaestroSalva()
+      ? obterTokenApi() : undefined,
     transport: async (request) => {
-      const token = await obterTokenApi()
-      const headers = new Headers(request.headers)
-      if (token) headers.set("Authorization", `Bearer ${token}`)
-      const autenticada = { ...request, headers: Object.fromEntries(headers.entries()) }
-      const response = await (opcoes.transport ? opcoes.transport(autenticada) : defaultTransport(autenticada))
+      const response = await (opcoes.transport ? opcoes.transport(request) : defaultTransport(request))
       const webResponse = "webResponse" in response ? response.webResponse : response
       if (PUBLICACAO_EQUIPE && webResponse.status === 403) {
         const [{ revalidarContaDivergente }, { obterAuthAnotacoes }] = await Promise.all([import("../sessaoAccess"), import("../firebaseAuth")])

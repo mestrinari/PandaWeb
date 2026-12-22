@@ -3,6 +3,7 @@ import { PUBLICACAO_EQUIPE } from "../../../compartilhado/publicacaoEquipe"
 import { estadoSessaoAccess, observarEstadoAccess } from "../../../api/sessaoAccess"
 import { entrarAnotacoes } from "../anotacoes/firebase"
 import { estadoSessaoSite, observarSessaoSite, URL_ENTRADA_SITE } from "../../../api/sessaoSite"
+import FormularioLogin from "../../../compartilhado/ContaApi/FormularioLogin"
 
 export default function EntradaConta({ descricao }: { descricao: string }) {
   const estado = useSyncExternalStore(observarEstadoAccess, estadoSessaoAccess, estadoSessaoAccess)
@@ -22,5 +23,5 @@ export default function EntradaConta({ descricao }: { descricao: string }) {
       {erro && <p role="alert">{erro}</p>}
     </div>
   )
-  return <div><p>{descricao}</p><button type="button" className="mochila-btn" onClick={entrar}>Entrar com Google</button>{erro && <p role="alert">{erro}</p>}</div>
+  return <div><p>{descricao}</p><FormularioLogin /></div>
 }

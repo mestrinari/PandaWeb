@@ -1,0 +1,26 @@
+.login-conta {
+  width: min(100%, 420px);
+  color: var(--text);
+}
+.login-conta fieldset {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.login-conta legend { margin-bottom: 12px; font-weight: 700; }
+.login-conta input {
+  box-sizing: border-box;
+  min-height: 44px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+.login-conta input:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.login-conta .login-conta-ajuda { font-size: .85rem; line-height: 1.5; }
