@@ -38,10 +38,10 @@ export const CONFIGURACOES_SUBDIVISAO: Record<TipoSubdivisao, ConfiguracaoSubdiv
 }
 
 export const REFERENCIAS_AUDIO: ReferenciaAudio[] = [
-  { tipo: "clique", nome: "Clique", atalho: "CL", cor: "#60a5fa" },
-  { tipo: "grave", nome: "Grave", atalho: "GR", cor: "#f59e0b" },
-  { tipo: "madeira", nome: "Madeira", atalho: "MD", cor: "#a78bfa" },
-  { tipo: "cowbell", nome: "Cowbell", atalho: "CB", cor: "#34d399" },
+  { tipo: "clique", nome: "Clique", atalho: "CL", cor: "var(--cyan)" },
+  { tipo: "grave", nome: "Grave", atalho: "GR", cor: "var(--amber)" },
+  { tipo: "madeira", nome: "Madeira", atalho: "MD", cor: "var(--secondary)" },
+  { tipo: "cowbell", nome: "Cowbell", atalho: "CB", cor: "var(--green)" },
 ]
 
 export function criarInstrumentos(): InstrumentosMetrônomo {

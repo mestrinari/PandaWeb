@@ -115,7 +115,7 @@ export default function Afinador() {
           <i
             style={{
               left: 50 + n.cents + "%",
-              background: aligned ? "#63e6c5" : "#ffc576",
+              background: aligned ? "var(--green)" : "var(--amber)",
             }}
           />
         )}

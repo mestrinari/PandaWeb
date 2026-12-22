@@ -20,11 +20,11 @@
   max-width: min(100%, 19rem);
 }
 .audio-acao-principal {
-  background: var(--cyan-strong, #78ba96);
-  color: var(--bg, #17231b);
   display: inline-flex;
   gap: 0.35rem;
   align-items: center;
+  color: var(--on-accent);
+  background: var(--accent);
 }
 .audio-medidor {
   display: grid;
@@ -37,7 +37,7 @@
   width: 100%;
   height: 0.55rem;
   border-radius: 0.25rem;
-  background: #22362d;
+  background: var(--panel-3);
 }
 .audio-mensagem {
   overflow-wrap: anywhere;
@@ -64,7 +64,7 @@
   left: 0;
   width: 2px;
   pointer-events: none;
-  background: #e9ad59;
+  background: var(--red);
 }
 .audio-posicao {
   min-width: min(100%, 9rem);

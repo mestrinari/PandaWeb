@@ -1,13 +1,13 @@
 .mochila-shell {
   min-height: 100vh;
-  background: #f5f4e9;
-  color: #233f31;
+  background: var(--panel-2);
+  color: var(--text);
   outline: none;
 }
 
 .mochila-header {
-  border-bottom: 1px solid #dbe0cb;
-  background: #fffdf4;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--panel);
 }
 
 .mochila-header-inner {
@@ -39,24 +39,23 @@
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: #294e3e;
-  color: #f5eccf;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .mochila-brand strong {
   display: block;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.25rem;
   line-height: 1.2;
 }
 
 .mochila-brand span {
   font-size: 0.875rem;
-  color: #526652;
+  color: var(--muted);
 }
 
 .mochila-container {
-  max-width: 1300px;
   margin: 0 auto;
   padding: 20px clamp(20px, 3vw, 32px) 32px;
 }
@@ -68,8 +67,8 @@
   min-height: 205px;
   overflow: hidden;
   border-radius: 26px;
-  background: linear-gradient(112deg, #193b2f, #345941);
-  color: #fffbea;
+  background: var(--brand-gradient);
+  color: var(--on-accent);
 }
 
 .mochila-hero-copy {
@@ -83,12 +82,12 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  color: #e1e9c3;
+  color: var(--text);
 }
 
 .mochila-hero-copy h1 {
   margin: 8px 0;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2.4rem, 4vw, 3.6rem);
   font-weight: 700;
   line-height: 1.05;
@@ -100,7 +99,7 @@
   max-width: 24rem;
   font-size: 0.96rem;
   line-height: 1.55;
-  color: #f1eddb;
+  color: var(--text);
 }
 
 .mochila-hero-art {
@@ -126,8 +125,8 @@
   gap: 8px;
   padding: 8px;
   border-radius: 14px;
-  border: 1px solid #dce1ce;
-  background: #fffdf4;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
 }
 
 .mochila-abas .lista-abas button {
@@ -139,7 +138,7 @@
   border-radius: 11px;
   border: 1px solid transparent;
   background: transparent;
-  color: #294334;
+  color: var(--text);
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
@@ -149,13 +148,13 @@
 }
 
 .mochila-abas .lista-abas button:hover {
-  background: #e9efd9;
+  background: var(--panel-2);
 }
 
 .mochila-abas .lista-abas button[aria-selected="true"] {
-  background: #284e3e;
-  border-color: #284e3e;
-  color: #fffbed;
+  background: var(--accent);
+  border-color: var(--line);
+  color: var(--on-accent);
 }
 
 .mochila-abas .lista-abas button small {
@@ -165,10 +164,10 @@
 .mochila-panel {
   min-width: 0;
   border-radius: 22px;
-  border: 1px solid #dce1cd;
-  background: #fffdf5;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
   padding: 22px 24px;
-  box-shadow: 0 4px 15px rgba(32, 62, 38, 0.06);
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--shadow-color) 6%, transparent);
 }
 
 .mochila-panel-head {
@@ -182,16 +181,16 @@
   width: 44px;
   height: 44px;
   flex-shrink: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   display: grid;
   place-items: center;
-  background: #e6edd6;
-  color: #355840;
+  background: var(--panel-2);
+  color: var(--text);
 }
 
 .mochila-panel-head h2 {
   margin: 0;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 700;
   line-height: 1.2;
@@ -200,7 +199,7 @@
 .mochila-panel-head p {
   margin: 4px 0 0;
   font-size: 0.875rem;
-  color: #526652;
+  color: var(--muted);
 }
 
 .mochila-eyebrow {
@@ -208,7 +207,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.17em;
-  color: #536c48;
+  color: var(--muted);
 }
 
 .mochila-btn {
@@ -218,10 +217,10 @@
   gap: 8px;
   min-height: 44px;
   padding: 0 16px;
-  border-radius: 12px;
-  border: 1px solid #cbd3ba;
-  background: #f8faef;
-  color: #294334;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+  color: var(--text);
   font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
@@ -229,7 +228,7 @@
 }
 
 .mochila-btn:hover:not(:disabled) {
-  background: #e9efd9;
+  background: var(--panel-2);
 }
 
 .mochila-btn:disabled {
@@ -238,13 +237,13 @@
 }
 
 .mochila-btn--primario {
-  border-color: #284e3e;
-  background: #284e3e;
-  color: #fffbed;
+  border-color: var(--line);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .mochila-btn--primario:hover:not(:disabled) {
-  background: #39634a;
+  background: var(--accent);
 }
 
 .mochila-btn--full {
@@ -260,7 +259,7 @@
   display: block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #475947;
+  color: var(--muted);
 }
 
 .mochila-input,
@@ -270,9 +269,9 @@
   margin-top: 4px;
   padding: 10px 12px;
   border-radius: 11px;
-  border: 1px solid #cbd3ba;
-  background: #ffffff;
-  color: #233f31;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+  color: var(--text);
   font-size: 0.9rem;
 }
 
@@ -308,44 +307,51 @@
 }
 
 .mochila-tuner-box {
-  border: 1px solid #e1e6d3;
-  background: #f1f4e6;
+  border: 1px solid var(--line-soft);
+  background: var(--panel-2);
 }
 
 .mochila-metro-box {
-  border: 1px solid #e7ddc2;
-  background: #f7f0df;
+  border: 1px solid var(--line-soft);
+  background: var(--panel-2);
 }
 
 .mochila-big-value {
   margin: 4px 0 0;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 54px;
   font-weight: 700;
   line-height: 1;
-  color: #294938;
+  color: var(--text);
 }
 
 .mochila-metro-value {
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 54px;
   line-height: 1;
-  color: #5b4531;
+  color: var(--text);
 }
 
 .mochila-sub {
   margin: 8px 0 0;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #475947;
+  color: var(--muted);
 }
 
 .mochila-meter {
   position: relative;
   margin-top: 20px;
   height: 10px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #e3ba85 0 42%, #91af78 42% 58%, #e3ba85 58%);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--red),
+    var(--amber) 35%,
+    var(--green) 48% 52%,
+    var(--amber) 65%,
+    var(--red)
+  );
 }
 
 .mochila-meter-needle {
@@ -354,8 +360,8 @@
   width: 4px;
   height: 18px;
   border-radius: 4px;
-  background: #24513c;
   transform: translateX(-50%);
+  background: var(--text);
 }
 
 .mochila-meter-scale {
@@ -364,7 +370,7 @@
   margin-top: 8px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #526652;
+  color: var(--muted);
 }
 
 .mochila-row-wrap {
@@ -387,7 +393,7 @@
   width: 100%;
   margin-top: 16px;
   min-height: 32px;
-  accent-color: #486b45;
+  accent-color: var(--accent);
 }
 
 .mochila-beats {
@@ -400,25 +406,25 @@
 .mochila-beat {
   width: 12px;
   height: 12px;
-  border-radius: 999px;
-  border: 1px solid #849776;
-  background: #fffdf0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--panel);
 }
 
 .mochila-beat--ativo {
-  background: #355c41;
+  background: var(--accent);
 }
 
 .mochila-card {
   border-radius: 16px;
-  border: 1px solid #dce1cb;
-  background: #f1f4e5;
+  border: 1px solid var(--line-soft);
+  background: var(--panel-2);
   padding: 16px;
 }
 
 .mochila-card h3 {
   margin: 4px 0 12px;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 700;
 }
@@ -436,34 +442,34 @@
   border-radius: 8px;
   display: grid;
   place-items: center;
-  background: #fffdf4;
-  color: #294434;
+  background: var(--panel);
+  color: var(--text);
   font-size: 0.875rem;
   font-weight: 700;
 }
 
 .mochila-note-pill--root {
-  background: #335642;
-  color: #fffcef;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .mochila-ex-card {
   border-radius: 16px;
-  border: 1px solid #d8dfc7;
-  background: #f3f5e8;
+  border: 1px solid var(--line-soft);
+  background: var(--panel-2);
   padding: 16px;
   text-align: left;
   cursor: pointer;
 }
 
 .mochila-ex-card:hover {
-  background: #e8efd9;
+  background: var(--panel-2);
 }
 
 .mochila-ex-card strong {
   display: block;
   margin-top: 12px;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.2rem;
 }
 
@@ -473,21 +479,21 @@
   margin: auto;
   overflow: auto;
   border-radius: 24px;
-  border: 1px solid #afbfa3;
-  background: #fffdf5;
+  border: 1px solid var(--line);
+  background: var(--panel);
   padding: 24px;
-  color: #243e30;
-  box-shadow: 0 24px 60px rgba(16, 40, 28, 0.35);
+  color: var(--text);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--shadow-color) 35%, transparent);
 }
 
 .mochila-dialog::backdrop {
-  background: rgba(25, 49, 38, 0.65);
+  background: var(--backdrop);
 }
 
 .mochila-progress-box {
   margin-bottom: 16px;
-  border-radius: 12px;
-  background: #e9eedb;
+  border-radius: var(--radius-md);
+  background: var(--panel-2);
   padding: 12px;
 }
 
@@ -496,7 +502,7 @@
   width: 100%;
   height: 8px;
   margin-top: 8px;
-  accent-color: #416b48;
+  accent-color: var(--accent);
 }
 
 .mochila-plan-list {
@@ -512,9 +518,9 @@
   align-items: center;
   gap: 8px;
   padding: 0 12px;
-  border-radius: 12px;
-  border: 1px solid #dce1cb;
-  background: #f7f7ec;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
 }
 
 .mochila-plan-label {
@@ -535,13 +541,15 @@
 .mochila-alerta {
   margin-top: 12px;
   font-size: 0.875rem;
-  color: #8e3d2e;
+  color: var(--amber);
+  background: var(--warning-bg);
+  border-color: var(--warning-line);
 }
 
 .mochila-nota-rodape {
   margin: 12px 0 0;
   font-size: 0.875rem;
-  color: #526652;
+  color: var(--muted);
 }
 
 .mochila-coluna-ferramenta {
@@ -560,10 +568,10 @@
 .mochila-chip-modo {
   min-height: 36px;
   padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid #cbd3ba;
-  background: #f8faef;
-  color: #294334;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+  color: var(--text);
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
@@ -573,13 +581,13 @@
 }
 
 .mochila-chip-modo:hover {
-  background: #e9efd9;
+  background: var(--panel-2);
 }
 
 .mochila-chip-modo--ativo {
-  border-color: #284e3e;
-  background: #284e3e;
-  color: #fffbed;
+  border-color: var(--line);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .mochila-estudio-wrap {
@@ -590,10 +598,10 @@
 .mochila-aviso-banner {
   margin: 0 0 12px;
   padding: 10px 14px;
-  border-radius: 12px;
-  border: 1px solid #c9d6b3;
-  background: #e9f0da;
-  color: #234332;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-soft);
+  background: var(--panel-2);
+  color: var(--text);
   font-size: 0.875rem;
 }
 
@@ -601,8 +609,8 @@
   margin-top: 22px;
   padding: 16px;
   border-radius: 16px;
-  border: 1px solid #d5ddc5;
-  background: #f5f7ec;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
 }
 
 .mochila-kubb-grid {
@@ -617,15 +625,15 @@
   flex-direction: column;
   gap: 2px;
   padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid #dce1cb;
-  background: #fffdf5;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
 }
 
 .mochila-kubb-item strong {
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.1rem;
-  color: #284e3e;
+  color: var(--text);
 }
 
 .mochila-kubb-item span {
@@ -635,7 +643,7 @@
 
 .mochila-kubb-item small {
   font-size: 0.78rem;
-  color: #526652;
+  color: var(--muted);
 }
 
 .mochila-check-inline {
@@ -645,7 +653,7 @@
   min-height: 40px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #233f31;
+  color: var(--text);
   cursor: pointer;
 }
 
@@ -662,7 +670,7 @@
   gap: 4px;
   min-width: 68px;
   padding: 6px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   border: 1px solid #cbd3ba;
   background: #fffdf5;
   color: #233f31;
@@ -675,7 +683,7 @@
 }
 
 .mochila-tecla--ativa {
-  box-shadow: 0 0 0 2px #284e3e;
+  box-shadow: 0 0 0 2px var(--cyan);
 }
 
 .mochila-tecla-btn {
@@ -701,19 +709,19 @@
 
 .mochila-enarmonia-chip {
   padding: 2px 6px;
-  border-radius: 6px;
-  border: 1px solid #b8c4a4;
-  background: #eef2e1;
-  color: #233f31;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
   font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .mochila-enarmonia-chip--ativa {
-  border-color: #284e3e;
-  background: #284e3e;
-  color: #fffbed;
+  border-color: var(--line);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .mochila-escala-lista {
@@ -731,28 +739,28 @@
   gap: 2px;
   padding: 8px 10px;
   border-radius: 10px;
-  border: 1px solid #dce1cb;
-  background: #fffdf5;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
 }
 
 .mochila-escala-item strong {
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1rem;
-  color: #284e3e;
+  color: var(--text);
 }
 
 .mochila-escala-item small {
   font-size: 0.74rem;
-  color: #526652;
+  color: var(--muted);
 }
 
 .mochila-shell .t-modal {
   width: min(38rem, calc(100% - 2rem));
   border-radius: 22px;
-  border: 1px solid #afbfa3;
-  background: #fffdf5;
-  color: #233f31;
-  box-shadow: 0 24px 60px rgba(16, 40, 28, 0.35);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--shadow-color) 35%, transparent);
 }
 
 .mochila-shell .t-modal header {
@@ -760,8 +768,8 @@
   align-items: flex-start;
   gap: 12px;
   padding: 18px 22px;
-  border-bottom: 1px solid #e1e6d3;
-  background: #f6f7ec;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--panel);
 }
 
 .mochila-shell .t-modal header > div {
@@ -770,23 +778,23 @@
 
 .mochila-shell .t-modal header h2 {
   margin: 0;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.35rem;
 }
 
 .mochila-shell .t-modal header p {
   margin: 4px 0 0;
   font-size: 0.85rem;
-  color: #526652;
+  color: var(--muted);
 }
 
 .mochila-shell .t-modal header button {
   min-width: 36px;
   min-height: 36px;
   border-radius: 10px;
-  border: 1px solid #cbd3ba;
-  background: #fffdf5;
-  color: #233f31;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+  color: var(--text);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -795,11 +803,11 @@
 .mochila-shell .t-modal .t-modal-icon {
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   display: grid;
   place-items: center;
-  background: #284e3e;
-  color: #f5eccf;
+  background: var(--accent);
+  color: var(--on-accent);
   flex-shrink: 0;
 }
 
@@ -809,8 +817,8 @@
 
 .mochila-shell .t-modal footer {
   padding: 14px 22px 18px;
-  border-top: 1px solid #e1e6d3;
-  background: #fafaf2;
+  border-top: 1px solid var(--line-soft);
+  background: var(--panel);
 }
 
 @media (max-width: 960px) {
@@ -825,4 +833,18 @@
   .mochila-grid-4 {
     grid-template-columns: 1fr;
   }
+}
+
+.mochila-hero-copy :is(h1, p),
+.mochila-hero-kicker {
+  color: var(--on-accent);
+}
+
+.mochila-shell .t-modal > header {
+  color: var(--text);
+}
+.mochila-aviso-banner {
+  background: var(--success-bg);
+  color: var(--text);
+  border-color: var(--success-line);
 }

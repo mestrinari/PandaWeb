@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 
+import { useTheme } from "styled-components"
 import WaveSurfer from "wavesurfer.js"
 
 import type { SessaoAudio, Take } from "../sessao/SessaoAudio"
@@ -13,6 +14,8 @@ export default function Onda({
   sessao: SessaoAudio
   tocando: boolean
 }) {
+  const tema = useTheme()
+  const ondaRef = useRef<WaveSurfer | null>(null)
   const container = useRef<HTMLDivElement>(null)
   const cursor = useRef<HTMLSpanElement>(null)
   const [erro, setErro] = useState(false)
@@ -27,13 +30,14 @@ export default function Onda({
         height: 64,
         normalize: false,
         interact: true,
-        waveColor: "#819776",
-        progressColor: "#819776",
+        waveColor: "currentColor",
+        progressColor: "currentColor",
         cursorWidth: 0,
         barWidth: 2,
         barGap: 1,
         barRadius: 1,
       })
+      ondaRef.current = onda
       onda.on("interaction", (posicao) => sessao.buscar(posicao))
       void onda.load("", take.picos, take.duracao).catch(() => {
         if (!desmontado) setErro(true)
@@ -45,9 +49,14 @@ export default function Onda({
     }
     return () => {
       desmontado = true
+      ondaRef.current = null
       onda?.destroy()
     }
   }, [take, sessao])
+
+  useEffect(() => {
+    ondaRef.current?.setOptions({ waveColor: tema.onda, progressColor: tema.forte })
+  }, [tema, take, sessao])
 
   useEffect(() => {
     let quadro = 0

@@ -1,4 +1,4 @@
-.shell {
+:where(.partitura-page, .partitura-score) :is(.shell, .osmd-shell) {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -6,27 +6,27 @@
   width: 100%;
 }
 
-.toolbar {
+:where(.partitura-page, .partitura-score) :is(.toolbar, .osmd-toolbar) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
   padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid #d5ddc5;
-  background: #f5f7ec;
-  color: #233f31;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+  color: var(--text);
 }
 
-.toolbar-grupo {
+:where(.partitura-page, .partitura-score) :is(.toolbar-grupo, .osmd-toolbar-grupo) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
 }
 
-.btn {
+:where(.partitura-page, .partitura-score) :is(.btn, .osmd-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -34,48 +34,48 @@
   min-height: 34px;
   padding: 0 10px;
   border-radius: 8px;
-  border: 1px solid #cbd3ba;
-  background: #fffdf5;
-  color: #233f31;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+  color: var(--text);
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
 }
 
-.btn:hover:not(:disabled) {
-  background: #e9efd9;
+:where(.partitura-page, .partitura-score) :is(.btn, .osmd-btn):hover:not(:disabled) {
+  background: var(--panel-2);
 }
 
-.btn:disabled {
+:where(.partitura-page, .partitura-score) :is(.btn, .osmd-btn):disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.btn--ativo {
-  border-color: #284e3e;
-  background: #284e3e;
-  color: #fffbed;
+:where(.partitura-page, .partitura-score) :is(.btn--ativo, .osmd-btn--ativo) {
+  border-color: var(--line);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.zoom-label {
+:where(.partitura-page, .partitura-score) :is(.zoom-label, .osmd-zoom-label) {
   min-width: 44px;
   text-align: center;
   font-size: 0.82rem;
   font-weight: 700;
 }
 
-.select {
+:where(.partitura-page, .partitura-score) :is(.select, .osmd-select) {
   min-height: 34px;
   padding: 0 8px;
   border-radius: 8px;
-  border: 1px solid #cbd3ba;
-  background: #fffdf5;
-  color: #233f31;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+  color: var(--text);
   font-size: 0.82rem;
   font-weight: 600;
 }
 
-.check {
+:where(.partitura-page, .partitura-score) :is(.check, .osmd-check) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -84,51 +84,51 @@
   cursor: pointer;
 }
 
-.file-label {
+:where(.partitura-page, .partitura-score) :is(.file-label, .osmd-file-label) {
   position: relative;
   overflow: hidden;
 }
 
-.file-input {
+:where(.partitura-page, .partitura-score) :is(.file-input, .osmd-file-input) {
   position: absolute;
   inset: 0;
   opacity: 0;
   cursor: pointer;
 }
 
-.canvas-box {
+:where(.partitura-page, .partitura-score) :is(.canvas-box, .osmd-canvas-box) {
   width: 100%;
   min-width: 0;
   overflow-x: auto;
   padding: 12px;
   border-radius: 14px;
-  border: 1px solid #dce1cb;
-  background: #ffffff;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
 }
 
-.erro {
+:where(.partitura-page, .partitura-score) :is(.erro, .osmd-erro) {
   margin: 0;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid #e2b4ab;
-  background: #fdf2f0;
-  color: #8e3d2e;
+  border: 1px solid var(--error-line);
+  background: var(--error-bg);
+  color: var(--red);
   font-size: 0.85rem;
 }
 
-.page-shell {
+:where(.partitura-page, .partitura-score) .page-shell {
   min-height: 100vh;
-  background: #f5f4e9;
-  color: #233f31;
+  background: var(--panel-2);
+  color: var(--text);
   outline: none;
 }
 
-.page-header {
-  border-bottom: 1px solid #dbe0cb;
-  background: #fffdf4;
+:where(.partitura-page, .partitura-score) .page-header {
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--panel);
 }
 
-.page-header-inner {
+:where(.partitura-page, .partitura-score) .page-header-inner {
   max-width: 1360px;
   margin: 0 auto;
   padding: 16px clamp(20px, 3vw, 32px);
@@ -139,75 +139,75 @@
   gap: 12px;
 }
 
-.page-brand {
+:where(.partitura-page, .partitura-score) .page-brand {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.page-brand-icon {
+:where(.partitura-page, .partitura-score) .page-brand-icon {
   width: 44px;
   height: 44px;
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: #294e3e;
-  color: #f5eccf;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.page-brand strong {
+:where(.partitura-page, .partitura-score) .page-brand strong {
   display: block;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.25rem;
   line-height: 1.2;
 }
 
-.page-brand span {
+:where(.partitura-page, .partitura-score) .page-brand span {
   font-size: 0.875rem;
-  color: #526652;
+  color: var(--muted);
 }
 
-.btn--cabecalho {
+:where(.partitura-page, .partitura-score) .btn--cabecalho {
   min-height: 42px;
   padding: 0 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
-.page-container {
+:where(.partitura-page, .partitura-score) .page-container {
   max-width: 1360px;
   margin: 0 auto;
   padding: 20px clamp(20px, 3vw, 32px) 32px;
 }
 
-.page-grid {
+:where(.partitura-page, .partitura-score) .page-grid {
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);
   gap: 18px;
   align-items: start;
 }
 
-.panel {
+:where(.partitura-page, .partitura-score) .panel {
   min-width: 0;
-  border-radius: 20px;
-  border: 1px solid #dce1cd;
-  background: #fffdf5;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
   padding: 18px;
-  box-shadow: 0 4px 15px rgba(32, 62, 38, 0.06);
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--shadow-color) 6%, transparent);
 }
 
-.section-title {
+:where(.partitura-page, .partitura-score) .section-title {
   margin: 0 0 10px;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1rem;
-  color: #233f31;
+  color: var(--text);
 }
 
-.preset-list {
+:where(.partitura-page, .partitura-score) .preset-list {
   display: grid;
   gap: 8px;
 }
 
-.btn--full {
+:where(.partitura-page, .partitura-score) .btn--full {
   width: 100%;
   justify-content: flex-start;
   text-align: left;
@@ -215,87 +215,87 @@
   padding: 6px 12px;
 }
 
-.row {
+:where(.partitura-page, .partitura-score) .row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
 }
 
-.input,
-.textarea {
+:where(.partitura-page, .partitura-score) :is(.input, .osmd-input),
+:where(.partitura-page, .partitura-score) .textarea {
   width: 100%;
   padding: 8px 10px;
   border-radius: 10px;
-  border: 1px solid #cbd3ba;
-  background: #ffffff;
-  color: #233f31;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+  color: var(--text);
   font-size: 0.85rem;
 }
 
-.input {
+:where(.partitura-page, .partitura-score) :is(.input, .osmd-input) {
   flex: 1;
   min-width: 140px;
 }
 
-.textarea {
+:where(.partitura-page, .partitura-score) .textarea {
   min-height: 150px;
   resize: vertical;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
 }
 
-.options-grid {
+:where(.partitura-page, .partitura-score) .options-grid {
   display: grid;
   gap: 8px;
 }
 
-.audio-box {
+:where(.partitura-page, .partitura-score) :is(.audio-box, .osmd-audio-box) {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 12px;
-  border-radius: 12px;
-  border: 1px solid #d5ddc5;
-  background: #f3f6ea;
-  color: #233f31;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-soft);
+  background: var(--panel-2);
+  color: var(--text);
 }
 
-.audio-row {
+:where(.partitura-page, .partitura-score) :is(.audio-row, .osmd-audio-row) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
 
-.audio-status {
+:where(.partitura-page, .partitura-score) :is(.audio-status, .osmd-audio-status) {
   font-size: 0.84rem;
   font-weight: 700;
-  color: #355840;
+  color: var(--text);
 }
 
-.notas-ativas {
+:where(.partitura-page, .partitura-score) :is(.notas-ativas, .osmd-notas-ativas) {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
 }
 
-.nota-badge {
+:where(.partitura-page, .partitura-score) :is(.nota-badge, .osmd-nota-badge) {
   padding: 2px 8px;
-  border-radius: 999px;
-  background: #284e3e;
-  color: #fffbed;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 0.78rem;
   font-weight: 700;
 }
 
-.audio-progress {
+:where(.partitura-page, .partitura-score) :is(.audio-progress, .osmd-audio-progress) {
   width: 100%;
-  accent-color: #284e3e;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
-.audio-campo {
+:where(.partitura-page, .partitura-score) :is(.audio-campo, .osmd-audio-campo) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -303,60 +303,78 @@
   font-weight: 700;
 }
 
-.input--num {
+:where(.partitura-page, .partitura-score) :is(.input--num, .osmd-input--num) {
   width: 68px;
   min-width: 68px;
   padding: 4px 6px;
 }
 
-.input--mini {
+:where(.partitura-page, .partitura-score) :is(.input--mini, .osmd-input--mini) {
   width: 54px;
   min-width: 54px;
   padding: 4px 6px;
 }
 
-.compassos-bar {
+:where(.partitura-page, .partitura-score) :is(.compassos-bar, .osmd-compassos-bar) {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   flex: 1;
 }
 
-.compasso-chip {
+:where(.partitura-page, .partitura-score) :is(.compasso-chip, .osmd-compasso-chip) {
   min-height: 28px;
   padding: 0 8px;
-  border-radius: 6px;
-  border: 1px solid #cbd3ba;
-  background: #fffdf5;
-  color: #233f31;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+  color: var(--text);
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
 }
 
-.compasso-chip:hover {
-  background: #e9efd9;
+:where(.partitura-page, .partitura-score) :is(.compasso-chip, .osmd-compasso-chip):hover {
+  background: var(--panel-2);
 }
 
-.compasso-chip--ativo {
-  border-color: #284e3e;
-  background: #284e3e;
-  color: #fffbed;
+:where(.partitura-page, .partitura-score) :is(.compasso-chip--ativo, .osmd-compasso-chip--ativo) {
+  border-color: var(--line);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.nota-destacada path,
-.nota-destacada ellipse,
-.nota-destacada rect {
-  fill: #d9480f !important;
-  stroke: #d9480f !important;
+:where(.partitura-page, .partitura-score) .nota-destacada path,
+:where(.partitura-page, .partitura-score) .nota-destacada ellipse,
+:where(.partitura-page, .partitura-score) .nota-destacada rect {
+  fill: var(--note-active) !important;
+  stroke: var(--note-active) !important;
 }
 
-.nota-destacada {
-  filter: drop-shadow(0 0 2px rgba(217, 72, 15, 0.35));
+:where(.partitura-page, .partitura-score) .nota-destacada {
+  filter: drop-shadow(0 0 2px var(--note-active));
 }
 
 @media (max-width: 960px) {
-  .page-grid {
+  :where(.partitura-page, .partitura-score) .page-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.partitura-page {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--text);
+}
+.partitura-score {
+  min-width: 0;
+  color: var(--text);
+}
+:where(.partitura-page, .partitura-score) :is(.canvas-box, .osmd-canvas-box) {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  padding: var(--space-3);
 }

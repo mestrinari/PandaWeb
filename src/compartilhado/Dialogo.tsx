@@ -4,6 +4,7 @@ import { MotionConfig, motion, useReducedMotion } from "motion/react"
 import styled from "styled-components"
 
 import { Icon } from "./ui"
+import "./dialogo.css"
 
 const Caixa = styled.dialog`
   color: ${({ theme }) => theme.texto};
@@ -16,12 +17,11 @@ const Caixa = styled.dialog`
     display: none;
   }
   &::backdrop {
-    background: rgba(7, 13, 11, 0.72);
+    background: var(--backdrop);
   }
 `
 
 export function Dialogo({
-  tema,
   title,
   subtitle,
   children,
@@ -29,7 +29,6 @@ export function Dialogo({
   onClose,
   wide = false,
 }: {
-  tema: "urbano" | "bambu"
   title: string
   subtitle: string
   children: ReactNode
@@ -58,7 +57,7 @@ export function Dialogo({
       tabIndex={-1}
       aria-labelledby={tituloId}
       aria-modal="true"
-      className={`${tema === "bambu" ? "t-modal" : "modal-window"} ${wide ? "wide" : ""}`}
+      className={`t-modal ${wide ? "wide" : ""}`}
       onCancel={(e) => {
         e.preventDefault()
         onClose()
@@ -84,13 +83,12 @@ export function Dialogo({
     >
       <MotionConfig reducedMotion="user">
         <motion.header
-          className={tema === "bambu" ? "" : "modal-titlebar"}
           initial={reduzir ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: reduzir ? 0 : 0.16 }}
         >
-          <span className={tema === "bambu" ? "t-modal-icon" : "modal-icon"}>
-            <Icon name={tema === "bambu" ? "panda" : "settings"} />
+          <span className="t-modal-icon">
+            <Icon name="settings" />
           </span>
           <div>
             <h2 id={tituloId}>{title}</h2>
@@ -106,9 +104,9 @@ export function Dialogo({
           </button>
         </motion.header>
       </MotionConfig>
-      {tema === "bambu" ? <div className="t-modal-content">{children}</div> : children}
+      <div className="t-modal-content">{children}</div>
       {footer && (
-        <footer className={tema === "urbano" ? "modal-footer" : undefined}>{footer}</footer>
+        <footer>{footer}</footer>
       )}
     </Caixa>
   )

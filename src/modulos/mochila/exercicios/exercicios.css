@@ -7,7 +7,7 @@
   min-width: 0;
 }
 .exercicios-conta fieldset {
-  border: 1px solid #ccd5bd;
+  border: 1px solid var(--line-soft);
   border-radius: 0.65rem;
   padding: 1rem;
   margin: 0.75rem 0;
@@ -28,7 +28,7 @@
   box-sizing: border-box;
   max-width: 100%;
   font: inherit;
-  border: 1px solid #ccd5bd;
+  border: 1px solid var(--line-soft);
   border-radius: 0.45rem;
   padding: 0.45rem 0.6rem;
 }
@@ -43,7 +43,7 @@
   font: inherit;
   cursor: pointer;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #8da38c;
+  border: 1px solid var(--line);
   border-radius: 0.45rem;
   background: transparent;
   color: inherit;
@@ -63,7 +63,7 @@
 }
 .exercicios-conta article {
   padding: 0.8rem 0;
-  border-bottom: 1px solid #ccd5bd;
+  border-bottom: 1px solid var(--line-soft);
 }
 .exercicios-conta pre {
   max-height: 20rem;
@@ -71,7 +71,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   border-radius: 0.45rem;
-  background: #f3f5ec;
+  background: var(--panel-2);
   padding: 0.75rem;
 }
 .exercicios-conta .mochila-row-wrap {

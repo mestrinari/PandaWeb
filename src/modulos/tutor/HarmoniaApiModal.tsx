@@ -212,7 +212,6 @@ export default function HarmoniaApiModal({
 
   return (
     <Dialogo
-      tema="bambu"
       wide
       title="Análise de Harmonia (API)"
       subtitle={nomeTake ? `${nomeTake} · ID ${resultado.analiseId}` : `ID ${resultado.analiseId}`}

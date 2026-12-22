@@ -81,7 +81,7 @@ export function ScoreView({
     typeof fonteEfetiva === "string" && fonteEfetiva.trim().startsWith("<") ? fonteEfetiva : null
 
   return (
-    <div >
+    <div className="partitura-score">
       {mostrarControles && (
         <BarraControlesPartitura
           zoom={zoom}

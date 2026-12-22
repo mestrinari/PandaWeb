@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 
- function medirNivel(pcm: Float32Array) {
+import { useTheme } from "styled-components"
+
+function medirNivel(pcm: Float32Array) {
   let quadrados = 0,
     pico = 0
   for (const valor of pcm) {
@@ -12,6 +14,7 @@ import { useEffect, useRef, useState } from "react"
 }
 
 export function Medidor({ no }: { no: AnalyserNode | null }) {
+  const tema = useTheme()
   const canvas = useRef<HTMLCanvasElement>(null)
   const [db, setDb] = useState<number | null>(null)
   useEffect(() => {
@@ -37,9 +40,9 @@ export function Medidor({ no }: { no: AnalyserNode | null }) {
       if (contexto) {
         const { width, height } = elemento!
         contexto.clearRect(0, 0, width, height)
-        contexto.fillStyle = "#4aa875"
+        contexto.fillStyle = tema.sucesso
         contexto.fillRect(0, 0, width * escala(nivel.rms), height)
-        contexto.fillStyle = nivel.pico >= 0.98 ? "#ee7568" : "#dcad66"
+        contexto.fillStyle = nivel.pico >= 0.98 ? tema.erro : tema.alerta
         contexto.fillRect(Math.max(0, width * escala(nivel.pico) - 2), 0, 2, height)
       }
       if (agora - instante >= 240) {
@@ -53,7 +56,7 @@ export function Medidor({ no }: { no: AnalyserNode | null }) {
       cancelAnimationFrame(quadro)
       observador?.disconnect()
     }
-  }, [no])
+  }, [no, tema])
   return (
     <div className="audio-medidor">
       <canvas

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { useTheme } from "styled-components"
 
 import { exportarWavMusical } from "../../audio/navegador/wav-musical"
 import type { SessaoAudio, Take } from "../../audio/sessao/SessaoAudio"
@@ -40,6 +41,7 @@ export default function TakeEditorModal({
   analises?: ResultadosMusica
   onClose: () => void
 }) {
+  const tema = useTheme()
   const inicial: EdicaoTake = {
     inicio: 0,
     fim: Number(take.duracao.toFixed(2)),
@@ -127,7 +129,7 @@ export default function TakeEditorModal({
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    ctx.fillStyle = "#f4f6e6"
+    ctx.fillStyle = tema.painel
     ctx.fillRect(0, 0, largura, altura)
 
     const picos = take.picos[0]
@@ -135,13 +137,13 @@ export default function TakeEditorModal({
     const xIni = (edicao.inicio / dur) * largura
     const xFim = (edicao.fim / dur) * largura
 
-    ctx.fillStyle = "rgba(125, 150, 85, 0.22)"
+    ctx.fillStyle = tema.regiao
     ctx.fillRect(xIni, 0, Math.max(1, xFim - xIni), altura)
 
     if (picos && picos.length >= 2) {
       const totalPontos = picos.length / 2
       const meio = altura / 2
-      ctx.fillStyle = "#4c6738"
+      ctx.fillStyle = tema.onda
       for (let x = 0; x < largura; x++) {
         const idx = Math.min(totalPontos - 1, Math.floor((x / largura) * totalPontos))
         const max = picos[2 * idx]
@@ -153,7 +155,7 @@ export default function TakeEditorModal({
     }
 
     if (analises?.structure?.secoes.length) {
-      ctx.strokeStyle = "rgba(90, 110, 60, 0.45)"
+      ctx.strokeStyle = tema.borda
       ctx.lineWidth = 1
       for (const sec of analises.structure.secoes) {
         const xs = (sec.inicio / dur) * largura
@@ -164,27 +166,27 @@ export default function TakeEditorModal({
       }
     }
 
-    ctx.strokeStyle = "#2b6b32"
+    ctx.strokeStyle = tema.sucesso
     ctx.lineWidth = 2
     ctx.beginPath()
     ctx.moveTo(xIni, 0)
     ctx.lineTo(xIni, altura)
     ctx.stroke()
 
-    ctx.strokeStyle = "#a34728"
+    ctx.strokeStyle = tema.erro
     ctx.beginPath()
     ctx.moveTo(xFim, 0)
     ctx.lineTo(xFim, altura)
     ctx.stroke()
 
     const xPlay = (Math.max(0, Math.min(dur, tempoAtual)) / dur) * largura
-    ctx.strokeStyle = "#1d4ed8"
+    ctx.strokeStyle = tema.forte
     ctx.lineWidth = 2
     ctx.beginPath()
     ctx.moveTo(xPlay, 0)
     ctx.lineTo(xPlay, altura)
     ctx.stroke()
-  }, [take, edicao.inicio, edicao.fim, tempoAtual, zoom, analises])
+  }, [take, edicao.inicio, edicao.fim, tempoAtual, zoom, analises, tema])
 
   function acordeNoInstante(instante: number) {
     const chords = analises?.chords
@@ -479,7 +481,6 @@ export default function TakeEditorModal({
 
   return (
     <Dialogo
-      tema="bambu"
       wide
       title={`Panda · Editor do take (${take.nome})`}
       subtitle="Corte, fades, ganho e equalização de trilha única"

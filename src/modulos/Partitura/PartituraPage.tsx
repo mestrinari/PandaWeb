@@ -12,7 +12,7 @@ export default function PartituraPage({ onClose }: { onClose: () => void }) {
 
 
   return (
-    <main
+    <main className="partitura-page"
 
     >
          <header className="page-header">

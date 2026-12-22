@@ -54,13 +54,13 @@ export default function ExerciciosTab({
               style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 8 }}
             >
               <span className="mochila-eyebrow">{item.category}</span>
-              <span style={{ fontSize: "0.875rem", color: "#526652" }}>
+              <span style={{ fontSize: "0.875rem", color: "var(--muted)" }}>
                 {item.time} · {item.bpmSugerido} BPM
               </span>
             </div>
             <strong>{item.title}</strong>
             <span
-              style={{ display: "block", marginTop: 4, fontSize: "0.875rem", color: "#526652" }}
+              style={{ display: "block", marginTop: 4, fontSize: "0.875rem", color: "var(--muted)" }}
             >
               {item.intro}
             </span>
@@ -75,8 +75,7 @@ export default function ExerciciosTab({
 
       {exercicioAberto && (
         <Dialogo
-          tema="bambu"
-          title={exercicioAberto.title}
+              title={exercicioAberto.title}
           subtitle={`${exercicioAberto.category} · ${exercicioAberto.time} · ${exercicioAberto.bpmSugerido} BPM (${exercicioAberto.compassoSugerido}/4)`}
           onClose={() => setExercicioAberto(null)}
           footer={
@@ -125,7 +124,7 @@ export default function ExerciciosTab({
             style={{
               margin: "16px 0",
               borderRadius: 12,
-              background: "#e9eedb",
+              background: "var(--panel-2)",
               padding: 12,
               fontSize: "0.9rem",
               fontWeight: 700,

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react"
 
+import { useTheme } from "styled-components"
 import WaveSurfer from "wavesurfer.js"
 import Regions from "wavesurfer.js/dist/plugins/regions.esm.js"
 
@@ -24,10 +25,16 @@ export default function OndaEstudo({
   buscar(frame: number): void
   falhou(): void
 }) {
+  const tema = useTheme()
+  const cores = useRef(tema)
   const host = useRef<HTMLDivElement>(null)
   const onda = useRef<WaveSurfer | null>(null)
   const area = useRef<ReturnType<InstanceType<typeof Regions>["addRegion"]> | null>(null)
   const atuais = useRef({ regiao, zoom, mudar, buscar, falhou })
+
+  useEffect(() => {
+    cores.current = tema
+  }, [tema])
 
   useEffect(() => {
     atuais.current = { regiao, zoom, mudar, buscar, falhou }
@@ -40,9 +47,9 @@ export default function OndaEstudo({
     const ws = WaveSurfer.create({
       container: host.current,
       height: 64,
-      waveColor: "#718b7a",
-      progressColor: "#588b6c",
-      cursorColor: "#d49144",
+      waveColor: "currentColor",
+      progressColor: "currentColor",
+      cursorColor: "currentColor",
       cursorWidth: 2,
       plugins: [regioes],
     })
@@ -66,7 +73,7 @@ export default function OndaEstudo({
           minLength: 1 / take.taxa,
           drag: true,
           resize: true,
-          color: "rgba(80, 150, 96, .24)",
+          color: cores.current.regiao,
         })
         if (zoom > 1) ws.zoom(zoom)
       })
@@ -94,6 +101,15 @@ export default function OndaEstudo({
       ws.destroy()
     }
   }, [take, transporte])
+  useEffect(() => {
+    onda.current?.setOptions({
+      waveColor: tema.onda,
+      progressColor: tema.forte,
+      cursorColor: tema.alerta,
+    })
+    area.current?.setOptions({ color: tema.regiao })
+  }, [tema, take, transporte])
+
   useEffect(() => {
     area.current?.setOptions({ start: regiao.inicio / take.taxa, end: regiao.fim / take.taxa })
   }, [regiao.inicio, regiao.fim, take])

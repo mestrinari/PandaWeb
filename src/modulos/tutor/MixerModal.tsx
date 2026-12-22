@@ -315,7 +315,6 @@ export default function MixerModal({
 
   return (
     <Dialogo
-      tema="bambu"
       wide
       title="Panda · Mesa de stems"
       subtitle="Mixagem multitrack local no navegador"

@@ -2,7 +2,7 @@
   padding: 1rem;
   min-width: 0;
   margin-bottom: 0.9rem;
-  border: 1px solid var(--t-line, #537a66);
+  border: 1px solid var(--line);
   border-radius: 0.9rem;
   overflow-wrap: anywhere;
 }

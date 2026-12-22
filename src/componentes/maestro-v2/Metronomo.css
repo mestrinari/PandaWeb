@@ -1,14 +1,14 @@
 .maestro {
   font: 15px system-ui;
-  color: #eff6fa;
-  background: #122233;
+  color: var(--text);
+  background: var(--panel-2);
   width: 100%;
   max-width: 880px;
   margin: auto;
   padding: clamp(14px, 3vw, 32px);
   border-radius: 22px;
-  accent-color: #63e6c5;
-  color-scheme: dark;
+  accent-color: var(--accent);
+  color-scheme: inherit;
 }
 .maestro :is(header, footer, .tempo, .controls) {
   display: flex;
@@ -19,12 +19,12 @@
 }
 .maestro header span,
 .maestro small {
-  color: #a9bdce;
+  color: var(--muted);
 }
 .maestro :is(button, select) {
   font: inherit;
   color: inherit;
-  background: #23394e;
+  background: var(--panel-2);
   border: 0;
   border-radius: 8px;
   cursor: pointer;
@@ -32,7 +32,7 @@
   padding: 8px 12px;
 }
 .maestro button:hover {
-  background: #36536b;
+  background: var(--panel-3);
 }
 .maestro .tempo {
   justify-content: center;
@@ -70,40 +70,40 @@
   padding-right: 10px;
   position: sticky;
   left: 0;
-  background: #122233;
+  background: var(--panel-2);
 }
 .maestro .matrix strong {
   text-align: center;
   padding: 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 .maestro .matrix button {
   padding: 0;
-  color: #99afc3;
+  color: var(--muted);
 }
 .maestro button[aria-pressed="true"],
 .maestro .play {
-  background: #63e6c5;
-  color: #112d32;
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 700;
 }
 .maestro .maestro-track:nth-of-type(2) button[aria-pressed="true"] {
-  background: #ffc576;
+  background: var(--red);
 }
 .maestro .maestro-track:nth-of-type(3) button[aria-pressed="true"] {
-  background: #c5adff;
+  background: var(--secondary);
 }
 .maestro .maestro-track:nth-of-type(4) button[aria-pressed="true"] {
-  background: #89c8ff;
+  background: var(--accent);
 }
 .maestro .on {
-  box-shadow: inset 0 0 0 2px white;
+  box-shadow: inset 0 0 0 2px var(--shadow-color);
 }
 .maestro .play {
   flex: 1;
 }
 .maestro [role="alert"] {
-  color: #ffc576;
+  color: var(--red);
 }
 .tuner {
   margin-top: 20px;
@@ -113,8 +113,13 @@
   margin: 20px 4px 6px;
   position: relative;
   background:
-    linear-gradient(90deg, transparent 48%, #63e6c544 48% 52%, transparent 52%),
-    repeating-linear-gradient(90deg, #708899 0 1px, transparent 1px 5%);
+    linear-gradient(
+      90deg,
+      transparent 48%,
+      color-mix(in srgb, var(--accent) 26.67%, transparent) 48% 52%,
+      transparent 52%
+    ),
+    repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 5%);
 }
 .tuner .scale i {
   position: absolute;
@@ -122,5 +127,5 @@
   height: 110%;
   top: -5%;
   transform: translateX(-50%);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }

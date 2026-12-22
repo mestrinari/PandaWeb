@@ -1,3 +1,15 @@
-.conta-equipe { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
-.conta-equipe [role="status"] { max-width: 240px; color: #34472d; font-size: 0.8rem; }
-.conta-equipe a { text-decoration: none; }
+.conta-equipe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.conta-equipe [role="status"] {
+  max-width: 240px;
+  color: var(--text);
+  font-size: 0.8rem;
+}
+.conta-equipe a {
+  text-decoration: none;
+}

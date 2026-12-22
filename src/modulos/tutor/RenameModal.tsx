@@ -48,7 +48,6 @@ export default function RenameModal({
 
   return (
     <Dialogo
-      tema="bambu"
       title={titulo}
       subtitle="O nome fica neste navegador."
       onClose={onClose}

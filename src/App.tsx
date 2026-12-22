@@ -15,10 +15,11 @@ import RedimensionamentoGlobal from "./compartilhado/RedimensionamentoGlobal"
 import { Tema } from "./compartilhado/tema"
 import Home from "./paginas/Home/Home"
 
-type Modulo = "home" | "mochila" | "partitura" | "tutor"
+type Modulo = "home" | "tutor" | "mochila" | "partitura"
+type TemaType = "urbano" | "bambu"
+const Tutor = lazy(() => import("./modulos/tutor/Tutor"))
 const Mochila = lazy(() => import("./modulos/mochila/Mochila"))
 const PartituraPage = lazy(() => import("./modulos/Partitura/PartituraPage"))
-const MusicTutor = lazy(() => import("./modulos/tutor/Tutor"))
 
 class LimiteDeModulo extends Component<
   { voltar: () => void; children: ReactNode },
@@ -51,6 +52,8 @@ export default function App() {
   const [modulo, setModulo] = useState<Modulo>(() =>
     window.location.pathname.startsWith("/maestro/exercicios") ? "mochila" : "home",
   )
+  const [tema, setTema] = useState<TemaType>(() => "urbano")
+
   const anterior = useRef<Modulo>("home")
   const voltar = () => setModulo("home")
   useLayoutEffect(() => {
@@ -59,15 +62,22 @@ export default function App() {
     anterior.current = modulo
   }, [modulo])
   return (
-  
     <QueryClientProvider client={cliente}>
-      <Tema nome={"bambu"}>
+      <Tema nome={tema}>
+        <button
+          type="button"
+          className="alternar-tema"
+          aria-label={`Ativar tema ${tema === "bambu" ? "urbano" : "bambu"}`}
+          onClick={() => setTema(tema === "bambu" ? "urbano" : "bambu")}
+        >
+          Tema: {tema === "bambu" ? "Bambu" : "Urbano"}
+        </button>
         <RedimensionamentoGlobal />
-
+        {/* <ConfiguracaoApi /> */}
         {modulo === "home" ? (
           <Home openModule={setModulo} />
         ) : (
-             <LimiteDeModulo
+          <LimiteDeModulo
             key={modulo}
             voltar={voltar}
           >
@@ -84,9 +94,8 @@ export default function App() {
                 </main>
               }
             >
-              { modulo === "tutor" ? (
-                <MusicTutor onClose={voltar} />
-             
+              {modulo === "tutor" ? (
+                <Tutor onClose={voltar} />
               ) : modulo === "mochila" ? (
                 <Mochila onClose={voltar} />
               ) : (

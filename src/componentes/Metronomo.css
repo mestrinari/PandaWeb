@@ -1,9 +1,9 @@
 .metronomo-card {
-  --fundo: #171922;
-  --painel: #20232e;
-  --borda: #303543;
-  --texto: #f7f8fb;
-  --texto-suave: #969eaf;
+  --fundo: var(--panel);
+  --painel: var(--panel-2);
+  --borda: var(--line);
+  --texto: var(--text);
+  --texto-suave: var(--muted);
   width: 100%;
   max-width: 100%;
   container-type: inline-size;
@@ -11,18 +11,11 @@
   box-sizing: border-box;
   padding: 20px;
   color: var(--texto);
-  background: radial-gradient(circle at top right, #293044 0, var(--fundo) 42%);
+  background: radial-gradient(circle at top right, var(--panel-2) 0, var(--fundo) 42%);
   border: 1px solid var(--borda);
-  border-radius: 20px;
-  box-shadow: 0 18px 50px rgb(0 0 0 / 28%);
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--shadow-color) 28%, transparent);
+  font-family: var(--font-sans);
 }
 
 .metronomo-cabecalho,
@@ -38,7 +31,7 @@
   margin-bottom: 20px;
 }
 .metronomo-sobretitulo {
-  color: #7f8ba6;
+  color: var(--muted);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -51,22 +44,22 @@
 .indicador-status {
   padding: 6px 9px;
   border: 1px solid var(--borda);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--texto-suave);
   font-size: 11px;
   font-weight: 700;
 }
 .indicador-status.executando {
-  color: #6ee7b7;
-  border-color: #21684e;
-  background: #15372d;
+  color: var(--green);
+  background: var(--success-bg);
+  border-color: var(--success-line);
 }
 
 .painel-bpm {
   padding: 17px 18px 14px;
   text-align: center;
-  background: rgb(8 10 16 / 24%);
-  border: 1px solid rgb(255 255 255 / 5%);
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 5%, transparent);
   border-radius: 15px;
 }
 .painel-bpm > span {
@@ -84,7 +77,7 @@
 }
 .painel-bpm input[type="range"] {
   width: 100%;
-  accent-color: #60a5fa;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 .controles-bpm {
@@ -128,8 +121,8 @@
 .metronomo-card .botao-icone:hover,
 .metronomo-card .botao-secundario:hover,
 .metronomo-card select:hover {
-  border-color: #55627b;
-  background: #2a3040;
+  border-color: var(--line);
+  background: var(--panel-2);
 }
 
 .linha-controles {
@@ -167,7 +160,7 @@
   padding: 2px;
   border: 0;
   border-radius: 99px;
-  background: #3c4352;
+  background: var(--panel-2);
   transition: 0.2s;
 }
 .interruptor span {
@@ -175,11 +168,11 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: white;
+  background: var(--accent);
   transition: 0.2s;
 }
 .interruptor.ligado {
-  background: #2563eb;
+  background: var(--panel-3);
 }
 .interruptor.ligado span {
   transform: translateX(16px);
@@ -196,7 +189,7 @@
   align-items: center;
   gap: 5px;
   padding: 0;
-  color: #9db9ef;
+  color: var(--accent);
   background: transparent;
   border: 0;
   font-size: 11px;
@@ -218,8 +211,8 @@
   padding: 5px;
   place-items: center;
   color: var(--texto-suave);
-  background: rgb(255 255 255 / 3%);
-  border: 1px solid rgb(255 255 255 / 5%);
+  background: color-mix(in srgb, var(--panel) 3%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 5%, transparent);
   border-radius: 9px;
   font-size: 10px;
   text-align: center;
@@ -232,7 +225,7 @@
 .celula-audio {
   min-width: 0;
   padding: 7px;
-  background: #1d212b;
+  background: var(--panel-2);
   border: 1px solid var(--borda);
   border-radius: 9px;
   transition:
@@ -241,9 +234,9 @@
     transform 0.12s;
 }
 .celula-audio.ativa {
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 2px rgb(96 165 250 / 16%);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--shadow-color) 16%, transparent);
   transform: translateY(-1px);
+  border-color: var(--cyan);
 }
 .rotulo-subtempo {
   display: block;
@@ -263,8 +256,8 @@
 .seletor-referencias button {
   min-width: 0;
   padding: 5px 2px;
-  color: #aab2c2;
-  background: #292e39;
+  color: var(--muted);
+  background: var(--panel-2);
   border: 1px solid transparent;
   border-radius: 5px;
   font-size: 9px;
@@ -275,9 +268,9 @@
   border-color: var(--cor);
 }
 .seletor-referencias button.selecionada {
-  color: #111827;
   background: var(--cor);
   border-color: var(--cor);
+  color: var(--on-accent);
 }
 .legenda-referencias {
   display: flex;
@@ -307,17 +300,18 @@
   justify-content: center;
   gap: 8px;
   min-height: 42px;
-  color: #fff;
-  background: #2563eb;
   border: 0;
   border-radius: 10px;
   font-weight: 800;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .botao-execucao:hover {
-  background: #3474f0;
+  background: var(--accent-hover);
 }
 .botao-execucao.parar {
-  background: #dc4d61;
+  background: var(--error-bg);
+  color: var(--red);
 }
 
 @container metronomo (max-width: 480px) {

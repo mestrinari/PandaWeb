@@ -378,7 +378,7 @@ export default function OndaRitmicaCard({
           viewBox={`0 0 ${largura} ${alturaTotal}`}
           onClick={buscarNoClique}
           role="img"
-          aria-label={`Forma de onda com ${totalFortes} tempos fortes em vermelho e ${totalFracos} tempos fracos em preto`}
+          aria-label={`Forma de onda com ${totalFortes} tempos fortes e ${totalFracos} tempos fracos`}
         >
           <rect
             ref={progressoRef}
@@ -386,7 +386,7 @@ export default function OndaRitmicaCard({
             y={0}
             width={0}
             height={alturaOnda}
-            fill="#6b894f"
+            fill="var(--wave-progress)"
             fillOpacity={0.12}
           />
           <line
@@ -394,14 +394,14 @@ export default function OndaRitmicaCard({
             y1={alturaOnda / 2}
             x2={largura}
             y2={alturaOnda / 2}
-            stroke="#c5cca6"
+            stroke="var(--line)"
             strokeWidth={0.75}
           />
           <path
             d={caminhoOnda}
-            fill="#7a9668"
+            fill="var(--wave)"
             fillOpacity={0.42}
-            stroke="#557245"
+            stroke="var(--wave-progress)"
             strokeWidth={0.75}
           />
           {duracao > 0 &&
@@ -415,7 +415,7 @@ export default function OndaRitmicaCard({
                   y1={4}
                   x2={x}
                   y2={alturaOnda - 2}
-                  stroke={forte ? "#c92a2a" : "#181818"}
+                  stroke={forte ? "var(--red)" : "var(--text)"}
                   strokeWidth={forte ? 1.15 : 0.75}
                   strokeOpacity={forte ? 0.9 : 0.65}
                   vectorEffect="non-scaling-stroke"
@@ -431,20 +431,20 @@ export default function OndaRitmicaCard({
             y1={0}
             x2={0}
             y2={alturaOnda}
-            stroke="#d97706"
+            stroke="var(--amber)"
             strokeWidth={1.8}
           />
           <polygon
             ref={topoPlayheadRef}
             points="-4,0 4,0 0,6"
-            fill="#d97706"
+            fill="var(--amber)"
           />
           <line
             x1={0}
             y1={alturaOnda}
             x2={largura}
             y2={alturaOnda}
-            stroke="#b9c394"
+            stroke="var(--line)"
             strokeWidth={1}
           />
           {marcasTempo.map((t) => {
@@ -454,7 +454,7 @@ export default function OndaRitmicaCard({
                 key={t}
                 x={x}
                 y={alturaTotal - 4}
-                fill="#5e6b54"
+                fill="var(--muted)"
                 fontSize="10"
               >
                 {fmtTempo(t, passoTempo < 1)}
