@@ -16,14 +16,20 @@ export class EditorAnotacoes {
   private enviando = new Map<string, Promise<void>>()
   private bloqueados = new Set<string>()
   readonly particao: string
+  readonly sessao: SessaoAnotacoes
+  private avisar: () => void
+  readonly banco: BancoAnotacoes
   api: ReturnType<typeof criarApiAnotacoes>
   itens: Rascunho[] = []
   status = "Carregando anotações…"
   constructor(
-    readonly sessao: SessaoAnotacoes,
-    private avisar: () => void,
-    readonly banco: BancoAnotacoes = criarBancoAnotacoes(),
+    sessao: SessaoAnotacoes,
+    avisar: () => void,
+    banco: BancoAnotacoes = criarBancoAnotacoes(),
   ) {
+    this.sessao = sessao
+    this.avisar = avisar
+    this.banco = banco
     this.particao = particaoSessao(sessao)
     this.api = criarApiAnotacoes(sessao, this.abort.signal)
   }

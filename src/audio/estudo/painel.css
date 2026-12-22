@@ -1,0 +1,47 @@
+.painel-estudo {
+  padding: 1rem;
+  min-width: 0;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--t-line, #537a66);
+  border-radius: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.estudo-cabecalho,
+.estudo-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.estudo-cabecalho {
+  justify-content: space-between;
+}
+.painel-estudo h2 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.painel-estudo p {
+  margin-block: 0.45rem;
+}
+.estudo-controles {
+  margin-block: 0.55rem;
+}
+.estudo-controles .t-field {
+  min-width: 7rem;
+  max-width: 100%;
+}
+.estudo-controles .t-field input[type="number"] {
+  width: 8rem;
+  max-width: 100%;
+}
+.onda-estudo {
+  min-width: 0;
+  min-height: 64px;
+  margin-block: 0.65rem;
+}
+.estudo-tempo {
+  font-variant-numeric: tabular-nums;
+}
+.estudo-metronomo {
+  margin-top: 0.9rem;
+}

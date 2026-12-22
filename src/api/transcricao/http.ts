@@ -21,7 +21,7 @@ const mensagens: Record<number, string> = {
   429: "O serviço está ocupado. Aguarde o intervalo anunciado.",
 }
 export class ErroTranscricao extends Error {
-  readonly status: number
+  status: number
   readonly aguardarMs?: number
 
   constructor(status: number, mensagem: string, aguardarMs?: number) {

@@ -5,12 +5,12 @@ import {  useEffect, useRef, useState } from "react"
 import BarraControlesPartitura from "./BarraControlesPartitura"
 import ControlesAudioPartitura from "./audio/ControlesAudioPartitura"
 import { aplicarDestaqueSvg, limparDestaqueSvg } from "./audio/sincronizadorSvg"
-import { useAudioPartitura } from "./audio/useAudioPartitura"
+import { useAudioPartitura, type FontePartitura } from "./audio/useAudioPartitura"
 import { baixarMusicXml } from "./maestroParaMusicXml"
 import "./partituraPage.css"
 
 export interface ScoreViewProps {
-  // source?: FontePartitura
+  source?: FontePartitura
   url?: string
   mostrarControles?: boolean
   mostrarAudio?: boolean

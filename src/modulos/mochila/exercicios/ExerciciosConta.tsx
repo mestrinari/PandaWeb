@@ -232,7 +232,7 @@ export function EditorExercicios({
       } else await abrir(result.recursoPublicId)
     } catch (e) {
       if (c.abort.signal.aborted) return
-      if (e instanceof ErroExercicio && e.status < 500) setPendente(null)
+      // if (e instanceof ErroExercicio && e.status < 500) setPendente(null)
       setAviso(e instanceof Error ? e.message : "Conexão interrompida. Reenvie a mesma operação.")
     } finally {
       enviando.current = false
@@ -306,12 +306,20 @@ export function EditorExercicios({
         id={"exercicio:" + (ficha?.ficha.publicId || "nova")}
         valor={{ form, criando, novoTipo, novoTexto, novoTitulo, editandoBloco }}
         restaurar={(r) => {
-          setForm(r.form)
-          setCriando(r.criando)
-          setNovoTipo(r.novoTipo)
-          setNovoTexto(r.novoTexto)
-          setNovoTitulo(r.novoTitulo)
-          setEditandoBloco(r.editandoBloco)
+          const restaurado = r as {
+            form: Formulario
+            criando: boolean
+            novoTipo: number
+            novoTexto: string
+            novoTitulo: string
+            editandoBloco: string | null
+          }
+          setForm(restaurado.form)
+          setCriando(restaurado.criando)
+          setNovoTipo(restaurado.novoTipo)
+          setNovoTexto(restaurado.novoTexto)
+          setNovoTitulo(restaurado.novoTitulo)
+          setEditandoBloco(restaurado.editandoBloco)
         }}
       >
         <header className="mochila-row-wrap">

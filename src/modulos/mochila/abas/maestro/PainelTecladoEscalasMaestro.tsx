@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react"
+import { Suspense, lazy, useMemo, useState } from "react"
 
 import { useQuery } from "@tanstack/react-query"
 
@@ -11,12 +11,12 @@ import { pararAudioMaestro, tocarFrequenciasMaestro } from "../../../../api/maes
 import { ehIdNotaValido } from "../../../../api/maestro/cliente"
 import { MaestroError, normalizarErroMaestro } from "../../../../api/maestro/erros"
 import { criarQueryKeyMaestro, useMaestroSessao } from "../../../../api/maestro/useMaestroSessao"
-import { escalaMaestroParaMusicXml } from "../../../OSMD/maestroParaMusicXml"
 import PainelAnaliseEscalasMaestro from "./PainelAnaliseEscalasMaestro"
 import PainelIntervalosMaestro from "./PainelIntervalosMaestro"
 import { criarTransportSimuladoMaestro } from "./transportSimuladoMaestro"
+import { escalaMaestroParaMusicXml } from "../../../Partitura/maestroParaMusicXml"
 
-const ScoreViewLazy = lazy(() => import("../../../OSMD/ScoreView"))
+const ScoreViewLazy = lazy(() => import("../../../Partitura/ScoreView"))
 
 export default function PainelTecladoEscalasMaestro() {
   const [modoApi, setModoApi] = useState<"simulado" | "real">("simulado")
@@ -44,16 +44,6 @@ export default function PainelTecladoEscalasMaestro() {
   const formasDisponiveis = escalaAtual?.formas ?? []
   const formaAtual =
     formasDisponiveis.find((f) => Number(f.id) === formaId) ?? formasDisponiveis[0] ?? null
-
-  useEffect(() => {
-    if (!escalaAtual) return
-    if (Number(escalaAtual.id) !== escalaId) {
-      setEscalaId(Number(escalaAtual.id))
-    }
-    if (formaAtual && Number(formaAtual.id) !== formaId) {
-      setFormaId(Number(formaAtual.id))
-    }
-  }, [escalaAtual, formaAtual, escalaId, formaId])
 
   const midiInicioSeguro = Math.max(0, Math.min(127, Math.trunc(midiInicial)))
   const midiFimSeguro = Math.max(midiInicioSeguro, Math.min(127, Math.trunc(midiFinal)))

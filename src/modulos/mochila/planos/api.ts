@@ -50,11 +50,14 @@ export type SlotPlano = z.infer<typeof slot>
 export type ResumoPlano = z.infer<typeof resumo>
 export type EnvioPlano = EnvioExercicio
 export class ErroPlano extends Error {
+  readonly status: number
+
   constructor(
-    readonly status: number,
+    status: number,
     mensagem: string,
   ) {
     super(mensagem)
+    this.status = status
   }
 }
 export function criarApiPlanos(sessao: SessaoAnotacoes, signal: AbortSignal) {

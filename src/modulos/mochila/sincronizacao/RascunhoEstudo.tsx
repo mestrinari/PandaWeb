@@ -3,7 +3,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react"
 import { type SessaoAnotacoes, particaoSessao } from "../anotacoes/contratos"
 import { guardarRascunho, registro } from "./banco"
 
-export default function RascunhoEstudo({
+export default function RascunhoEstudo<T>({
   sessao,
   id,
   valor,
@@ -12,11 +12,11 @@ export default function RascunhoEstudo({
 }: {
   sessao: SessaoAnotacoes
   id: string
-  valor: unknown
-  restaurar: (valor: any) => void
+  valor: T
+  restaurar: (valor: T) => void
   children: ReactNode
 }) {
-  const [salvo, setSalvo] = useState<any>(null)
+  const [salvo, setSalvo] = useState<T | null>(null)
   const [aviso, setAviso] = useState("")
   const mudou = useRef(false)
   const geracao = useRef(0)
@@ -31,8 +31,14 @@ export default function RascunhoEstudo({
     mudou.current = false
     pausado.current = false
     revisao.current = 0
-    setPronto(false)
-    setSalvo(null)
+
+    void Promise.resolve().then(() => {
+      if (ativo) {
+        setPronto(false)
+        setSalvo(null)
+      }
+    })
+
     void registro(p, "rascunho", id)
       .then((r) => {
         if (ativo) {

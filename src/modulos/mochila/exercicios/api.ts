@@ -54,11 +54,14 @@ export type EnvioExercicio = {
   baseAtividade?: Record<string, unknown>
 }
 export class ErroExercicio extends Error {
+  readonly status: number
+
   constructor(
-    readonly status: number,
+    status: number,
     mensagem: string,
   ) {
     super(mensagem)
+    this.status = status
   }
 }
 export function criarApiExercicios(sessao: SessaoAnotacoes, signal: AbortSignal) {

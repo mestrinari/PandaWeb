@@ -3,10 +3,10 @@ import { httpEstudoGerado } from "../integracao/httpGerado"
 import { type Anotacao, type Comando, type SessaoAnotacoes, anotacaoSchema } from "./contratos"
 
 export class ErroAnotacao extends Error {
-  constructor(
-    public status: number,
-    public retryDepois = 0,
-  ) {
+  public status: number
+  public retryDepois: number
+
+  constructor(status: number, retryDepois = 0) {
     super(
       status === 412
         ? "Conflito: outra edição foi salva. Compare as versões."
@@ -18,6 +18,8 @@ export class ErroAnotacao extends Error {
               ? "A anotação foi excluída ou está indisponível."
               : "Não foi possível sincronizar; rascunho preservado.",
     )
+    this.status = status
+    this.retryDepois = retryDepois
   }
 }
 export function criarApiAnotacoes(sessao: SessaoAnotacoes, signal: AbortSignal) {

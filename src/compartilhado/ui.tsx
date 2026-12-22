@@ -196,6 +196,7 @@ export function StatusDot({ tone = "cyan" }: { tone?: "cyan" | "green" | "red" |
     />
   )
 }
+// eslint-disable-next-line react-refresh/only-export-components
 export function useFocoDoModulo() {
   const elemento = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
@@ -203,6 +204,7 @@ export function useFocoDoModulo() {
   }, [])
   return elemento
 }
+// eslint-disable-next-line react-refresh/only-export-components
 export const BarraStatus = styled.footer`
   min-width: 0;
   flex-shrink: 0;

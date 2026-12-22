@@ -63,7 +63,7 @@ export type OcorrenciaEstudo = z.infer<typeof ocorrencia>
 export type EnvioSessao = EnvioPlano
 export class ErroSessao extends Error {
   constructor(
-    readonly status: number,
+    //  status: number,
     message: string,
   ) {
     super(message)
@@ -80,12 +80,12 @@ export function criarApiSessoes(sessao: SessaoAnotacoes, signal: AbortSignal) {
       } catch {
         /* sem envelope */
       }
-      throw new ErroSessao(
-        response.status,
-        response.status === 412
-          ? "A execução foi alterada. Suas medidas foram preservadas; releia a versão atual antes de uma nova intenção."
-          : mensagem || "Operação não confirmada (" + response.status + ").",
-      )
+          throw new ErroSessao(
+            // response.status,
+            response.status === 412
+              ? "A execução foi alterada. Suas medidas foram preservadas; releia a versão atual antes de uma nova intenção."
+              : mensagem || "Operação não confirmada (" + response.status + ").",
+          )
     }
     return response.json()
   }

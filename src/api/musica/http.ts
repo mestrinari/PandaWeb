@@ -25,7 +25,7 @@ const mensagens: Record<number, string> = {
 }
 
 export class ErroMusica extends Error {
-   readonly status: number
+   status: number
   readonly aguardarMs?: number
   constructor(
      status: number,

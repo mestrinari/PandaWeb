@@ -3,7 +3,7 @@ import { isResponseError } from "../kubb/.kubb/client"
 export type DetalhesErroMaestro = Record<string, string[]> | null
 
 export class MaestroError extends Error {
-  public readonly status: number
+  public status: number
   public readonly codigo: string
   public readonly detalhes: DetalhesErroMaestro
   public readonly correlacaoId: string | null

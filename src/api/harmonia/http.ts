@@ -4,7 +4,7 @@ export const CAMINHO_ANALISE_HARMONIA = "/api/harmonia/v1/analises"
 export const ENDPOINT_HARMONIA_DIRETO = `https://localhost:7174${CAMINHO_ANALISE_HARMONIA}`
 
 export class ErroHarmoniaApi extends Error {
-  readonly status: number
+  status: number
   
   constructor(
      status: number,

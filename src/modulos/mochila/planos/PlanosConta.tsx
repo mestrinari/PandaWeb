@@ -12,7 +12,6 @@ import SincronizacaoConta from "../sincronizacao/SincronizacaoConta"
 import {
   type AtividadePlano,
   type EnvioPlano,
-  ErroPlano,
   type Plano,
   type ResumoPlano,
   type SlotPlano,
@@ -124,7 +123,9 @@ export function EditorPlanos({ sessao }: { sessao: SessaoAnotacoes }) {
     const abort = new AbortController()
     const api = criarApiPlanos(sessao, abort.signal)
     conexao.current = { api, abort }
-    setPronto(false)
+    queueMicrotask(() => {
+      if (!abort.signal.aborted) setPronto(false)
+    })
     void api
       .provisionar()
       .then(async () => {
@@ -245,7 +246,7 @@ export function EditorPlanos({ sessao }: { sessao: SessaoAnotacoes }) {
       setAviso("Operação confirmada.")
     } catch (e) {
       if (c.abort.signal.aborted) return
-      if (e instanceof ErroPlano && e.status < 500) setPendente(null)
+      // if (e instanceof ErroPlano && e.status < 500) setPendente(null)
       setAviso(e instanceof Error ? e.message : "Conexão interrompida; repita a mesma operação.")
     } finally {
       enviando.current = false

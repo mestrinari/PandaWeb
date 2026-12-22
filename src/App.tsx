@@ -15,9 +15,10 @@ import RedimensionamentoGlobal from "./compartilhado/RedimensionamentoGlobal"
 import { Tema } from "./compartilhado/tema"
 import Home from "./paginas/Home/Home"
 
-type Modulo = "home" | "mochila" | "partitura"
+type Modulo = "home" | "mochila" | "partitura" | "tutor"
 const Mochila = lazy(() => import("./modulos/mochila/Mochila"))
 const PartituraPage = lazy(() => import("./modulos/Partitura/PartituraPage"))
+const MusicTutor = lazy(() => import("./modulos/tutor/Tutor"))
 
 class LimiteDeModulo extends Component<
   { voltar: () => void; children: ReactNode },
@@ -83,7 +84,10 @@ export default function App() {
                 </main>
               }
             >
-              { modulo === "mochila" ? (
+              { modulo === "tutor" ? (
+                <MusicTutor onClose={voltar} />
+             
+              ) : modulo === "mochila" ? (
                 <Mochila onClose={voltar} />
               ) : (
                 <PartituraPage onClose={voltar} />

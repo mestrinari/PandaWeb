@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode, Suspense, lazy, useState } from "react"
 
-const Partitura = lazy(() => import("../../OSMD/ScoreView"))
+const Partitura = lazy(() => import("../../Partitura/ScoreView"))
 
 function urlSegura(value: string): string | null {
   try {
@@ -35,7 +35,7 @@ function inline(texto: string): ReactNode[] {
     return <Fragment key={i}>{parte}</Fragment>
   })
 }
-export function musicXmlSeguro(texto: string): boolean {
+function musicXmlSeguro(texto: string): boolean {
   if (new TextEncoder().encode(texto).length > 256 * 1024 || /<!DOCTYPE|<!ENTITY/i.test(texto))
     return false
   const xml = new DOMParser().parseFromString(texto, "application/xml")

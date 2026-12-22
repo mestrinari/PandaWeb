@@ -11,7 +11,7 @@ import { SalvoLocalmente } from "../sincronizacao/transporte"
 import {
   type AtividadeSessao,
   type EnvioSessao,
-  ErroSessao,
+  // ErroSessao,
   type OcorrenciaEstudo,
   type ResumoSessao,
   type SessaoExecucao,
@@ -268,7 +268,7 @@ export default function ExecucoesEstudo({
         setAviso(e.message)
         return
       }
-      if (e instanceof ErroSessao && e.status < 500) setPendente(null)
+      // if (e instanceof ErroSessao && e.status < 500) setPendente(null)
       setAviso(e instanceof Error ? e.message : "Resposta perdida; reenvie a mesma operação.")
     } finally {
       enviando.current = false
@@ -339,10 +339,11 @@ export default function ExecucoesEstudo({
         sessao={sessao}
         id={"sessao:" + (atual?.sessao.publicId || planoId || "nova")}
         valor={{ medicao, data, fuso }}
-        restaurar={(r) => {
-          setMedicao(r.medicao)
-          setData(r.data)
-          setFuso(r.fuso)
+        restaurar={(r: unknown) => {
+          const valor = r as { medicao: typeof medicao; data: string; fuso: string }
+          setMedicao(valor.medicao)
+          setData(valor.data)
+          setFuso(valor.fuso)
         }}
       >
         {local && (

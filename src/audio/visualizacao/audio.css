@@ -1,0 +1,82 @@
+.audio-captura-controles,
+.audio-transporte {
+  min-width: 0;
+}
+.audio-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  align-items: center;
+  min-width: 0;
+}
+.audio-dispositivo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.audio-dispositivo select {
+  max-width: min(100%, 19rem);
+}
+.audio-acao-principal {
+  background: var(--cyan-strong, #78ba96);
+  color: var(--bg, #17231b);
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+.audio-medidor {
+  display: grid;
+  gap: 0.25rem;
+  margin-block: 0.5rem;
+  min-width: 0;
+  font-size: 0.8rem;
+}
+.audio-medidor canvas {
+  width: 100%;
+  height: 0.55rem;
+  border-radius: 0.25rem;
+  background: #22362d;
+}
+.audio-mensagem {
+  overflow-wrap: anywhere;
+  margin: 0.4rem 0 0;
+}
+.audio-transporte.audio-timeline {
+  display: grid;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+.audio-transporte-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.audio-onda {
+  position: relative;
+  min-width: 0;
+}
+.audio-cursor {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 2px;
+  pointer-events: none;
+  background: #e9ad59;
+}
+.audio-posicao {
+  min-width: min(100%, 9rem);
+  flex: 1 1 9rem;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+}
+.audio-posicao input {
+  width: 100%;
+}
+.tutor-audio-transporte {
+  min-width: 0;
+  padding: 0 0.75rem 0.5rem;
+}

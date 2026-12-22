@@ -46,8 +46,12 @@ export async function invalidarEstudo(s: SessaoAnotacoes, rota: string) {
   })
 }
 class FalhaConsulta extends Error {
-  constructor(readonly resposta: Response) {
-    super("Consulta indisponível")
+  status: number
+  resposta: Response
+  constructor( resposta: Response) {
+    super(resposta.statusText)
+    this.status = resposta.status
+    this.resposta = resposta
   }
 }
 export async function consultarEstudo(
