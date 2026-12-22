@@ -1,8 +1,8 @@
 import { LogOut } from "lucide-react"
 import { useState } from "react"
 
-// import { sairDoAccess } from "../api/saidaAccess"
-import { PUBLICACAO_EQUIPE } from "./publicacaoEquipe"
+import { sairDoAccess } from "../../api/saidaAccess"
+import { PUBLICACAO_EQUIPE } from "../publicacaoEquipe"
 import "./botaoSairConta.css"
 
 export default function BotaoSairConta() {
@@ -13,11 +13,10 @@ export default function BotaoSairConta() {
     if (saindo) return
     setSaindo(true)
     try {
-      // const { sairAnotacoes } = await import("../modulos/mochila/anotacoes/firebase")
-      // await sairAnotacoes()
+      const { sairAnotacoes } = await import("../../modulos/mochila/anotacoes/firebase")
+      await sairAnotacoes()
     } catch {
-      // A saida do site permanece disponivel mesmo se o modulo Firebase nao carregar.
-      // sairDoAccess()
+      sairDoAccess()
     }
   }
 

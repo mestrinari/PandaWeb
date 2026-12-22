@@ -100,8 +100,12 @@
 }
 .panda-face b {
   z-index: 1;
-  font-size: 9px;
   letter-spacing: 1px;
+}
+.panda-head  {
+  margin-top: -2px;
+  font-size: 24px;
+  color: #09e75e;
 }
 .home-weather {
   padding: 8px 12px;
@@ -227,7 +231,7 @@
   left: 98px;
   top: 59%;
 }
-.home-stage {
+.home-container {
   width: min(1160px, calc(100vw - 120px));
   height: calc(100vh - 110px);
   margin: 0 auto;
@@ -295,7 +299,7 @@
   color: #6b745f;
   font-size: 10px;
 }
-.launcher-panel {
+.paniel-utilidades {
   padding: 28px 8px 20px 38px;
 }
 .kicker,
@@ -306,7 +310,7 @@
     sans-serif;
   letter-spacing: 1.7px;
 }
-.launcher-panel h1 {
+.paniel-utilidades h1 {
   margin-top: 6px;
   color: #2b3d27;
   font:
@@ -314,7 +318,7 @@
     serif;
   letter-spacing: -0.6px;
 }
-.launcher-panel > p {
+.paniel-utilidades > p {
   margin: 10px 0 24px;
   color: #66725c;
   font-size: 12px;
@@ -479,44 +483,43 @@
   background: #e4e8c8;
   border: 1px dashed #8fa26d;
 }
-.home-footer {
-  height: 36px;
-  padding: 0 42px;
-  position: absolute;
-  z-index: 5;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #637055;
-  background: rgba(229, 232, 201, 0.7);
-  border-top: 1px solid rgba(88, 111, 64, 0.22);
-  font-size: 9px;
-}
-.tiny-paw {
-  display: inline-block;
-  width: 8px;
-  height: 7px;
-  margin-right: 5px;
-  border-radius: 50%;
-  background: #5e7950;
-}
+  .home-footer {
+    height: 36px;
+    padding: 0 42px;
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #637055;
+    background: rgba(229, 232, 201, 0.7);
+    border-top: 1px solid rgba(88, 111, 64, 0.22);
+    font-size: 9px;
+  }
 
-.forest-home {
-  min-width: 0;
-}
-.home-stage {
-  min-height: min(620px, 90vh);
-  height: auto;
-  padding-block: 24px;
-}
-.home-footer {
-  position: relative;
-}
+  .tiny-paw {
+    display: inline-block;
+    width: 8px;
+    height: 7px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #5e7950;
+  }
+
+  .forest-home {
+    min-width: 0;
+  }
+
+  .home-container {
+    min-height: min(620px, 90vh);
+    height: auto;
+    padding-block: 24px;
+  }
 @media (max-width: 900px) {
-  .home-stage {
+  .home-container {
     width: calc(100% - 32px);
     grid-template-columns: minmax(0, 1fr);
   }
@@ -551,7 +554,7 @@
   .home-panda img {
     height: clamp(185px, 30vh, 260px);
   }
-  .launcher-panel {
+  .paniel-utilidades {
     padding: 12px 6px;
   }
 }

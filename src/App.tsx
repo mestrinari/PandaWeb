@@ -2,7 +2,7 @@ import {
   Component,
   type ReactNode,
   Suspense,
-  // lazy,
+  lazy,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -11,14 +11,13 @@ import {
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 
-import ConfiguracaoApi from "./compartilhado/ConfiguracaoApi"
 import RedimensionamentoGlobal from "./compartilhado/RedimensionamentoGlobal"
 import { Tema } from "./compartilhado/tema"
 import Home from "./paginas/Home/Home"
 
-type Modulo = "home" | "pet" | "tutor" | "kubb" | "mochila" | "partitura"
-// const Mochila = lazy(() => import("./modulos/mochila/Mochila"))
-// const PartituraPage = lazy(() => import("./modulos/OSMD/PartituraPage"))
+type Modulo = "home" | "mochila" | "partitura"
+const Mochila = lazy(() => import("./modulos/mochila/Mochila"))
+const PartituraPage = lazy(() => import("./modulos/Partitura/PartituraPage"))
 
 class LimiteDeModulo extends Component<
   { voltar: () => void; children: ReactNode },
@@ -59,28 +58,15 @@ export default function App() {
     anterior.current = modulo
   }, [modulo])
   return (
-    <>
-   {cliente ? (
-
-    <QueryClientProvider client={cliente}>
-      <Tema nome={"bambu"}>
-     <Home openModule={setModulo} />
-      </Tema>
-    </QueryClientProvider>
-    ):
-
-    
-    (
+  
     <QueryClientProvider client={cliente}>
       <Tema nome={"bambu"}>
         <RedimensionamentoGlobal />
-        <ConfiguracaoApi />
-          <Home openModule={setModulo} />
 
         {modulo === "home" ? (
           <Home openModule={setModulo} />
         ) : (
-          <LimiteDeModulo
+             <LimiteDeModulo
             key={modulo}
             voltar={voltar}
           >
@@ -97,16 +83,15 @@ export default function App() {
                 </main>
               }
             >
-         
-                {/* <Mochila onClose={voltar} /> */}
-                {/* <PartituraPage onClose={voltar} /> */}
-
+              { modulo === "mochila" ? (
+                <Mochila onClose={voltar} />
+              ) : (
+                <PartituraPage onClose={voltar} />
+              )}
             </Suspense>
           </LimiteDeModulo>
         )}
       </Tema>
     </QueryClientProvider>
-  )}
-    </>
   )
 }
