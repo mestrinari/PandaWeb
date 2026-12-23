@@ -2,12 +2,12 @@ import { LogOut } from "lucide-react"
 import { useState } from "react"
 
 import { sairDoAccess } from "../../api/saidaAccess"
-import { PUBLICACAO_EQUIPE } from "../publicacaoEquipe"
+import { AUTENTICACAO_ACCESS } from "../publicacaoEquipe"
 import "./botaoSairConta.css"
 
 export default function BotaoSairConta() {
   const [saindo, setSaindo] = useState(false)
-  if (!PUBLICACAO_EQUIPE) return null
+  if (!AUTENTICACAO_ACCESS) return null
 
   const sair = async () => {
     if (saindo) return

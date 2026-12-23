@@ -2,12 +2,12 @@ import { useEffect,
   useSyncExternalStore 
 } from "react"
 import { consultarSessaoSite, estadoSessaoSite, observarSessaoSite } from "../api/sessaoSite"
-import { PUBLICACAO_EQUIPE } from "./publicacaoEquipe"
+import { AUTENTICACAO_ACCESS } from "./publicacaoEquipe"
 
 export function useSessaoSite() {
   const estado = useSyncExternalStore(observarSessaoSite, estadoSessaoSite, estadoSessaoSite)
   useEffect(() => {
-    if (!PUBLICACAO_EQUIPE) return
+    if (!AUTENTICACAO_ACCESS) return
     const verificar = () => { void consultarSessaoSite().catch(() => {}) }
     const revalidar = () => {
       if (document.visibilityState === "visible") void consultarSessaoSite(true).catch(() => {})

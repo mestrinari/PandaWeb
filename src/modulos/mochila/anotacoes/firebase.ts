@@ -10,12 +10,12 @@ import { definirTokenApi } from "../../../api/autenticacao"
 import { obterUrlMaestroSalva } from "../../../api/maestro/cliente"
 import { definirContaSincronizacao } from "../sincronizacao/transporte"
 import type { SessaoAnotacoes } from "./contratos"
-import { PUBLICACAO_EQUIPE } from "../../../compartilhado/publicacaoEquipe"
+import { AUTENTICACAO_ACCESS } from "../../../compartilhado/publicacaoEquipe"
 import { sairDoAccess } from "../../../api/saidaAccess"
 import { consultarSessaoSite, encerrarSessaoSite, entrarNoSite, estadoSessaoSite, observarSessaoSite } from "../../../api/sessaoSite"
 
 export { obterAuthAnotacoes } from "../../../api/firebaseAuth"
-export const firebaseConfigurado = !PUBLICACAO_EQUIPE || sdkConfigurado
+export const firebaseConfigurado = !AUTENTICACAO_ACCESS || sdkConfigurado
 
 export function sessaoDoUsuario(user: User): SessaoAnotacoes {
   const ambiente = obterUrlMaestroSalva()
@@ -39,7 +39,7 @@ export function sessaoDoUsuario(user: User): SessaoAnotacoes {
         return atual
       }
       conferir()
-      if (PUBLICACAO_EQUIPE) {
+      if (AUTENTICACAO_ACCESS) {
         const { conectarContaAccess } = await import("../../../api/sessaoAccess")
         await conectarContaAccess(auth)
         conferir()
@@ -51,7 +51,7 @@ export function sessaoDoUsuario(user: User): SessaoAnotacoes {
   }
 }
 export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null) => void) => {
-  if (!PUBLICACAO_EQUIPE) {
+  if (!AUTENTICACAO_ACCESS) {
     const atualizarApi = () => {
       const conta = sessaoLogin.obterConta()
       const sessao: SessaoAnotacoes | null = conta ? {
@@ -73,7 +73,7 @@ export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null
   let cancelado = false
   let cancelarAccess = () => {}
   let cancelarSite = () => {}
-  let confirmado: (user: User | null) => boolean = () => !PUBLICACAO_EQUIPE
+  let confirmado: (user: User | null) => boolean = () => !AUTENTICACAO_ACCESS
   const atualizar = (user: User | null) => {
     if (cancelado || user && !confirmado(user)) return
     const s = user ? sessaoDoUsuario(user) : null
@@ -81,7 +81,7 @@ export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null
     callback(s)
   }
   const cancelar = onAuthStateChanged(auth, atualizar)
-  if (PUBLICACAO_EQUIPE) {
+  if (AUTENTICACAO_ACCESS) {
     definirContaSincronizacao(null)
     callback(null)
     void import("../../../api/sessaoAccess").then(async (sso) => {
@@ -106,7 +106,7 @@ export const observarLoginAnotacoes = (callback: (sessao: SessaoAnotacoes | null
   }
 }
 export async function entrarAnotacoes(email?: string, senha?: string) {
-  if (PUBLICACAO_EQUIPE) {
+  if (AUTENTICACAO_ACCESS) {
     if (!await consultarSessaoSite()) { entrarNoSite(); return }
     const { conectarContaAccess } = await import("../../../api/sessaoAccess")
     return conectarContaAccess(obterAuthAnotacoes())
@@ -116,7 +116,7 @@ export async function entrarAnotacoes(email?: string, senha?: string) {
   await sessaoLogin.entrar(email, senha)
 }
 export const sairAnotacoes = async () => {
-  if (PUBLICACAO_EQUIPE) {
+  if (AUTENTICACAO_ACCESS) {
     encerrarSessaoSite()
     try {
       definirContaSincronizacao(null)

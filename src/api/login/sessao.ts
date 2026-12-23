@@ -229,7 +229,7 @@ export function criarSessaoApi(opcoes: {
         ambiente, idToken: data.idToken, refreshToken: data.refreshToken, expiraEm: agora() + data.expiraEmSegundos * 1000 }, true)
     } catch (erro) {
       if (erro instanceof ErroLoginApi || controller.signal.aborted || signal?.aborted) throw erro
-      throw new ErroLoginApi(503, "Não foi possível conectar ao serviço de login. Verifique a API local e o certificado HTTPS.")
+      throw new ErroLoginApi(503, "Não foi possível conectar ao serviço de login. Verifique a conexão e tente novamente.")
     } finally { if (pendente === controller) pendente = undefined }
   }
 

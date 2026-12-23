@@ -1,4 +1,4 @@
-import { PUBLICACAO_EQUIPE } from "../compartilhado/publicacaoEquipe"
+import { AUTENTICACAO_ACCESS } from "../compartilhado/publicacaoEquipe"
 
 export type EstadoSessaoSite = "inativo" | "verificando" | "anonimo" | "autenticado" | "indisponivel"
 export const URL_ENTRADA_SITE = "/auth/entrar"
@@ -23,7 +23,7 @@ export function encerrarSessaoSite() {
 
 // O navegador recebe somente o resultado da verificacao do servidor, nunca o JWT Access.
 export function consultarSessaoSite(renovar = false): Promise<boolean> {
-  if (!PUBLICACAO_EQUIPE) return Promise.resolve(false)
+  if (!AUTENTICACAO_ACCESS) return Promise.resolve(false)
   if (flight) return flight
   const agora = Date.now() / 1000
   if (!renovar && estado === "autenticado" && expiraEm > agora) return Promise.resolve(true)

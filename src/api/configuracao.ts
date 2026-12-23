@@ -1,19 +1,19 @@
-import { PUBLICACAO_EQUIPE, origemPublicacao } from "../compartilhado/publicacaoEquipe"
+function removerSufixoApi(url: string): string {
+  return url.trim().replace(/\/+$/, "").replace(/\/api(?:\/v1)?$/i, "")
+}
 
-export const MAESTRO_URL_PADRAO = PUBLICACAO_EQUIPE
-  ? origemPublicacao()
-  : import.meta.env.VITE_MAESTRO_API_URL || "https://localhost:7037"
-// A nova API não deve herdar a URL do backend antigo salva pelo mesmo navegador.
-export const CHAVE_STORAGE_URL_MAESTRO = "panda-metaleiro:panda-api-base-url"
+export const MAESTRO_URL_PADRAO = removerSufixoApi(
+  import.meta.env.VITE_MAESTRO_API_URL || "https://sai-fora-mane.pandametaleiro.com.br",
+)
+// Não reaproveitar as URLs de backend local salvas pelos perfis anteriores.
+export const CHAVE_STORAGE_URL_MAESTRO = "panda-metaleiro:api-publicada-base-url"
 let urlSemStorage: string | undefined
 
 export function normalizarBaseUrlMaestro(url?: string): string {
-  if (PUBLICACAO_EQUIPE) return origemPublicacao()
-  return (url?.trim() || MAESTRO_URL_PADRAO).replace(/\/+$/, "").replace(/\/api\/v1$/i, "")
+  return removerSufixoApi(url?.trim() || MAESTRO_URL_PADRAO)
 }
 
 export function obterUrlMaestroSalva(): string {
-  if (PUBLICACAO_EQUIPE) return origemPublicacao()
   if (urlSemStorage) return urlSemStorage
   try {
     const salva = window.localStorage.getItem(CHAVE_STORAGE_URL_MAESTRO)
@@ -25,12 +25,10 @@ export function obterUrlMaestroSalva(): string {
 
 export function salvarUrlMaestro(url: string): string {
   const normalizada = normalizarBaseUrlMaestro(url)
-  if (!PUBLICACAO_EQUIPE) {
-    try {
-      window.localStorage.setItem(CHAVE_STORAGE_URL_MAESTRO, normalizada)
-      urlSemStorage = undefined
-    } catch { urlSemStorage = normalizada }
-    window.dispatchEvent(new Event("maestro-api-config"))
-  }
+  try {
+    window.localStorage.setItem(CHAVE_STORAGE_URL_MAESTRO, normalizada)
+    urlSemStorage = undefined
+  } catch { urlSemStorage = normalizada }
+  window.dispatchEvent(new Event("maestro-api-config"))
   return normalizada
 }

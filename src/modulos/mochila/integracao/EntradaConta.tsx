@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from "react"
-import { PUBLICACAO_EQUIPE } from "../../../compartilhado/publicacaoEquipe"
+import { AUTENTICACAO_ACCESS } from "../../../compartilhado/publicacaoEquipe"
 import { estadoSessaoAccess, observarEstadoAccess } from "../../../api/sessaoAccess"
 import { entrarAnotacoes } from "../anotacoes/firebase"
 import { estadoSessaoSite, observarSessaoSite, URL_ENTRADA_SITE } from "../../../api/sessaoSite"
@@ -10,11 +10,11 @@ export default function EntradaConta({ descricao }: { descricao: string }) {
   const site = useSyncExternalStore(observarSessaoSite, estadoSessaoSite, estadoSessaoSite)
   const [erro, setErro] = useState("")
   const entrar = () => { setErro(""); void entrarAnotacoes().catch(() => setErro("Não foi possível conectar sua conta. Tente novamente.")) }
-  if (PUBLICACAO_EQUIPE && site !== "autenticado") return <div>
+  if (AUTENTICACAO_ACCESS && site !== "autenticado") return <div>
     <p>{descricao} Você pode continuar navegando sem entrar.</p>
     <a className="mochila-btn" href={URL_ENTRADA_SITE}>Entrar na conta</a>
   </div>
-  if (PUBLICACAO_EQUIPE) return (
+  if (AUTENTICACAO_ACCESS) return (
     <div>
       <p role="status">{estado === "indisponivel"
         ? "Sua conta da equipe já foi confirmada. O serviço de estudos está indisponível; seus rascunhos permanecem neste dispositivo."

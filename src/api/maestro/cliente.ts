@@ -1,5 +1,5 @@
 import { obterTokenApi } from "../autenticacao"
-import { PUBLICACAO_EQUIPE } from "../../compartilhado/publicacaoEquipe"
+import { AUTENTICACAO_ACCESS } from "../../compartilhado/publicacaoEquipe"
 import {
   type ClientInstance,
   type Transport,
@@ -138,7 +138,7 @@ export function criarClienteMaestro(
     transport: async (request) => {
       const response = await (opcoes.transport ? opcoes.transport(request) : defaultTransport(request))
       const webResponse = "webResponse" in response ? response.webResponse : response
-      if (PUBLICACAO_EQUIPE && webResponse.status === 403) {
+      if (AUTENTICACAO_ACCESS && webResponse.status === 403) {
         const [{ revalidarContaDivergente }, { obterAuthAnotacoes }] = await Promise.all([import("../sessaoAccess"), import("../firebaseAuth")])
         await revalidarContaDivergente(webResponse, obterAuthAnotacoes())
       }

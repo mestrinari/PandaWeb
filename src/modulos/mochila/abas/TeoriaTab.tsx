@@ -4,7 +4,7 @@ import { useContext, useState } from "react"
 import { QueryClient, QueryClientContext, QueryClientProvider } from "@tanstack/react-query"
 
 import { type Transport, createFetch } from "../../../api/kubb/.kubb/client"
-import { getApiV1NotasPorCifra } from "../../../api/kubb/clients/getApiV1NotasPorCifra"
+import { consultarNotasPorCifra } from "../../../api/maestro/consultaNotas"
 import type { RespostaListaNotasDto } from "../../../api/kubb/types/RespostaListaNotasDto"
 import { useMaestroConfigStore } from "../../../api/maestro/useMaestroSessao"
 import CardRecolhivel from "../CardRecolhivel"
@@ -123,21 +123,7 @@ export default function TeoriaTab() {
             })
           : criarClienteMaestro({ baseURL: urlApi })
 
-      const resposta = await getApiV1NotasPorCifra({
-        client,
-        query: {
-          cifra: NOTAS_PARA_CIFRA[root] ?? "C",
-          referenciaHz: referenciaHzGlobal,
-        },
-      })
-
-      const dados = resposta.data
-      if (typeof dados === "string") {
-        setErroKubb(dados || "Resposta textual inesperada da API.")
-        setResultadoKubb(null)
-      } else {
-        setResultadoKubb(dados)
-      }
+      setResultadoKubb(await consultarNotasPorCifra(client, NOTAS_PARA_CIFRA[root] ?? "C", referenciaHzGlobal))
     } catch (erro) {
       setResultadoKubb(null)
       setErroKubb(
@@ -250,7 +236,7 @@ export default function TeoriaTab() {
             className="mochila-sub"
             style={{ marginTop: 0 }}
           >
-            Endpoint <code>GET /api/v1/notas/por-cifra</code>
+            Endpoint <code>GET /api/v1/notas?cifra={NOTAS_PARA_CIFRA[root] ?? "C"}</code>
           </p>
           <div
             className="mochila-modo-bar"
@@ -293,7 +279,7 @@ export default function TeoriaTab() {
                 className="mochila-input"
                 value={urlApi}
                 onChange={(e) => setUrlApi(e.target.value)}
-                placeholder="https://localhost:7174"
+                placeholder="https://api.seudominio.com"
               />
             </label>
           )}
@@ -316,7 +302,10 @@ export default function TeoriaTab() {
           </p>
         )}
 
-        {resultadoKubb && (
+        {resultadoKubb && resultadoKubb.itens.length === 0 && (
+          <p role="status">Nenhuma nota encontrada para a cifra consultada.</p>
+        )}
+        {resultadoKubb && resultadoKubb.itens.length > 0 && (
           <div
             className="mochila-kubb-grid"
             aria-live="polite"
